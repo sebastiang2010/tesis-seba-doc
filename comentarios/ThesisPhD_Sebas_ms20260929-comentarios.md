@@ -5,7 +5,7 @@ Registro actualizado de la revisión que estamos trabajando. Cada entrada conser
 - **PDF de comentarios:** `ThesisPhD_Sebas_ms20260929.pdf`.
 - **Fecha del PDF revisado:** 30 de septiembre de 2026.
 - **Registro actualizado:** 8 de octubre de 2026.
-- **Versión de la tesis al preparar esta lista:** 11.6.
+- **Versión de la tesis al preparar esta lista:** 11.7.
 - **Versión imprimible:** `ThesisPhD_Sebas_ms20260929-comentarios.pdf`.
 - **Fuente LaTeX de esta lista:** `ThesisPhD_Sebas_ms20260929-comentarios.tex`.
 
@@ -20,7 +20,7 @@ Registro actualizado de la revisión que estamos trabajando. Cada entrada conser
 
 Las casillas marcadas conservan los estados aprobados de la revisión. R001 quedó atendido, con aprobación del autor, mediante un ajuste local que evita los cortes de palabras con guion y mantiene la justificación del párrafo (versión 11.5).
 
-Los códigos **C** identifican comentarios de texto; **H**, resaltados; **R**, círculos y trazos rojos. No se mezclan con los identificadores de la exportación antigua de agosto.
+Los códigos **C** identifican comentarios de texto del revisor: **41 son notas sueltas escritas en azul directamente sobre la página del PDF** y **4 son notas adhesivas con icono amarillo** (C027, C032, C033 y C034). Cada ficha indica el tipo de anotación original. Los códigos **H** identifican resaltados; **R**, círculos y trazos rojos. No se mezclan con los identificadores de la exportación antigua de agosto.
 
 ## Resumen del estado
 
@@ -42,13 +42,13 @@ El inventario conserva **45 comentarios de texto, 21 resaltados y 28 marcas roja
 | H004 | 5 | Sin número | Pendiente | Escala de la comparación entre dosis media y EUD |
 | R002 | 23 | 5 | Pendiente | Actualizar la supervivencia por estadio BCLC |
 | R003 | 25 | 7 | Pendiente | Etiqueta TACE del diagrama BCLC |
-| C027 | 35 | 17 | Pendiente | Perfil radial de dosis de una microesfera |
+| C027 | 35 | 17 | Pendiente | Nota adhesiva: Perfil radial de dosis de una microesfera |
 | R017 | 42 | 24 | Parcial | Desplazamiento del positrón y distribución de Bethe |
-| C031 | 44 | 26 | Pendiente | Otras radiaciones en el cálculo de dosis |
-| C033 | 44 | 26 | Pendiente | Hipótesis de absorción local completa |
-| C035 | 46 | 28 | Pendiente | Alcance de partículas y método BSA |
-| C036 | 46 | 28 | Pendiente | Alcance de partículas y modelo monocompartimental |
-| C038 | 49 | 31 | Pendiente | Heterogeneidad y herramienta computacional |
+| C031 | 44 | 26 | Pendiente | Azul: Otras radiaciones en el cálculo de dosis |
+| C033 | 44 | 26 | Pendiente | Nota adhesiva: Hipótesis de absorción local completa |
+| C035 | 46 | 28 | Pendiente | Azul: Alcance de partículas y método BSA |
+| C036 | 46 | 28 | Pendiente | Azul: Alcance de partículas y modelo monocompartimental |
+| C038 | 49 | 31 | Pendiente | Azul: Heterogeneidad y herramienta computacional |
 | H020 | 68 | 50 | Pendiente | Legibilidad de la Figura 5.2 |
 | H021 | 81 | 63 | Por verificar | Fundamento de la definición de EUD |
 
@@ -107,6 +107,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Página del PDF de comentarios:** 35
 - **Página impresa:** 17
 - **Lugar:** después del esquema de decaimiento.
+- **Tipo de anotación:** Nota adhesiva (icono amarillo)
 - **Qué revisar:** Incorporar y justificar un perfil radial de dosis que muestre el alcance finito de las emisiones.
 - **Registro conservado:** “incluir acá el perfil radial de dosis producida por una fuente puntual.... una microesfera.... las emisiones tienen alcance finito!!!”.
 - **Decisión y notas:** ____________________________________________________
@@ -133,6 +134,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Página del PDF de comentarios:** 44
 - **Página impresa:** 26
 - **Lugar:** ecuación 3.5.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Verificar si la ecuación 3.5 y su explicación necesitan una corrección por otras componentes radiantes.
 - **Registro conservado:** “corrección por otras componentes radiantes”.
 - **Decisión y notas:** ____________________________________________________
@@ -144,6 +146,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Página del PDF de comentarios:** 44
 - **Página impresa:** 26
 - **Lugar:** simplificación de los métodos.
+- **Tipo de anotación:** Nota adhesiva (icono amarillo)
 - **Qué revisar:** Explicitar qué simplificaciones suponen que toda la energía se absorbe localmente.
 - **Registro conservado:** “asumiendo que se absorbe todo localmente”.
 - **Decisión y notas:** ____________________________________________________
@@ -155,6 +158,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Página del PDF de comentarios:** 46
 - **Página impresa:** 28
 - **Lugar:** limitaciones del método BSA.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Explicar cómo se considera, o se omite, el alcance de las partículas en las limitaciones del método BSA.
 - **Registro conservado:** “NO TIENE EN CUENTA ALCANCE DE PARTICULAS !!!”.
 - **Decisión y notas:** ____________________________________________________
@@ -166,6 +170,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Página del PDF de comentarios:** 46
 - **Página impresa:** 28
 - **Lugar:** limitaciones del modelo monocompartimental.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Explicar cómo se considera, o se omite, el alcance de las partículas en este modelo.
 - **Registro conservado:** “NO TIENE EN CUENTA ALCANCE DE PARTICULAS !!!”.
 - **Decisión y notas:** ____________________________________________________
@@ -177,6 +182,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Página del PDF de comentarios:** 49
 - **Página impresa:** 31
 - **Lugar:** implicancias para la herramienta.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Relacionar la herramienta con la heterogeneidad energética, microanatómica y entre vóxeles.
 - **Registro conservado:** “RECORDAR/RESALTAR LOS DIFERENTES NIVELES DE HETEROGENEIDAD: DISTRIBUCION DE ENERGIA DE LAS PARTICULAS / ACUMULACION DE MICROS A ESCALA MICROANATOMICA / HETEROGENEIDAD VXL A VXL”.
 - **Decisión y notas:** ____________________________________________________
@@ -214,6 +220,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 5
 - **Página impresa:** Sin número impreso
 - **Lugar:** Resumen.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Precisar que el trabajo incluye dosimetría a escala microanatómica.
 - **Registro conservado:** “Falta especificación de dosimetría microanatómica”.
 
@@ -241,6 +248,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 9
 - **Página impresa:** Sin número impreso
 - **Lugar:** glosario: ESTAR.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Completar la institución responsable y la procedencia de ESTAR en el glosario.
 - **Registro conservado:** “Procedencia completa”.
 
@@ -250,6 +258,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 10
 - **Página impresa:** Sin número impreso
 - **Lugar:** glosario: MATLAB.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Completar la identificación de MathWorks en la entrada de MATLAB.
 - **Registro conservado:** “Mathworks ...etc”.
 
@@ -259,6 +268,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 10
 - **Página impresa:** Sin número impreso
 - **Lugar:** glosario: MCNP.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Completar la procedencia de MCNP y la identificación de LANL.
 - **Registro conservado:** “LANL ... procedencia”.
 
@@ -268,6 +278,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 10
 - **Página impresa:** Sin número impreso
 - **Lugar:** glosario: PHITS.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Completar la procedencia de PHITS en el glosario.
 - **Registro conservado:** “procedencia”.
 
@@ -277,6 +288,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 11
 - **Página impresa:** Sin número impreso
 - **Lugar:** glosario: TMESH.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Aclarar la relación de TMESH con MCNP y completar su descripción.
 - **Registro conservado:** “MCNP etc”.
 
@@ -286,6 +298,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 11
 - **Página impresa:** Sin número impreso
 - **Lugar:** glosario: T-SED.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Aclarar la relación de T-SED con PHITS y completar su descripción.
 - **Registro conservado:** “PHITS etc”.
 
@@ -295,6 +308,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 19
 - **Página impresa:** 1
 - **Lugar:** introducción/contexto epidemiológico.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Desarrollar el contexto epidemiológico e incorporar los datos GLOBOCAN.
 - **Registro conservado:** “DESARROLLAR... contexto epidemiológico.... datos GLOBOCAN....”.
 
@@ -304,6 +318,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 19
 - **Página impresa:** 1
 - **Lugar:** heterogeneidad.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Explicitar los distintos niveles de heterogeneidad estudiados.
 - **Registro conservado:** “MENCIONAR LOS DIFERENTES NIVELES D EHETEROG”.
 
@@ -313,6 +328,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 19
 - **Página impresa:** 1
 - **Lugar:** cierre de la introducción.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Mencionar el abordaje microanatómico al cerrar la introducción.
 - **Registro conservado:** “Y... ABORDAJE MICROANATOMICO”.
 
@@ -340,6 +356,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 20
 - **Página impresa:** 2
 - **Lugar:** necesidad de dosimetría.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Relacionar la dosimetría con el control tumoral, el downstaging, la supervivencia y la protección del tejido sano.
 - **Registro conservado:** “NECESIDAD DE DOSIMETRIA — downstaging / aumento de sobrevida / tejidos sanos!!!!”.
 
@@ -349,6 +366,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 20
 - **Página impresa:** 2
 - **Lugar:** metodología computacional.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Incluir los métodos determinísticos en la descripción de la metodología.
 - **Registro conservado:** “y DETERMINISTICO”.
 
@@ -358,6 +376,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 21
 - **Página impresa:** 3
 - **Lugar:** objetivos.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Explicitar el objetivo de ofrecer una herramienta útil para la clínica.
 - **Registro conservado:** “ofrecer una Herramienta a la clínica”.
 
@@ -367,6 +386,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 21
 - **Página impresa:** 3
 - **Lugar:** transporte/cálculo de dosis.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Aclarar que el flujo contempla cálculos con y sin MCNP.
 - **Registro conservado:** “Con y sin MCNP”.
 
@@ -385,6 +405,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 22
 - **Página impresa:** 4
 - **Lugar:** escala microscópica.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Incluir la escala microanatómica junto con la microscópica.
 - **Registro conservado:** “... y microanatómicos”.
 
@@ -394,6 +415,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 23
 - **Página impresa:** 5
 - **Lugar:** epidemiología.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar la ficha de GLOBOCAN indicada por el revisor.
 - **Registro conservado:** Incorporar o consultar: `https://gco.iarc.who.int/today/en/fact-sheets-cancers/39/all-cancers`.
 
@@ -412,6 +434,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 24
 - **Página impresa:** 6
 - **Lugar:** clasificación terapéutica.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Incorporar las metástasis hepáticas en la presentación del contexto terapéutico.
 - **Registro conservado:** “METÁSTASIS!!!!”.
 
@@ -421,6 +444,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 24
 - **Página impresa:** 6
 - **Lugar:** indicación quirúrgica.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Precisar la condición relativa a la ausencia de multifocalidad.
 - **Registro conservado:** “... y no multifocal”.
 
@@ -448,6 +472,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 27
 - **Página impresa:** 9
 - **Lugar:** carga tumoral/reserva hepática.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Incorporar las metástasis en el contexto de carga tumoral y reserva hepática.
 - **Registro conservado:** “FALTAN METS!!!!”.
 
@@ -457,6 +482,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 27
 - **Página impresa:** 9
 - **Lugar:** irrigación del lobulillo.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Explicar el papel de la vena central en la organización vascular del lobulillo.
 - **Registro conservado:** “que pasa con la vena central???”.
 
@@ -466,6 +492,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 28
 - **Página impresa:** 10
 - **Lugar:** anatomía del lobulillo.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Precisar los nombres de los vasos que integran las microestructuras lobulillares.
 - **Registro conservado:** “en lobullilo: vénula, arteriola, etc”.
 
@@ -475,6 +502,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 28
 - **Página impresa:** 10
 - **Lugar:** geometría lobulillar.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Explicar las implicancias del modelo lobulillar para la terapia y para pacientes con cirrosis.
 - **Registro conservado:** “Implicancias respecto a RMT, qué pasa para pacientes con cirrosis?”.
 
@@ -502,6 +530,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 30
 - **Página impresa:** 12
 - **Lugar:** radioterapia y tipos de tumor.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Incluir las metástasis hepáticas en la descripción de los tipos de tumor tratados.
 - **Registro conservado:** “y las METS!!!!???”.
 
@@ -538,6 +567,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 34
 - **Página impresa:** 16
 - **Lugar:** propiedades físicas del 90Y.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar los valores y la referencia indicados por el revisor antes de incorporarlos.
 - **Registro conservado:** Añadir/revisar los datos de energía y alcance anotados: espectro de Bethe; `Emax 0.7387`, alcance `0,33 cm` en tejido blando; energía media `0.36935 MeV`, alcance `0,1 cm`; referencia Bethe y Heitler (1934), DOI `10.1098/rspa.1934.0140`. Verificar los valores antes de incorporarlos.
 
@@ -556,6 +586,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 35
 - **Página impresa:** 17
 - **Lugar:** radiaciones acompañantes.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Describir las radiaciones que acompañan al decaimiento y verificar sus datos.
 - **Registro conservado:** “Incluir radiaciones que acompañan... ver en `https://www.nndc.bnl.gov/nudat3/indx_dec.jsp`”.
 
@@ -565,6 +596,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 35
 - **Página impresa:** 17
 - **Lugar:** radiaciones acompañantes.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Explicar sus consecuencias y su relación con el resto del trabajo.
 - **Registro conservado:** “CONSECUENCIAS Y ROLES DE ESTAS RADIACIONES - ENFOCANDO EN LO REFERIDO AL RESTO DEL TRABAJO”.
 
@@ -574,6 +606,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 36
 - **Página impresa:** 18
 - **Lugar:** tipos comerciales de microesferas.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Incluir las microesferas de holmio en la descripción de los tipos disponibles.
 - **Registro conservado:** “y las de Holmio???”.
 
@@ -619,8 +652,8 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 37
 - **Página impresa:** 19
 - **Lugar:** tabla de propiedades de microesferas.
-- **Qué revisar:** Explicar su origen y su consideración en la gestión de residuos radiactivos.
-- **Registro conservado:** Se aprobó y agregó después de la tabla un párrafo sobre el origen de las impurezas radionucleídicas en vidrio, las trazas de estroncio-90 en resina y su consideración en la gestión de residuos radiactivos, con respaldo en Handbook y EANM; el texto quedó marcado en celeste (versión 10.9).
+- **Qué revisar:** Explicar su origen, su consideración en la gestión de residuos radiactivos y su posible contribución dosimétrica.
+- **Registro conservado:** Se aprobó y agregó después de la tabla un párrafo sobre el origen de las impurezas radionucleídicas en vidrio, las trazas de estroncio-90 en resina y su consideración en la gestión de residuos radiactivos, con respaldo en Handbook y EANM; el texto quedó marcado en celeste (versión 10.9). El 8 de octubre de 2026, con aprobación del autor, se añadió un único párrafo en celeste sobre su posible contribución a la dosis absorbida: depende de la actividad acumulada, la distribución y las emisiones; la presencia de 88Y, 91Y o trazas de 90Sr con vida media mayor que la del 90Y no basta para cuantificarla. Se conservaron las citas verificadas de Handbook, EANM y Gulec, sin incluir el párrafo sobre 90Y libre ni la frase descartada sobre las fuentes consultadas (versión 11.7).
 
 ### H014 · Número de partículas de resina, vidrio y MAA
 
@@ -655,6 +688,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 40
 - **Página impresa:** 22
 - **Lugar:** alternativas al 99mTc-MAA.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar la alternativa a 99mTc-MAA señalada en el trabajo AATN2024.
 - **Registro conservado:** “Ver AATN2024 — microS poliméricas”.
 
@@ -740,6 +774,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 43
 - **Página impresa:** 25
 - **Lugar:** título de la sección 3.1.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar la formulación del título de la sección 3.1.
 - **Registro conservado:** Comentario “¿?” junto a “Qué se calcula en radioterapia con microesferas”.
 
@@ -758,6 +793,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 44
 - **Página impresa:** 26
 - **Lugar:** masas obtenidas por volumetría.
+- **Tipo de anotación:** Nota adhesiva (icono amarillo)
 - **Qué revisar:** Mencionar la posibilidad de usar masas de un modelo estandarizado, además de la volumetría.
 - **Registro conservado:** “o de algún modelo estandarizado”.
 
@@ -812,6 +848,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 46
 - **Página impresa:** 28
 - **Lugar:** ecuación 3.11/BSA.
+- **Tipo de anotación:** Nota adhesiva (icono amarillo)
 - **Qué revisar:** Explicar brevemente el argumento que fundamenta la estimación del método BSA.
 - **Registro conservado:** “mencionar brevemente argumento racional para esta estimación”.
 
@@ -848,6 +885,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 48
 - **Página impresa:** 30
 - **Lugar:** métodos de cálculo tridimensional.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Indicar qué métodos se utilizan y en qué contexto clínico.
 - **Registro conservado:** “MENCIONAR CUÁLES SE USAN (MÁS) HOY EN DÍA Y EN QUÉ CONTEXTO”.
 
@@ -875,6 +913,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 50
 - **Página impresa:** 32
 - **Lugar:** tabla comparativa, fila de segmentación/márgenes.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar cómo se explicita LDA en esa fila de la tabla comparativa.
 - **Registro conservado:** “LDA”.
 
@@ -884,6 +923,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 50
 - **Página impresa:** 32
 - **Lugar:** tabla comparativa, fila sobre resina.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar cómo se explicita LDA en esa fila de la tabla comparativa.
 - **Registro conservado:** “LDA”.
 
@@ -893,6 +933,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 50
 - **Página impresa:** 32
 - **Lugar:** tabla comparativa, fila tumoral.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar cómo se explicita LDA en esa fila de la tabla comparativa.
 - **Registro conservado:** “LDA”.
 
@@ -902,6 +943,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 50
 - **Página impresa:** 32
 - **Lugar:** tabla comparativa, ecuación 3.15/heterogeneidad intratumoral.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Revisar la indicación de LDA junto a la ecuación 3.15.
 - **Registro conservado:** “LDA”.
 
@@ -911,6 +953,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 50
 - **Página impresa:** 32
 - **Lugar:** tabla comparativa, ecuación 3.17.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Aclarar la distinción entre LDA y kernels junto a la ecuación 3.17.
 - **Registro conservado:** “LDA vs Kernels”.
 
@@ -929,6 +972,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 117
 - **Página impresa:** 99
 - **Lugar:** bibliografía, entrada “Trabajo presentado en congreso”.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Completar los datos bibliográficos de esa contribución.
 - **Registro conservado:** “info bibliográfica completa”.
 
@@ -938,6 +982,7 @@ Se conserva el texto del registro anterior junto con una descripción breve de l
 - **Página del PDF de comentarios:** 117
 - **Página impresa:** 99
 - **Lugar:** bibliografía.
+- **Tipo de anotación:** Texto azul
 - **Qué revisar:** Incluir DOI verificados cuando estén disponibles.
 - **Registro conservado:** “USAR DOI DONDE SEA POSIBLE”.
 

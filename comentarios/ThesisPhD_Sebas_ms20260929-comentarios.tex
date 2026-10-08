@@ -28,6 +28,7 @@
 \fancyfoot[C]{\small Página \thepage\ de \pageref{ultimapagina}}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\casilla}[1]{\ifstrequal{#1}{Hecho}{\(\boxtimes\)}{\(\square\)}}
+\newcommand{\tipoanotacion}{}
 \newif\ifnotas
 \newcommand{\ficha}[9]{%
   \par\addvspace{8pt}\noindent
@@ -37,6 +38,7 @@
   {\large\bfseries \casilla{#2}\ #1}\quad\textbf{#2}%
   \hfill{\small PDF de comentarios: \textbf{#3}; impresa: \textbf{#4}}\par
   \textbf{#5}\par
+  \ifdefempty{\tipoanotacion}{}{{\small\textbf{Anotación original:} \tipoanotacion}\par}
   {\small\textbf{Lugar:} #6}\par
   \textbf{Qué revisar:} #7\par
   {\small\textbf{Registro conservado:} #8}\par
@@ -54,7 +56,7 @@
 \pdfbookmark[0]{Control rápido}{control}
 {\LARGE\bfseries Lista de revisión de la tesis}\par
 \textbf{PDF revisado:} \texttt{ThesisPhD\_Sebas\_ms20260929.pdf}\par
-\textbf{Preparación de esta lista:} 8 de octubre de 2026.\quad\textbf{Tesis:} versión 11.6.\par
+\textbf{Preparación de esta lista:} 8 de octubre de 2026.\quad\textbf{Tesis:} versión 11.7.\par
 \textbf{Estado:} 94 entradas; 81 hechas; 11 pendientes; 1 parcial; 1 por verificar.\par
 
 \textbf{Páginas:} “PDF” siempre indica la página del PDF de comentarios.
@@ -81,19 +83,19 @@ Las casillas ya marcadas conservan el estado del registro anterior.\par
 \(\square\) & H004 & 5 & s/n & Pendiente & Escala de la comparación entre dosis media y EUD\\
 \(\square\) & R002 & 23 & 5 & Pendiente & Actualizar la supervivencia por estadio BCLC\\
 \(\square\) & R003 & 25 & 7 & Pendiente & Etiqueta TACE del diagrama BCLC\\
-\(\square\) & C027 & 35 & 17 & Pendiente & Perfil radial de dosis de una microesfera\\
+\(\square\) & C027 & 35 & 17 & Pendiente & Nota adhesiva: Perfil radial de dosis de una microesfera\\
 \(\square\) & R017 & 42 & 24 & Parcial & Desplazamiento del positrón y distribución de Bethe\\
-\(\square\) & C031 & 44 & 26 & Pendiente & Otras radiaciones en el cálculo de dosis\\
-\(\square\) & C033 & 44 & 26 & Pendiente & Hipótesis de absorción local completa\\
-\(\square\) & C035 & 46 & 28 & Pendiente & Alcance de partículas y método BSA\\
-\(\square\) & C036 & 46 & 28 & Pendiente & Alcance de partículas y modelo monocompartimental\\
-\(\square\) & C038 & 49 & 31 & Pendiente & Heterogeneidad y herramienta computacional\\
+\(\square\) & C031 & 44 & 26 & Pendiente & Azul: Otras radiaciones en el cálculo de dosis\\
+\(\square\) & C033 & 44 & 26 & Pendiente & Nota adhesiva: Hipótesis de absorción local completa\\
+\(\square\) & C035 & 46 & 28 & Pendiente & Azul: Alcance de partículas y método BSA\\
+\(\square\) & C036 & 46 & 28 & Pendiente & Azul: Alcance de partículas y modelo monocompartimental\\
+\(\square\) & C038 & 49 & 31 & Pendiente & Azul: Heterogeneidad y herramienta computacional\\
 \(\square\) & H020 & 68 & 50 & Pendiente & Legibilidad de la Figura 5.2\\
 \(\square\) & H021 & 81 & 63 & Por verificar & Fundamento de la definición de EUD\\
 \bottomrule
 \end{longtable}
 }
-{\small\textbf{C}: comentario de texto; \textbf{H}: resaltado; \textbf{R}: marca roja.
+{\small\textbf{C}: comentario de texto (41 notas en azul y 4 notas adhesivas con icono amarillo); \textbf{H}: resaltado; \textbf{R}: marca roja.
 Los 94 códigos corresponden exclusivamente a este PDF de comentarios.}\par
 \clearpage
 \pdfbookmark[0]{Asuntos abiertos}{abiertos}
@@ -101,6 +103,7 @@ Los 94 códigos corresponden exclusivamente a este PDF de comentarios.}\par
 Ordenadas por la página del PDF de comentarios. Una casilla vacía
 puede corresponder a un asunto pendiente, parcial o por verificar.\par
 \notastrue
+\def\tipoanotacion{}
 \ficha{H003}{Pendiente}{5}{s/n}
   {Escala del análisis dosis-efecto}
   {Resumen.}
@@ -108,6 +111,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {Sobre la relación entre dosis física, heterogeneidad y efecto biológico: “¿hasta qué nivel?”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H004}{Pendiente}{5}{s/n}
   {Escala de la comparación entre dosis media y EUD}
   {Resumen.}
@@ -115,6 +119,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {Sobre la diferencia entre dosis media tumoral y EUD: “de vuelta... falta nivel...”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R002}{Pendiente}{23}{5}
   {Actualizar la supervivencia por estadio BCLC}
   {supervivencia por estadio BCLC.}
@@ -122,6 +127,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {“ojo: del 2015... habría que actualizar”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R003}{Pendiente}{25}{7}
   {Etiqueta TACE del diagrama BCLC}
   {Figura 2.1.}
@@ -129,6 +135,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {Círculo rojo alrededor de “TACE” en el diagrama BCLC; revisar esa etiqueta o su correspondencia con el texto.}
   {}
 
+\def\tipoanotacion{Nota adhesiva (icono amarillo)}
 \ficha{C027}{Pendiente}{35}{17}
   {Perfil radial de dosis de una microesfera}
   {después del esquema de decaimiento.}
@@ -136,6 +143,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {“incluir acá el perfil radial de dosis producida por una fuente puntual.... una microesfera.... las emisiones tienen alcance finito!!!”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R017}{Parcial}{42}{24}
   {Desplazamiento del positrón y distribución de Bethe}
   {imágenes postratamiento.}
@@ -143,6 +151,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {Parcialmente atendido. Se aprobó y agregó en celeste la aclaración sobre el desplazamiento del positrón antes de aniquilarse y su contribución a la limitación de la resolución espacial de PET/CT, usando la notación \(^{90}\mathrm{Y}\) con el número másico en superíndice y la cita del informe ICRU 96 (versión 11.2). Pendiente: verificar la distribución de Bethe con una fuente específica. Trazabilidad: analysis/R017-propuesta.md.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C031}{Pendiente}{44}{26}
   {Otras radiaciones en el cálculo de dosis}
   {ecuación 3.5.}
@@ -150,6 +159,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {“corrección por otras componentes radiantes”.}
   {}
 
+\def\tipoanotacion{Nota adhesiva (icono amarillo)}
 \ficha{C033}{Pendiente}{44}{26}
   {Hipótesis de absorción local completa}
   {simplificación de los métodos.}
@@ -157,6 +167,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {“asumiendo que se absorbe todo localmente”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C035}{Pendiente}{46}{28}
   {Alcance de partículas y método BSA}
   {limitaciones del método BSA.}
@@ -164,6 +175,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {“NO TIENE EN CUENTA ALCANCE DE PARTICULAS !!!”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C036}{Pendiente}{46}{28}
   {Alcance de partículas y modelo monocompartimental}
   {limitaciones del modelo monocompartimental.}
@@ -171,6 +183,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {“NO TIENE EN CUENTA ALCANCE DE PARTICULAS !!!”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C038}{Pendiente}{49}{31}
   {Heterogeneidad y herramienta computacional}
   {implicancias para la herramienta.}
@@ -178,6 +191,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {“RECORDAR/RESALTAR LOS DIFERENTES NIVELES DE HETEROGENEIDAD: DISTRIBUCION DE ENERGIA DE LAS PARTICULAS / ACUMULACION DE MICROS A ESCALA MICROANATOMICA / HETEROGENEIDAD VXL A VXL”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H020}{Pendiente}{68}{50}
   {Legibilidad de la Figura 5.2}
   {Figura 5.2.}
@@ -185,6 +199,7 @@ puede corresponder a un asunto pendiente, parcial o por verificar.\par
   {Redibujar la figura con mayor resolución y ampliar los resultados finales, identificando claramente la distribución tridimensional de dosis y el histograma dosis-volumen (DVH). El comentario abarca dos resaltados contiguos.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H021}{Por verificar}{81}{63}
   {Fundamento de la definición de EUD}
   {definición de EUD.}
@@ -201,6 +216,7 @@ no resuelve comentarios nuevos. La revisión completa contiene 45 comentarios
 de texto, 21 resaltados y 28 marcas rojas. Los dos comentarios con resaltados
 contiguos (PDF 68 y 81) se mantienen íntegros.\par
 \notasfalse
+\def\tipoanotacion{Texto azul}
 \ficha{C001}{Hecho}{5}{s/n}
   {Dosimetría microanatómica en el resumen}
   {Resumen.}
@@ -208,6 +224,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Falta especificación de dosimetría microanatómica”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H001}{Hecho}{5}{s/n}
   {Origen de 3Dosim}
   {Resumen.}
@@ -215,6 +232,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Sobre “La herramienta 3Dosim...”: “mencionar origen”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H002}{Hecho}{5}{s/n}
   {Organización del análisis por paciente}
   {Resumen.}
@@ -222,6 +240,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Sobre “flujo de análisis específico para cada paciente”: reformular como “organiza para cada paciente”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C002}{Hecho}{9}{s/n}
   {Procedencia de ESTAR}
   {glosario: ESTAR.}
@@ -229,6 +248,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Procedencia completa”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C003}{Hecho}{10}{s/n}
   {Procedencia de MATLAB}
   {glosario: MATLAB.}
@@ -236,6 +256,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Mathworks ...etc”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C004}{Hecho}{10}{s/n}
   {Procedencia de MCNP}
   {glosario: MCNP.}
@@ -243,6 +264,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“LANL ... procedencia”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C005}{Hecho}{10}{s/n}
   {Procedencia de PHITS}
   {glosario: PHITS.}
@@ -250,6 +272,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“procedencia”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C006}{Hecho}{11}{s/n}
   {Definición de TMESH}
   {glosario: TMESH.}
@@ -257,6 +280,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“MCNP etc”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C007}{Hecho}{11}{s/n}
   {Definición de T-SED}
   {glosario: T-SED.}
@@ -264,6 +288,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“PHITS etc”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C008}{Hecho}{19}{1}
   {Contexto epidemiológico}
   {introducción/contexto epidemiológico.}
@@ -271,6 +296,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“DESARROLLAR... contexto epidemiológico.... datos GLOBOCAN....”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C009}{Hecho}{19}{1}
   {Niveles de heterogeneidad}
   {heterogeneidad.}
@@ -278,6 +304,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“MENCIONAR LOS DIFERENTES NIVELES D EHETEROG”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C010}{Hecho}{19}{1}
   {Abordaje microanatómico}
   {cierre de la introducción.}
@@ -285,6 +312,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Y... ABORDAJE MICROANATOMICO”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H005}{Hecho}{19}{1}
   {Limitaciones de la dosis media}
   {heterogeneidad.}
@@ -292,6 +320,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Reformular o completar: “la dosis absorbida media a una región macroscópica no describe necesariamente...”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H006}{Hecho}{19}{1}
   {Denominaciones de la terapia}
   {inicio de la terapia con radiomicroesferas.}
@@ -299,6 +328,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“quizás convenga incluir en esta parte, las diferentes denominaciones”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C011}{Hecho}{20}{2}
   {Justificación de la dosimetría}
   {necesidad de dosimetría.}
@@ -306,6 +336,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“NECESIDAD DE DOSIMETRIA - downstaging / aumento de sobrevida / tejidos sanos!!!!”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C012}{Hecho}{20}{2}
   {Métodos determinísticos}
   {metodología computacional.}
@@ -313,6 +344,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“y DETERMINISTICO”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C013}{Hecho}{21}{3}
   {Contribución a la clínica}
   {objetivos.}
@@ -320,6 +352,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“ofrecer una Herramienta a la clínica”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C014}{Hecho}{21}{3}
   {Cálculo con y sin MCNP}
   {transporte/cálculo de dosis.}
@@ -327,6 +360,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Con y sin MCNP”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H007}{Hecho}{21}{3}
   {Escala del objetivo radiobiológico}
   {objetivo radiobiológico.}
@@ -334,6 +368,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Sobre el análisis del efecto de la heterogeneidad y la irradiación prolongada: “¿hasta qué nivel?”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C015}{Hecho}{22}{4}
   {Escala microanatómica}
   {escala microscópica.}
@@ -341,6 +376,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“... y microanatómicos”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C016}{Hecho}{23}{5}
   {Datos epidemiológicos de GLOBOCAN}
   {epidemiología.}
@@ -348,6 +384,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Incorporar o consultar: \url{https://gco.iarc.who.int/today/en/fact-sheets-cancers/39/all-cancers}.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R001}{Hecho}{23}{5}
   {Reducir los cortes de palabras con guion}
   {apertura del capítulo 2.}
@@ -355,6 +392,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Anotación: “se podría usar ‘justificado’”. Aclaración posterior del autor: reducir los cortes de palabras con guion. Con aprobación del autor, se aplicó un ajuste local que evita la partición de palabras y conserva el texto y la justificación. El párrafo quedó marcado en celeste. Verificado en el PDF: sin cortes con guion ni desbordes (versión 11.5; 8 de octubre de 2026).}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C017}{Hecho}{24}{6}
   {Metástasis en la clasificación terapéutica}
   {clasificación terapéutica.}
@@ -362,6 +400,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“METÁSTASIS!!!!”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C018}{Hecho}{24}{6}
   {Indicación quirúrgica y multifocalidad}
   {indicación quirúrgica.}
@@ -369,6 +408,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“... y no multifocal”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H008}{Hecho}{24}{6}
   {Definición de TARE}
   {tratamiento locorregional.}
@@ -376,6 +416,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Resaltado sin texto sobre la mención de la radioembolización transarterial (TARE); revisar esa formulación o definición.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R004}{Hecho}{25}{7}
   {Epígrafe incrustado del diagrama BCLC}
   {Figura 2.1.}
@@ -383,6 +424,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se retiró de la imagen el epígrafe incrustado y se incorporó su descripción completa y las siglas al epígrafe de LaTeX, manteniendo la atribución bibliográfica y la página apaisada.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C019}{Hecho}{27}{9}
   {Metástasis y reserva hepática}
   {carga tumoral/reserva hepática.}
@@ -390,6 +432,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“FALTAN METS!!!!”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C020}{Hecho}{27}{9}
   {Vena central del lobulillo}
   {irrigación del lobulillo.}
@@ -397,6 +440,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“que pasa con la vena central???”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C021}{Hecho}{28}{10}
   {Vénula y arteriola del lobulillo}
   {anatomía del lobulillo.}
@@ -404,6 +448,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“en lobullilo: vénula, arteriola, etc”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C022}{Hecho}{28}{10}
   {Cirrosis y modelo geométrico}
   {geometría lobulillar.}
@@ -411,6 +456,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Implicancias respecto a RMT, qué pasa para pacientes con cirrosis?”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H009}{Hecho}{28}{10}
   {Carácter simplificado de la geometría}
   {geometría idealizada.}
@@ -418,6 +464,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Añadir o conservar la calificación “simplificada”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R005}{Hecho}{28}{10}
   {Dimensiones del lobulillo idealizado}
   {dimensiones del lobulillo idealizado.}
@@ -425,6 +472,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aclaró que 1,5 mm es la longitud axial, 0,6 mm el apotema de la sección hexagonal y 0,693 mm el radio circunscrito, igual al lado del hexágono regular.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C023}{Hecho}{30}{12}
   {Metástasis y radioterapia}
   {radioterapia y tipos de tumor.}
@@ -432,6 +480,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“y las METS!!!!???”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H010}{Hecho}{30}{12}
   {Equivalencias de tolerancia hepática}
   {tolerancia hepática.}
@@ -439,6 +488,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Verificar el valor de \(\alpha/\beta\), el modelo radiobiológico y el criterio usados para obtener las equivalencias a una fracción única de los dos primeros ítems.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H011}{Hecho}{30}{12}
   {Distribución de los agentes de terapia interna}
   {radioterapia interna.}
@@ -446,6 +496,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Sustituir o ampliar “absorbidos” por “absorbidos por y/o distribuidos a través”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R006}{Hecho}{30}{12}
   {Trayectoria del haz de radioterapia externa}
   {tipos de radioterapia.}
@@ -453,6 +504,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aprobó y aplicó la redacción: “el haz llega al tumor tras atravesar la piel y los tejidos situados en su trayectoria”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C024}{Hecho}{34}{16}
   {Energía y alcance de las emisiones}
   {propiedades físicas del \(^{90}\mathrm{Y}\).}
@@ -460,6 +512,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Añadir/revisar los datos de energía y alcance anotados: espectro de Bethe; Emax 0.7387, alcance 0,33 cm en tejido blando; energía media 0.36935 MeV, alcance 0,1 cm; referencia Bethe y Heitler (1934), DOI 10.1098/rspa.1934.0140. Verificar los valores antes de incorporarlos.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R007}{Hecho}{34}{16}
   {Título de propiedades físicas del \(^{90}\mathrm{Y}\)}
   {título 2.4.2.}
@@ -467,6 +520,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aprobó y aplicó el título “Propiedades físicas del \(^{90}\mathrm{Y}\) y fundamentos de la obtención de imágenes”; la modificación quedó marcada en celeste.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C025}{Hecho}{35}{17}
   {Radiaciones acompañantes del \(^{90}\mathrm{Y}\)}
   {radiaciones acompañantes.}
@@ -474,6 +528,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Incluir radiaciones que acompañan... ver en \url{https://www.nndc.bnl.gov/nudat3/indx_dec.jsp}”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C026}{Hecho}{35}{17}
   {Función de las radiaciones acompañantes}
   {radiaciones acompañantes.}
@@ -481,6 +536,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“CONSECUENCIAS Y ROLES DE ESTAS RADIACIONES - ENFOCANDO EN LO REFERIDO AL RESTO DEL TRABAJO”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C028}{Hecho}{36}{18}
   {Microesferas de holmio}
   {tipos comerciales de microesferas.}
@@ -488,6 +544,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“y las de Holmio???”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R008}{Hecho}{36}{18}
   {Vida útil desde la calibración}
   {vida útil de microesferas de resina y vidrio.}
@@ -495,6 +552,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aprobó y aplicó la aclaración: “vida útil desde la calibración: un día para las microesferas de resina y 12 días para las de vidrio”; la modificación quedó marcada en celeste.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R009}{Hecho}{36}{18}
   {Relación entre el número de microesferas}
   {relación entre número de esferas.}
@@ -502,6 +560,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se contextualizaron los escenarios de administración inmediatamente después de la calibración y al final de la vida útil, explicando la variación de la relación entre microesferas de resina y de vidrio de 50:1 a aproximadamente 2,2:1; el cambio quedó marcado en celeste.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H012}{Hecho}{37}{19}
   {Dosis elevada en las estructuras portales}
   {alcance beta/dosis portal.}
@@ -509,6 +568,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Reformular la frase “la mayor parte de la dosis absorbida se concentra...”; sugerencia del revisor: “las dosis más elevadas...”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H013}{Hecho}{37}{19}
   {Dosis de cientos de gray}
   {dosis de cientos de Gy.}
@@ -516,13 +576,15 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“y más!!! trabajo de AATN2014”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R010}{Hecho}{37}{19}
   {Impurezas radionucleídicas de las microesferas}
   {tabla de propiedades de microesferas.}
-  {Explicar su origen y su consideración en la gestión de residuos radiactivos.}
-  {Se aprobó y agregó después de la tabla un párrafo sobre el origen de las impurezas radionucleídicas en vidrio, las trazas de estroncio-90 en resina y su consideración en la gestión de residuos radiactivos, con respaldo en Handbook y EANM; el texto quedó marcado en celeste (versión 10.9).}
+  {Explicar su origen, su consideración en la gestión de residuos radiactivos y su posible contribución dosimétrica.}
+  {Se aprobó y agregó después de la tabla un párrafo sobre el origen de las impurezas radionucleídicas en vidrio, las trazas de estroncio-90 en resina y su consideración en la gestión de residuos radiactivos, con respaldo en Handbook y EANM; el texto quedó marcado en celeste (versión 10.9). El 8 de octubre de 2026, con aprobación del autor, se añadió un único párrafo en celeste sobre su posible contribución a la dosis absorbida: depende de la actividad acumulada, la distribución y las emisiones; la presencia de 88Y, 91Y o trazas de 90Sr con vida media mayor que la del \(^{90}\mathrm{Y}\) no basta para cuantificarla. Se conservaron las citas verificadas de Handbook, EANM y Gulec, sin incluir el párrafo sobre \(^{90}\mathrm{Y}\) libre ni la frase descartada sobre las fuentes consultadas (versión 11.7).}
   {}
 
+\def\tipoanotacion{}
 \ficha{H014}{Hecho}{39}{21}
   {Número de partículas de resina, vidrio y MAA}
   {comparación entre resina, vidrio y MAA.}
@@ -530,6 +592,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Reordenar la comparación del número de partículas/microesferas.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R011}{Hecho}{39}{21}
   {Palabra fuera del margen}
   {sección 2.5.2.}
@@ -537,6 +600,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Resuelto por maquetación, con aprobación del autor. En el PDF revisado, “agregados” sobresalía del margen derecho; en la versión 10.9 (PDF 44, impresa 24), “macroagregados” pasa a la línea siguiente y queda dentro del margen. No se modificó la redacción ni se incrementó la versión por este cierre.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R012}{Hecho}{39}{21}
   {Comparación de forma y tamaño}
   {comparación MAA-microesferas.}
@@ -544,6 +608,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aprobó y aplicó la redacción: “En la Figura 2.11 se ilustran las diferencias de forma y tamaño entre los macroagregados de albúmina y las microesferas”. La referencia a la figura se conserva automática en LaTeX y el texto quedó marcado en celeste (versión 11.0).}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C029}{Hecho}{40}{22}
   {Microesferas poliméricas para la simulación}
   {alternativas al \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA.}
@@ -551,6 +616,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“Ver AATN2024 - microS poliméricas”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H015}{Hecho}{40}{22}
   {Fuente de la imagen de MAA y microesferas}
   {Figura 2.11.}
@@ -558,6 +624,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Incorporar y verificar la referencia bibliográfica de procedencia de la imagen. Alejandro Amor-Coarasa (2013), Microspheres for Liver Radiomicrospheres Therapy and Planning, tesis doctoral en Biomedical Engineering, Florida International University, Miami, Florida, 158 páginas más preliminares. DOI verificado: 10.25148/etd.FI13080524. Archivo consultado: base\_conocimiento/MAA-vs-uS/Tesis\_Alex\_fulltext.pdf. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026).}
   {R013, R014, R015. Se conservan como entradas separadas.}
 
+\def\tipoanotacion{}
 \ficha{R013}{Hecho}{40}{22}
   {Referencia de la Figura 2.11}
   {Figura 2.11.}
@@ -565,6 +632,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Círculo rojo grande alrededor de “Referencia bibliográfica pendiente”. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026). Fuente: Amor-Coarasa (2013), DOI 10.25148/etd.FI13080524. Datos completos en H015 y en base\_conocimiento/MAA-vs-uS/AmorCoarasa\_2013\_ficha.md.}
   {H015, R014, R015. Se conservan como entradas separadas.}
 
+\def\tipoanotacion{}
 \ficha{R014}{Hecho}{40}{22}
   {Segunda marca sobre la fuente de la Figura 2.11}
   {Figura 2.11.}
@@ -572,6 +640,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Marca roja pequeña adicional sobre el mismo epígrafe/referencia pendiente. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026). Fuente: Amor-Coarasa (2013), DOI 10.25148/etd.FI13080524. Datos completos en H015 y en base\_conocimiento/MAA-vs-uS/AmorCoarasa\_2013\_ficha.md.}
   {H015, R013, R015. Se conservan como entradas separadas.}
 
+\def\tipoanotacion{}
 \ficha{R015}{Hecho}{40}{22}
   {Tesis de Alex como fuente de la Figura 2.11}
   {Figura 2.11.}
@@ -579,6 +648,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Marca con el comentario “tesis de Alex” como posible fuente de la imagen. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026). Fuente: Amor-Coarasa (2013), DOI 10.25148/etd.FI13080524. Datos completos en H015 y en base\_conocimiento/MAA-vs-uS/AmorCoarasa\_2013\_ficha.md.}
   {H015, R013, R014. Se conservan como entradas separadas.}
 
+\def\tipoanotacion{}
 \ficha{H016}{Hecho}{41}{23}
   {Imagen del vial de microesferas}
   {Figura 2.12.}
@@ -586,6 +656,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Agregar una imagen del vial que contiene las microesferas radiactivas.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R016}{Hecho}{41}{23}
   {Introducción de la etapa de administración}
   {sección 2.5.3.}
@@ -593,6 +664,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aprobó y agregó al inicio de “Prescripción de actividad y administración” la transición: “Una vez completada la evaluación pretratamiento, se define la actividad a administrar y se planifica la infusión intraarterial de las microesferas”. La frase quedó marcada en celeste (versión 11.1).}
   {}
 
+\def\tipoanotacion{}
 \ficha{R018}{Hecho}{42}{24}
   {Distribuciones relacionadas, no necesariamente idénticas}
   {relación entre \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA y microesferas.}
@@ -600,6 +672,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aprobó y reemplazó la primera oración de la síntesis por dos oraciones que vinculan la actividad prescrita con la distribución prevista mediante \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA y la de las microesferas de \(^{90}\mathrm{Y}\) tras su administración, y aclaran: “Estas dos distribuciones están relacionadas, pero no son necesariamente idénticas”. Se conservó el resto del párrafo y la notación nuclear con los números másicos en superíndice. El cambio quedó marcado en celeste (versión 11.3).}
   {}
 
+\def\tipoanotacion{}
 \ficha{R019}{Hecho}{42}{24}
   {Ubicación de la síntesis dosimétrica}
   {sección 2.6.}
@@ -607,6 +680,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se aprobó integrar la síntesis como última subsección de “Flujo clínico del tratamiento”, después de “Verificación postratamiento”, con el título “Implicancias dosimétricas del flujo clínico” (2.5.5). Se conservaron los dos párrafos, incluida la corrección de R018 y la transición al capítulo 3. El título quedó marcado en celeste y se mantuvo sin marcas en el índice y los marcadores PDF (versión 11.4).}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C030}{Hecho}{43}{25}
   {Título de la sección de magnitudes dosimétricas}
   {título de la sección 3.1.}
@@ -614,6 +688,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Comentario “¿?” junto a “Qué se calcula en radioterapia con microesferas”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R020}{Hecho}{43}{25}
   {Formato de la explicación de la ecuación 3.1}
   {ecuación 3.1.}
@@ -621,6 +696,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Círculo rojo alrededor de “donde”; comienzo verificado, ya estaba alineado al margen y no requería ajuste.}
   {}
 
+\def\tipoanotacion{Nota adhesiva (icono amarillo)}
 \ficha{C032}{Hecho}{44}{26}
   {Masas de modelos estandarizados}
   {masas obtenidas por volumetría.}
@@ -628,6 +704,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“o de algún modelo estandarizado”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H017}{Hecho}{44}{26}
   {Explicación posterior a la ecuación 3.5}
   {explicación posterior a la ecuación 3.5.}
@@ -635,6 +712,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se eliminó la frase cuestionada (“Por tanto, no representa una dosis objetivo, una dosis máxima ni un límite de toxicidad”); la oración previa conserva la explicación del factor.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R021}{Hecho}{44}{26}
   {Formato de la explicación de la ecuación 3.3}
   {ecuación 3.3.}
@@ -642,6 +720,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Círculo rojo alrededor de “donde”; se corrigió la sangría del párrafo explicativo posterior a la ecuación.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R022}{Hecho}{44}{26}
   {Verbo usado para presentar el cálculo}
   {ecuación 3.3.}
@@ -649,6 +728,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Anotación manuscrita: “cambiar palabra”, junto a “evalúa” en “se evalúa:”; reemplazo aprobado: “se obtiene” resaltado en celeste.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R023}{Hecho}{44}{26}
   {Derivación pulmonar y anastomosis}
   {título 3.2.}
@@ -656,6 +736,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Círculo rojo sobre “derivación”, con comentario “anastomosis¿?”; se aclaró que las anastomosis arteriovenosas pueden causar la derivación hepatopulmonar y se añadió esa explicación resaltada en celeste, conservando “derivación pulmonar” como nombre del fenómeno clínico medido por la LSF.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R024}{Hecho}{45}{27}
   {Formato de la explicación de la ecuación 3.6}
   {ecuación 3.6.}
@@ -663,6 +744,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Círculo rojo alrededor de “donde”; se corrigió la sangría de la explicación de la fracción de derivación pulmonar.}
   {}
 
+\def\tipoanotacion{Nota adhesiva (icono amarillo)}
 \ficha{C034}{Hecho}{46}{28}
   {Fundamento del método de superficie corporal}
   {ecuación 3.11/BSA.}
@@ -670,6 +752,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“mencionar brevemente argumento racional para esta estimación”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R025}{Hecho}{46}{28}
   {Formato de la explicación de la ecuación 3.10}
   {ecuación 3.10.}
@@ -677,6 +760,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Círculo rojo alrededor de “donde”; se corrigió la sangría de la explicación de los volúmenes V\_T y V\_NL.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R026}{Hecho}{46}{28}
   {Formato de la explicación de la ecuación 3.11}
   {ecuación 3.11.}
@@ -684,6 +768,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Círculo rojo alrededor de “con”; se corrigió la sangría de la frase “con h en metros y w en kilogramos”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R027}{Hecho}{47}{29}
   {Corte de “tridimensional” en un título}
   {título 3.6.}
@@ -691,6 +776,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se evitó que “tridimensional” se parta y deje “nal” aislado, manteniendo la palabra completa en el título.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C037}{Hecho}{48}{30}
   {Métodos tridimensionales usados en la clínica}
   {métodos de cálculo tridimensional.}
@@ -698,6 +784,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“MENCIONAR CUÁLES SE USAN (MÁS) HOY EN DÍA Y EN QUÉ CONTEXTO”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H018}{Hecho}{48}{30}
   {Kernels y Monte Carlo completo}
   {cálculo voxelizado.}
@@ -705,6 +792,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Describir brevemente los kernels -que pueden calcularse con Monte Carlo- y el enfoque Monte Carlo completo.}
   {}
 
+\def\tipoanotacion{}
 \ficha{R028}{Hecho}{49}{31}
   {Corte de “clínicos” en un título}
   {título 3.7.}
@@ -712,6 +800,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Se evitó que “clínicos” se parta y deje “nicos” aislado, manteniendo la palabra completa en el título.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C039}{Hecho}{50}{32}
   {LDA en la fila de segmentación y márgenes}
   {tabla comparativa, fila de segmentación/márgenes.}
@@ -719,6 +808,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“LDA”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C040}{Hecho}{50}{32}
   {LDA en la fila sobre microesferas de resina}
   {tabla comparativa, fila sobre resina.}
@@ -726,6 +816,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“LDA”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C041}{Hecho}{50}{32}
   {LDA en la fila tumoral}
   {tabla comparativa, fila tumoral.}
@@ -733,6 +824,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“LDA”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C042}{Hecho}{50}{32}
   {LDA y heterogeneidad intratumoral}
   {tabla comparativa, ecuación 3.15/heterogeneidad intratumoral.}
@@ -740,6 +832,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“LDA”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C043}{Hecho}{50}{32}
   {LDA frente a kernels}
   {tabla comparativa, ecuación 3.17.}
@@ -747,6 +840,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“LDA vs Kernels”.}
   {}
 
+\def\tipoanotacion{}
 \ficha{H019}{Hecho}{51}{33}
   {Rango y alcance de los electrones}
   {electrones beta.}
@@ -754,6 +848,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {Resolver “rango” frente a “alcance”: para una trayectoria tortuosa, el rango es mayor que el alcance entendido como distancia proyectada o profundidad de penetración.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C044}{Hecho}{117}{99}
   {Datos de un trabajo presentado en congreso}
   {bibliografía, entrada “Trabajo presentado en congreso”.}
@@ -761,6 +856,7 @@ contiguos (PDF 68 y 81) se mantienen íntegros.\par
   {“info bibliográfica completa”.}
   {}
 
+\def\tipoanotacion{Texto azul}
 \ficha{C045}{Hecho}{117}{99}
   {DOI en la bibliografía}
   {bibliografía.}
