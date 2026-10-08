@@ -1,0 +1,532 @@
+% ChkTeX: marcadores de estado, rayas técnicas y espaciado español deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{hallazgorojo}{RGB}{150,25,35}
+\definecolor{hallazgoambar}{RGB}{155,95,0}
+\definecolor{hallazgoverde}{RGB}{20,105,70}
+
+\newcommand{\prioridadalta}{\textcolor{hallazgorojo}{\textbf{Prioridad alta}}}
+\newcommand{\moderado}{\textcolor{hallazgoambar}{\textbf{Prioridad media}}}
+\newcommand{\verificado}{\textcolor{hallazgoverde}{\textbf{Verificado}}}
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{3em}
+
+\title{Informe de auditoría científica y de trazabilidad\\
+\large Revisión de la tesis frente a \texttt{PROJECT\_RULES.md} y \texttt{base\_conocimiento/}}
+\author{}
+\date{21 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Alcance y condiciones de la revisión}
+
+Se revisó el archivo de reglas \archivo{PROJECT_RULES.md}, complementado por
+\archivo{AGENTS.md}, y se contrastó el contenido científico activo de la tesis
+con los documentos disponibles en \archivo{base_conocimiento/}. Se consideraron
+los capítulos y archivos cargados por \archivo{main.tex}: introducción,
+antecedentes clínicos, dosimetría, microdosimetría, herramienta, caso clínico,
+resumen, \textit{abstract} y conclusiones.
+
+No se utilizaron fuentes web ni conocimiento externo como evidencia. Cuando una
+referencia bibliográfica de la tesis no pudo localizarse como documento
+independiente dentro de \archivo{base_conocimiento/}, se la clasificó como
+brecha de trazabilidad, aunque otra obra del corpus pudiera mencionar el mismo
+trabajo en su lista de referencias.
+
+Este informe es independiente: no fue incorporado a \archivo{main.tex} y no fue
+compilado. No se modificó ningún archivo de la tesis, la bibliografía, el
+glosario, el preámbulo ni las reglas del proyecto.
+
+\paragraph{Aclaración sobre una regla.}
+\archivo{PROJECT_RULES.md} solicita revisar trabajos de “Gulec” y
+“Warland”. El corpus y la bibliografía identifican al segundo autor como
+\textbf{Walrand}. En este informe se interpretó “Warland” como una errata de
+la regla y se revisaron los trabajos de Walrand.
+
+\section{Evaluación general}
+
+El manuscrito presenta una estructura metodológica clara y contiene
+limitaciones prudentes sobre el alcance clínico del caso. Sin embargo, la
+trazabilidad científica todavía no puede considerarse cerrada. Se identificaron
+inconsistencias BCLC, dos contradicciones físicas sobre el \(^{90}\mathrm{Y}\),
+una incompatibilidad matemática en las métricas radiobiológicas del caso, dos
+referencias de Dale bibliográficamente incorrectas y varias afirmaciones
+sustentadas por claves cuya fuente primaria no está incorporada a la base
+autorizada.
+
+\begin{itemize}
+    \item \prioridadalta: el estadio BCLC C del caso no puede reconstruirse con los
+    datos clínicos publicados.
+    \item \prioridadalta: la descripción textual, la figura BCLC y el caso clínico no
+    usan criterios mutuamente coherentes.
+    \item \prioridadalta: las BED publicadas no se reproducen con las ecuaciones,
+    estadísticas y parámetros declarados.
+    \item \prioridadalta: el \(^{90}\mathrm{Y}\) se denomina emisor beta exclusivo y se
+    le asigna un alcance medio de \(4.1~\mathrm{mm}\), en contradicción con la
+    propia discusión de producción interna de pares y con la base.
+    \item \moderado: una parte relevante del marco clínico y dosimétrico cita
+    fuentes no incorporadas como documentos independientes al corpus
+    autorizado.
+\end{itemize}
+
+\section{Auditoría específica de BCLC}
+
+\subsection{El estadio BCLC C del caso no queda demostrado}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Ejemplo_aplicacion/ejemplo_v1.tex}, líneas 16--18 y
+30--34.
+
+\paragraph{Hallazgo.}
+El paciente se presenta como BCLC C, pero la información consignada es:
+lesión voluminosa de aproximadamente \(17~\mathrm{cm}\), Child--Pugh B y
+ECOG 0. No se documenta invasión macrovascular, invasión portal, compromiso
+ganglionar, diseminación extrahepática ni un deterioro funcional atribuible al
+cáncer.
+
+Esto entra en tensión con la propia definición de la tesis:
+
+\begin{itemize}
+    \item en \archivo{capitulos/introduccion/introduccion_v2.tex}, línea 48,
+    BCLC A admite un tumor solitario sin límite de tamaño;
+    \item en la línea 50, BCLC C requiere invasión vascular o diseminación
+    extrahepática, junto con el estado funcional correspondiente;
+    \item la base disponible resume BCLC C como invasión portal, N1 o M1 y
+    estado funcional 1--2
+    (\archivo{base_conocimiento/radiobiologia/Clinical Radiation Oncology, 4e (Bogart, Jeffrey A. Gunderson etc.) (Z-Library).md},
+    líneas 250748--250750).
+\end{itemize}
+
+El tamaño tumoral aislado no permite reconstruir BCLC C. La clasificación
+podría ser correcta si el registro clínico contiene un criterio no informado,
+pero el manuscrito no lo demuestra. Debe recuperarse el dato concreto que
+originó el estadio, junto con la fecha de estadificación y el estado de la
+enfermedad en ese momento.
+
+\subsection{La desigualdad usada para BCLC C excluye incorrectamente ECOG 2}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/introduccion/introduccion_v2.tex}, línea 50.
+
+\paragraph{Hallazgo.}
+El texto define BCLC C mediante \(\mathrm{PS}<2\). Esa desigualdad incluye
+PS 0 y 1, pero excluye PS 2. La figura incluida en la tesis muestra ECOG PS
+1--2 para BCLC C, y la síntesis BCLC disponible en la base también indica
+PST 1--2. Por tanto, existe una contradicción definida entre texto, figura y
+corpus.
+
+La corrección no debe limitarse a cambiar el signo: primero debe fijarse la
+versión BCLC autorizada que se utilizará y luego armonizar texto, figura,
+glosario y caso clínico con esa misma versión.
+
+\subsection{La figura BCLC no representa el mismo algoritmo que el texto}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{imagenes/BCLC_1.png} y
+\archivo{capitulos/introduccion/introduccion_v2.tex}, líneas 30--51.
+
+\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.14\textwidth}
+                  >{\raggedright\arraybackslash}X
+                  >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Etapa} & \textbf{Figura} & \textbf{Texto de la tesis} \\
+\midrule
+BCLC 0 &
+Lesión única \(\leq 2~\mathrm{cm}\), ECOG 0--1. &
+Tumor solitario \(<2~\mathrm{cm}\), sin síntomas relacionados con el cáncer. \\
+BCLC A &
+Una a tres lesiones, todas \(\leq 3~\mathrm{cm}\), ECOG 0--1. &
+Tumor solitario sin importar el tamaño o hasta tres nódulos, ninguno mayor de
+\(3~\mathrm{cm}\), ECOG 0. \\
+BCLC B &
+Multinodular, \(\geq 3\) lesiones, ECOG 0--1; presenta TACE y TARE juntas. &
+Multifocal más allá de BCLC A, PS 0; presenta TACE como referencia y tratamiento
+sistémico cuando la carga o distribución impiden TACE. \\
+BCLC C &
+Invasión portal o diseminación extrahepática, ECOG 1--2. &
+Invasión vascular o diseminación extrahepática, pero usa
+\(\mathrm{PS}<2\). \\
+\bottomrule
+\end{tabularx}
+
+La figura indica en su propio pie que incorpora terapias adicionales basadas
+en evidencia; por ello no debería presentarse sin distinción como si fuera el
+algoritmo BCLC puro. En particular, la colocación conjunta de TACE y TARE en
+BCLC B no coincide con la explicación textual. La figura debe reemplazarse o
+rotularse explícitamente como esquema ampliado, después de verificar su fuente.
+
+\subsection{La fuente BCLC 2022 citada no está en la base autorizada}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+Clave \texttt{Clinic\_Barcelona\_Reig2022}, usada en
+\archivo{capitulos/introduccion/introduccion_v2.tex} y
+\archivo{capitulos/Ejemplo_aplicacion/ejemplo_v1.tex}.
+
+\paragraph{Hallazgo.}
+No se localizó en \archivo{base_conocimiento/} el documento correspondiente al
+título \textit{BCLC strategy for prognosis prediction and treatment
+recommendation: The 2022 update} ni su DOI bibliográfico. La base contiene
+resúmenes BCLC anteriores en libros, pero no permite verificar como fuente
+primaria el algoritmo detallado de 2022, la figura adaptada ni afirmaciones
+específicas como el uso de TARE en pacientes seleccionados con nódulo único
+menor de \(8~\mathrm{cm}\).
+
+De acuerdo con \archivo{PROJECT_RULES.md}, la fuente debe incorporarse y
+verificarse antes de utilizarla como evidencia autorizada. Mientras eso no
+ocurra, el informe científico debe declarar que la base disponible no contiene
+evidencia suficiente para validar esos detalles.
+
+\subsection{El apartado de trombosis portal mezcla BCLC con alternativas no identificadas}
+
+\moderado
+
+\paragraph{Ubicación.}
+\archivo{capitulos/introduccion/introduccion_v2.tex}, líneas 54--68.
+
+\paragraph{Hallazgo.}
+Tras definir la invasión vascular como criterio de BCLC C y asociarla con
+tratamiento sistémico, el texto enumera hepatectomía, TACE, HAIC, SBRT, TARE y
+tratamientos combinados para PVTT. Estas alternativas pueden corresponder a
+otras guías, contextos regionales o pacientes muy seleccionados, pero no se
+explicita que se está saliendo del algoritmo BCLC descrito inmediatamente antes.
+Además, la fuente \texttt{HCC\_trombosis} no se localizó como documento
+independiente en la base.
+
+Debe distinguirse de forma expresa qué conducta corresponde a BCLC y cuáles
+son alternativas de otras guías o de selección multidisciplinaria. Sin esa
+separación, el lector puede interpretar erróneamente que toda la lista forma
+parte de BCLC.
+
+\section{Inconsistencias científicas y matemáticas}
+
+\subsection{Descripción físicamente contradictoria del \texorpdfstring{\(^{90}\mathrm{Y}\)}{90Y}}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/introduccion/introduccion_v2.tex}, líneas 195--201.
+
+\paragraph{Hallazgos.}
+
+\begin{enumerate}
+    \item El texto llama al \(^{90}\mathrm{Y}\) “radionúclido emisor exclusivo
+    de partículas beta”, pero a continuación explica la producción interna de
+    pares y la emisión de positrones utilizada en PET. La base lo describe como
+    emisor beta \emph{prácticamente puro}, no exclusivo
+    (\archivo{base_conocimiento/Mejores/handbook-of-radioembolization-physics-biology-nuclear-medicine-and-imaging.md},
+    líneas 803--826; y
+    \archivo{base_conocimiento/manuel-gulec/Gulec RMT Dosimetry Seminars i NM.md},
+    líneas 336--339).
+
+    \item Se asigna un alcance medio de \(4.1~\mathrm{mm}\). Las fuentes
+    autorizadas consultadas informan aproximadamente \(2.5~\mathrm{mm}\) de
+    alcance medio y \(11~\mathrm{mm}\) de alcance máximo
+    (\archivo{base_conocimiento/manuel-gulec/Gulec RMT Dosimetry Seminars i NM.md},
+    líneas 163--166; y el \textit{Handbook}, líneas 803--808).
+\end{enumerate}
+
+La energía máxima cercana a \(2.3~\mathrm{MeV}\), la energía media cercana a
+\(0.93~\mathrm{MeV}\), el alcance máximo de \(11~\mathrm{mm}\) y el período de
+semidesintegración próximo a 64 horas sí son coherentes con la base.
+
+\subsection{Las BED medias del caso no satisfacen el modelo declarado}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, ecuaciones de las líneas
+337--340 y 395--405, parámetros de las líneas 527--547; y
+\archivo{capitulos/Ejemplo_aplicacion/ejemplo_v1.tex}, tablas de las líneas
+151--166 y 224--238.
+
+\paragraph{Comprobación.}
+La tesis define
+\[
+G(\infty)=\frac{\lambda}{\lambda+\mu},
+\qquad
+\mathrm{BED}_i=D_i\left(1+\frac{G D_i}{\alpha/\beta}\right).
+\]
+Por tanto, para una región,
+\[
+\overline{\mathrm{BED}}
+=\overline D+\frac{G}{\alpha/\beta}\,
+\overline{D^2}
+\simeq
+\overline D+\frac{G}{\alpha/\beta}
+\left(\overline D^{\,2}+\sigma_D^2\right).
+\]
+
+Usando \(T_{1/2}=64.24~\mathrm{h}\), los semiperíodos de reparación declarados
+de 2.5 h para parénquima y 1.5 h para HCC, y
+\(\alpha/\beta=10~\mathrm{Gy}\), se obtienen los siguientes valores:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}X
+    *{3}{>{\Centering\arraybackslash}X}}
+\toprule
+\textbf{Región} & \textbf{BED informada (Gy)} &
+\textbf{BED reproducida (Gy)} & \textbf{Diferencia aproximada} \\
+\midrule
+Hígado no tumoral & 71 & 38.4 & \(+32.6\) \\
+Tumor             & 98 & 84.1 & \(+13.9\) \\
+Peritumoral       & 96 & 48.8 & \(+47.2\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Para la región peritumoral, usar los parámetros tumorales produciría
+aproximadamente \(42.6~\mathrm{Gy}\), por lo que tampoco explica el valor 96.
+El posible uso de desviación estándar muestral en lugar de poblacional y los
+redondeos no pueden justificar diferencias de esta magnitud.
+
+Las EQD2 publicadas sí equivalen a \(5/6\) de las BED informadas, pero esa
+identidad solo comprueba la conversión final; no valida las BED de entrada.
+Hasta recalcular BED, EUD y EUBED desde el mapa voxelizado y documentar el
+parámetro asignado a cada máscara, las conclusiones radiobiológicas del caso,
+del resumen y de las conclusiones generales deben considerarse provisionales.
+
+\subsection{La figura de alta dosis contiene dos escalas incompatibles}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{imagenes/alta_d2_es.png} y
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 942--960.
+
+\paragraph{Hallazgo.}
+El gráfico presenta un pico cercano a \(4400~\mathrm{Gy}\) y el texto y la
+leyenda adoptan ese valor como máximo local. Sin embargo, el recuadro dentro de
+la misma figura informa \(0.8362~\mathrm{Gy}\) para arteria hepática,
+\(0.3527~\mathrm{Gy}\) para vena porta y \(0.2533~\mathrm{Gy}\) para conducto
+biliar. No se explica si esos números son promedios, resultados normalizados,
+dosis por historia o valores de otra ejecución.
+
+La figura no es interpretable cuantitativamente hasta identificar para cada
+número la normalización, actividad, tiempo de integración, región de promedio
+y unidad. El valor de \(4400~\mathrm{Gy}\) no debe sostener una conclusión
+vascular mientras la contradicción permanezca.
+
+\subsection{Las referencias de Dale están cruzadas y no coinciden con la base}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{referencias/ref_v1.bib}, líneas 754--775.
+
+\paragraph{Hallazgo.}
+
+\begin{itemize}
+    \item La entrada \texttt{Dale1985} usa el título
+    \textit{Dose-rate effects in targeted radiotherapy}, pero le asigna 1985,
+    volumen 30, páginas 341--351 y un DOI de ese volumen. El documento presente
+    en la base corresponde a 1996, \textit{Physics in Medicine and Biology},
+    volumen 41, páginas 1871--1884, DOI terminado en
+    \texttt{41/10/001}
+    (\archivo{base_conocimiento/Mejores/Dale_PhysMedBiol_1996.41.1871.md},
+    líneas 11--24).
+
+    \item La entrada \texttt{Dale1986} usa el título
+    \textit{The application of the linear-quadratic dose--effect equation to
+    fractionated and protracted radiotherapy}, pero le asigna 1986, volumen 59
+    y número 700. La base identifica ese trabajo como 1985,
+    \textit{British Journal of Radiology}, volumen 58, número 690, páginas
+    515--528 y DOI terminado en \texttt{58-690-515}
+    (\archivo{base_conocimiento/Mejores/Dale_PhysMedBiol_1996.41.1871.md},
+    líneas 645--646, y obras radiobiológicas del corpus).
+\end{itemize}
+
+Como ambas claves se citan conjuntamente en el desarrollo radiobiológico, la
+confusión no siempre cambia la frase asociada, pero rompe la trazabilidad y
+puede producir una bibliografía formalmente falsa.
+
+\section{Brechas de trazabilidad con la base autorizada}
+
+La tesis contiene 74 claves de cita distintas en los archivos activos. La
+revisión detectó varias claves críticas cuyo documento primario no pudo
+localizarse en \archivo{base_conocimiento/} mediante título o DOI. La siguiente
+lista no afirma que la referencia sea inexistente; indica que \textbf{no forma
+parte verificable del corpus autorizado en su estado actual}.
+
+\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.23\textwidth}
+                  >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Área} & \textbf{Claves críticas no localizadas como documento independiente} \\
+\midrule
+BCLC y clínica de HCC &
+\texttt{Clinic\_Barcelona\_Reig2022},
+\texttt{bclc\_website},
+\texttt{Diaz2015},
+\texttt{Europen\_EASL2018},
+\texttt{Ferrante2020},
+\texttt{Giannini2015UntreatedHCC},
+\texttt{HCC\_trombosis},
+\texttt{Oken1982},
+\texttt{Omata2017},
+\texttt{MinisterioSaludArgentina\_INC}. \\
+\addlinespace
+Guías y dosimetría clínica &
+\texttt{EANM},
+\texttt{Garin2021DOSISPHERE},
+\texttt{mird\_21},
+\texttt{knesaurek2010quantitative},
+\texttt{Pacilio2022},
+\texttt{Salem2023}. \\
+\addlinespace
+Datos nucleares y programas &
+\texttt{ICRP\_107},
+\texttt{NIST\_ESTAR},
+\texttt{NNDC\_ENSDF},
+\texttt{mcnp},
+\texttt{MATLAB},
+\texttt{MITK}. \\
+\addlinespace
+Ensayos y marco de altas dosis &
+\texttt{vanHazel2016},
+\texttt{Wasan2017FOXFIRE},
+\texttt{sbrt\_108\_pac},
+\texttt{sbrt\_altasdosis},
+\texttt{Farhat2019vascular},
+\texttt{altas\_dosis\_3}. \\
+\bottomrule
+\end{tabularx}
+
+Algunas afirmaciones asociadas pueden estar respaldadas de forma secundaria
+por libros o revisiones que sí están en el corpus. En ese caso debe citarse la
+fuente realmente consultada y autorizada, o incorporarse el artículo, guía,
+manual o página oficial que corresponda. Una entrada en
+\archivo{referencias/ref_v1.bib} no sustituye la presencia y verificación del
+documento en la base.
+
+\section{Observaciones pendientes ya visibles en el manuscrito}
+
+\begin{enumerate}
+    \item \moderado:
+    \archivo{capitulos/introduccion/introduccion_v2.tex}, línea 141, mantiene
+    pendiente la equivalencia entre esquemas de tolerancia hepática. Los valores
+    son compatibles aproximadamente con una conversión LQ usando
+    \(\alpha/\beta\) cercano a \(2.5~\mathrm{Gy}\), pero el manuscrito debe
+    declarar el parámetro, el modelo y la fuente autorizada.
+
+    \item \moderado:
+    la Figura de comparación entre MAA y microesferas conserva una referencia
+    bibliográfica pendiente
+    (\archivo{capitulos/introduccion/introduccion_v2.tex}, línea 297).
+
+    \item \moderado:
+    la definición de EUD conserva un comentario que solicita justificar la
+    equivalencia de sobrevida y la hipótesis de independencia de subvolúmenes
+    (\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 425--451).
+    Además, el miembro uniforme de la ecuación usa el término cuadrático sin
+    \(G\), mientras el miembro heterogéneo sí lo incluye; debe aclararse si la
+    magnitud resultante es una EUD aguda equivalente o una EUD bajo la misma
+    historia temporal.
+
+    \item \moderado:
+    el capítulo microdosimétrico conserva sin resolver la distinción entre
+    “rango” y “alcance” de los electrones
+    (\archivo{capitulos/micro/micro_v1.tex}, línea 5).
+
+    \item \moderado:
+    las comparaciones microdosimétricas no informan número de historias,
+    errores estadísticos ni propagación de incertidumbre. La conclusión fue
+    redactada prudentemente como comparación descriptiva, pero no puede
+    establecerse si las diferencias de \(0.1~\mathrm{Gy}\) en \(z_{1D}\) o de
+    0.01 en supervivencia exceden la incertidumbre de simulación.
+\end{enumerate}
+
+\section{Elementos comprobados como coherentes con la base}
+
+\begin{itemize}
+    \item \verificado: las dimensiones del modelo lobulillar, el orden de un
+    millón de lobulillos y dos millones de tractos portales son coherentes con
+    Gulec
+    (\archivo{base_conocimiento/manuel-gulec/301.full.md}, líneas 163--170 y
+    264--271).
+
+    \item \verificado: los valores usados para ilustrar fuego cruzado
+    (\(59/12~\mathrm{Gy}\) en vena central y \(109/59~\mathrm{Gy}\) en vena
+    porta, con/sin contorno reflectante) coinciden con la tabla de Gulec
+    (líneas 554--562 del mismo documento).
+
+    \item \verificado: la afirmación de Walrand de que alrededor del 17\,\% de
+    los lobulillos reciben menos de \(40~\mathrm{Gy}\) en el escenario de
+    vidrio de \(120~\mathrm{Gy}\) está correctamente acotada al modelo
+    simulado
+    (\archivo{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md},
+    líneas 323--333 y 383--388).
+
+    \item \verificado: los parámetros de parénquima
+    \(\alpha=0.002~\mathrm{Gy}^{-1}\),
+    \(\alpha/\beta=10~\mathrm{Gy}\) y semiperíodo de reparación de 2.5 h
+    coinciden con el primer conjunto de Chiesa
+    (\archivo{base_conocimiento/Mejores/art 16.md}, líneas 547--558).
+
+    \item \verificado: el caso clínico reconoce de forma adecuada que las
+    segmentaciones no fueron validadas médicamente, que los volúmenes de
+    planificación y de 3Dosim no coinciden y que los resultados no constituyen
+    validación clínica. Estas cautelas deben conservarse.
+\end{itemize}
+
+\section{Orden recomendado de resolución}
+
+\begin{enumerate}
+    \item Recuperar el criterio clínico exacto que justificó BCLC C, o corregir
+    el estadio si el registro no demuestra invasión, diseminación o el criterio
+    funcional correspondiente.
+    \item Incorporar a la base la fuente BCLC que se decida utilizar y rehacer
+    de manera coherente la figura, las definiciones de etapas y la explicación
+    de tratamientos BCLC frente a alternativas no BCLC.
+    \item Corregir la descripción física del \(^{90}\mathrm{Y}\): emisor beta
+    prácticamente puro y alcance medio aproximado de \(2.5~\mathrm{mm}\).
+    \item Recalcular BED, EUD, EUBED y EQD2 desde las distribuciones voxelizadas,
+    documentando \(G\), \(\alpha\), \(\alpha/\beta\), el tratamiento de la
+    región peritumoral y los pesos de volumen.
+    \item Corregir las dos entradas de Dale con los datos bibliográficos
+    verificados en el corpus.
+    \item Cerrar la escala y normalización de la figura de \(4400~\mathrm{Gy}\).
+    \item Incorporar las fuentes primarias faltantes a
+    \archivo{base_conocimiento/}, o sustituir cada cita por la fuente autorizada
+    que realmente respalda la afirmación.
+    \item Resolver los comentarios científicos pendientes y documentar las
+    incertidumbres Monte Carlo antes de cerrar las conclusiones.
+\end{enumerate}
+
+\section*{Conclusión}
+
+La tesis contiene una base metodológica valiosa y varias afirmaciones
+microanatómicas correctamente trazadas a Gulec y Walrand. No obstante, el marco
+BCLC y las métricas radiobiológicas centrales todavía presentan problemas que
+afectan la interpretación científica. La prioridad no es ampliar el texto, sino
+cerrar la trazabilidad: una única versión BCLC verificable, una clasificación
+reconstruible del paciente, propiedades físicas coherentes del
+\(^{90}\mathrm{Y}\), resultados radiobiológicos reproducibles y citas cuyo
+documento fuente esté efectivamente dentro de la base autorizada.
+
+\end{document}

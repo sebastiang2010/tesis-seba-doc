@@ -1,0 +1,622 @@
+% !TeX root = ../main.tex
+% !TeX program = xelatex
+% ChkTeX: archivo histórico no incluido en la tesis; conserva transcripciones literales.
+% chktex-file 1 chktex-file 3 chktex-file 8 chktex-file 11 chktex-file 13 chktex-file 17 chktex-file 18 chktex-file 26 chktex-file 35 chktex-file 36 chktex-file 44 chktex-file 45
+
+% Marca visible para fragmentos de este repositorio que ya fueron reubicados.
+% Cada bloque usado se separa en páginas propias, queda en otro color y se cruza
+% con líneas rojas para que el resto de Varios pueda leerse sin tachado.
+\newenvironment{materialusado}[1]{%
+\clearpage
+\StartTemporaryStrikethrough
+\par\medskip
+\noindent\textcolor{red}{\textbf{\st{MATERIAL YA USADO}} -- #1}\par
+\begingroup\color{red!55!black}%
+}{%
+\par\endgroup
+\noindent\textcolor{red}{\textbf{\st{FIN MATERIAL YA USADO}}}\par\medskip
+\StopTemporaryStrikethrough
+}
+
+\section{Notas y fragmentos pendientes de integración}
+
+\begin{materialusado}{incorporado de forma adaptada en los capítulos de Introducción y Dosimetría}
+La terapia con radiomicroesferas de $^{90}$Y en hígado constituye una modalidad de radioterapia interna empleada en el tratamiento de tumores hepáticos primarios y secundarios no resecables. Su fundamento consiste en aprovechar la vascularización predominantemente arterial de las lesiones tumorales para administrar localmente una alta dosis de radiación, mientras se procura limitar la irradiación del parénquima hepático sano y de otros órganos en riesgo.
+
+El proceso terapéutico requiere una planificación individualizada que integra la evaluación anatómica y funcional de la vasculatura hepática, la simulación pretratamiento, el cálculo de la actividad a administrar, la administración intraarterial de las microesferas y la verificación posterior de su distribución. Por esta razón, la terapia con radiomicroesferas demanda la participación coordinada de un equipo multidisciplinario compuesto por oncólogos, hepatólogos, radiólogos intervencionistas, médicos nucleares, radiofarmacéuticos y radiofísicos.
+
+La dosimetría cumple un papel central en este contexto, ya que permite relacionar la actividad administrada con la dosis absorbida por el tumor y por los tejidos sanos. Sin embargo, la predicción dosimétrica presenta limitaciones relevantes: el $^{99m}$Tc-MAA utilizado en la simulación pretratamiento es un sustituto imperfecto de las microesferas terapéuticas, debido a diferencias en tamaño de partícula, densidad, número de partículas, grado de microembolización y posición del catéter durante la inyección. En consecuencia, su biodistribución no reproduce de manera exacta la distribución final de las microesferas con $^{90}$Y.
+
+Estas incertidumbres motivan el desarrollo de métodos dosimétricos cada vez más específicos para cada paciente. En particular, la dosimetría tridimensional basada en imágenes permite estimar distribuciones espaciales de dosis mediante distintos enfoques, entre ellos el método de convolución y el método de depósito local. La elección del método depende del objetivo clínico o físico del análisis, de la resolución de las imágenes disponibles y del nivel de detalle requerido para interpretar la respuesta tumoral y la toxicidad hepática.
+
+El hígado es un órgano glandular que cumple numerosas funciones metabólicas. Entre ellas se encuentran el metabolismo proteico, de lípidos, del hemo y de hormonas. Además, tiene la capacidad de captar vitaminas como A, D, D3 y K. También desempeña un papel crucial en la detoxificación. El hígado se encuentra ubicado debajo del diafragma, arriba del duodeno y delante del estómago. Ocupa la parte más elevada de la cavidad abdominal. En la figura~\ref{fig:higado_cavidad} se observa su ubicación dentro de dicha cavidad.
+\end{materialusado}
+
+
+
+
+\hl{ICRU}
+
+Unfortunately, comparisons of clinical results and optimization of RPT are hindered by the
+absence of standardized practices for prescribing, reporting,
+and recording of dosimetric quantities related to RPT. 
+
+Además, las nuevas definiciones de la ICRU para las regiones y conceptos geométricos que se usarán en RPT incluyen regiones de localización, regiones fuente, regiones de tratamiento clínico, regiones de tratamiento dosimétrico, y RARs; reflejando un aspecto único de la RPT en comparación con la radioterapia, estas regiones pueden ser delineables o no delineables. 
+
+Diversos estudios han demostrado que la dosis absorbida por el tumor se correlaciona con la respuesta tumoral (Cremonesi et al., 2006; Dewaraja et al., 2010; O’Donoghue et al., 2002; Pacilio et al., 2016; Stokke et al., 2017). La práctica actual en ensayos de fase I de escalado es aumentar la actividad administrada. El primer paso para hacer la transición hacia la planificación del tratamiento basada en la dosis absorbida es realizar nuevos ensayos de fase I utilizando la dosis absorbida por el órgano limitante de la dosis como variable de escalado en lugar de la actividad administrada. En este contexto, los cálculos de dosis absorbida deben ser específicos para cada paciente que esté siendo tratado. La etapa de fase I en el desarrollo de nuevos agentes terapéuticos ofrece la mejor oportunidad para adoptar este enfoque. Dichos estudios suelen incluir también puntos finales secundarios (por ejemplo, dosis absorbidas por tumor y órganos normales, impacto de la terapia previa) y brindan la oportunidad de recopilar los datos de imagen y farmacocinética necesarios para investigar la utilidad de la planificación del tratamiento y, posiblemente, implementarla en ensayos de fase II y posteriores.
+
+Hay varias razones para realizar dosimetría individual en RPT:
+
+    La motivación final es poder implementar la planificación de dosis prospectiva, es decir, adaptar el tratamiento para cada paciente individual basado en las dosis absorbidas previstas en los órganos en riesgo (OARs) y los tejidos objetivo.
+    Se requiere dosimetría personalizada a partir de imágenes posterapéuticas (u otras mediciones) para la comparación y verificación de las dosis absorbidas entregadas con las previstas, así como para la notificación de dosis.
+    Es necesario establecer relaciones robustas entre dosis absorbida y resultado basadas en estudios clínicos donde se implemente la dosimetría posterapéutica, con el objetivo de investigar y evaluar la conexión entre las dosis absorbidas entregadas y la respuesta radiobiológica de los tejidos objetivo y OARs.
+    Cuando se establezcan relaciones robustas entre dosis absorbida y respuesta, la dosimetría posterapéutica puede usarse potencialmente como una indicación temprana de toxicidad y respuesta.
+    Tales relaciones también formarán la base para combinar RPT con otras modalidades de radioterapia, como EBRT.
+
+Hay varias razones para realizar dosimetría individual en RPT:
+
+    \begin{itemize}
+        \item La motivación final es poder implementar la planificación de dosis prospectiva, es decir, adaptar el tratamiento para cada paciente individual basado en las dosis absorbidas previstas en los órganos en riesgo (OARs) y los tejidos objetivo.
+        \item Se requiere dosimetría personalizada a partir de imágenes posterapéuticas (u otras mediciones) para la comparación y verificación de las dosis absorbidas entregadas con las previstas, así como para la notificación de dosis.
+        \item Es necesario establecer relaciones robustas entre dosis absorbida y resultado basadas en estudios clínicos donde se implemente la dosimetría posterapéutica, con el objetivo de investigar y evaluar la conexión entre las dosis absorbidas entregadas y la respuesta radiobiológica de los tejidos objetivo y OARs.
+        \item Cuando se establezcan relaciones robustas entre dosis absorbida y respuesta, la dosimetría posterapéutica puede usarse potencialmente como una indicación temprana de toxicidad y respuesta.
+        \item Tales relaciones también formarán la base para combinar RPT con otras modalidades de radioterapia, como EBRT.
+        \item Cuando hay una escasez de datos sobre las dosis absorbidas entregadas para un tratamiento particular, las estimaciones de dosis absorbida basadas en individuos son de interés para aumentar el conocimiento sobre la variación existente en la respuesta a la dosis entre individuos y mejorar las estimaciones basadas en grupos. Esto es particularmente relevante para fármacos en desarrollo y ensayos clínicos.
+    \end{itemize}
+
+A diferencia de la EBRT, la tasa de dosis absorbida en RPT depende de una combinación de la farmacocinética biológica específica del paciente, así como de la vida media física del radionúclido, y solo se puede ajustar mediante una escala general, es decir, la actividad administrada. Se sabe que la tasa de dosis absorbida actúa como un factor modificador en la respuesta radiobiológica de los tejidos; la misma dosis absorbida entregada a diferentes tasas de dosis absorbida resultará en efectos biológicos distintos. Esto es similar a los diferentes esquemas de fraccionamiento en EBRT: 30 Gy en fracciones de 2 Gy no tendrá el mismo efecto que 30 Gy en fracciones de 5 Gy. Esto también implica que una misma dosis absorbida del mismo RPT entregada a diferentes pacientes tendrá un efecto biológico a priori diferente, por lo que la planificación del tratamiento basada en una cantidad radiobiológicamente neutra que tenga en cuenta los efectos de la tasa de dosis absorbida, como el EQD0 o EQD2, es teóricamente preferible a la planificación basada en la dosis absorbida. En la práctica, sin embargo, las incertidumbres en torno a los valores de los parámetros radiobiológicos y la validez universal del modelo LQ, así como la falta de aplicaciones dosimétricas generalizadas, han limitado este enfoque, con varias excepciones notables (Barone et al., 2005; Strigari et al., 2010).
+A pesar de las posibilidades de personalizar la RPT, el paradigma de tratamiento guiado por dosimetría no se implementa en la mayoría de los casos, y se administran actividades fijas de radiofármacos con poca o ninguna imagen cuantitativa o dosimetría, lo que hace que la RPT a menudo se perciba como teniendo un nivel intrínsecamente alto de incertidumbre. Además, la posibilidad de realizar imágenes posterapéuticas y dosimetría no se utiliza en la mayoría de las RPT, lo que limita las posibilidades de explorar las relaciones entre la dosis absorbida y los efectos. Esto, a su vez, dificulta la investigación de las limitaciones de dosis absorbida para los OAR normales y el desarrollo del conocimiento sobre las dosis absorbidas necesarias para optimizar la eficacia del tratamiento.
+La elección de las regiones anatómicas para las que calcular la dosis absorbida está estrechamente relacionada con la radiobiología: los tejidos que son o pueden ser relevantes para la manifestación de efectos radiobiológicos son aquellos que se abordan en un cálculo dosimétrico. Aunque la dosis absorbida es una cantidad definida en un punto (Ecuación (3.2.4), Sección 3), los cálculos de dosimetría interna siempre se refieren a la dosis absorbida media en una región (Ecuación (3.2.6), Sección 3), sin importar cuán pequeña sea la región (órgano, subórgano, célula o subcélula). La dosimetría basada en vóxeles tiene ventajas potenciales en términos de generar mapas de dosis absorbida así como identificar subregiones anatómicas de interés dosimétrico. Sin embargo, debe señalarse que las coordenadas de los vóxeles en sí mismas no tienen una base anatómica o fisiológica, y la dosis absorbida media en un vóxel no representa ningún valor intrínseco por sí sola.
+
+Cuando la no uniformidad de la distribución de actividad se traduce en una no uniformidad significativa en la dosis absorbida, a menudo ocurre que estas no uniformidades no pueden medirse de manera confiable o incluso detectarse utilizando modalidades de imagen 3D del paciente. En tales casos, pueden ser necesarios factores de conversión o modelado a pequeña escala para convertir las cantidades dosimétricas a nivel de órgano medidas a las cantidades dosimétricas apropiadas a nivel celular, subcelular o de unidad funcional (Hobbs et al., 2012a; ICRU, 2002; Stenvall et al., 2014). Alternativamente, la dosis absorbida media en el órgano aún puede emplearse, con la comprensión de que para esa modalidad particular los valores obtenidos están en una escala espacial diferente y en un nivel diferente de precisión para establecer umbrales de eficacia y toxicidad en comparación con otras modalidades (Walrand et al., 2014).
+
+
+
+\subsection{Nomenclatura para las Regiones de Tratamiento}
+
+La(s) Región(es) de Tratamiento es la extensión de la enfermedad que motiva la prescripción del tratamiento. Estas regiones pueden consistir en enfermedad macroscópica o microscópica y pueden ser evaluables mediante imágenes u otra información clínica disponible antes del tratamiento. La Región de Tratamiento se categoriza en Región de Tratamiento Clínica (CTR) y Región de Tratamiento Dosimétrica (DTR). En principio, la CTR está destinada a una descripción clínica de la enfermedad y existe independientemente de si se realiza dosimetría o no, mientras que las DTR son regiones consideradas para la dosimetría.
+
+5.3.2.1. La región de tratamiento clínica. La CTR designa toda la enfermedad, incluyendo la enfermedad identificada mediante imágenes diagnósticas, pero también incluye enfermedades macroscópicas (fuera del escaneo) y microscópicas adicionales. Por lo tanto, la CTR denota la carga total del tumor. Esta CTR guarda similitudes con el CTV (Volumen Clínico Objetivo) de la Terapia de Radiación Externa (EBRT, sigla en inglés); sin embargo, para la Terapia de Radiación Radionucleídica (RPT, sigla en inglés) la enfermedad invisible no se limita a la adyacente a las lesiones visibles. La base para estimar la CTR es mediante evaluación clínica y pruebas clínicas, imágenes y biopsias. Generalmente, es el médico encargado del tratamiento quien describe los detalles de cada CTR.
+
+5.3.2.2. La región de tratamiento dosimétrica. La DTR es una subcategoría de la CTR y denota la(s) región(es) de enfermedad (maligna o benigna) para las cuales se calcula la dosis absorbida. Conceptualmente, la DTR guarda similitudes con el PTV (Volumen de Planificación del Tratamiento) de la EBRT. El PTV se define para tener en cuenta la incertidumbre en la posición del paciente en el posicionamiento y el movimiento intra-fracción, extendiendo sus límites más allá del CTV e incluyendo el CTV. En contraste, la DTR es un subconjunto de la CTR (es decir, la DTR es parte de la CTR pero no necesariamente abarca toda la CTR). Por lo tanto, la DTR puede parecer a primera vista en contradicción con la definición del PTV porque es más pequeña que la CTR. Sin embargo, la definición tanto del DTR como del PTV está adaptada a los campos de radiación producidos por las respectivas tecnologías. En un mundo ideal de EBRT sin necesidad de gestión del movimiento, el PTV sería igual al CTV. De manera similar, si hubiera una capacidad de imagen perfecta en el mundo de la RPT, tanto en resolución espacial, extensión espacial y precisión, la DTR sería idéntica a la CTR.
+
+Generalmente, es el físico médico junto con el médico encargado del tratamiento quienes definen la DTR. Al igual que con la SR (Región de Tratamiento de Superficie), se deben acomodar tanto las regiones delineables como las no delineables.
+
+\hl{comentarios de EUBED y EUD}
+Sin embargo, en la práctica, los valores de EUD y EUEQD0α/β a menudo llevan un alto nivel de incertidumbre. A dosis absorbidas altas, dependen en gran medida de los valores individuales de dosis absorbida de las unidades contribuyentes con los valores de dosis absorbida indexados más bajos, lo que en la práctica generalmente significa los voxeles con menor dosis. Sin embargo, el estado actual de la resolución de imágenes macroscópicas es tal que la actividad no puede ser asignada de manera confiable a nivel de voxel. Para regiones imagedas como los tumores, existe un efecto de borde, también conocido como "efecto de volumen parcial (PVE)", donde los voxeles de tumor bordeados por voxeles de tejido normal reciben una actividad menor de la que realmente existe, resultando en dosis absorbidas artificialmente bajas que afectan drásticamente al EUD (o EUEQD0). Esto es una preocupación para la evaluación de tumores pequeños, ya que los voxeles en el borde del tumor constituyen una fracción sustancial del número total de voxeles asociados al tumor. Hasta que la actividad pueda ser atribuida con precisión a los voxeles individuales, los valores absolutos del EUD llevarán una alta incertidumbre, subestimando sistemáticamente el valor del EUD, especialmente para tumores pequeños.
+
+El formalismo asume que todas las células representadas por un valor de voxel son clonogénicas, o son equivalentes en términos de funcionalidad, con una radiosensibilidad caracterizada por los parámetros α y β. Indexando espacialmente los parámetros αi y βi, como con EQD0α/β, se puede tener en cuenta las diferentes radiosensibilidades dentro del tumor; por ejemplo, las regiones hipóxicas pueden tener valores de parámetros diferentes a las regiones tumorales normóxicas. Sin embargo, al hacerlo, el valor del EUD dependerá del parámetro radiobiológico "equivalente" global elegido, $\alpha$ (normalmente elegido como el parámetro normóxico). La formulación se convierte en:
+
+
+
+El concepto de EUD no se aplica bien a los órganos normales en la Terapia de Radiación con Radiofármacos (RPT). Incluso en la Radioterapia Externa (EBRT), donde la no uniformidad de la dosis está impulsada por la geometría y la disposición del haz, ocasionalmente se utiliza una forma generalizada del EUD, a saber, el gEUD (Henriquez y Castrillon, 2011). El gEUD asume que las células más radiosensibles que impulsan la toxicidad del órgano están relativamente distribuidas de manera uniforme y que la no uniformidad de la dosis a nivel de voxel se traduce en una distribución de dosis absorbida aproximadamente proporcional entre los tipos de células críticas, lo cual puede o no ser cierto. Además, los órganos normales existen como un todo que funciona como más que la suma de las partes. Existen interdependencias a nivel de subestructura y relaciones complejas entre la dosis absorbida en diferentes fracciones del órgano y su funcionalidad. Quizás, por consiguiente, este formalismo rara vez se utiliza y las restricciones basadas en volúmenes porcentuales cubiertos por dosis porcentuales son la norma (por ejemplo, V30, el volumen porcentual del VOI cubierto por el 30 \% de la dosis prescrita).
+
+Además, en RPT, las diferencias a nivel de subórgano en la captación y retención de actividad, impulsadas por la fisiología de los diferentes tipos celulares y subunidades funcionales de los órganos relativas al radiofármaco, pueden llevar a no uniformidades en la dosis absorbida a pequeña escala incluso a nivel de subvoxel, que pueden variar de un fármaco a otro y con EBRT.
+
+
+Todo hasta acá~\cite{sgouros2021icru}
+
+%% 
+\begin{materialusado}{incorporado de forma adaptada en Introducción para describir la RILD}
+El hallazgo histológico característico asociado con la RILD (Lesión Hepática por Radiación) es la enfermedad veno-oclusiva (VOD). Se caracteriza por una congestión severa de los sinusoides en la porción central de los lóbulos, con preservación de las venas más grandes.
+
+La patogénesis de la RILD es desconocida. Se han propuesto algunos mecanismos posibles. Se ha postulado que la radiación daña las células endoteliales sinusoidales y vasculares, lo que inicia la cascada de coagulación que conduce a la acumulación de fibrina y formación de coágulos. La red de fibrina es reemplazada por depósito de colágeno, resultando en una obstrucción progresiva de las pequeñas venas hepáticas. La irradiación induce una activación desregulada de las células estrelladas hepáticas miofibroblásticas, aumentando la expresión de algunas citoquinas como TGF-$\beta$1 (factor de crecimiento transformante) y la activación de la vía de Hedgehog (Hh) (una vía esencial para la remodelación tisular), que son importantes en el desarrollo de fibrosis tras la exposición a la radiación. GDC-0449 actúa sobre la vía de señalización Hh, y esta supresión de la señalización Hh puede llevar a una menor proliferación de células progenitoras y fibrosis en los hígados irradiados.
+
+Finalmente, los vasos hepáticos se ocluyen, lo que resulta en fugas vasculares, sinusoides distorsionados y dilatados, y congestión con atrapamiento de eritrocitos, causando hipoxia en la zona central y muerte de hepatocitos.
+
+RILD  suele ocurrir de 4 a 8 semanas después de la finalización del tratamiento, aunque se ha descrito tan temprano como 2 semanas y tan tarde como 7 meses después [3].
+\end{materialusado}
+
+
+
+
+
+todo esto es de~\cite{acute_side_efects}
+
+\begin{materialusado}{incorporado de forma adaptada en la motivación dosimétrica de Introducción}
+La importancia que tiene  contar con  dosimetría específica para evaluar la  radiobiología tumoral
+
+La determinación exacta de la dosis absorbida es el primer eslabón para evaluar la probabilidad de control tumoral y la probabilidad de complicaciones en el tejido normal
+
+Creo que este proyecto es un aporte importante para entender la variabilidad de las dosis absorbidas en relación a la heterogeneidad tumoral como así también la variabilidad de las respuestas en los distintos tipos de tumores 
+
+En  radioterapia metabólicas cada vez es más importante entender la radiobiología tumoral ya que además de la heterogeneidad tumoral uno debe conocer la  radiosensibilidad intrínseca de cada tumor y si uno desconoce la dosis absorbida es imposible hablar de radiosensibilidad
+
+La radiobiología es un  campo  en desarrollo, por lo anterior dicho,  la  dosimetría específica  es la bases para tener una correlación certera con la  variable radiosensibilidad tumoral y avanzar en el conocimiento porque fue exitoso o no hubo respuesta en  un determinado tratamiento  de radioterapia metabólica 
+\end{materialusado}
+
+hl{paper A small-scale anatomical dosimetry model of the liver}
+
+(RILD) can occur a few weeks to three months after a threshold absorbed dose of approximately 30–35 Gy to the
+whole-liver and has a 5\% incidence (Emami et al 1991, ICRP 2012, Pan et al 2010, Marks et al 2010). 
+
+
+% ahora~\cite{Handbook}
+
+The use of EUD and EUBED concepts represents a first attempt to account for nonuniformity,
+but they are limited to the macroscopic level. In certain circumstances, only a microscopic modeling could better describe the results, as discussed
+further in Chapter 9.
+
+
+\hl{mail de Ana Molerach}
+
+\hl{Método MC para el transporte de radiación} 
+
+\subsection{Capitulp 9 Warlansd}
+
+\begin{materialusado}{incorporado de forma adaptada en Herramienta y en la discusión microanatómica}
+Aunque la dosis media absorbida se usa comúnmente en clínica, no refleja la dosis real a nivel celular. Las limitaciones en la resolución de imagen impiden visualizar la distribución microscópica de las microesferas. Los cálculos actuales promedian la dosis en volúmenes grandes, ignorando heterogeneidades submilimétricas. Esto puede llevar a interpretar mal el verdadero efecto biológico del tratamiento.
+
+
+El autor propone reemplazar la dosimetría basada en dosis media por modelos que consideren la distribución microscópica real de las microesferas. Sostiene que la toxicidad hepática depende de la dosis a escala celular y de la arquitectura funcional del hígado. Incluso con igual dosis promedio, los resultados clínicos pueden variar por la heterogeneidad subyacente.
+
+La salida sanguínea en la estructura hepática normal se garantiza mediante una única vena situada en el centro del lobulillo — la vena central. Como drenaje venoso principal, la integridad de esta vena es esencial para mantener el flujo sanguíneo y, por ende, la viabilidad del lobulillo. Por otro lado, dado que el alcance de difusión de nutrientes y oxígeno en el tejido blando es de aproximadamente 500 μm, es probable que una o dos tríadas portales preservadas sean suficientes para mantener con vida al lobulillo, aunque esto aún no se ha validado en un modelo experimental in vivo. La dosis absorbida en las inmediaciones de una microesfera alcanza varios cientos de Gy; por lo tanto, una tríada portal que atrape una o más microesferas sufrirá necrosis por radiación a microescala local.
+
+\subsection{ ESCALAS EN LA RADIOEMBOLIZACIÓN HEPÁTICA} 
+El hígado adulto humano es una red de aproximadamente \(10^6\) subunidades funcionales independientes llamadas lóbulos (Gulec et al., 2010). Cada lóbulo es un prisma hexagonal de aproximadamente 1,5 mm de longitud y 1,2 mm de diámetro (Figura 9.1). En cada esquina del prisma hay una tríada portal, compuesta por un conducto biliar, una vénula portal y algunas arterias (en promedio 2,4; Crawford et al., 1998). Las seis tríadas portales son compartidas por tres lóbulos cada una, lo que da un número total de tríadas de aproximadamente \(2\times10^6\). El árbol arterial hepático consta de aproximadamente 21 bifurcaciones vasculares, o alrededor de \(2^{21}\simeq2\times10^6\) arteriolas terminales. Comparado con todos los demás tejidos, los lóbulos hepáticos tienen la característica única de recibir suministro tanto arterial como venoso. Después de la inyección a través de una rama de la arteria hepática, las microesferas que son más grandes que el diámetro de la arteriola intralobular quedan atrapadas predominantemente en agrupaciones lineales en las arterias de la tríada. Por lo tanto, la distribución de actividad más uniforme ya presenta un patrón de heterogeneidad periódica de aproximadamente 1,5 mm, correspondiente a la longitud de cada lóbulo.
+
+El flujo sanguíneo de salida en la estructura hepática normal está asegurado por una única vena situada en el centro del lóbulo: la vena central. Como principal vía de drenaje venoso, la integridad de la vena central es esencial para mantener el flujo sanguíneo y, por tanto, la viabilidad del lóbulo. Por otro lado, dado que el alcance de difusión de nutrientes y oxígeno en tejido blando es de aproximadamente 500 μm, una o dos tríadas portales conservadas probablemente son suficientes para mantener vivo el lóbulo, aunque esto aún no ha sido validado en un modelo experimental in vivo.
+
+La dosis absorbida en las cercanías de una microesfera alcanza varios cientos de Gy; por lo tanto, una tríada portal que atrapa una o más microesferas sufrirá necrosis por radiación local a microescala.
+
+La dosis entregada por una microesfera cargada con \(^{90}\mathrm{Y}\) disminuye rápidamente con la distancia, por un factor de aproximadamente 1000 desde el borde de la microesfera hasta los 0,5 mm. Esto podría sugerir que la vena central o una tríada portal sin microesferas está bastante preservada de la irradiación letal debido únicamente a la distancia. Sin embargo, el alcance máximo de la partícula \(\beta\) del \(^{90}\mathrm{Y}\) es de aproximadamente 11 mm, y en consecuencia, todas las estructuras del lóbulo también son irradiadas por las microesferas atrapadas en los 600 lóbulos circundantes más cercanos. Las siguientes secciones mostrarán que la dosis absorbida media en un lóbulo sin microesferas, pero rodeado por lóbulos que contienen un número constante de microesferas, es solo un 20\% menor que si ese lóbulo contuviera el mismo número de microesferas. Como resultado, las heterogeneidades en el atrapamiento de microesferas a escala centimétrica, más que milimétrica, son necesarias para preservar las estructuras lobulares de una radiación letal.
+
+Utilizando las dosis de radiación típicas y el número de microesferas administradas tanto para microesferas de resina como de vidrio (Capítulo 1), el número promedio de microesferas por tríada es de 16 para las de resina y 1 para las de vidrio, entregando aproximadamente 40 y 120 Gy al parénquima hepático, respectivamente. Como resultado del transporte aleatorio de las microesferas a través del árbol arterial por el flujo sanguíneo, los tamaños de los grupos de microesferas se distribuyen alrededor del número promedio de microesferas por tríada. En comparación, una tomografía por emisión de positrones (PET) típica con 250 MBq de \(^{18}\mathrm{F}\)-fluorodesoxiglucosa (\(^{18}\mathrm{F}\)-FDG) corresponde a \(10^5\) moléculas de FDG por lóbulo (asumiendo un 4,5 \% de captación en el hígado; Mettler y Guiberteau, 2012). En contraste con la terapia con radiomicroesferas, este alto número de moléculas de FDG por lóbulo suaviza enormemente las fluctuaciones en el transporte. Esto explica por qué la distribución del FDG en el hígado parece, y efectivamente es, mucho más uniforme que la de las microesferas.
+
+A diferencia de otros tejidos, la regeneración del hígado no depende de un pequeño grupo de células madre, sino que se lleva a cabo mediante la proliferación de sus células maduras intactas (Michalopoulos y DeFrances, 1997). Los hepatocitos pueden proliferar casi sin límite, pero aún más notablemente, tienen la capacidad de proliferar mientras realizan simultáneamente todas las funciones esenciales necesarias para la homeostasis. Esto explica por qué el trasplante hepático de donante vivo puede realizarse de manera segura cuando solo permanece el 33\% del hígado, mientras que el 90\% de las células del hígado residual entran en mitosis o proliferación (Haga et al., 2008). Esto también explica por qué el hígado es uno de los tejidos más radiorresistentes.
+
+¿Es seguro matar dos tercios del volumen hepático mediante irradiación? ¡Obviamente no! La irradiación parcial del hígado en radioterapia de haz externo (EBRT) nos enseña que destruir el 60\% y el 40\% del volumen hepático mediante irradiación da una probabilidad de complicación de tejido normal (NTCP) del 99\% y 50\%, respectivamente (Dawson et al., 2001). La gran diferencia con la resección quirúrgica es que inmediatamente después de la irradiación, el volumen hepático superviviente no tiene espacio libre para regenerarse, debe manejar las toxinas liberadas por las células moribundas y debe reciclar el tejido necrótico mientras mantiene la homeostasis.
+\end{materialusado}
+
+
+
+Aquí tienes la **traducción completa de la sección 9.3: “Introducción a los métodos de Monte Carlo”** del mismo capítulo:
+
+---
+\subsection{INTRODUCCIÓN A LOS MÉTODOS DE MONTE CARLO}
+
+Los métodos de Monte Carlo (MC) suelen parecer bastante oscuros para los no físicos. Estos métodos se basan en realizar numerosos sorteos aleatorios (o muestreo) según una distribución de probabilidad específica con el fin de resolver numéricamente un problema matemático o físico. Ilustremos este concepto con un ejemplo simple.
+
+Típicamente, para calcular el valor de π, uno podría comenzar a partir de la relación:
+
+$$
+\pi = 4 \cdot \text{tan}^{-1}(1)
+$$
+
+para desarrollar la función arco tangente en una serie de Taylor y calcular numéricamente los términos de la serie. Se han desarrollado expansiones en serie más sofisticadas que permiten un cálculo rápido de billones de cifras decimales. Además de este método computacional, existen dos métodos experimentales simples para estimar π.
+
+El primero, que a menudo se realiza en la escuela primaria, consiste en rodear un disco con una cuerda y calcular la relación entre la longitud de la cuerda y el diámetro del disco. Una desventaja de este método es que requiere una medición de longitud precisa.
+
+Un segundo método, que fue una de las primeras aplicaciones de Monte Carlo, consiste en:
+(1) dibujar líneas paralelas y equidistantes en el suelo moviendo un bolígrafo a lo largo del costado de una regla rectangular, desplazando sucesivamente el lado opuesto a la última línea dibujada,
+(2) colocar un palillo de madera a lo largo del lado corto de la regla y cortarlo a esa misma longitud.
+Utilizando esta configuración, Georges-Louis Leclerc, Conde de Buffon, demostró matemáticamente que si se deja caer el palillo de forma aleatoria, la probabilidad de que cruce una línea es 2/π (Schroeder, 1974). Al dejar caer el palillo numerosas veces y contar cuántas veces cruza una línea, es posible obtener una estimación de π (Figura 9.2). La elegancia de esta estimación experimental MC de π es que no implica mediciones de longitud.
+
+El éxito moderno de los métodos Monte Carlo se originó en el desarrollo de generadores de números pseudoaleatorios uniformes, es decir, algoritmos para generar una secuencia de números que no puede distinguirse de una secuencia verdaderamente aleatoria, como la obtenida usando una ruleta.
+
+Los generadores aleatorios históricos se basaban en la ecuación de recurrencia (Press et al., 2007):
+
+$$
+n_i = (a n_{i-1} + c) \mod m
+$$
+
+donde *a*, *c* y *m* son enteros positivos, y *mod* representa la operación módulo, es decir, el residuo de la división entera por *m*. Este generador tiene un período *p*, que es menor que *m*, es decir, después de *p* generaciones, la secuencia de *p* números se repite. Aunque el flujo de números aleatorios producido mediante la ecuación anterior es determinista, un conjunto de números generados que no excede el período no puede distinguirse de uno verdaderamente aleatorio utilizando pruebas estadísticas simples.
+
+Hoy en día, los generadores de números pseudoaleatorios uniformes rápidos se basan en la teoría del **Mersenne Twister** (Saito et al., 2008, [http://www.agner.org/random/](http://www.agner.org/random/)). Son rápidos, tienen un período extremadamente largo (hasta 2¹¹²¹³−1), superan todas las pruebas estadísticas conocidas y, por tanto, están bien adaptados a los métodos MC. Distribuciones de probabilidad específicas pueden obtenerse a partir del generador uniforme usando transformaciones de variables o métodos de rechazo (Press et al., 2007).
+
+Los métodos MC tienen la capacidad de aumentar la velocidad de algunos cálculos numéricos y permiten la simulación de procesos físicos gobernados por leyes probabilísticas. En medicina nuclear se usan diversos códigos (Ljungberg et al., 2013).
+
+En este capítulo, los métodos MC se utilizan con tres propósitos:
+
+\begin{itemize}
+    \item 1. El cálculo de la dosis absorbida entregada alrededor de una fuente puntual de partículas $\beta$.
+    \item 2. El crecimiento de un árbol arterial sintético.
+    \item 3. El transporte de microesferas a través del árbol arterial.
+\end{itemize}
+
+\subsection{DEPÓSITO DE DOSIS ALREDEDOR DE UNA FUENTE β}
+
+Dado que las trayectorias de los electrones están gobernadas por las leyes probabilísticas de la electrodinámica cuántica (QED), la única manera de calcular la dosis entregada por una fuente β es simular numerosas trayectorias electrónicas, electrón por electrón, y sumar la energía depositada espacialmente por cada trayectoria. Prácticamente todos los códigos de Monte Carlo simulan trayectorias electrónicas en pasos pequeños y discretos (Figura 9.3).
+
+La Figura 9.4a muestra la dosis $D(r)$ entregada en un medio en función de la distancia $r$ a una pequeña fuente de ⁹⁰Y, calculada utilizando diferentes códigos de MC, excepto la línea discontinua que representa una aproximación analítica con la siguiente ecuación simple (Russell et al., 1988):
+
+\hl{en el paper esta distinto, la que yo gradique coincide con Manuel}
+
+$$
+D(r) = D_0 \left( 1 - \frac{r}{R} \right)^2
+$$
+
+donde $D_0$ es la dosis máxima y $R$ es el alcance máximo de los electrones β.
+
+La dosis $D(r)$ disminuye rápidamente con la distancia $r$. Sin embargo, cuando la actividad está distribuida en una región amplia del tejido, es mejor considerar la función $4\pi r^2 D(r)$. Esta función describe la dosis recibida en un punto desde toda la actividad localizada a una distancia $r$ cuando la captación es uniforme. En este caso, puede verse claramente que la dosis absorbida media proveniente de la región circundante dentro de un radio de 0,7 mm (área gris oscura en la Figura 9.4b) es mucho menor que la proveniente de actividad más lejana (área gris clara en la Figura 9.4b).
+
+Las pequeñas diferencias entre los distintos cálculos de MC se deben principalmente a configuraciones distintas: Cross et al. (1992) modelaron una fuente puntual de ⁹⁰Y en agua; Gulec et al. (2010) modelaron una distribución de actividad esférica de 32 μm de diámetro dentro de un medio equivalente a tejido blando; y Paxton et al. (2012) también modelaron la densidad real de las microesferas.
+
+\subsection{DOSIS ABSORBIDA BASADA EN VÓXELES}
+
+Asumiendo un hígado de densidad uniforme, un método rápido y sencillo para calcular la dosis absorbida en vóxeles a partir de una actividad basada en vóxeles conocida es **convolucionarla con un núcleo de dosis por vóxel** $K$. La dosis absorbida media $D_{ijk}$ en un vóxel $(i,j,k)$ se calcula simplemente como:
+
+$$
+D_{ijk} = \sum_{mns} K_{i-m, j-n, k-s} \cdot N_{mns}
+$$
+
+donde $N_{mns}$ es el número de transformaciones nucleares que ocurren en el vóxel $(m,n,s)$. El elemento del núcleo $K_{u,v,w}$ representa la dosis absorbida media entregada al vóxel $(u,v,w)$ por una transformación nuclear en una posición promedio dentro del vóxel $(0,0,0)$.
+
+El núcleo de dosis por vóxel $K$ puede calcularse mediante simulaciones Monte Carlo o, más fácilmente, integrando la ley de Russell (Ecuación 9.2):
+
+$$
+K_{uvw} = \frac{1}{V} \int_{x \in V} \int_{y \in V_{uvw}} D(\lVert y - x \rVert) \, dx \, dy
+$$
+
+donde $V_{uvw}$ es el volumen del vóxel $(u,v,w)$ y $V$ es el volumen del vóxel central.
+
+La Ecuación 9.4 no puede resolverse analíticamente, por lo que uno podría intentar resolverla numéricamente de la siguiente manera:
+
+$$
+K_{uvw} = \frac{1}{N^6} \sum_{i=0}^{N-1} \sum_{j=0}^{N-1} \sum_{k=0}^{N-1} \sum_{m=0}^{N-1} \sum_{n=0}^{N-1} \sum_{s=0}^{N-1} D\left( \sqrt{(uH + ih - mh)^2 + (vH + jh - nh)^2 + (wH + kh - sh)^2} \right)
+$$
+
+donde $H$ es el tamaño del vóxel y $h = H/N$.
+
+Sin embargo, de forma mucho más eficiente, esta ecuación puede reducirse a una **triple suma**:
+
+$$
+K_{uvw} = \frac{1}{N^3} \sum_{i=-N}^{N} \sum_{j=-N}^{N} \sum_{k=-N}^{N} D(uH + ih, vH + jh, wH + kh)
+$$
+
+
+
+\subsection{DOSIMETRÍA INTRALOBULAR MEDIANTE SIMULACIONES DE MONTE CARLO EN ATRAPAMIENTO INVARIANTE POR TRASLACIÓN}
+
+\begin{materialusado}{incorporado de forma adaptada en Microdosimetría y Herramienta}
+Gulec et al. (2010) calcularon la distribución de dosis intralobular mediante Monte Carlo para una distribución de microesferas cargadas con ⁹⁰Y invariante por traslación, en la que todos los lóbulos del hígado atrapan microesferas con el mismo patrón. Se modelaron dos distribuciones de microesferas: 24 microesferas de 50 Bq en cada tríada portal y 1 microesfera de 2500 Bq en cada otra tríada portal, ambas distribuciones correspondiendo a una dosis absorbida hepática media de aproximadamente 64 Gy.
+
+Para aumentar la velocidad de cómputo, se utilizó el método de frontera reflectiva: solo se modeló un lóbulo en la simulación de Monte Carlo y, cuando un electrón rastreado alcanzaba el límite del lóbulo, se reflejaba de nuevo en el lóbulo para tener en cuenta el efecto de radiación cruzada de los lóbulos circundantes. De manera similar a la Figura 9.4b, las simulaciones de Monte Carlo mostraron que cuatro quintas partes de la dosis absorbida en la vena central y aproximadamente la mitad de la dosis absorbida en la vena de la tríada provenían de las microesferas atrapadas en los lóbulos circundantes.
+
+La Tabla 9.1 muestra la dosis media absorbida en las estructuras del lóbulo derivada de las simulaciones de Monte Carlo de Gulec et al. (2010). Para corresponder mejor con la práctica clínica, el número de microesferas fue aproximadamente reajustado para obtener una dosis hepática media de 40 y 120 Gy para los modelos de microesferas de 50 Bq y 2500 Bq, respectivamente (Kennedy et al., 2004; Lau et al., 2012). Para las estructuras de la tríada, las dosis absorbidas se dan para una tríada que contiene, o no, una microesfera de 2500 Bq.
+
+Los resultados de estas simulaciones muestran que en ambos modelos, todas las tríadas portales, incluidas aquellas que no contienen ninguna microesfera, reciben una dosis media absorbida letal, lo cual está en desacuerdo con la baja toxicidad observada en la terapia clínica.
+
+\subsection{Dosimetría intralobular a partir de la ley de Russell en atrapamiento invariante por traslación}
+
+
+Incluso para calcular la distribución de dosis absorbida mediante el rastreo de electrones por Monte Carlo en un solo lóbulo, Gulec et al. (2010) aceleraron la velocidad de cómputo utilizando el método de frontera reflectiva, que requería un patrón idéntico de atrapamiento de microesferas en todos los lóbulos. Calcular la distribución de dosis absorbida rastreando los electrones dentro de los 10⁶ lóbulos, cada uno rodeado por lóbulos con diferentes patrones de atrapamiento, está muy por encima de la capacidad de las tecnologías de computación más avanzadas.
+
+Una alternativa mucho más rápida es utilizar la distribución de dosis de Russell. La Tabla 9.2 muestra la comparación de la dosimetría intralobular obtenida por Gulec et al. (2010) mediante rastreo de electrones por Monte Carlo y la obtenida usando la distribución de dosis de Russell (Ecuación 9.2).
+
+La desviación relativa es de aproximadamente 4\% para hepatocitos y la vena central, y de aproximadamente 10\% para estructuras que contienen o están en contacto con microesferas.
+
+La Figura 9.5 muestra las dosis absorbidas calculadas en las diferentes estructuras lobulares provenientes de microesferas atrapadas en las arterias de la tríada localizadas a una distancia mayor que i × 1,3 mm. Se simularon dos escenarios: 1 microesfera de 2500 Bq por arteria de tríada correspondiente a una dosis hepática media de 130 Gy, típica de una terapia clínica con microesferas de vidrio (Figura 9.5a), y 15 microesferas de 50 Bq por arteria de tríada correspondiente a una dosis hepática media de 40 Gy, típica de una terapia clínica con microesferas de resina (Figura 9.5b).
+
+Esta simulación muestra que, para un atrapamiento invariante por traslación de las microesferas circundantes, se requieren esferas libres de microesferas de 8 mm y 3 mm de diámetro para mantener la dosis absorbida dentro del lóbulo central por debajo de 40 Gy para los escenarios de 120 y 40 Gy, respectivamente.
+
+El hecho de que la escala de heterogeneidad necesaria sea mayor en la configuración en la que se inyectan menos microesferas es compatible con las fluctuaciones estadísticas que resultan de la dinámica de transporte de las microesferas desde la punta del catéter hasta las arterias terminales de la tríada. La predicción de estas fluctuaciones requiere un modelo del árbol arterial hepático.
+\end{materialusado}
+
+
+
+\subsection{Estudios de biodistribución de microesferas en el hígado}
+
+Los primeros estudios (Pillai et al., 1991; Roberson et al., 1992) sobre biodistribución de microesferas se realizaron en hígados de conejo explantados después de terapia con radiomicroesferas de poliestireno de 27 μm de diámetro. Con un número medio de cuatro microesferas por tríada —es decir, entre los valores típicos de la terapia clínica con radiomicroesferas de resina y de vidrio—, Pillai et al. (1991) encontraron algunos cúmulos con más de 25 microesferas. Algunos informes posteriores estudiaron agrupamientos de cúmulos en secciones bidimensionales (2D) de tumores hepáticos humanos explantados (Campbell et al., 2000; Kennedy et al., 2004).
+
+Recientemente, Högberg et al. (2014, 2015a, 2015b) llevaron a cabo el primer escaneo tridimensional (3D) real de los cúmulos de microesferas en 16 biopsias de tejido hepático humano normal explantado 9 días después de una terapia con radiomicroesferas de resina. La autoradiografía del tejido explantado (Figura 9.6a) mostró una distribución de microesferas extremadamente no uniforme, con subregiones de aproximadamente 1 cm de muy baja o muy alta densidad de microesferas. Las 16 biopsias mostraron 125 microesferas individuales y 277 cúmulos que contenían un total de 3736 microesferas. Se identificaron dos tipos diferentes de cúmulos.
+
+Los cúmulos lineales (Figura 9.6b) correspondían a microesferas atrapadas secuencialmente en una arteria terminal de la tríada, y los cúmulos globulares (Figura 9.6c) correspondían a microesferas reunidas en arterias más grandes, probablemente en puntos de ramificación donde la arteria se divide en dos arterias más pequeñas. El tamaño medio de los cúmulos (o, de forma equivalente, el número medio de microesferas por tríada) en las biopsias fue de 9,2. El cúmulo más grande tenía forma globular y contenía 453 microesferas. Se encontraron cúmulos globulares grandes en las generaciones arteriales 13 a 19, con una frecuencia máxima en las generaciones 17 y 18.
+
+\subsection{Modelado del árbol arterial hepático}
+La resolución espacial de la tomografía computada (TC) humana in vivo actual es un poco menor que 0,5 mm. Aunque esta resolución espacial continúa mejorando, la obtención de imágenes in vivo de todo el árbol arterial hepático hasta 40 μm (diámetro de las arterias de la tríada) probablemente seguirá siendo inaccesible, especialmente considerando la incapacidad de eliminar completamente los efectos del movimiento. La técnica de corrosión ex vivo es una herramienta poderosa que, en teoría, debería ser capaz de lograr este objetivo, especialmente cuando se combina con una TC industrial de alta dosis capaz de una resolución espacial submicrométrica (Cnudde y Boone, 2013).
+
+Sin embargo, la simulación detallada de la dinámica de transporte de microesferas requiere una evaluación precisa del diámetro y curvatura de los vasos, y por lo tanto un vóxel de imagen pequeño. Usando un tamaño de vóxel de 5 μm, la reconstrucción de todo el hígado tendría que realizarse utilizando una matriz de $6×1046×104^3$, lo cual aún está muy por encima de los límites de las computadoras convencionales. Además, los programas de análisis automático aún presentan problemas de segmentación que deben resolverse manualmente cuando dos ramas vasculares se tocan. Esto por sí solo podría representar una tarea monumental si se considera que hay 4 × 10⁶ ramas vasculares que deben segmentarse. Sin embargo, Debbaut et al. (2012, 2014) lograron una segmentación muy impresionante del árbol vascular hasta el nivel del sinusoide, aunque en un tamaño de muestra limitado de 2 mm × 2 mm × 2 mm.
+
+Se lograron avances significativos durante la última década en el modelado matemático del árbol vascular hepático. Existen tres enfoques diferentes que compiten entre sí: optimización constructiva restringida (CCO), construcción geométrica determinista y construcción basada en angiogénesis (el lector puede encontrar una revisión exhaustiva de la literatura y una discusión de estos tres enfoques en Schwen y Preusser, 2012).
+
+Actualmente, la CCO, introducida por Schreiner y Buxbaum (1993), es un enfoque muy prometedor (Schwen y Preusser, 2012). En resumen, la CCO es un proceso Monte Carlo en el que el árbol arterial se actualiza seleccionando aleatoriamente en el hígado un nodo libre que luego se conecta a la rama más cercana del árbol arterial (ver la demostración en video en http://www.mevis-research.de/~oschwen/research/talks/20120823-BerlinISMP-iCCO.pdf). El árbol inicial consiste en una red de vasos hepáticos principales obtenida a partir de una arteriografía por TC. El paso de optimización consiste en diseñar nuevas bifurcaciones de ramas para minimizar el volumen vascular total, teniendo en cuenta que los radios de los vasos están, en cada paso de iteración, restringidos para asegurar un flujo sanguíneo igual a todos los lóbulos.
+
+Recientemente, Schwen y Preusser (2012) construyeron un árbol arterial realista, pero solo con 10.000 nodos. Suponiendo que la viscosidad es independiente del radio del vaso —lo cual solo es válido para radios mayores a 150 μm—, la carga computacional para generar N nodos es del orden de O(N2log⁡N)O(N2logN). Por lo tanto, la generación del árbol arterial hepático completo requerirá 60.000 veces más tiempo de cómputo. Si se tiene en cuenta la dependencia del radio en la viscosidad, la carga de trabajo aumentará aún más significativamente.
+
+
+\hl{faltan secciones 9.1 9.11 9.12 9.13}
+
+
+
+\begin{materialusado}{incorporado de forma adaptada en Herramienta y Fórmulas para el factor de Lea--Catcheside}
+\hl{consulta de valor G}
+\subsection*{1. Definición general}
+
+Según Brenner y colegas, el factor \(G(T)\) se define como:
+\[
+G(T) = \frac{2}{D^2} \int_{0}^{T} \dot{D}(t)\,dt \int_{0}^{t} \dot{D}(w)\, e^{-\mu (t - w)}\,dw
+\]
+donde:
+\begin{itemize}
+  \item \(D = \int_0^T \dot{D}(t)\,dt\) es la dosis total administrada,
+  \item \(\dot{D}(t)\) es la tasa de dosis en función del tiempo,
+  \item \(\mu\) es la constante de reparación celular (cinética de orden uno).
+\end{itemize}
+
+Esta doble integral considera:
+
+\begin{itemize}
+    \item El momento de una lesión subletal (primer evento).
+
+    \item El momento de una segunda lesión antes de que la primera haya sido reparada, modulada por la probabilidad $exp(-\mu(t - w))$ de que no haya sido reparada aún.
+\end{itemize}
+
+
+
+En el modelo LQ, la sobrevivencia clonogénica viene dada por:
+\[
+S = \exp\bigl(-\alpha D - \beta G D^2\bigr)
+\]
+con \(0 \le G \le 1\); valores bajos de \(G\) indican alta reparación durante irradiación prolongada.
+
+\subsection*{2. Caso de decaimiento exponencial}
+
+Si la tasa de dosis decae según:
+\[
+\dot{D}(t) = \dot{D}_0 e^{-\lambda t}, \quad D = \frac{\dot{D}_0}{\lambda}
+\]
+entonces, al reemplazar en la definición general y resolver para \(T \to \infty\), se obtiene:
+\[
+G_{\infty} = \frac{\lambda}{\lambda + \mu}
+\]
+este resultado es estándar para el caso de irradiación continua con decaimiento monoexponencial en el contexto de radionúclidos y reparación celular exponencial.
+
+\subsection*{3. Interpretación celular y equilibrio dinámico}
+
+\begin{itemize}
+  \item Las células sufren daño subletal (DSB) con una tasa proporcional a \(\dot{D}(t)\).
+  \item Cada daño se repara con cinética exponencial: \(e^{-\mu (t-w)}\).
+  \item Aunque \(\lambda\) sea muy baja, mientras \(\lambda > 0\) existe una probabilidad residual de solapamiento de dos DSB sin reparar → da lugar a \(G_\infty > 0\).
+  \item Si \(\lambda \to 0\), entonces \(G_\infty \approx \lambda/(\lambda + \mu) \to 0\) pero no llega a cero mientras haya exposición radiactiva.
+\end{itemize}
+
+\subsection*{4. Derivación esquemática del límite}
+
+Comenzando con:
+\[
+G_{\infty} = \lim_{T\to\infty} \frac{2}{D^2} \int_0^T \dot{D}(t)\,dt \int_0^t \dot{D}(w)\,e^{-\mu(t-w)}\,dw
+\]
+y usando \(\dot D(t) = \dot D_0 e^{-\lambda t}\), se puede resolver analíticamente mediante integrales dobles exponenciales, con el resultado final:
+\[
+G_{\infty} = \frac{\lambda}{\lambda + \mu}
+\]
+
+\subsection*{5. ¿Por qué \(G_{\infty}\) es constante y no decrece a cero?}
+
+\begin{enumerate}
+  \item Existe una tasa constante (aunque muy baja) de generación de daño \(\propto \lambda\).
+  \item La reparación celular es eficiente (\(\mu\) grande), pero no instantánea.
+  \item El equilibrio entre generación de daño lenta y reparación rápida produce un valor constante: \(\lambda/(\lambda + \mu)\).
+  \item Por esto, \(G_\infty\) es pequeño pero distinto de cero siempre que haya exposición radiactiva activa.
+\end{enumerate}
+
+G representa la probabilidad de que dos lesiones subletales (DSB) ocurran dentro de un intervalo de reparación y formen una lesión letal mediante misreparación binaria 
+aapm.onlinelibrary.wiley.com
++12
+radiologykey.com
++12
+mdpi.com
++12
+
+
+Si λ → 0 (dosis casi nunca), ocurre muy poco daño. Pero mientras haya alguna exposición, siempre hay una probabilidad mínima, positiva, de solapamiento de dos DSB.
+
+Por tanto, aunque G → 0 cuando la reparación es mucho más rápida que la generación de daño, nunca puede ser exactamente cero, porque cualquier dosis, aunque lenta, genera daño en algún momento.
+
+¿Por qué G se vuelve constante y no baja a cero cuando la tasa de dosis es muy baja?
+Cuando la tasa de dosis es muy baja pero decae exponencialmente (como en radioinmunoterapia o braquiterapia prolongada), hay un patrón bien definido de entrega de dosis durante un largo periodo.
+
+A medida que el tiempo total tiende a infinito, el sistema alcanza un equilibrio dinámico: la generación de lesiones continúa, pero la reparación compite constantemente.
+
+%% 
+\end{materialusado}
+\section{\texorpdfstring{Dosimetría de microesferas con $^{90}$Y}{Dosimetría de microesferas con 90Y}}
+
+\subsection{Modelo particional MIRD}
+
+\begin{materialusado}{incorporado de forma adaptada en el capítulo de Dosimetría}
+La actividad que permanece en el hígado se calcula como:
+
+\[
+f_{\text{hígado}} = \frac{m_h}{\text{TLR}\cdot m_t + m_h}
+\]
+
+donde $m_h$ es la masa del hígado sano y $m_t$ la masa tumoral.  
+La actividad en hígado resulta:
+
+\[
+A_{\text{hígado}} = A_{\text{adm}} \cdot f_{\text{hígado}} \cdot (1 - \text{LSF})
+\]
+
+con $A_{\text{adm}}$ la actividad administrada y LSF la fracción pulmonar.
+
+La dosis absorbida promedio se calcula como:
+
+\[
+D = \frac{A_{\text{hígado}} \cdot \widetilde{E}}{m_h + m_t}
+\]
+
+donde $\widetilde{E}$ es la energía liberada por transformación nuclear de $^{90}$Y (49.67 MeV = $7.96\times10^{-12}$ J).
+\end{materialusado}
+
+---
+
+\subsection{Distribución microanatómica de microesferas de vidrio}
+
+\begin{materialusado}{incorporado de forma adaptada en Herramienta para los escenarios de ocupación arteriolar}
+En el caso de microesferas de vidrio ($a_{\text{esf}} \approx 2500$ Bq/esfera), la actividad total de 3 GBq corresponde a:
+
+\[
+N_{\text{tot}} = \frac{A_{\text{adm}}}{a_{\text{esf}}} = \frac{3\times10^9}{2500} \approx 1.2 \times 10^6 \ \text{esferas}.
+\]
+
+Con TLR = 3 y LSF = 0, para un tumor de 150 cm$^3$:
+
+\[
+f_{\text{hígado}} = \frac{1.85}{3\cdot 0.150 + 1.85} \approx 0.80,
+\]
+
+\[
+N_{\text{hígado}} = N_{\text{tot}} \cdot f_{\text{hígado}} \approx 9.65 \times 10^5.
+\]
+
+Si el hígado (2 kg) contiene aproximadamente $2 \times 10^6$ tractos portales, el número promedio por tracto es:
+
+\[
+n_{PT} = \frac{N_{\text{hígado}}}{N_{PT}} \approx \frac{9.65 \times 10^5}{2 \times 10^6} \approx 0.48.
+\]
+
+Como $n_{PT}<1$, no se pueden asignar fracciones de microesfera.  
+La implementación práctica en la malla es:
+
+\[
+\text{Tracto 1: 1 esfera, Tracto 2: 0, Tracto 3: 1, Tracto 4: 0, ...}
+\]
+
+Esto equivale al patrón denominado \textbf{``1 every other portal tract''}, es decir, una microesfera en un tracto y el siguiente vacío, conservando el promedio de $\approx 0.5$ esferas por tracto.
+\end{materialusado}
+
+
+\subsection*{Construcción de las distribuciones microdosimétricas}
+
+\begin{materialusado}{incorporado de forma adaptada en la sección de Verificación de Microdosimetría}
+En esta sección se describe el procedimiento seguido para la obtención de las distribuciones microdosimétricas a partir de (a) la estructura de trazas y (b) las salidas del código PHITS, así como la forma en que se asegura la consistencia entre ambas representaciones.
+
+\subsubsection*{(a) Distribución $y f(y)$ y reconstrucción desde estructura de trazas}
+
+La matriz \texttt{E\_deposit} contiene la información histogramada de la energía depositada por evento. En particular, la tercera columna representa el número de eventos por bin, que se normaliza por el número total de historias simuladas $n$,
+\[
+P_i = \frac{N_i}{n},
+\]
+de modo que $\sum_i P_i = 1$.
+
+Los límites inferior y superior de cada bin de energía depositada se utilizan para definir el centro del bin como
+\[
+\varepsilon_i = \frac{E_{\text{low},i} + E_{\text{high},i}}{2},
+\]
+el cual se convierte a unidades de keV. A partir de este valor y de la longitud media de cuerda $\bar{\ell}$, se define la energía lineal asociada a cada bin como
+\[
+y_i = \frac{\varepsilon_i}{\bar{\ell}},
+\]
+expresada en keV/$\mu$m.
+
+Para construir una función proporcional a la distribución frecuencial de energía lineal, se multiplica la probabilidad por bin por la longitud media de cuerda y se divide por $y_i$, obteniéndose
+\[
+f(y_i) \propto \frac{P_i\cdot \bar{\ell}}{y_i}.
+\]
+Esta operación incorpora el jacobiano correspondiente a la transformación de variable desde la energía depositada $\varepsilon$ hacia la energía lineal $y = \varepsilon / \bar{\ell}$.
+
+La función resultante se normaliza explícitamente imponiendo la condición
+\[
+\int_0^{\infty} f(y)\, \mathrm{d}y = 1,
+\]
+lo cual se implementa numéricamente mediante integración trapezoidal sobre el eje $y$. De este modo se obtiene una densidad de probabilidad correctamente normalizada, con unidades
+\[
+[f(y)] = (\text{keV}/\mu\text{m})^{-1}.
+\]
+
+Esta representación es equivalente a la que proporciona PHITS cuando se reconstruye $f(y)$ a partir de la magnitud $y f(y)$, por lo que la distribución obtenida se denomina $f(y)$ tipo PHITS.
+
+\subsubsection*{(b) Reconstrucción de $f(y)$ a partir de PHITS}
+
+El código PHITS proporciona directamente la distribución $y f(y)$, la cual es adimensional por definición. A partir de esta magnitud, la distribución frecuencial de energía lineal se reconstruye mediante la relación
+\[
+f(y_i) = \frac{y f(y_i)}{y_i}.
+\]
+
+Dado que los resultados de PHITS corresponden a histogramas discretos, la función $f(y)$ obtenida se normaliza explícitamente para asegurar que cumpla la condición de densidad de probabilidad,
+\[
+\int_0^{\infty} f(y)\, \mathrm{d}y = 1.
+\]
+
+El procedimiento de normalización se realiza utilizando el mismo operador de integración numérica que en el caso de la estructura de trazas, garantizando así una comparación consistente entre ambas distribuciones.
+
+Finalmente, la distribución $f(y)$ obtenida a partir de PHITS presenta unidades inversas de energía lineal, $(\text{keV}/\mu\text{m})^{-1}$, mientras que el producto $y f(y)$ permanece adimensional. Esta consistencia dimensional confirma que ambas metodologías describen el mismo objeto microdosimétrico cuando se emplean definiciones y normalizaciones equivalentes.
+\end{materialusado}
+
+
+---
+
+\subsection{Distribución microanatómica de microesferas de resina}
+
+\begin{materialusado}{incorporado de forma adaptada en Herramienta para los modelos microanatómicos}
+Para microesferas de resina ($a_{\text{esf}} \approx 50$ Bq/esfera), la actividad total de 3 GBq corresponde a:
+
+\[
+N_{\text{tot}} = \frac{A_{\text{adm}}}{a_{\text{esf}}} = \frac{3\times10^9}{50} = 6.0 \times 10^7 \ \text{esferas}.
+\]
+
+Con el mismo ejemplo (TLR = 3, LSF = 0, $m_h=1850$ g, $m_t=150$ g):
+
+\[
+N_{\text{hígado}} = N_{\text{tot}} \cdot f_{\text{hígado}} \approx 6.0 \times 10^7 \times 0.80 = 4.8 \times 10^7.
+\]
+
+Promedio por tracto portal:
+
+\[
+n_{PT} = \frac{N_{\text{hígado}}}{N_{PT}} = \frac{4.8 \times 10^7}{2 \times 10^6} \approx 24 \ \text{esferas/tracto}.
+\]
+
+Esto corresponde a los valores de la \textbf{Tabla 3} reportados para escenarios clínicos de resina (22–24 µS·ah$^{-1}$).  
+A diferencia de vidrio, cada arteriola recibe muchas esferas de baja actividad, lo que genera una distribución más homogénea y reduce la aparición de picos extremos de dosis local.
+
+\subsection{Escenarios de ocupación arteriolar (Tabla 3)}
+
+Además de los casos anteriores, el trabajo considera distintos escenarios de ocupación arteriolar:
+
+\begin{itemize}
+  \item \textbf{1/2 µS·ah$^{-1}$:} típico de microesferas de vidrio, modelado como ``1 esfera cada 2 tractos portales''. Produce heterogeneidad extrema y picos locales de dosis.
+  \item \textbf{22–24 µS·ah$^{-1}$:} representan escenarios clínicos con microesferas de resina, donde muchas esferas de baja actividad ocupan cada arteriola. La distribución resulta más homogénea, reduciendo picos locales.
+  \item \textbf{43 µS·ah$^{-1}$:} caso de saturación, arteriolas llenas de esferas consecutivas.
+  \item \textbf{64 µS·ah$^{-1}$:} escenario hipotético con esferas de itrio macizo, donde incluso los espacios libres entre 43 esferas se rellenan con material, equivalente a 64 esferas. Sirve para estudiar autoblindaje y límites superiores de dosis.
+\end{itemize}
+
+La Tabla 3 reporta el RSAND (SAND relativa) para cada caso, mostrando cómo la cuantización de la actividad modifica la heterogeneidad de la dosis a nivel de estructuras microanatómicas (vénulas, ductillos, tractos portales, parénquima).
+\end{materialusado}
+
+
+
+
+
+
+
+\begin{table}[ht]
+\centering
+\tiny
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{1.25cm}|p{0.95cm}|p{0.85cm}|p{1.3cm}|p{5.35cm}|p{1.55cm}|}
+\hline
+\textbf{Estudio} & \textbf{Tumor} & \textbf{Esfera} & \textbf{Imagen} & \textbf{Parámetro dosimétrico (Punto 6)} & \textbf{Umbral (7)} \\ \hline
+
+Bennet & Varios & Resina & $^{90}$Y PET & Modelos TCP; curvas continuas de probabilidad de control tumoral; no emplea Davg ni D70 como métrica principal & Sin umbral único \\ \hline
+
+Chansanti & NET & Resina & PET & Davg; DVH; análisis combinado EASL + metabólico & 128--285 Gy \\ \hline
+
+Chiesa & HCC & Vidrio & $^{99m}$Tc-MAA SPECT & Davg; D90; análisis por carga tumoral; DVH completo & Respon\-dedores: 100--1000 Gy \\ \hline
+
+Dewaraja & CRC & Resina & $^{90}$Y PET + CT & Davg; modelos logísticos dicotómicos (respuesta/no respuesta) & $\sim$50 Gy \\ \hline
+
+Eaton (TLG) & CRC & Resina & FDG PET & Davg; TLG (Total Lesion Glycolysis); relación dosis–cambio metabólico & 60--80 Gy \\ \hline
+
+Flamen & CRC & Resina & FDG PET & Davg; $\Delta$SUV; $\Delta$TLG; respuesta metabólica FDG & 66 Gy \\ \hline
+
+Garin & HCC & Vidrio & $^{99m}$Tc-MAA SPECT & Dmin; análisis ROC; determinación del punto de corte & Dmin $>$ 205 Gy \\ \hline
+
+Kao & HCC & Vidrio & $^{90}$Y PET & D70 (principal); también evalúa Davg y D90 & D70 $\approx$ 100 Gy \\ \hline
+
+Kennedy & Mela\-noma & Resina & PET & Davg; análisis metabólico PET & 120--150 Gy \\ \hline
+
+Smits & CCA & Vidrio & $^{90}$Y PET & Davg; modelos lineales de predicción & $>$150 Gy \\ \hline
+
+Ulrich & HCC & Resina & $^{90}$Y PET & Davg; DVH completo & 70--100 Gy \\ \hline
+
+van den Hoven & CRC & Resina & $^{90}$Y PET & Davg; DVH; análisis estratificado por volumen & 40--60 Gy \\ \hline
+
+Willowson & CRC & Resina & $^{90}$Y PET & Davg; correlación SUV–dosis & $>$55 Gy \\ \hline
+
+\end{tabular}
+\caption{Resumen de estudios dosimétricos en terapia con radiomicroesferas de $^{90}$Y: parámetros utilizados y umbrales reportados. The physics of radiemnbolization}
+
+\end{table}

@@ -1,0 +1,1617 @@
+% !TeX program = xelatex
+% ChkTeX: guiones técnicos, nombres propios y espaciado científico deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[a4paper,left=2.35cm,right=2.35cm,top=2.2cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\definecolor{ThesisBlue}{HTML}{173B5E}
+\definecolor{ThesisTeal}{HTML}{1D6668}
+\definecolor{ThesisBurgundy}{HTML}{7A3045}
+\definecolor{ThesisLightGray}{HTML}{D9E0E5}
+
+\setlist{leftmargin=*,itemsep=3pt}
+\setlength{\emergencystretch}{4em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+\newcommand{\concepto}[1]{\textcolor{ThesisBlue}{\textbf{#1}}}
+\newcommand{\advertencia}[1]{\textcolor{ThesisBurgundy}{\textbf{#1}}}
+\tikzset{
+  sitio/.style={draw=ThesisBlue,very thick,rounded corners=4pt,
+    fill=ThesisLightGray!35},
+  trayectoriauno/.style={-{Stealth[length=2.3mm]},very thick,ThesisBlue},
+  trayectoriados/.style={-{Stealth[length=2.3mm]},thick,dashed,ThesisTeal},
+  depositouno/.style={circle,draw=ThesisBurgundy,fill=ThesisBurgundy,
+    inner sep=1.45pt},
+  depositodos/.style={rectangle,draw=ThesisTeal,fill=white,
+    inner sep=1.45pt},
+  rotuloevento/.style={align=center,anchor=north,font=\small,text width=4.65cm}
+}
+
+\hypersetup{
+  pdftitle={Informe de microdosimetría: ICRU 98, MKM y Sato},
+  pdfauthor={Informe técnico del proyecto de tesis}
+}
+
+\title{Informe de microdosimetría\\
+\large Definiciones asociadas con ICRU 98, modelo cinético
+microdosimétrico y puente micro--macro de Sato}
+\author{Informe técnico para el proyecto de tesis}
+\date{17 de septiembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este informe presenta un marco autocontenido de microdosimetría con énfasis en
+las magnitudes estocásticas utilizadas por la International Commission on
+Radiation Units and Measurements (ICRU), desarrolla el modelo cinético
+microdosimétrico (MKM) desde sus hipótesis de dominio y cinética de lesiones
+hasta su forma lineal--cuadrática, y analiza la propuesta de Tatsuhiko Sato para
+conectar la microdosimetría con el transporte de radiación en geometrías
+macroscópicas. Se distinguen energía impartida, energía específica, energía
+lineal, dosis absorbida y transferencia lineal de energía; se introducen las
+distribuciones en frecuencia y en dosis, los eventos únicos y múltiples y la
+corrección de saturación del MKM modificado. Finalmente, se comparan las tres
+estrategias computacionales de Sato: integración directa de estructura de
+trazas, bases de datos de valores medios y funciones microdosimétricas
+analíticas. El contenido científico se sustenta exclusivamente en los archivos
+de \archivo{base_conocimiento/}. El informe primario ICRU 98 no está incluido
+en ese corpus; por ello, las definiciones atribuidas a su marco se presentan a
+través de la síntesis de Sato y de los textos de Rossi--Zaider y
+Lindborg--Waker, sin afirmar una verificación directa del informe de la ICRU.
+\end{abstract}
+
+\section{Alcance y trazabilidad de ICRU 98}
+
+La microdosimetría no es simplemente dosimetría realizada en un objeto pequeño.
+Su rasgo distintivo es la descripción probabilística de la energía depositada
+cuando la naturaleza discreta de las interacciones deja de quedar oculta por el
+promedio macroscópico. Sato resume este enfoque mediante las densidades de
+probabilidad de la energía lineal \(y\) y la energía específica \(z\), en lugar de
+caracterizar el campo únicamente con la transferencia lineal de energía (LET) y
+la dosis absorbida~\cite{Sato2025}.
+
+\advertencia{Limitación documental.} La base autorizada no contiene una copia
+independiente de \textit{ICRU Report 98, Stochastic Nature of Radiation
+Interactions: Microdosimetry}. El documento puede identificarse dentro de la
+bibliografía de Sato como Braby \textit{et al.}, publicado en 2023 en
+\textit{Journal of the ICRU}, volumen 23, número 1, páginas 1--168, pero el
+contenido completo no puede auditarse directamente con el corpus disponible.
+Por tanto:
+
+\begin{itemize}
+  \item las definiciones de este informe se apoyan en la reproducción de Sato
+  y en los dos libros presentes en la base;
+  \item no se presentan citas textuales ni números de sección atribuidos de
+  manera directa a ICRU 98;
+  \item la incorporación del informe primario a \archivo{base_conocimiento/}
+  sigue siendo necesaria para cerrar la trazabilidad normativa.
+\end{itemize}
+
+Una consulta editorial externa permitió identificar el DOI
+\texttt{10.1177/14736691231211380}. Este dato se registra solamente como una
+\textbf{fuente adicional pendiente de incorporación}; no se utilizó contenido
+externo para sustentar las explicaciones científicas del presente informe.
+
+\section{Síntesis ejecutiva}
+
+\begin{enumerate}
+  \item La dosis absorbida \(D\) y la LET son magnitudes promedio o
+  deterministas. La energía específica \(z\) y la energía lineal \(y\) son
+  variables aleatorias y deben describirse mediante distribuciones de
+  probabilidad~\cite{RossiZaider1996,LindborgWaker2017,Sato2025}.
+  \item \(z\) informa la energía realmente impartida por unidad de masa en un
+  sitio y puede incluir cero, uno o varios eventos. \(y\) caracteriza un evento
+  único mediante la energía impartida dividida por la longitud media de cuerda
+  del sitio~\cite{LindborgWaker2017,Sato2025}.
+  \item La igualdad de unidades no implica identidad conceptual: \(z\) y
+  \(D\) se expresan en Gy, mientras que \(y\) y LET suelen expresarse en
+  \(\mathrm{keV}/\mu\mathrm{m}\). Solo los promedios y ciertos límites
+  estadísticos vinculan estas parejas de magnitudes.
+  \item El MKM representa el núcleo celular como un conjunto de dominios
+  submicrométricos. La energía específica depositada en cada dominio genera
+  lesiones letales y potencialmente letales, cuya reparación, conversión y
+  combinación conducen a una relación de sobrevida de tipo
+  lineal--cuadrático~\cite{Hawkins1998,Hawkins2003,LindborgWaker2017,Bellinzona2021}.
+  \item El MKM modificado sustituye la energía media sin corregir por una
+  magnitud corregida por saturación, \(y^*\) o \(z_{1D}^*\), para representar la
+  pérdida de eficiencia biológica por unidad de energía en el régimen de
+  \textit{overkill}~\cite{Sato2009,LindborgWaker2017}.
+  \item El ``puente'' de Sato no es un nuevo modelo radiobiológico aislado. Es
+  una arquitectura para llevar información microdosimétrica a cálculos
+  macroscópicos mediante estructura de trazas, tablas de valores medios o una
+  función microdosimétrica analítica integrada en códigos como
+  PHITS~\cite{Sato2009,Sato2023,Sato2025}.
+\end{enumerate}
+
+\section{Marco conceptual de la microdosimetría}
+
+\subsection{Microdosimetría regional y estructural}
+
+Rossi y Zaider distinguen dos descripciones complementarias. La
+\concepto{microdosimetría regional} estudia la energía impartida en sitios de
+geometría y composición especificadas, sin resolver necesariamente el patrón
+interno de deposiciones dentro del sitio. La \concepto{microdosimetría
+estructural} describe la organización espacial de los puntos de transferencia
+y su relación con estructuras sensibles del blanco. La primera conduce de
+manera natural a distribuciones de \(z\) y \(y\); la segunda se aproxima a la
+estructura de trazas, las funciones de proximidad y, en escalas menores, la
+nanodosimetría~\cite{RossiZaider1996,LindborgWaker2017}.
+
+No existe un único tamaño microscópico universal. El sitio debe definirse según
+la pregunta física o biológica: detector equivalente a tejido, núcleo celular,
+dominio subnuclear, segmento cromatínico u otra estructura. En consecuencia,
+una magnitud microdosimétrica carece de especificación completa si no se
+informan, como mínimo, el material, la forma y las dimensiones del sitio.
+
+\subsection{Magnitudes estocásticas y magnitudes promedio}
+
+Una magnitud estocástica adopta valores distintos entre realizaciones
+equivalentes de la irradiación. En un sitio pequeño pueden cambiar el número de
+eventos, el número de colisiones por evento y la energía depositada en cada
+colisión. La magnitud promedio correspondiente resume muchas realizaciones,
+pero no determina por sí sola la anchura, asimetría o probabilidad de cero de la
+distribución~\cite{RossiZaider1996,LindborgWaker2017}.
+
+Esta distinción explica por qué dos campos con igual dosis absorbida o igual LET
+pueden producir distribuciones microscópicas diferentes. Sato muestra, por
+ejemplo, que partículas con LET similar pueden diferir en la extensión lateral
+de la energía depositada por electrones secundarios; esa información está
+presente en \(f(y)\), pero no queda determinada de manera unívoca por la
+LET~\cite{Sato2025}.
+
+\section{Definiciones fundamentales asociadas con el marco ICRU}
+
+\subsection{Sitio, interacción y evento}
+
+Un \concepto{sitio} es el volumen de interés en el cual se cuantifica la
+deposición de energía. Su masa es \(m\), su volumen es \(V\), su densidad es
+\(\rho\) y su longitud media de cuerda es \(\bar{\ell}\).
+
+El \concepto{depósito de energía} en una interacción \(i\) puede escribirse
+como~\cite{LindborgWaker2017}
+
+\begin{equation}
+  \varepsilon_i=E_{\mathrm{in},i}-E_{\mathrm{out},i}+Q_i,
+  \label{eq:deposito}
+\end{equation}
+
+donde \(E_{\mathrm{in},i}\) es la energía de la partícula ionizante incidente,
+\(E_{\mathrm{out},i}\) es la suma de las energías de las partículas ionizantes
+salientes y \(Q_i\) representa el cambio de energía de reposo involucrado en la
+interacción.
+
+Un \concepto{evento de deposición} agrupa puntos de transferencia
+estadísticamente correlacionados, por ejemplo, los originados por una partícula
+cargada y sus electrones delta. Esta definición es más amplia que el simple
+cruce de una partícula primaria: un secundario correlacionado puede depositar
+energía dentro del sitio aunque la partícula primaria pase fuera de él. Si
+contribuyen historias independientes, la energía acumulada corresponde a un
+evento múltiple~\cite{RossiZaider1996,LindborgWaker2017}.
+
+\textbf{La expresión ``evento único'' no significa una única colisión ni un
+único punto de depósito.} Un evento puede contener muchas colisiones y muchas
+transferencias de energía. El criterio es su procedencia estadística:
+
+\begin{itemize}
+  \item si todos los depósitos pertenecen a una misma historia correlacionada
+  ---partícula primaria, electrones delta y otros secundarios asociados---,
+  forman un único evento;
+  \item si los depósitos proceden de dos o más historias independientes,
+  forman un evento múltiple;
+  \item si una historia atraviesa el entorno pero no deposita energía en el
+  sitio, no produce allí un evento observable;
+  \item la clasificación se realiza respecto del sitio considerado: una misma
+  trayectoria puede producir un evento en un sitio y ninguno en otro.
+\end{itemize}
+
+La Figura~\ref{fig:evento_unico_multiple} representa estas posibilidades. Los
+puntos dibujados son depósitos o transferencias de energía; no deben contarse
+como si cada uno fuese un evento independiente.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries,text=ThesisBlue] at (2.35,4.15) {(a) Un evento};
+    \draw[sitio] (0.15,0.55) rectangle (4.55,3.45);
+    \node[anchor=north east,font=\footnotesize,text=ThesisBlue]
+      at (4.45,3.35) {sitio};
+    \draw[trayectoriauno] (-0.10,3.10) -- (4.80,0.85);
+    \draw[trayectoriauno] (2.05,2.10) .. controls (2.45,2.95) and
+      (3.10,3.05) .. (3.72,2.68);
+    \node[depositouno] at (0.95,2.62) {};
+    \node[depositouno] at (1.65,2.30) {};
+    \node[depositouno] at (2.42,1.94) {};
+    \node[depositouno] at (3.22,1.57) {};
+    \node[depositouno] at (2.78,2.83) {};
+    \node[font=\footnotesize,text=ThesisBlue,anchor=west] at (0.22,3.72)
+      {historia correlacionada H1};
+    \node[rotuloevento] at (2.35,0.02)
+      {Cinco depósitos, pero todos pertenecen a H1:\\un único evento.};
+  \end{scope}
+
+  \begin{scope}[xshift=5.35cm]
+    \node[font=\bfseries,text=ThesisBlue] at (2.35,4.15)
+      {(b) También un evento};
+    \draw[sitio] (0.15,0.55) rectangle (4.55,3.45);
+    \node[anchor=north east,font=\footnotesize,text=ThesisBlue]
+      at (4.45,3.35) {sitio};
+    \draw[trayectoriauno] (-0.10,3.82) -- (4.80,3.82);
+    \draw[trayectoriauno] (1.20,3.82) .. controls (1.55,3.15) and
+      (2.15,2.55) .. (3.95,1.10);
+    \node[depositouno] at (1.82,2.90) {};
+    \node[depositouno] at (2.55,2.26) {};
+    \node[depositouno] at (3.28,1.66) {};
+    \node[font=\footnotesize,text=ThesisBlue,anchor=west] at (0.22,3.60)
+      {primaria H1 fuera del sitio};
+    \node[font=\footnotesize,text=ThesisBlue,anchor=west] at (0.45,0.80)
+      {secundario de H1};
+    \node[rotuloevento] at (2.35,0.02)
+      {Solo el secundario deposita energía, pero sigue siendo\\un evento de H1.};
+  \end{scope}
+
+  \begin{scope}[xshift=10.70cm]
+    \node[font=\bfseries,text=ThesisBlue] at (2.35,4.15)
+      {(c) Evento múltiple};
+    \draw[sitio] (0.15,0.55) rectangle (4.55,3.45);
+    \node[anchor=north east,font=\footnotesize,text=ThesisBlue]
+      at (4.45,3.35) {sitio};
+    \draw[trayectoriauno] (-0.10,3.15) -- (4.80,1.20);
+    \draw[trayectoriados] (-0.10,0.95) -- (4.80,2.95);
+    \node[depositouno] at (1.05,2.69) {};
+    \node[depositouno] at (2.00,2.31) {};
+    \node[depositouno] at (3.12,1.87) {};
+    \node[depositodos] at (1.30,1.52) {};
+    \node[depositodos] at (2.55,2.03) {};
+    \node[depositodos] at (3.72,2.51) {};
+    \node[font=\footnotesize,text=ThesisBlue,anchor=west] at (0.22,3.68)
+      {historia H1};
+    \node[font=\footnotesize,text=ThesisTeal,anchor=west] at (0.22,0.72)
+      {historia independiente H2};
+    \node[rotuloevento] at (2.35,0.02)
+      {Los círculos pertenecen a H1 y los cuadrados a H2:\\dos eventos independientes.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Diferencia conceptual entre evento único y evento múltiple. La
+cantidad de puntos de depósito no define la cantidad de eventos; la define el
+número de historias independientes que depositan energía en el sitio.
+Elaboración propia basada en Rossi y Zaider y en Lindborg y Waker.}%
+\label{fig:evento_unico_multiple}
+\end{figure}
+
+\subsection{Energía impartida}
+
+La \concepto{energía impartida} al material contenido en el sitio es la suma de
+los depósitos de energía:
+
+\begin{equation}
+  \varepsilon=\sum_i \varepsilon_i.
+  \label{eq:energia_impartida}
+\end{equation}
+
+Es una magnitud estocástica, se expresa en J o eV y puede referirse a un evento
+único, \(\varepsilon_s\), o a la suma de varios eventos. Debe distinguirse de la
+energía perdida por la partícula primaria, ya que una parte puede abandonar el
+sitio transportada por secundarios y otra puede ingresar desde trayectorias
+externas~\cite{LindborgWaker2017,Sato2025}.
+
+\subsection{Energía específica y dosis absorbida}
+
+La \concepto{energía específica} es
+
+\begin{equation}
+  z=\frac{\varepsilon}{m},
+  \label{eq:z}
+\end{equation}
+
+Como \(m=\rho\cdot V\), también puede escribirse
+
+\begin{equation}
+  z=\frac{\varepsilon}{\rho\cdot V}.
+  \label{eq:z_rho_volumen}
+\end{equation}
+
+y su unidad es \(\mathrm{J}\,\mathrm{kg}^{-1}\), denominada gray (Gy). Aunque
+comparte unidad con la dosis absorbida, \(z\) es el valor aleatorio realmente
+producido en un sitio finito. Puede tomar el valor cero cuando no ocurre ninguna
+deposición y puede resultar de uno o varios eventos~\cite{RossiZaider1996,LindborgWaker2017,Sato2025}.
+
+Por tanto, el valor de \(z\) depende de dos componentes que deben separarse:
+
+\begin{itemize}
+  \item el denominador depende de la masa del sitio, determinada por su
+  densidad \(\rho\) y su volumen \(V\);
+  \item el numerador \(\varepsilon\) depende de la energía realmente impartida
+  en esa realización y, por ello, de la radiación, el material, la geometría
+  del sitio y el número de eventos que contribuyen.
+\end{itemize}
+
+Dos sitios con el mismo volumen y la misma densidad tienen la misma masa, pero
+no necesariamente la misma distribución de \(z\): una forma diferente puede
+modificar las longitudes recorridas dentro del sitio y el escape o ingreso de
+partículas secundarias. La dosis absorbida controla el número medio de eventos;
+por eso la distribución multi-evento \(f(z;D)\) depende de \(D\), aunque
+\(\langle z\rangle=D\) bajo las condiciones indicadas más adelante.
+
+Rossi y Zaider descomponen de manera más precisa las fluctuaciones de la energía
+específica en seis contribuciones~\cite{RossiZaider1996}:
+
+\begin{enumerate}[label=\Alph*.,leftmargin=2em]
+  \item distribución del número de eventos que alcanzan el sitio;
+  \item distribución de LET de las partículas que producen esos eventos;
+  \item distribución de las longitudes de trayectoria interceptadas por el
+  sitio;
+  \item distribución del número de colisiones dentro de cada evento;
+  \item distribución de la energía impartida en cada colisión;
+  \item distribución de la fracción de esa energía que queda retenida en el
+  sitio, en lugar de escapar transportada por radiación delta.
+\end{enumerate}
+
+La primera contribución introduce la dependencia con la dosis y es necesaria
+para construir la distribución total \(f(z;D)\). En una distribución de evento
+único se fija un evento y permanecen las fluctuaciones asociadas con la calidad
+de radiación, la longitud recorrida, las colisiones y la energía retenida. Por
+eso la masa \(m=\rho\cdot V\) determina el denominador de \(z\), pero no basta
+para predecir su distribución.
+
+La \concepto{dosis absorbida} se define mediante la energía impartida media:
+
+\begin{equation}
+  D=\frac{\mathrm{d}\bar{\varepsilon}}{\mathrm{d}m}.
+  \label{eq:dosis}
+\end{equation}
+
+En un sitio pequeño dentro de una región donde \(D\) puede considerarse
+uniforme, el valor esperado de \(z\) satisface
+
+\begin{equation}
+  \langle z\rangle=\int_0^{\infty}z f(z;D)\,\mathrm{d}z=D.
+  \label{eq:media_z}
+\end{equation}
+
+La igualdad de los promedios no elimina las fluctuaciones. A medida que
+disminuye la masa del sitio o la dosis, aumenta la dispersión relativa y puede
+crecer de forma sustancial la probabilidad de \(z=0\)~\cite{RossiZaider1996,LindborgWaker2017}.
+
+\subsection{Energía lineal}
+
+La \concepto{energía lineal} de un evento único es
+
+\begin{equation}
+  y=\frac{\varepsilon_s}{\bar{\ell}},
+  \label{eq:y}
+\end{equation}
+
+Debe distinguirse la cuerda individual \(\ell\) de su promedio
+\(\bar{\ell}\). La variable \(\ell\) es la longitud recorrida por una
+trayectoria particular dentro del sitio y cambia entre intersecciones. Si
+\(f_{\ell}(\ell)\) es su densidad de probabilidad, entonces
+
+\begin{equation}
+  \bar{\ell}=\int_0^{\infty}\ell\cdot f_{\ell}(\ell)\,\mathrm{d}\ell.
+  \label{eq:media_cuerda}
+\end{equation}
+
+La distribución \(f_{\ell}(\ell)\) depende de la forma y las dimensiones del
+sitio, así como de la manera en que las trayectorias lo intersectan. Para un
+cuerpo convexo expuesto a una fluencia uniforme e isotrópica de líneas rectas,
+correspondiente al muestreo aleatorio descrito por Lindborg y Waker,
+\(\bar{\ell}=4V/S\), con \(S\) como superficie. En una esfera de radio \(r\) y
+diámetro \(d\),
+
+\begin{equation}
+  \bar{\ell}=\frac{4r}{3}=\frac{2d}{3}.
+  \label{eq:cuerda}
+\end{equation}
+
+\textbf{El volumen por sí solo no determina \(\bar{\ell}\), pero la forma por
+sí sola tampoco.} La relación \(\bar{\ell}=4V/S\) depende simultáneamente del
+volumen \(V\) y de la superficie \(S\). Sus condiciones de aplicación son:
+sitio convexo, trayectorias rectas y muestreo uniforme e isotrópico. Si la
+irradiación tiene una dirección preferente, también deben especificarse la
+orientación del sitio y la distribución angular de las trayectorias; no
+corresponde aplicar \(4V/S\) sin comprobar esas
+condiciones~\cite{LindborgWaker2017}.
+
+La escala geométrica también importa. Si todas las dimensiones de una figura
+se multiplican por un factor \(a\), entonces
+
+\begin{equation}
+  V'=a^3\cdot V,
+  \qquad
+  S'=a^2\cdot S,
+  \qquad
+  \bar{\ell}'=\frac{4V'}{S'}=a\cdot\bar{\ell}.
+  \label{eq:escala_cuerda}
+\end{equation}
+
+Así, para una forma fija, \(\bar{\ell}\) crece linealmente con el tamaño. Para
+un volumen fijo, cambiar la forma modifica \(S\) y, por tanto,
+\(\bar{\ell}\). Además, dos geometrías pueden compartir la misma longitud
+media de cuerda y conservar distribuciones de longitudes de cuerda diferentes;
+\(\bar{\ell}\) es un descriptor medio, no una caracterización geométrica
+completa~\cite{LindborgWaker2017}.
+
+La unidad de \(y\) es J/m y suele expresarse en
+\(\mathrm{keV}/\mu\mathrm{m}\). Es una magnitud estocástica dependiente de la
+radiación y del tamaño, forma y material del sitio. Por definición se asocia con
+eventos únicos; por ello, sus distribuciones \(f(y)\) y \(d(y)\) no dependen de la
+dosis absorbida, siempre que la superposición de eventos independientes se
+trate por separado~\cite{LindborgWaker2017,Sato2025}.
+
+La Tabla~\ref{tab:dependencias_l_z_y} resume las dependencias y evita atribuir
+a una sola variable geométrica toda la respuesta microdosimétrica.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Dependencias principales de la longitud media de cuerda, la energía
+específica y la energía lineal.}%
+\label{tab:dependencias_l_z_y}
+\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}p{0.20\textwidth}Y Y@{}}
+\toprule
+\textbf{Magnitud} & \textbf{Relación directa} &
+\textbf{Dependencia geométrica y material} &
+\textbf{Dependencia de la radiación y la dosis} \\
+\midrule
+\(\bar{\ell}\) & \(4V/S\), bajo muestreo aleatorio &
+Forma, dimensiones, orientación y regla de muestreo de las cuerdas. No depende
+del material. & No depende directamente de la especie de radiación ni de la
+dosis una vez fijado el muestreo geométrico. \\
+\(z\) & \(\varepsilon/(\rho\cdot V)\) &
+Masa \(\rho\cdot V\); la forma y el material también influyen en
+\(\varepsilon\) mediante transporte, ingreso y escape de secundarios. &
+Depende de la especie y energía de la radiación y, para la distribución total,
+de la dosis mediante el número de eventos. \\
+\(y\) & \(\varepsilon_s/\bar{\ell}\) &
+Forma, tamaño, material y distribución de cuerdas del sitio. &
+Depende de la especie, energía y estructura de trazas. La distribución de
+evento único no depende de la dosis si los eventos independientes se separan. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Transferencia lineal de energía}
+
+La \concepto{LET restringida}, \(L_{\Delta}\), describe la energía media perdida
+por una partícula cargada por unidad de longitud, excluyendo de la pérdida local
+las energías cinéticas de electrones secundarios superiores al umbral
+\(\Delta\). La LET no restringida se obtiene en el límite correspondiente a no
+imponer ese corte. Tanto \(L_{\Delta}\) como la LET no restringida son magnitudes
+deterministas~\cite{Sato2025}.
+
+LET y \(y\) comparten dimensiones, pero no son intercambiables:
+
+\begin{itemize}
+  \item LET se refiere a energía media perdida a lo largo de la trayectoria de
+  una partícula;
+  \item \(y\) se refiere a energía realmente impartida por un evento dentro de
+  un sitio geométricamente definido;
+  \item \(y\) incorpora fluctuaciones, escape e ingreso de electrones
+  secundarios y dependencia con el tamaño del sitio;
+  \item dos campos con igual LET pueden presentar distribuciones \(f(y)\)
+  diferentes~\cite{LindborgWaker2017,Sato2025}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparación de las cuatro magnitudes centrales.}
+\label{tab:magnitudes}
+\begin{tabularx}{\textwidth}{@{}p{0.15\textwidth}p{0.22\textwidth}p{0.14\textwidth}p{0.16\textwidth}Y@{}}
+\toprule
+\textbf{Magnitud} & \textbf{Definición operativa} & \textbf{Unidad usual} & \textbf{Naturaleza} & \textbf{Dependencias principales} \\
+\midrule
+Dosis absorbida \(D\) & Energía impartida media por unidad de masa & Gy & Determinista & Campo y posición macroscópica \\
+Energía específica \(z\) & Energía impartida real dividida por la masa del sitio & Gy & Estocástica & Radiación, dosis, material, forma y tamaño del sitio \\
+LET & Energía media perdida por una partícula cargada por unidad de longitud & \(\mathrm{keV}/\mu\mathrm{m}\) & Determinista & Especie, energía y, para \(L_\Delta\), corte \(\Delta\) \\
+Energía lineal \(y\) & Energía impartida en un evento dividida por la longitud media de cuerda & \(\mathrm{keV}/\mu\mathrm{m}\) & Estocástica & Especie, energía, material, forma y tamaño del sitio \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Distribuciones en frecuencia y en dosis}
+
+Sea \(x\) una magnitud estocástica positiva de evento único, como \(y\) o la
+energía específica de evento único. Su densidad en frecuencia \(f(x)\) se
+normaliza a la unidad. La media en frecuencia es
+
+\begin{equation}
+  \bar{x}_{F}=\int_0^{\infty}x f(x)\,\mathrm{d}x.
+  \label{eq:media_frecuencia}
+\end{equation}
+
+La densidad ponderada por dosis se define como
+
+\begin{equation}
+  d(x)=\frac{x f(x)}{\bar{x}_{F}},
+  \label{eq:dosis_pdf}
+\end{equation}
+
+y su media es
+
+\begin{equation}
+  \bar{x}_{D}=\int_0^{\infty}x d(x)\,\mathrm{d}x
+  =\frac{\int_0^{\infty}x^2f(x)\,\mathrm{d}x}
+  {\int_0^{\infty}x f(x)\,\mathrm{d}x}.
+  \label{eq:media_dosis}
+\end{equation}
+
+Para la energía lineal se emplean habitualmente \(\bar y_F\) y \(\bar y_D\).
+La ponderación por dosis da más peso a los eventos de mayor tamaño; por ello,
+\(\bar y_D\) suele exceder a \(\bar y_F\). Los valores medios son
+deterministas, pero conservan información sobre la distribución de la cual
+proceden y sobre el tamaño del sitio~\cite{LindborgWaker2017,Sato2025}.
+
+\subsection{Eventos múltiples y distribución de energía específica}
+
+La energía específica total depende de la dosis porque puede acumular varios
+eventos independientes. Para evitar ambigüedad, \(n\) cuenta historias independientes que depositan
+energía en el sitio, no colisiones individuales. Si la energía impartida por el
+evento \(j\) es \(\varepsilon_{s,j}\), entonces
+
+\begin{equation}
+  \varepsilon=\sum_{j=1}^{n}\varepsilon_{s,j},
+  \qquad
+  z=\frac{1}{m}\sum_{j=1}^{n}\varepsilon_{s,j}.
+  \label{eq:suma_eventos}
+\end{equation}
+
+La energía lineal se calcula por separado para cada evento,
+\(y_j=\varepsilon_{s,j}/\bar{\ell}\); no se define una única energía lineal
+sumando historias independientes. En cambio, la energía específica total
+\(z\) sí puede corresponder a cero, uno o varios eventos, como resume la
+Figura~\ref{fig:acumulacion_eventos_z}~\cite{RossiZaider1996,LindborgWaker2017}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries,text=ThesisBlue] at (2.35,3.95) {Ningún evento};
+    \draw[sitio] (0.20,0.85) rectangle (4.50,3.35);
+    \node[font=\Large,text=ThesisLightGray!70!black] at (2.35,2.10)
+      {sin depósitos};
+    \node[rotuloevento] at (2.35,0.35)
+      {\(n=0\), \(\varepsilon=0\), \(z=0~\mathrm{Gy}\).};
+  \end{scope}
+
+  \begin{scope}[xshift=5.35cm]
+    \node[font=\bfseries,text=ThesisBlue] at (2.35,3.95) {Un evento};
+    \draw[sitio] (0.20,0.85) rectangle (4.50,3.35);
+    \draw[trayectoriauno] (-0.05,3.02) -- (4.75,1.18);
+    \node[depositouno] at (1.05,2.60) {};
+    \node[depositouno] at (1.92,2.27) {};
+    \node[depositouno] at (3.05,1.84) {};
+    \node[depositouno] at (3.82,1.54) {};
+    \node[font=\footnotesize,text=ThesisBlue] at (2.35,1.02) {historia H1};
+    \node[rotuloevento] at (2.35,0.35)
+      {\(n=1\), \(z=\varepsilon_{s,1}/m\);\\
+      \(y_1=\varepsilon_{s,1}/\bar{\ell}\).};
+  \end{scope}
+
+  \begin{scope}[xshift=10.70cm]
+    \node[font=\bfseries,text=ThesisBlue] at (2.35,3.95) {Dos eventos};
+    \draw[sitio] (0.20,0.85) rectangle (4.50,3.35);
+    \draw[trayectoriauno] (-0.05,3.02) -- (4.75,1.18);
+    \draw[trayectoriados] (-0.05,1.15) -- (4.75,3.05);
+    \node[depositouno] at (1.05,2.60) {};
+    \node[depositouno] at (2.10,2.20) {};
+    \node[depositouno] at (3.30,1.73) {};
+    \node[depositodos] at (1.23,1.66) {};
+    \node[depositodos] at (2.56,2.18) {};
+    \node[depositodos] at (3.72,2.64) {};
+    \node[font=\footnotesize,text=ThesisBlue] at (1.00,1.02) {H1};
+    \node[font=\footnotesize,text=ThesisTeal] at (3.65,1.02) {H2};
+    \node[rotuloevento] at (2.35,0.35)
+      {\(n=2\), \(z=(\varepsilon_{s,1}+\varepsilon_{s,2})/m\);\\
+      \(y_1\) y \(y_2\) se conservan separados.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Realizaciones posibles de la energía específica en un mismo sitio.
+La variable \(z\), expresada en \(\mathrm{Gy}\), acumula la energía de todas
+las historias independientes presentes. La variable \(y\), expresada
+habitualmente en \(\mathrm{keV}/\mu\mathrm{m}\), caracteriza cada evento
+individual. Elaboración propia basada en Rossi y Zaider y en Lindborg y Waker.}%
+\label{fig:acumulacion_eventos_z}
+\end{figure}
+
+Si \(f_1(z)\) es la densidad de un evento, la densidad para exactamente \(n\)
+eventos se obtiene mediante convoluciones sucesivas:
+
+\begin{equation}
+  f_n(z)=\int_0^z f_1(z')f_{n-1}(z-z')\,\mathrm{d}z'.
+  \label{eq:convolucion}
+\end{equation}
+
+Si el número de eventos sigue una distribución de Poisson con media
+\(\lambda(D)\), entonces
+
+\begin{align}
+  f(z;D)&=\sum_{n=0}^{\infty}P(n;\lambda)f_n(z),
+  \label{eq:compuesta}\\
+  P(n;\lambda)&=\exp(-\lambda)\frac{\lambda^n}{n!},
+  \qquad
+  \lambda(D)=\frac{D}{\bar z_F},
+  \label{eq:poisson}
+\end{align}
+
+donde \(\bar z_F\) es la energía específica media por evento. El término
+\(n=0\) corresponde a una delta de Dirac en \(z=0\), con probabilidad
+\(P(0)=\exp(-\lambda)\). Este formalismo explica por qué la dosis media no
+determina la fracción de blancos no alcanzados ni la distribución entre blancos
+alcanzados~\cite{RossiZaider1996,LindborgWaker2017,Sato2025}.
+
+\section{Modelo cinético microdosimétrico}
+
+\subsection{Origen del MKM}
+
+El MKM fue desarrollado por Roland B. Hawkins durante la década de 1990. Su
+estructura combina ideas de la teoría de acción dual de la radiación, del modelo
+de reparación--reparación incorrecta y del modelo de lesiones letales y
+potencialmente letales. La teoría de acción dual aporta la interacción de pares
+de sublesiones dentro de una región; los modelos cinéticos aportan la reparación,
+la conversión espontánea y la combinación binaria de lesiones en el
+tiempo~\cite{Hawkins1998,Hawkins2003,Bellinzona2021}.
+
+El propósito del MKM es traducir una distribución física de energía específica
+en una probabilidad de inactivación reproductiva celular. No identifica cada
+variable efectiva con una lesión molecular única y directamente observable. En
+particular, las categorías tipo I y tipo II pueden interpretarse como daño
+irreparable y daño reparable o combinable, pero no deben equipararse de forma
+automática con una clase exclusiva de rotura del ADN~\cite{LindborgWaker2017,Bellinzona2021}.
+
+\subsection{Teoría de acción dual de la radiación}
+
+La teoría de acción dual de la radiación (TDRA, por su denominación en inglés)
+fue desarrollada por Kellerer y Rossi como un modelo microdosimétrico para
+relacionar la estructura de la deposición de energía con la producción de
+lesiones biológicas. El MKM hereda de esta teoría la idea de que una lesión
+relevante puede formarse por la interacción de \concepto{dos sublesiones}
+producidas por la radiación~\cite{RossiZaider1996,LindborgWaker2017,Bellinzona2021}.
+
+\subsubsection{Lesión y sublesión}
+
+En la terminología de la TDRA, una \concepto{lesión} es una alteración capaz de
+producir por sí misma el efecto biológico considerado, con una probabilidad que
+no requiere la presencia de otra lesión. Una \concepto{sublesión} es una
+alteración cuya probabilidad individual de producir ese efecto es despreciable,
+pero que puede contribuir cuando se combina con otra sublesión. Estos términos
+son entidades del modelo. No deben identificarse automáticamente con una
+estructura molecular única, aunque en ciertas aplicaciones se los relacione con
+daño cromosómico o daño complejo del ADN~\cite{RossiZaider1996,Bellinzona2021}.
+
+La palabra \emph{dual} no alude a dos tipos de radiación, sino a la
+participación de un par de sublesiones en la formación de la lesión final.
+Ambas sublesiones deben producirse con suficiente proximidad espacial y
+temporal para poder interactuar.
+
+\subsubsection{Modelo de sitio y dependencia cuadrática}
+
+La formulación inicial considera un sitio microscópico dentro del núcleo. Si el
+número de sublesiones producidas en ese sitio es proporcional a la energía
+específica local \(z\), el número medio de combinaciones posibles entre pares
+es proporcional a \(z^2\). Para evitar confundir la lesión con la energía
+impartida \(\varepsilon\), se representa aquí el rendimiento medio de lesiones
+por
+
+\begin{equation}
+  \bar N_L(z)=c z^2,
+  \label{eq:tdra_sitio}
+\end{equation}
+
+donde \(c\) reúne el rendimiento de sublesiones y su probabilidad de
+combinación dentro del sitio.
+
+Al promediar sobre la distribución de energía específica producida por un
+campo con dosis absorbida media \(D\), se utiliza la relación
+microdosimétrica
+
+\begin{equation}
+  \left\langle z^2\right\rangle
+  =z_{1D}D+D^2.
+  \label{eq:segundo_momento_z}
+\end{equation}
+
+Por tanto,
+
+\begin{equation}
+  \left\langle N_L\right\rangle
+  =c z_{1D}D+cD^2.
+  \label{eq:tdra_lq}
+\end{equation}
+
+Esta ecuación contiene el origen microdosimétrico de una dependencia
+lineal--cuadrática. El término \(z_{1D}D\) corresponde a pares de sublesiones
+correlacionadas dentro de un mismo evento; el término \(D^2\) corresponde a
+sublesiones procedentes de eventos independientes
+\cite{RossiZaider1996,LindborgWaker2017,Bellinzona2021}.
+
+\begin{table}[htbp]
+\centering
+\caption{Dos mecanismos de combinación en la teoría de acción dual.}
+\label{tab:accion_dual}
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}YY@{}}
+\toprule
+\textbf{Mecanismo} & \textbf{Origen de las sublesiones} &
+\textbf{Consecuencia matemática y física} \\
+\midrule
+Acción dentro de una traza o evento &
+Las dos sublesiones proceden de la misma historia correlacionada de
+deposición de energía. &
+Produce el término proporcional a \(z_{1D}D\), lineal con la dosis pero
+dependiente de la concentración microscópica de energía del evento. \\
+Acción entre trazas o eventos &
+Las dos sublesiones proceden de historias independientes que coinciden en el
+sitio antes de repararse. &
+Produce el término proporcional a \(D^2\); depende del encuentro de daño
+generado por eventos diferentes y es más sensible a reparación, fraccionamiento
+y tasa de dosis. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La formulación generalizada permite además una vía lineal de formación de
+lesiones,
+
+\begin{equation}
+  \bar N_L(z)=c\left(\lambda_0 z+z^2\right),
+  \label{eq:tdra_generalizada}
+\end{equation}
+
+que conduce, después del promedio, a
+
+\begin{equation}
+  \left\langle N_L\right\rangle
+  =c\left(z_{1D}+\lambda_0\right)D+cD^2.
+  \label{eq:tdra_generalizada_dosis}
+\end{equation}
+
+El término adicional permite representar lesiones producidas por una vía
+efectivamente lineal incluso cuando la contribución de pares pertenecientes a
+un mismo evento es pequeña~\cite{Bellinzona2021}.
+
+\subsubsection{Cómo se incorpora la acción dual al MKM}
+
+El MKM transforma el sitio abstracto de la TDRA en un
+\concepto{dominio subnuclear}. Dentro de cada dominio se producen lesiones
+tipo I, letales, y tipo II, potencialmente letales. La acción dual aparece en
+la combinación binaria de dos lesiones tipo II:
+
+\begin{equation}
+  \frac{\mathrm{d}x_I}{\mathrm{d}t}
+  =a x_{II}+b x_{II}^2.
+\end{equation}
+
+El término \(a x_{II}\) representa la conversión de primer orden de una lesión
+tipo II en lesión letal. El término \(b x_{II}^2\) representa la interacción de
+un par de lesiones tipo II y es la manifestación cinética de la acción dual.
+La frontera del dominio establece la escala espacial dentro de la cual se
+permite esa combinación~\cite{Hawkins1998,Hawkins2003,Bellinzona2021}.
+
+El tamaño del dominio tiene, por ello, una función física dentro del modelo.
+Un dominio excesivamente grande permitiría combinar lesiones muy alejadas; uno
+excesivamente pequeño reduciría artificialmente la probabilidad de encontrar
+dos lesiones dentro del mismo volumen. El radio \(r_d\) debe tratarse como un
+parámetro efectivo ajustado y no como una dimensión anatómica universal.
+
+\subsubsection{Implicación para los electrones de \(^{90}\mathrm{Y}\)}
+
+Para los escenarios estudiados, valores semejantes de \(y_D\) producen valores
+semejantes de \(z_{1D}\). Según la TDRA y el MKM, esto implica que la
+contribución asociada con pares generados dentro de un mismo evento y el
+incremento microdosimétrico de \(\alpha\) también serán semejantes. Sin
+embargo, no obliga a que el efecto total sea idéntico: el número de eventos,
+el tiempo de acumulación y la reparación pueden modificar el componente entre
+eventos, representado por el término cuadrático y por el factor temporal
+aplicado a \(\beta D^2\).
+
+Esta distinción explica por qué una distribución \(y\,d(y)\) casi invariable
+puede coexistir con tasas de dosis distintas. La primera caracteriza el tamaño
+relativo de los eventos; la segunda modifica la separación temporal entre
+sublesiones producidas por eventos diferentes.
+
+\subsection{Hipótesis centrales}
+
+Una formulación estándar del MKM utiliza las siguientes hipótesis
+~\cite{Hawkins1998,LindborgWaker2017,Bellinzona2021}:
+
+\begin{enumerate}
+  \item El núcleo celular es el blanco sensible y se divide en \(N_d\) dominios
+  subnucleares.
+  \item La energía específica \(z\) depositada en cada dominio es una variable
+  aleatoria.
+  \item La irradiación produce lesiones tipo I, letales o irreparables, y
+  lesiones tipo II, potencialmente letales.
+  \item Los números iniciales medios de ambos tipos de lesión son
+  proporcionales a \(z\) en el dominio.
+  \item Una lesión tipo II puede repararse correctamente, convertirse de forma
+  espontánea en lesión letal o combinarse con otra lesión tipo II del mismo
+  dominio para formar una lesión letal.
+  \item La división en dominios introduce una longitud de correlación: las
+  interacciones binarias se consideran locales al dominio.
+  \item La presencia de al menos una lesión letal no reparada en algún dominio
+  implica la pérdida de sobrevida reproductiva de la célula.
+\end{enumerate}
+
+El diámetro de dominio no es una constante anatómica universal. Es un parámetro
+efectivo del modelo que debe inferirse para la línea celular, el efecto y la
+formulación utilizada. La revisión de Bellinzona \textit{et al.} informa como
+orden habitual diámetros de \(0.5\) a \(1.0~\mu\mathrm{m}\) en células de
+mamífero, mientras que estudios particulares ajustan radios diferentes
+~\cite{Bellinzona2021,Sato2009,Bertolet2021}.
+
+\subsection{Cinética de lesiones en un dominio}
+
+Sea \(x_I(t)\) el número medio de lesiones letales y \(x_{II}(t)\) el número
+medio de lesiones potencialmente letales en un dominio que recibió energía
+específica \(z\). Una escritura representativa de la cinética es
+
+\begin{align}
+  \frac{\mathrm{d}x_I}{\mathrm{d}t}
+  &=a x_{II}+b x_{II}^{2},
+  \label{eq:lesion_i}\\
+  \frac{\mathrm{d}x_{II}}{\mathrm{d}t}
+  &=-(a+r)x_{II}-2b x_{II}^{2},
+  \label{eq:lesion_ii}
+\end{align}
+
+con condiciones iniciales
+
+\begin{equation}
+  x_I(0)=\lambda z,
+  \qquad
+  x_{II}(0)=\kappa z.
+  \label{eq:condiciones}
+\end{equation}
+
+Aquí \(r\) es la tasa de reparación correcta, \(a\) la tasa de conversión de
+primer orden a lesión letal, \(b\) la constante de combinación binaria y
+\(\lambda\), \(\kappa\) los rendimientos iniciales de lesiones por unidad de
+energía específica. Las letras y normalizaciones varían entre formulaciones;
+lo esencial es la coexistencia de un canal lineal en \(z\) y un canal cuadrático
+producido por la interacción de dos lesiones~\cite{Bellinzona2021}.
+
+Bajo la aproximación empleada para obtener la forma analítica simple, la
+probabilidad de que un dominio sobreviva puede escribirse como
+
+\begin{equation}
+  \ln s(z)=-Az-Bz^2,
+  \label{eq:sobrevida_dominio}
+\end{equation}
+
+donde \(A\) y \(B\) reúnen los parámetros cinéticos. La dependencia cuadrática
+representa la combinación de daño potencialmente letal dentro del dominio.
+
+\subsection{Paso de la microdosimetría al modelo lineal--cuadrático}
+
+Al promediar sobre los dominios y sobre la población celular, y al adoptar la
+aproximación de Poisson para las lesiones letales, el MKM conduce a
+
+\begin{equation}
+  S(D)=\exp\left[-\left(\alpha_0+\beta z_{1D}\right)D-\beta D^2\right],
+  \label{eq:mkm_lq}
+\end{equation}
+
+de modo que
+
+\begin{equation}
+  \alpha=\alpha_0+\beta z_{1D},
+  \qquad
+  \beta_{\text{partícula}}=\beta_{\text{referencia}}.
+  \label{eq:alpha_beta}
+\end{equation}
+
+La magnitud \(z_{1D}\) es la energía específica media en dosis por evento único
+en el dominio. Para un dominio esférico de radio \(r_d\), densidad \(\rho\) y
+energía lineal media en dosis \(\bar y_D\), la relación geométrica es
+
+\begin{equation}
+  z_{1D}=\frac{\bar y_D}{\rho\pi r_d^2}.
+  \label{eq:z1d}
+\end{equation}
+
+La interpretación es directa: el término lineal de la curva de sobrevida se
+incrementa cuando un evento deposita, en promedio de dosis, más energía
+específica dentro del dominio. La constancia de \(\beta\) frente a la calidad de
+radiación es una \textbf{hipótesis del MKM simplificado}, no una identidad
+biológica universal~\cite{Sato2009,Bertolet2021,Bellinzona2021}.
+
+\subsection{Saturación, \textit{overkill} y MKM modificado}
+
+A LET o energía lineal muy elevadas, concentrar más energía en un blanco ya
+inactivado no produce un aumento proporcional de la probabilidad de muerte. En
+ese régimen, la extrapolación lineal de \(\alpha\) con \(\bar y_D\) sobreestima
+la eficiencia. El MKM modificado aplica la corrección a cada componente del
+espectro mediante~\cite{LindborgWaker2017,Sato2009}
+
+\begin{equation}
+  y^*=y_0^2\int_0^{\infty}
+  \frac{1-\exp\left[-(y/y_0)^2\right]}{y}
+  d(y;2r_d)\,\mathrm{d}y,
+  \label{eq:ystar}
+\end{equation}
+
+donde \(d(y;2r_d)\) es la densidad de probabilidad en dosis para un sitio de
+diámetro \(2r_d\) y \(y_0\) es el parámetro de saturación. Entonces
+
+\begin{equation}
+  z_{1D}^*=\frac{y^*}{\rho\pi r_d^2},
+  \qquad
+  \alpha=\alpha_0+\beta z_{1D}^*.
+  \label{eq:zstar}
+\end{equation}
+
+Si la distribución está concentrada en \(y\ll y_0\), la expansión de la
+exponencial conduce a \(y^*\simeq\bar y_D\). Si existe una cola importante por
+encima de \(y_0\), cada contribución alta queda progresivamente limitada. El
+valor de \(y_0\) no debe tratarse como universal: Kase \textit{et al.} utilizaron
+\(150~\mathrm{keV}/\mu\mathrm{m}\), Sato \textit{et al.} obtuvieron
+\(108~\mathrm{keV}/\mu\mathrm{m}\) en un ajuste particular de células HSG y la
+revisión de 2025 menciona aproximadamente
+\(100~\mathrm{keV}/\mu\mathrm{m}\) como orden típico~\cite{Sato2009,LindborgWaker2017,Sato2025}.
+
+\subsection{Evolución del MKM en los trabajos de Sato}
+
+Los trabajos de Sato no utilizan una única versión invariable del MKM. Forman
+una secuencia de desarrollos que parte del MKM modificado basado en un valor
+medio, incorpora después las distribuciones estocásticas de energía específica
+en dominio y núcleo, y finalmente busca implementaciones suficientemente
+rápidas para utilizarlas dentro de PHITS y de sistemas de planificación. Esta
+evolución es importante porque los términos \emph{MKM modificado},
+\emph{SMK} y \emph{DSMK} no son intercambiables.
+
+\begin{longtable}{@{}p{0.11\textwidth}p{0.27\textwidth}p{0.50\textwidth}@{}}
+\caption{Principales aportes de los trabajos de Sato al desarrollo y uso del
+MKM.}
+\label{tab:sato_mkm}\\
+\toprule
+\textbf{Trabajo} & \textbf{Versión o problema} & \textbf{Aporte relevante} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Trabajo} & \textbf{Versión o problema} & \textbf{Aporte relevante} \\
+\midrule
+\endhead
+Sato \textit{et al.} (2009) &
+MKM modificado acoplado con PHITS &
+Integra la función microdosimétrica en un transporte macroscópico y utiliza
+\(d(y;2r_d)\), \(y^*\) y \(z_{1D}^*\) para calcular \(\alpha\), sobrevida,
+RBE y dosis biológica en terapia con partículas~\cite{Sato2009}. \\
+Sato \textit{et al.} (2012) &
+Aplicaciones de la función microdosimétrica &
+Sistematiza el uso de las densidades de probabilidad calculadas por PHITS y
+su combinación con el MKM para trasladar microdosimetría a geometrías
+macroscópicas~\cite{SatoApplications2012}. \\
+Sato y Furusawa (2012) &
+MKM mejorado y modelo cinético microdosimétrico estocástico &
+Formula la sobrevida de una población a partir de las distribuciones de
+energía específica en dominios y núcleos, en lugar de reemplazar toda la
+fluctuación nuclear por su valor medio. El desarrollo se describe y reproduce
+en trabajos posteriores de Sato presentes en el corpus
+\cite{SatoBNCT2018,SatoSMK2021}. \\
+Sato \textit{et al.} (2018) &
+SMK para heterogeneidad intra e intercelular &
+Aplica el modelo estocástico a BNCT, incorpora distribuciones microscópicas,
+heterogeneidad de la fuente y efecto de tasa de dosis. El ejemplo no valida
+\(^{90}\mathrm{Y}\), pero demuestra por qué una misma dosis media puede no
+determinar la sobrevida cuando cambia la distribución entre células
+\cite{SatoBNCT2018}. \\
+Sato \textit{et al.} (2021) &
+SMK simplificado mediante expansión de Taylor y FFT &
+Implementa en PHITS dos aproximaciones destinadas a reducir el costo de las
+convoluciones. En sus pruebas, la formulación basada en FFT reproduce mejor el
+SMK original a dosis altas, mientras que la expansión de Taylor es más rápida
+y se desvía por encima de aproximadamente \(5~\mathrm{Gy}\) en las
+condiciones estudiadas~\cite{SatoSMK2021}. \\
+Sato \textit{et al.} (2021, EJNMMI Physics) &
+MKM en dosimetría individual de emisores internos &
+Integra imágenes PET/CT, transporte con PHITS y MKM para calcular dosis
+isoequivalente en terapia alfa dirigida, considerando heterogeneidad y tasa de
+dosis. Demuestra la traslación del esquema PHITS--MKM a medicina nuclear, pero
+no constituye una validación para electrones de \(^{90}\mathrm{Y}\)
+\cite{SatoTAT2021}. \\
+Sato \textit{et al.} (2023) &
+Función microdosimétrica actualizada y MKM modificado &
+Actualiza las distribuciones de \(y\), \(z\) y número de ionizaciones en agua
+para sitios entre \(3~\mathrm{nm}\) y \(1~\mu\mathrm{m}\), incluidos
+electrones, y evalúa su impacto en cálculos con el MKM modificado
+\cite{Sato2023}. \\
+Sato (2025) &
+Comparación de aproximaciones micro--macro &
+Distingue el uso de valores medios del uso de la distribución completa
+\(f(z;D)\) y presenta el modelo MK doblemente estocástico como una extensión
+capaz de conservar más información de evento y de impacto múltiple
+\cite{Sato2025}. \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Del MKM basado en la media al SMK}
+
+La forma simplificada o basada en el valor medio utiliza
+
+\begin{equation}
+  S_{\mathrm{MKM}}(D)=
+  \exp\left[-\left(\alpha_0+\beta z_{1D}^*\right)D-\beta D^2\right].
+  \label{eq:mkm_sato_media}
+\end{equation}
+
+Esta expresión supone que la variación de la energía específica del núcleo
+puede representarse adecuadamente mediante la dosis media \(D\). En el SMK,
+Sato y colaboradores distinguen la probabilidad de sobrevida de una célula que
+recibió una energía específica nuclear \(z_n\), \(S_C(z_n)\), de la sobrevida
+de una población cuya energía específica nuclear está distribuida según
+\(f_n(z_n;D)\). La sobrevida poblacional se obtiene mediante
+
+\begin{equation}
+  S_G(D)=\int_0^\infty S_C(z_n)\,f_n(z_n;D)\,\mathrm{d}z_n.
+  \label{eq:smk_promedio_poblacional}
+\end{equation}
+
+La diferencia conceptual es sustancial. La ecuación
+\eqref{eq:mkm_sato_media} evalúa la función de sobrevida en una dosis media;
+la ecuación~\eqref{eq:smk_promedio_poblacional} promedia las probabilidades de
+sobrevida después de considerar la distribución de \(z_n\). Debido a la
+no linealidad de la relación dosis--respuesta, ambas operaciones no tienen por
+qué producir el mismo resultado~\cite{SatoBNCT2018,SatoSMK2021}.
+
+La distribución \(f_n(z_n;D)\) se construye a partir de la distribución de
+evento único y de convoluciones para un número de eventos gobernado
+habitualmente por una estadística de Poisson. Así, el SMK conserva la
+probabilidad de núcleos no alcanzados, la dispersión entre células y los
+eventos múltiples. El MKM basado solo en \(z_{1D}^*\) conserva un descriptor
+de calidad de radiación, pero no toda esa información.
+
+\subsubsection{SMK, DSMK y simplificaciones computacionales}
+
+El SMK considera explícitamente la fluctuación de \(z_n\) entre núcleos. El
+DSMK extiende la descripción estocástica a las escalas de dominio y núcleo y
+permite tratar la saturación con mayor detalle, aunque aumenta el costo de
+cálculo. En la revisión de 2025, Sato denomina a esta formulación
+\emph{double-stochastic MK model} y la vincula con el uso de la distribución
+completa \(f(z;D)\), calculada mediante la función microdosimétrica y
+convoluciones~\cite{Sato2025}.
+
+El trabajo de 2021 propone dos simplificaciones:
+
+\begin{itemize}
+  \item el \concepto{SMK basado en expansión de Taylor} aproxima la función de
+  sobrevida alrededor de la dosis media. Su principal ventaja es la rapidez;
+  la aproximación puede deteriorarse cuando la distribución de \(z_n\) es
+  amplia o la dosis es alta;
+  \item el \concepto{SMK basado en transformada rápida de Fourier} acelera las
+  convoluciones de las distribuciones de evento múltiple. Conserva mejor la
+  forma del SMK original, pero requiere más tiempo que la expansión de Taylor.
+\end{itemize}
+
+El límite aproximado de \(5~\mathrm{Gy}\) informado por Sato
+\textit{et al.} corresponde a sus pruebas de radioterapia con carbono y BNCT;
+no debe adoptarse como un umbral universal ni trasladarse directamente a
+electrones de \(^{90}\mathrm{Y}\) sin una verificación específica
+\cite{SatoSMK2021}.
+
+\subsubsection{Consecuencia para el análisis de \(^{90}\mathrm{Y}\)}
+
+La implementación descrita en el capítulo de la tesis utiliza
+\(d(y;2r_d)\), \(y_D\) o \(y^*\), \(z_{1D}^{(*)}\) y la relación
+lineal--cuadrática. Por su estructura, corresponde a un
+\concepto{MKM modificado basado en valores medios}. No corresponde al SMK o
+al DSMK completo salvo que se calcule \(f_n(z_n;D)\) y se efectúe el promedio
+de la ecuación~\eqref{eq:smk_promedio_poblacional}.
+
+Esta precisión ayuda a interpretar la poca diferencia observada entre
+\(y_D\) y \(y^*\). La similitud indica que el descriptor medio de la calidad
+microscópica cambia poco entre escenarios, pero no demuestra que sean iguales:
+
+\begin{itemize}
+  \item la frecuencia de eventos por núcleo;
+  \item la probabilidad de energía específica nula;
+  \item la dispersión de \(z_n\) entre células;
+  \item la distribución de eventos múltiples;
+  \item ni el efecto temporal de la tasa de dosis.
+\end{itemize}
+
+Los trabajos de Sato sobre SMK sugieren una extensión concreta: obtener la
+distribución de evento único \(f_{n,1}(z_n)\), construir \(f_n(z_n;D)\) para
+las regiones y escenarios de interés, e integrar la sobrevida celular sobre
+esa distribución. Para \(^{90}\mathrm{Y}\), esta propuesta es una
+extrapolación metodológica: los trabajos de 2009 y 2021 se centran
+principalmente en terapia con partículas y BNCT. La función de 2023 sí incluye
+electrones, pero no constituye por sí sola una validación biológica del MKM
+para hepatocitos o para radioembolización.
+
+\subsection{Cálculo de RBE}
+
+Para un nivel de sobrevida \(S\), la dosis que lo produce en una radiación \(j\)
+con parámetros \(\alpha_j\) y \(\beta_j\) es
+
+\begin{equation}
+  D_j(S)=\frac{-\alpha_j+
+  \sqrt{\alpha_j^2-4\beta_j\ln S}}{2\beta_j}.
+  \label{eq:dosis_sobrevida}
+\end{equation}
+
+La eficacia biológica relativa para ese mismo efecto se expresa como
+
+\begin{equation}
+  \mathrm{RBE}(S)=\frac{D_{\mathrm{ref}}(S)}{D_{\mathrm{prueba}}(S)}.
+  \label{eq:rbe}
+\end{equation}
+
+Por tanto, la RBE calculada por el MKM depende del espectro microdosimétrico, de
+los parámetros de la célula o tejido, de la radiación de referencia y del nivel
+de efecto elegido. No debe presentarse como una propiedad exclusiva y fija de
+la partícula~\cite{Sato2009,Bertolet2021}.
+
+\subsection{Parámetros y controles necesarios}
+
+\begin{longtable}{@{}p{0.16\textwidth}p{0.31\textwidth}p{0.43\textwidth}@{}}
+\caption{Parámetros principales del MKM y condición de trazabilidad.}
+\label{tab:parametros_mkm}\\
+\toprule
+\textbf{Parámetro} & \textbf{Significado} & \textbf{Control requerido} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Parámetro} & \textbf{Significado} & \textbf{Control requerido} \\
+\midrule
+\endhead
+\(r_d\) & Radio del dominio subnuclear & Debe corresponder a la línea celular y al ajuste empleado; el diámetro de scoring debe ser \(2r_d\). \\
+\(R_n\) & Radio efectivo del núcleo & No debe confundirse con el radio del dominio ni con el volumen macroscópico de scoring. \\
+\(\alpha_0\) & Pendiente lineal en el límite de baja densidad de ionización & Se ajusta con datos de sobrevida y depende del sistema biológico. \\
+\(\beta\) & Coeficiente cuadrático del modelo simplificado & Su independencia de la calidad de radiación es una hipótesis que debe declararse. \\
+\(y_0\) & Escala de saturación & Debe identificarse la parametrización; no es una constante universal. \\
+\(d(y;2r_d)\) & Espectro microdosimétrico ponderado por dosis & Deben informarse material, geometría, diámetro del sitio, normalización y método de cálculo o medición. \\
+\(G\) o cinética temporal & Corrección por reparación durante la entrega & Es necesaria cuando la irradiación no puede aproximarse como aguda. \\
+\bottomrule
+\end{longtable}
+
+\section{Desarrollo computacional de Sato}
+
+\subsection{PHITS acoplado al MKM}
+
+Sato \textit{et al.} señalaron en 2009 que las distribuciones
+microdosimétricas eran difíciles de calcular dentro de geometrías clínicas
+macroscópicas mediante estructura de trazas explícita. Su solución consistió en
+incorporar a PHITS una función matemática capaz de estimar de forma inmediata
+las densidades de probabilidad alrededor de trayectorias de partículas, y luego
+acoplar esas distribuciones con el MKM~\cite{Sato2009}.
+
+El flujo conceptual es
+
+\begin{equation}
+  \text{transporte macroscópico}
+  \longrightarrow d(y;2r_d)
+  \longrightarrow y^*
+  \longrightarrow z_{1D}^*
+  \longrightarrow \alpha
+  \longrightarrow S(D)\ \text{y RBE}.
+  \label{eq:flujo}
+\end{equation}
+
+El trabajo mostró que \(y^*\) aumentaba en regiones de pico de Bragg y de SOBP
+y que una relación basada en ese parámetro podía reunir resultados de distintas
+especies iónicas mejor que una relación exclusivamente basada en LET. También
+identificó discrepancias cerca de gradientes abruptos y diferencias entre
+medición y simulación asociadas con el efecto de pared de los contadores
+proporcionales equivalentes a tejido~\cite{Sato2009}.
+
+\subsection{Función microdosimétrica mejorada}
+
+En 2023, Sato \textit{et al.} actualizaron el enfoque híbrido de PHITS con
+modelos de estructura de trazas más recientes. La función mejorada calcula
+distribuciones de \(\varepsilon\), \(y\), \(z\) y del número de ionizaciones para
+sitios de agua con diámetros entre 3~nm y \(1~\mu\mathrm{m}\). Las distribuciones
+de \(y\) se compararon con mediciones de TEPC en campos de fotones, neutrones y
+partículas cargadas; el método se utilizó además con el MKM modificado para
+estimar sobrevida y RBE~\cite{Sato2023}.
+
+Este resultado no elimina la necesidad de validación. La función analítica
+hereda las secciones eficaces, materiales, supuestos y datos de estructura de
+trazas con los que fue construida. Sato \textit{et al.} indican que las
+diferencias de composición entre gas equivalente a tejido y agua, y la
+reoptimización de parámetros MKM cuando cambia la función microdosimétrica,
+pueden modificar la comparación con los experimentos~\cite{Sato2023}.
+
+\section{Apartado especial: \textit{Bridging Microdosimetry and Macrodosimetry}}
+
+\subsection{El problema del puente micro--macro}
+
+El artículo de Sato de 2025 formula de manera explícita el problema: las
+distribuciones de \(y\) y \(z\) describen la estocasticidad microscópica, pero su
+cálculo mediante simulaciones que siguen cada ionización y excitación es muy
+costoso en un cuerpo humano, un fantoma clínico o una malla voxelizada. La
+macrodosimetría, en cambio, transporta partículas de forma eficiente y calcula
+dosis en geometrías grandes, pero normalmente pierde parte de la información
+de evento~\cite{Sato2025}.
+
+El puente consiste en conservar la información microdosimétrica necesaria sin
+ejecutar una simulación completa de estructura de trazas en cada punto de la
+geometría macroscópica.
+
+\subsection{Tres estrategias computacionales}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Estrategias de Sato para conectar microdosimetría y macrodosimetría.}
+\label{tab:bridging}
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}Y Y Y@{}}
+\toprule
+\textbf{Estrategia} & \textbf{Información conservada} & \textbf{Ventaja} & \textbf{Limitación principal} \\
+\midrule
+Integración directa de estructura de trazas y transporte macroscópico & Historia microscópica explícita y distribuciones completas & Es la formulación más directa y detallada & Costo computacional prohibitivo para geometrías macroscópicas; la aceleración por GPU todavía no resuelve todos los casos \\
+Base de datos de valores medios & \(\bar y_D\), \(\bar z_D\) o valores corregidos por saturación en función de partícula, energía y sitio & Muy rápida e integrable en planificación; ya utilizada en terapia con carbono & Reduce una distribución estocástica a uno o pocos momentos y puede perder información relevante \\
+Función microdosimétrica analítica (AMF) & Densidades de probabilidad calculadas de forma instantánea a partir del transporte macroscópico & Conserva más información estocástica con costo viable y permite acoplamiento con modelos biológicos & Requiere construir, ajustar y validar la función para especies, energías, tamaños y materiales; puede demandar memoria importante \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Integración directa}
+
+Los códigos macroscópicos y de estructura de trazas pueden acoplarse porque
+ambos utilizan muestreo Monte Carlo y secciones eficaces. Ejemplos citados por
+Sato incluyen Geant4--DNA con Geant4, TOPAS--nBio con TOPAS y varios modelos de
+estructura de trazas con PHITS. La dificultad es de escala: seguir cada
+interacción microscópica para todas las historias de una geometría humana no es
+práctico con los recursos habituales~\cite{Sato2025}.
+
+\subsubsection{Bases de datos de valores medios}
+
+La segunda estrategia precalcula magnitudes como \(\bar y_D\) o \(y^*\) para
+combinaciones de partícula, energía y tamaño de sitio, y luego interpola esas
+tablas durante el transporte macroscópico. Es eficiente porque los valores
+medios son deterministas. La planificación de terapia con iones de carbono
+constituye un ejemplo de uso: la calidad de radiación se incorpora al cálculo
+biológico sin ejecutar estructura de trazas durante cada planificación. La
+contrapartida es que dos distribuciones diferentes pueden compartir el mismo
+valor medio~\cite{Sato2025}.
+
+\subsubsection{Función microdosimétrica analítica}
+
+La tercera estrategia utiliza una función analítica cuyos parámetros dependen
+de la especie, energía y tamaño de sitio. La función reproduce distribuciones
+obtenidas mediante estructura de trazas y se evalúa durante una simulación
+macroscópica. En PHITS esta capacidad se implementa mediante el tally
+\texttt{[t-sed]}; también se han desarrollado extensiones para TOPAS. La AMF
+puede proporcionar distribuciones para aplicar el MKM, modelos doblemente
+estocásticos, funciones de calidad y estimaciones de daño en ADN
+~\cite{Sato2023,Sato2025}.
+
+La ventaja de esta estrategia depende de su validación. Sato identifica como
+pendientes la consistencia de las secciones eficaces con los poderes de frenado,
+la verificación experimental, el ajuste laborioso de parámetros y la extensión
+a materiales distintos del agua~\cite{Sato2023,Sato2025}.
+
+\subsection{Lectura comparativa}
+
+Las tres estrategias no forman una jerarquía absoluta. La elección depende del
+resultado requerido:
+
+\begin{itemize}
+  \item para un estudio mecanístico local, la estructura de trazas directa
+  ofrece el máximo detalle;
+  \item para una planificación que solo necesita un índice biológico validado,
+  una tabla de \(\bar y_D\) o \(y^*\) puede ser suficiente;
+  \item para estudiar probabilidades de cero, colas espectrales, eventos
+  múltiples o modelos que utilizan la distribución completa, la AMF proporciona
+  un compromiso más informativo.
+\end{itemize}
+
+La idea central de Sato es que el transporte macroscópico y la microdosimetría
+no deben ejecutarse necesariamente con la misma resolución física. Pueden
+acoplarse mediante una variable o función intermedia cuya validez sea conocida.
+
+\section{Implicaciones para terapia con radionúclidos:
+\texorpdfstring{\(^{90}\mathrm{Y}\)}{Y-90}}
+
+Los trabajos de Sato sobre el MKM y el puente micro--macro se desarrollaron en
+gran parte para haces de partículas cargadas y campos mixtos. Su traslado a una
+fuente interna beta, como \(^{90}\mathrm{Y}\), requiere separar cuatro escalas:
+
+\begin{enumerate}
+  \item la distribución macroscópica o voxelizada de actividad;
+  \item el transporte de electrones y la dosis absorbida en regiones
+  anatómicas;
+  \item el sitio microdosimétrico donde se calcula \(f(y)\), \(d(y)\) o
+  \(f(z;D)\);
+  \item el dominio biológico del MKM, cuyo diámetro debe ser \(2r_d\) en la
+  conversión a \(z_{1D}\) o \(z_{1D}^*\).
+\end{enumerate}
+
+Un vóxel, una esfera de muestreo microdosimétrica y un dominio MKM no son el
+mismo objeto. El primero representa la variación espacial del campo; el segundo
+define la distribución física que se registra; el tercero es un parámetro
+efectivo del modelo biológico. Igualarlos sin justificación cambia la magnitud
+calculada y rompe la trazabilidad.
+
+Para electrones beta, la corrección de saturación no debe activarse o
+descartarse únicamente por el nombre del radionúclido. Debe evaluarse la cola de
+\(d(y;2r_d)\) respecto de \(y_0\). Si \(y\ll y_0\) en la región relevante,
+\(y^*\simeq\bar y_D\); si existen contribuciones altas por electrones de baja
+energía, geometrías muy pequeñas u otros secundarios, la distribución completa
+debe examinarse antes de simplificar~\cite{LindborgWaker2017,Sato2009}.
+
+Además, una fuente interna decae durante horas o días. La ecuación
+lineal--cuadrática aguda de la Ecuación~\eqref{eq:mkm_lq} no representa por sí
+sola la reparación durante una irradiación prolongada. Debe incorporarse un
+factor temporal compatible con la tasa de dosis o utilizar una extensión
+cinética del MKM. Este requisito es independiente de que la distribución
+espacial se haya calculado correctamente.
+
+\subsection{Información mínima para un cálculo reproducible}
+
+Una aplicación del MKM con PHITS debería documentar al menos:
+
+\begin{itemize}
+  \item fuente, espectro, actividad integrada y dependencia temporal;
+  \item geometría y composición del transporte macroscópico;
+  \item versión de PHITS y modalidad de \texttt{[t-sed]};
+  \item material, forma y diámetro de cada sitio microdosimétrico;
+  \item definición y normalización de \(f(y)\), \(d(y)\), \(\bar y_F\),
+  \(\bar y_D\) y \(y^*\);
+  \item \(r_d\), \(R_n\), \(y_0\), \(\alpha_0\), \(\beta\), radiación de
+  referencia y línea celular o tejido;
+  \item tratamiento de la reparación y de la tasa de dosis;
+  \item número de historias, incertidumbre estadística, convergencia y
+  validación frente a datos independientes;
+  \item separación explícita entre parámetros publicados, parámetros ajustados
+  y supuestos propios.
+\end{itemize}
+
+\section{Conclusiones}
+
+El marco asociado con ICRU 98 sitúa la estocasticidad en el centro de la
+microdosimetría. La energía específica \(z\) es el análogo estocástico de la
+dosis absorbida para un sitio finito; la energía lineal \(y\) caracteriza el
+tamaño de un evento respecto de la longitud media de cuerda. Ninguna de ellas
+queda determinada únicamente por su magnitud macroscópica análoga, porque las
+distribuciones dependen de la radiación y del sitio.
+
+El MKM utiliza esa información para conectar física y respuesta celular. La
+energía específica en dominios subnucleares controla la producción y evolución
+de lesiones; al promediar bajo hipótesis definidas, se obtiene una curva de
+sobrevida lineal--cuadrática cuyo término \(\alpha\) depende de \(z_{1D}\) o de
+su versión corregida por saturación. El modelo es mecanístico en su estructura,
+pero sus dominios, parámetros y aproximaciones siguen siendo dependientes del
+sistema biológico y de la implementación.
+
+La contribución de Sato consiste en hacer utilizable este marco dentro de
+geometrías macroscópicas. La integración directa preserva el máximo detalle y
+tiene el mayor costo; las bases de datos de valores medios son rápidas, pero
+reducen la información; la función microdosimétrica analítica conserva
+distribuciones con un costo viable, a cambio de una validación compleja. Para la
+tesis, esta distinción debe mantenerse cada vez que se interprete
+\texttt{[t-sed]}, \(\bar y_D\), \(y^*\), \(z_{1D}^*\), RBE o sobrevida.
+
+La principal acción bibliográfica pendiente es incorporar ICRU 98 a
+\archivo{base_conocimiento/}. Hasta entonces, el contenido normativo debe citarse
+como una reconstrucción sustentada por Sato y por los libros disponibles, no
+como una lectura primaria completa del informe ICRU.
+
+\section*{Fuentes efectivamente consultadas}
+
+\begin{enumerate}
+  \item \textbf{Sato, T. (2025).} \textit{Bridging Microdosimetry and
+  Macrodosimetry: A Comparative Review of Computational Approaches}.
+  \textit{Journal of Radiation Protection and Research}, publicación en línea
+  del 30 de diciembre de 2025. DOI:
+  \texttt{10.14407/jrpr.2025.00164}. Archivo:
+  \archivo{base_conocimiento/micro/sato/jrpr-2025-00164.md}.
+
+  \item \textbf{Sato, T.; Kase, Y.; Watanabe, R.; Niita, K.; Sihver, L.
+  (2009).} \textit{Biological Dose Estimation for Charged-Particle Therapy
+  Using an Improved PHITS Code Coupled with a Microdosimetric Kinetic Model}.
+  \textit{Radiation Research}, 171(1), 107--117. DOI:
+  \texttt{10.1667/RR1510.1}. Archivo:
+  \archivo{base_conocimiento/micro/sato/RR1510.1.md}.
+
+  \item \textbf{Sato, T.; Ogawa, T.; Matsuya, Y.; Kai, T.; Hirata, Y.;
+  Tsuda, S.; Parisi, A. (2023).} \textit{Improvement of the hybrid approach
+  between Monte Carlo simulation and analytical function for calculating
+  microdosimetric probability densities in macroscopic matter}.
+  \textit{Physics in Medicine \& Biology}, 68, 155005. DOI:
+  \texttt{10.1088/1361-6560/ace14c}. Archivo:
+  \archivo{base_conocimiento/micro/sato/Sato_2023.md}.
+
+  \item \textbf{Sato, T.; Watanabe, R.; Sihver, L.; Niita, K. (2012).}
+  \textit{Applications of the microdosimetric function implemented in the
+  macroscopic particle transport simulation code PHITS}.
+  \textit{International Journal of Radiation Biology}, 88(1--2), 143--150.
+  DOI: \texttt{10.3109/09553002.2011.611216}. Archivo:
+  \archivo{base_conocimiento/micro/sato/09553002.2011.611216.md}.
+
+  \item \textbf{Sato, T.; Furusawa, Y. (2012).}
+  \textit{Cell Survival Fraction Estimation Based on the Probability
+  Densities of Domain and Cell Nucleus Specific Energies Using Improved
+  Microdosimetric Kinetic Models}. \textit{Radiation Research}, 178(4),
+  341--356. DOI: \texttt{10.1667/RR2842.1}. El artículo no está disponible
+  como archivo independiente en el corpus. Sus metadatos se verificaron y sus
+  principios se reconstruyeron mediante trabajos posteriores de Sato:
+  \archivo{base_conocimiento/micro/sato/PHITS-interna.md},
+  \archivo{base_conocimiento/micro/sato/sato.md} y
+  \archivo{base_conocimiento/micro/sato/09553002.2021.1956003.md}.
+
+  \item \textbf{Sato, T.; Masunaga, S.; Kumada, H.; Hamada, N. (2018).}
+  \textit{Microdosimetric Modeling of Biological Effectiveness for Boron
+  Neutron Capture Therapy Considering Intra- and Intercellular Heterogeneity
+  in \(^{10}\)B Distribution}. \textit{Scientific Reports}, 8, 988. DOI:
+  \texttt{10.1038/s41598-017-18871-0}. Archivo:
+  \archivo{base_conocimiento/micro/sato/sato.md}.
+
+  \item \textbf{Sato, T.; Hashimoto, S.; Inaniwa, T.; Takada, K.; Kumada,
+  H. (2021).} \textit{Implementation of simplified stochastic
+  microdosimetric kinetic models into PHITS for application to radiation
+  treatment planning}. \textit{International Journal of Radiation Biology},
+  publicación en línea del 30 de julio de 2021. El archivo consultado no
+  consigna volumen ni páginas finales. DOI:
+  \texttt{10.1080/09553002.2021.1956003}. Archivo:
+  \archivo{base_conocimiento/micro/sato/09553002.2021.1956003.md}.
+
+  \item \textbf{Sato, T.; Furuta, T.; Liu, Y.; Naka, S.; Nagamori, S.;
+  Kanai, Y.; Watabe, T. (2021).} \textit{Individual dosimetry system for
+  targeted alpha therapy based on PHITS coupled with microdosimetric kinetic
+  model}. \textit{EJNMMI Physics}, 8, 4. DOI:
+  \texttt{10.1186/s40658-020-00350-7}. Archivo:
+  \archivo{base_conocimiento/micro/sato/PHITS-interna.md}.
+
+  \item \textbf{Lindborg, L.; Waker, A. (2017).}
+  \textit{Microdosimetry: Experimental Methods and Applications}. CRC Press,
+  primera edición. ISBN 978-1-4822-1740-7. Archivo:
+  \archivo{base_conocimiento/micro/libros/Microdosimetry experimental methods and applications.md}.
+  El encabezado automático del archivo consigna un DOI incompatible con el
+  libro; por esa razón no se adopta ese metadato.
+
+  \item \textbf{Rossi, H. H.; Zaider, M. (1996).}
+  \textit{Microdosimetry and Its Applications}. Springer-Verlag, Berlín.
+  DOI: \texttt{10.1007/978-3-642-85184-1}. Archivo:
+  \archivo{base_conocimiento/micro/libros/Microdosimetry and Its Applications.md}.
+
+  \item \textbf{Bellinzona, V. E.; Cordoni, F.; Missiaggia, M.; Tommasino,
+  F.; Scifoni, E.; La Tessa, C.; Attili, A. (2021).}
+  \textit{Linking Microdosimetric Measurements to Biological Effectiveness in
+  Ion Beam Therapy: A Review of Theoretical Aspects of MKM and Other Models}.
+  \textit{Frontiers in Physics}, 8, 578492. DOI:
+  \texttt{10.3389/fphy.2020.578492}. Archivo:
+  \archivo{base_conocimiento/micro/MKM/fphy-08-578492.md}.
+
+  \item \textbf{Bertolet, A.; Cortés-Giraldo, M. A.; Carabe-Fernandez, A.
+  (2021).} \textit{Implementation of the microdosimetric kinetic model using
+  analytical microdosimetry in a treatment planning system for proton
+  therapy}. \textit{Physica Medica}, 81, 69--76. DOI:
+  \texttt{10.1016/j.ejmp.2020.11.024}. Archivo:
+  \archivo{base_conocimiento/micro/MKM/j.ejmp.2020.11.024.md}.
+
+  \item \textbf{Hawkins, R. B. (1998).} \textit{A microdosimetric-kinetic
+  theory of the dependence of the RBE for cell death on LET}.
+  \textit{Medical Physics}, 25, 1157. DOI:
+  \texttt{10.1118/1.598307}. Archivo:
+  \archivo{base_conocimiento/micro/MKM/1.598307.md}.
+
+  \item \textbf{Hawkins, R. B. (2003).} \textit{A Microdosimetric-Kinetic
+  Model for the Effect of Non-Poisson Distribution of Lethal Lesions on the
+  Variation of RBE with LET}. \textit{Radiation Research}, 160(1), 61--69.
+  DOI: \texttt{10.1667/RR3010}. Archivo:
+  \archivo{base_conocimiento/micro/MKM/RR3010.md}.
+\end{enumerate}
+
+\section*{Fuente primaria pendiente de incorporación}
+
+\textbf{Braby, L. A. \textit{et al.} (2023).} \textit{ICRU Report 98,
+Stochastic Nature of Radiation Interactions: Microdosimetry}.
+\textit{Journal of the ICRU}, 23(1), 1--168. El corpus local permite verificar
+estos datos mediante la bibliografía de Sato (2025), pero no contiene el
+documento primario ni consigna allí su DOI. El registro editorial externo
+identifica el DOI \texttt{10.1177/14736691231211380}; su incorporación y
+verificación dentro de \archivo{base_conocimiento/} permanecen pendientes.
+
+\begin{thebibliography}{99}
+
+\bibitem{Sato2025}
+T. Sato, ``Bridging Microdosimetry and Macrodosimetry: A Comparative Review of
+Computational Approaches'', \textit{Journal of Radiation Protection and
+Research}, 2025, doi: 10.14407/jrpr.2025.00164.
+
+\bibitem{Sato2009}
+T. Sato, Y. Kase, R. Watanabe, K. Niita y L. Sihver, ``Biological Dose
+Estimation for Charged-Particle Therapy Using an Improved PHITS Code Coupled
+with a Microdosimetric Kinetic Model'', \textit{Radiation Research}, vol. 171,
+pp. 107--117, 2009, doi: 10.1667/RR1510.1.
+
+\bibitem{Sato2023}
+T. Sato \textit{et al.}, ``Improvement of the hybrid approach between Monte
+Carlo simulation and analytical function for calculating microdosimetric
+probability densities in macroscopic matter'', \textit{Physics in Medicine
+\& Biology}, vol. 68, 155005, 2023, doi: 10.1088/1361-6560/ace14c.
+
+\bibitem{SatoApplications2012}
+T. Sato, R. Watanabe, L. Sihver y K. Niita,
+\textit{Applications of the microdosimetric function implemented in the
+macroscopic particle transport simulation code PHITS},
+International Journal of Radiation Biology, vol. 88, nos. 1--2,
+pp. 143--150, 2012, doi: 10.3109/09553002.2011.611216.
+
+\bibitem{SatoFurusawa2012}
+T. Sato y Y. Furusawa,
+\textit{Cell Survival Fraction Estimation Based on the Probability Densities
+of Domain and Cell Nucleus Specific Energies Using Improved Microdosimetric
+Kinetic Models},
+Radiation Research, vol. 178, no. 4, pp. 341--356, 2012,
+doi: 10.1667/RR2842.1.
+
+\bibitem{SatoBNCT2018}
+T. Sato, S. Masunaga, H. Kumada y N. Hamada,
+\textit{Microdosimetric Modeling of Biological Effectiveness for Boron
+Neutron Capture Therapy Considering Intra- and Intercellular Heterogeneity in
+\(^{10}\)B Distribution},
+Scientific Reports, vol. 8, 988, 2018,
+doi: 10.1038/s41598-017-18871-0.
+
+\bibitem{SatoSMK2021}
+T. Sato, S. Hashimoto, T. Inaniwa, K. Takada y H. Kumada,
+\textit{Implementation of simplified stochastic microdosimetric kinetic
+models into PHITS for application to radiation treatment planning},
+International Journal of Radiation Biology, publicación en línea, 2021,
+doi: 10.1080/09553002.2021.1956003.
+
+\bibitem{SatoTAT2021}
+T. Sato, T. Furuta, Y. Liu, S. Naka, S. Nagamori, Y. Kanai y T. Watabe,
+\textit{Individual dosimetry system for targeted alpha therapy based on PHITS
+coupled with microdosimetric kinetic model},
+EJNMMI Physics, vol. 8, 4, 2021,
+doi: 10.1186/s40658-020-00350-7.
+
+\bibitem{LindborgWaker2017}
+L. Lindborg y A. Waker, \textit{Microdosimetry: Experimental Methods and
+Applications}. Boca Raton: CRC Press, 2017.
+
+\bibitem{RossiZaider1996}
+H. H. Rossi y M. Zaider, \textit{Microdosimetry and Its Applications}.
+Berlín: Springer-Verlag, 1996, doi: 10.1007/978-3-642-85184-1.
+
+\bibitem{Bellinzona2021}
+V. E. Bellinzona \textit{et al.}, ``Linking Microdosimetric Measurements to
+Biological Effectiveness in Ion Beam Therapy: A Review of Theoretical Aspects
+of MKM and Other Models'', \textit{Frontiers in Physics}, vol. 8, 578492,
+2021, doi: 10.3389/fphy.2020.578492.
+
+\bibitem{Bertolet2021}
+A. Bertolet, M. A. Cortés-Giraldo y A. Carabe-Fernandez, ``Implementation of
+the microdosimetric kinetic model using analytical microdosimetry in a
+treatment planning system for proton therapy'', \textit{Physica Medica},
+vol. 81, pp. 69--76, 2021, doi: 10.1016/j.ejmp.2020.11.024.
+
+\bibitem{Hawkins1998}
+R. B. Hawkins, ``A microdosimetric-kinetic theory of the dependence of the RBE
+for cell death on LET'', \textit{Medical Physics}, vol. 25, p. 1157, 1998,
+doi: 10.1118/1.598307.
+
+\bibitem{Hawkins2003}
+R. B. Hawkins, ``A Microdosimetric-Kinetic Model for the Effect of Non-Poisson
+Distribution of Lethal Lesions on the Variation of RBE with LET'',
+\textit{Radiation Research}, vol. 160, no. 1, pp. 61--69, 2003,
+doi: 10.1667/RR3010.
+
+\end{thebibliography}
+
+\end{document}

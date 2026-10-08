@@ -1,0 +1,650 @@
+% ChkTeX: marcadores de estado, intervalos semiabiertos, citas literales con
+% delimitadores y espaciado español deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 9 chktex-file 13 chktex-file 17
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{hallazgorojo}{RGB}{150,25,35}
+\definecolor{hallazgoambar}{RGB}{155,95,0}
+\definecolor{hallazgoverde}{RGB}{20,105,70}
+
+\newcommand{\prioridadalta}{\textcolor{hallazgorojo}{\textbf{Prioridad alta}}}
+\newcommand{\prioridadmedia}{\textcolor{hallazgoambar}{\textbf{Prioridad media}}}
+\newcommand{\verificado}{\textcolor{hallazgoverde}{\textbf{Verificado}}}
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{3em}
+
+\title{Informe especializado de auditoría científica\\
+\large Microdosimetría, microestructuras y análisis de altas dosis}
+\author{}
+\date{21 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Alcance y condiciones de la revisión}
+
+Se revisaron \archivo{PROJECT_RULES.md}, el capítulo
+\archivo{capitulos/micro/micro_v1.tex} y, dentro de
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, los apartados dedicados a
+microestructuras hepáticas y altas dosis. El contenido se contrastó
+exclusivamente con los documentos disponibles en \archivo{base_conocimiento/},
+con atención particular a los trabajos de Gulec, Walrand, Sztejnberg y Sato.
+La mención a ``Warland'' en \archivo{PROJECT_RULES.md} se interpretó como una
+errata, ya que el autor identificado en el corpus y en la bibliografía es
+Walrand.
+
+El informe separa errores o inconsistencias verificables, decisiones de modelo
+que requieren validación y elementos correctamente trazados. No se utilizaron
+fuentes web ni conocimiento externo como evidencia. La estadificación BCLC y el
+resto de los capítulos quedan fuera del alcance de este informe especializado.
+
+No se modificó ningún archivo de la tesis, de la bibliografía, del glosario, del
+preámbulo ni de la base de conocimiento. Este archivo no fue incorporado a
+\archivo{main.tex} y no fue compilado.
+
+\section{Síntesis ejecutiva}
+
+La tesis distingue adecuadamente la microdosimetría estocástica de la
+microanatomía lobulillar y presenta con prudencia varios límites de
+extrapolación clínica. Además, reproduce correctamente resultados concretos de
+Gulec, Sztejnberg y Walrand. Sin embargo, la cadena cuantitativa aún no es
+completamente reproducible.
+
+Los hallazgos principales son los siguientes:
+
+\begin{itemize}
+    \item \prioridadalta: el conjunto de parámetros MKM atribuido a
+    \texttt{Sato\_interna} no coincide con la fuente citada; en particular, la
+    tesis utiliza \(r_d=0.2920~\mu\mathrm{m}\), mientras el documento autorizado
+    fija \(r_d=0.282~\mu\mathrm{m}\).
+
+    \item \prioridadalta: no se documenta de forma reproducible la separación
+    entre las esferas de muestreo de \(1~\mu\mathrm{m}\) y el dominio MKM de
+    diámetro \(2r_d\), aunque los valores de \(z_{1D}\) parecen haber sido
+    calculados con este último.
+
+    \item \prioridadalta: la conversión propia de ocupación arteriolar continua
+    a cuatro escenarios discretos introduce saltos abruptos en los factores de
+    dosis y omite el escenario intermedio de
+    \(1~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\) presente en la base.
+
+    \item \prioridadalta: la formulación del histograma dosis--volumen de
+    microestructuras no identifica sus siete componentes, no define la
+    normalización de los pesos y no demuestra que el conteo utilizado sea
+    equivalente a volumen.
+
+    \item \prioridadalta: la figura de altas dosis muestra simultáneamente un
+    máximo cercano a \(4400~\mathrm{Gy}\) y valores anotados inferiores a
+    \(1~\mathrm{Gy}\), sin explicar la distinta normalización. Por ello, el
+    valor de \(4400~\mathrm{Gy}\) no es auditable en el estado actual.
+
+    \item \prioridadmedia: faltan número de historias, incertidumbres, semillas,
+    criterios de convergencia y datos no redondeados para evaluar diferencias
+    microdosimétricas pequeñas.
+
+    \item \prioridadmedia: las tres fuentes empleadas para el marco general de
+    SBRT y daño vascular no están incorporadas como documentos verificables en
+    la base autorizada.
+\end{itemize}
+
+\section{Auditoría del capítulo de microdosimetría}
+
+\subsection{Inconsistencia terminológica entre energía lineal y energía específica}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, líneas 88, 176, 253--256, 365 y 394.
+
+\paragraph{Hallazgo.}
+El manuscrito utiliza repetidamente la expresión ``energía lineal específica''
+para \(y\). Esta denominación fusiona dos magnitudes diferentes. La fuente de
+Sato define la energía específica \(z\) en Gy y la energía lineal \(y\) en
+\(\mathrm{keV}/\mu\mathrm{m}\)
+(\archivo{base_conocimiento/micro/sato/PHITS-interna.md}, líneas
+1816--1848). El propio inicio del capítulo usa correctamente ``energía lineal
+\((y)\)'' y ``energía específica \((z)\)'', pero esa distinción no se mantiene
+en los resultados y en la verificación.
+
+Debe reservarse \emph{energía lineal} para \(y\), \emph{energía lineal media en
+dosis} para \(y_D\), y \emph{energía específica} para \(z\) o \(z_{1D}\). La
+inconsistencia es terminológica, pero afecta la lectura de las ecuaciones y la
+trazabilidad entre los resultados de \texttt{T-SED} y el MKM.
+
+\subsection{El radio de dominio MKM no coincide con la fuente citada}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, líneas 164--172.
+
+\paragraph{Hallazgo.}
+La tesis atribuye a \texttt{Sato\_interna} el conjunto
+\[
+R_n=4.1~\mu\mathrm{m},\quad
+r_d=0.2920~\mu\mathrm{m},\quad
+y_0=93.4~\mathrm{keV}/\mu\mathrm{m},\quad
+\beta=0.0615~\mathrm{Gy}^{-2},\quad
+\alpha_0=0.155~\mathrm{Gy}^{-1}.
+\]
+Sin embargo, el documento autorizado fija
+\(r_d=0.282~\mu\mathrm{m}\) y
+\(y_0=93.4~\mathrm{keV}/\mu\mathrm{m}\), y explica que \(\alpha_0\) se calcula
+a partir de la radiación de referencia; además informa
+\(\alpha=0.251~\mathrm{Gy}^{-1}\) y
+\(\beta=0.0615~\mathrm{Gy}^{-2}\) para sus simulaciones
+(\archivo{base_conocimiento/micro/sato/PHITS-interna.md}, líneas 231 y
+345--359).
+
+Por tanto, el conjunto utilizado en la tesis no puede presentarse como una
+transcripción directa de esa única fuente. Debe identificarse la procedencia de
+cada parámetro, aclarar si \(0.2920~\mu\mathrm{m}\) es una errata o una
+recalibración, y volver a generar los resultados si corresponde.
+
+La diferencia no es puramente tipográfica. Como
+\(z_{1D}\propto r_d^{-2}\), sustituir \(0.292\) por
+\(0.282~\mu\mathrm{m}\), manteniendo el resto constante, aumenta
+\(z_{1D}\) aproximadamente un 7.2\,\%. También modifica \(\alpha\) mediante
+\(\alpha=\alpha_0+\beta z_{1D}\), y por esa vía altera la sobrevida y la BED.
+
+\subsection{No se separa de forma reproducible el sitio de muestreo del dominio celular}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, líneas 53--85, 133--140,
+164--176 y 297--354.
+
+\paragraph{Hallazgo.}
+La simulación define diez regiones esféricas de análisis de
+\(1~\mu\mathrm{m}\) de diámetro, mientras la distribución requerida por el MKM
+debe evaluarse para un sitio de diámetro \(2r_d\). La fuente de Sato señala que
+el sitio usado por el MKM es submicrométrico y define \(z_{1D}\) como la energía
+específica media en dosis por evento dentro del dominio
+(\archivo{base_conocimiento/micro/sato/PHITS-interna.md}, líneas 208--220 y
+1887--1890).
+
+Los resultados publicados, \(z_{1D}\simeq1.4\)--\(1.6~\mathrm{Gy}\), son
+compatibles con aplicar
+\[
+z=\frac{0.204y}{d^2}
+\]
+a un diámetro de dominio \(d=2r_d\simeq0.584~\mu\mathrm{m}\). Para
+\(y_D\simeq2.4~\mathrm{keV}/\mu\mathrm{m}\), el resultado es aproximadamente
+\(1.44~\mathrm{Gy}\). Si se utilizara la esfera declarada de
+\(1~\mu\mathrm{m}\), se obtendría aproximadamente
+\(0.49~\mathrm{Gy}\).
+
+Esto indica que los valores pueden ser matemáticamente coherentes, pero el flujo
+de cálculo no está explicado: debe distinguirse explícitamente entre la región
+macroscópica donde se muestrea el campo, el diámetro microscópico solicitado al
+tally y el diámetro del dominio usado para convertir \(y_D\) en \(z_{1D}\).
+
+\subsection{La omisión de la corrección por saturación se apoya solo en el valor medio}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, líneas 69--79, 176 y 394.
+
+\paragraph{Hallazgo.}
+La tesis descarta la corrección por saturación porque los valores medios de
+\(y\), cercanos a \(2.4~\mathrm{keV}/\mu\mathrm{m}\), son muy inferiores a
+\(y_0=93.4~\mathrm{keV}/\mu\mathrm{m}\). Sin embargo, la corrección definida por
+Sato depende de la distribución completa \(d(y)\), no solo de \(y_D\)
+(\archivo{base_conocimiento/micro/sato/PHITS-interna.md}, líneas 300--324).
+
+La aproximación puede resultar válida para estos espectros, pero debe
+demostrarse evaluando \(y^*\) y \(y_D\), informando su diferencia relativa o
+cuantificando la contribución de la cola de alto \(y\). La comparación exclusiva
+del promedio con \(y_0\) no basta para cerrar la hipótesis.
+
+\subsection{La normalización temporal a 1 Gy no es reproducible}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, líneas 293--295.
+
+\paragraph{Hallazgo.}
+El manuscrito afirma que para cada región y escenario se obtiene un tiempo
+\(\tau_{r,s}\) distinto para alcanzar \(1~\mathrm{Gy}\), y que con ese tiempo se
+calcula \(G(\tau_{r,s})\). No se proporciona la ecuación usada para integrar la
+tasa de dosis, la tasa inicial por región, el tratamiento del decaimiento de
+\(^{90}\mathrm{Y}\), la constante de reparación, el criterio temporal de corte
+ni los valores finales de \(\tau\) y \(G\).
+
+La fuente autorizada muestra, para una tasa monoexponencial, una formulación de
+\(G\) dependiente de las constantes física, biológica y de reparación
+(\archivo{base_conocimiento/micro/sato/PHITS-interna.md}, líneas 332--355).
+La tesis debe documentar qué formulación concreta implementó. Sin esos datos no
+es posible reproducir la sobrevida ni la BED, aun si las ecuaciones generales son
+correctas.
+
+\subsection{Faltan incertidumbres y metadatos Monte Carlo}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, resultados de las líneas 178--394.
+
+\paragraph{Hallazgo.}
+No se informa el número de historias, semillas, versión exacta de PHITS,
+criterio de convergencia, incertidumbre estadística por región ni propagación de
+incertidumbre hacia \(y_D\), \(z_{1D}\), \(\alpha\), sobrevida y BED. Tampoco se
+incluyen barras de error en la figura de tasa de dosis.
+
+Las diferencias interpretadas son pequeñas: \(0.1~\mathrm{Gy}\) en
+\(z_{1D}\), 0.01 en sobrevida y valores de BED que se redondean todos a
+\(1.2~\mathrm{Gy}\). Sin incertidumbres y cifras no redondeadas no puede
+determinarse si esas variaciones exceden el ruido estadístico o la precisión
+numérica. La comunicación de Sztejnberg y Gulec, por ejemplo, declara
+incertidumbres numéricas de hasta aproximadamente 10\,\% en zonas de alta
+resolución alejadas de la microesfera
+(\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 440--451).
+
+La conclusión actual evita afirmar significación estadística, lo cual es
+correcto; no obstante, la reproducibilidad del cálculo sigue abierta.
+
+\subsection{La verificación de T-SED es cualitativa y compara observables distintos}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, líneas 362--382, y
+\archivo{imagenes/comparacion_tsed_es.png}.
+
+\paragraph{Hallazgo.}
+El capítulo compara \(y f(y)\) entre estructura de trazas y T-SED, mientras los
+cálculos principales emplean \(y d(y)\). No se informa una métrica cuantitativa,
+una integral, una diferencia relativa en \(y_D\) ni un intervalo común de
+normalización. La figura también muestra discrepancias visibles fuera del
+intervalo en que se declara concordancia.
+
+El propio texto reconoce correctamente que se trata de una verificación
+cualitativa parcial. Esta cautela debe conservarse. Para convertirla en una
+validación del valor usado por el MKM debe compararse el mismo observable en
+ambos métodos y propagarse la diferencia hasta \(z_{1D}\) y la sobrevida.
+
+La base respalda el uso de T-SED para blancos entre 3 nm y
+\(1~\mu\mathrm{m}\), pero también documenta las hipótesis de la conversión y
+discrepancias en determinados campos de electrones y fotones
+(\archivo{base_conocimiento/micro/sato/Sato_2023.md}, líneas 754--758,
+838--852 y 1152--1201). Por ello, la verificación específica del campo de
+\(^{90}\mathrm{Y}\) es metodológicamente pertinente.
+
+\subsection{Comentario científico todavía abierto}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, línea 5.
+
+\paragraph{Hallazgo.}
+Permanece el comentario que solicita decidir entre ``rango'' y ``alcance'' de
+los electrones. La distinción debe resolverse de acuerdo con la magnitud física
+realmente utilizada: longitud de trayectoria, rango CSDA o profundidad/distancia
+proyectada. No debe cerrarse el comentario sustituyendo una palabra sin
+identificar la definición asociada a los datos de ESTAR.
+
+\section{Auditoría del módulo de microestructuras de 3Dosim}
+
+\subsection{Los factores de dosis relativa principales sí coinciden con la base}
+
+\verificado
+
+Las tablas de 3Dosim reproducen de manera consistente los factores estructurales
+más relevantes de la comunicación de Sztejnberg y Gulec:
+
+\begin{itemize}
+    \item para \(1/12\), \(R=26.9\) en la arteriola cargada,
+    \(R=11.5\) en vena porta y \(R=11.1\) en conducto biliar;
+    \item para \(6/16\), los valores centrales cercanos a 6.9, 3.3 y 3.4;
+    \item para \(1/2\), los intervalos que alcanzan 5.5, 2.6 y 2.7;
+    \item para alta ocupación, \(R=3.1\) en arteriola y \(R=1.7\) en vena
+    porta y conducto biliar.
+\end{itemize}
+
+Estos datos se localizan en
+\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 345--424. El
+manuscrito también advierte correctamente que no son factores universales y que
+los escenarios no coinciden uno a uno con el artículo de Gulec de 2010.
+
+\subsection{La discretización de ocupación introduce discontinuidades no validadas}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 824--867.
+
+\paragraph{Hallazgo.}
+La herramienta asigna cualquier ocupación mayor que 0.7 al escenario de
+\(22~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\). Así, una ocupación de 0.700001 y
+otra de 22 reciben el mismo modelo. Además, en las fronteras 0.2, 0.4 y 0.7 los
+factores cambian de forma abrupta. Para la arteriola cargada, por ejemplo, la
+secuencia de \(R\) adoptada es 26.9, 6.9, 5.5 y 3.1.
+
+La base enumera modelos reales de 1/12, 6/16, 1/2, 1, 22, 24, 43 y
+\(64~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\), e identifica explícitamente el
+modelo de 1 como intermedio entre 1/2 y 22
+(\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 244--264).
+No proporciona los umbrales 0.2, 0.4 y 0.7 empleados por 3Dosim.
+
+El manuscrito reconoce que la tabla de correspondencia es una decisión propia,
+pero falta validarla. Debe justificarse el criterio de selección, incluir como
+mínimo el escenario de 1 o estudiar una interpolación, y realizar un análisis de
+sensibilidad cerca de cada frontera. En el estado actual, una variación mínima
+de ocupación puede producir un cambio grande y no físico en la dosis estimada.
+
+\subsection{El módulo es un escalado exploratorio, no una reconstrucción microscópica}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 826--848.
+
+\paragraph{Hallazgo.}
+3Dosim aplica factores precalculados a la dosis macroscópica y no transporta
+partículas en una distribución paciente-específica de lobulillos. La base
+propone que una actividad local obtenida de imagen podría combinarse con
+factores estructurales, pero advierte que la distribución lobulillar real dentro
+de cada vóxel es desconocida y requiere estudios adicionales
+(\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 518--581).
+
+La tesis expone esta limitación con claridad, lo cual es correcto. Debe
+mantenerse la denominación de estimación exploratoria y evitar que las figuras o
+conclusiones posteriores presenten la salida como una microdistribución medida
+o reconstruida para el paciente.
+
+\subsection{La ecuación del DVH de microestructuras no es reproducible}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 877--916.
+
+\paragraph{Hallazgo.}
+La expresión
+\[
+\mathrm{DVH}(D_k)=\sum_{i=1}^{7}f_i
+\sum_{j\in i}\delta\!\left(d_{i,j}\in[D_k,D_{k+1})\right)
+\]
+no permite reconstruir el cálculo porque:
+
+\begin{itemize}
+    \item no se identifican los siete componentes representados por \(i\);
+    \item no se define cómo se obtienen los pesos \(f_i\) ni si cumplen
+    \(\sum_i f_i=1\);
+    \item el conteo de elementos no equivale necesariamente a volumen, salvo
+    que todos tengan el mismo volumen o se incorpore un peso volumétrico;
+    \item no se explica cómo se combinan arteriolas cargadas y no cargadas para
+    cada escenario;
+    \item no se documentan el número y ancho de los intervalos de dosis.
+\end{itemize}
+
+La normalización posterior produce un porcentaje, pero no resuelve la
+indefinición física del numerador. Debe especificarse la población representada
+por cada componente, su volumen o multiplicidad, la fracción de ocupación y la
+regla exacta de binning.
+
+\subsection{El supuesto de ausencia de agrupamiento limita las dosis locales}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, línea 13, y
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 655--659.
+
+\paragraph{Hallazgo.}
+La tesis declara que las microesferas se modelan como fuentes individuales sin
+\textit{clustering}. La limitación está correctamente explicitada. Sin embargo,
+la base muestra que, a distancias o tamaños comparables con un grupo de
+microesferas, el escalado de la dosis no es trivial. Una microesfera de vidrio de
+2500 Bq y 25 microesferas de resina de 50 Bq producen máximos muy diferentes,
+del orden de 11500 y 500 Gy en el modelo citado
+(\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 606--641).
+
+Por tanto, el número, la actividad individual, la separación y el tamaño del
+grupo deben formar parte de cualquier inferencia sobre picos locales. Un factor
+\(R\) medio no es suficiente para reconstruir esa cuantización.
+
+\subsection{El fuego cruzado y el resultado de Walrand están correctamente acotados}
+
+\verificado
+
+Los valores de 59/12 Gy para vena central y 109/59 Gy para vena porta, con y sin
+contorno reflectante, coinciden con la tabla de Gulec
+(\archivo{base_conocimiento/manuel-gulec/301.full.md}, líneas 554--567). También
+es correcta la afirmación de que aproximadamente 17\,\% de los lobulillos del
+escenario de vidrio de 120 Gy recibe menos de 40 Gy cuando se incorpora la
+asimetría del transporte arterial de Walrand
+(\archivo{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md}, líneas
+315--333 y 378--388).
+
+El manuscrito limita ambos resultados al escenario simulado y no los presenta
+como constantes clínicas universales. Esa cautela debe conservarse.
+
+\section{Auditoría del análisis de altas dosis}
+
+\subsection{La figura contiene dos escalas o normalizaciones incompatibles sin explicación}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 942--960, y
+\archivo{imagenes/alta_d2_es.png}.
+
+\paragraph{Hallazgo.}
+El eje vertical y la curva de la arteria hepática muestran un máximo cercano a
+\(4400~\mathrm{Gy}\). En la misma figura, un recuadro informa
+\(D_{\mathrm{arteria}}=0.8362~\mathrm{Gy}\),
+\(D_{\mathrm{vena\ porta}}=0.3527~\mathrm{Gy}\) y
+\(D_{\mathrm{conducto\ biliar}}=0.2533~\mathrm{Gy}\).
+
+Esos valores podrían representar un promedio, una dosis por historia, una
+normalización por desintegración o una integración espacial diferente, pero la
+figura, el texto y el caption no lo indican. En consecuencia, el lector no puede
+determinar por qué coexisten dosis que difieren en más de tres órdenes de
+magnitud.
+
+Antes de interpretar \(4400~\mathrm{Gy}\), deben declararse para cada número:
+actividad por microesfera, número de microesferas, tiempo de integración,
+decaimiento, masa o volumen de scoring, normalización de PHITS y definición de
+máximo o promedio. También debe corregirse el caption de
+\archivo{imagenes/alta_d1_es.png}: esa imagen representa principalmente la
+geometría, no una salida cuantitativa de dosis.
+
+\subsection{El valor de 4400 Gy es plausible como resultado propio, pero no está trazado}
+
+\prioridadalta
+
+La base autorizada respalda cualitativamente la existencia de picos locales muy
+elevados alrededor de microesferas. La comunicación de Sztejnberg y Gulec
+informa, bajo sus propias geometrías y normalizaciones, máximos aproximados de
+11500 Gy para una esfera de vidrio de 2500 Bq y de 500 Gy para 25 esferas de
+resina de 50 Bq, y señala que el promedio disminuye con el volumen considerado
+(\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 606--641).
+
+No se localizó \(4400~\mathrm{Gy}\) como resultado bibliográfico específico en
+la base. Esto no demuestra que el valor propio sea incorrecto; significa que
+debe trazarse al archivo de entrada, tally, factor de conversión y cálculo de
+actividad acumulada que lo producen. Hasta que esa cadena se documente, el
+valor no es reproducible ni puede utilizarse como evidencia cuantitativa central.
+
+\subsection{El marco bibliográfico de SBRT no está dentro del corpus autorizado}
+
+\prioridadalta
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 934--936.
+
+\paragraph{Hallazgo.}
+Las claves \texttt{sbrt\_altasdosis}, \texttt{Farhat2019vascular} y
+\texttt{altas\_dosis\_3} existen en la bibliografía, pero sus títulos y DOI no se
+localizaron como documentos independientes en \archivo{base_conocimiento/}.
+Por tanto, la base disponible no contiene evidencia suficiente para verificar
+las afirmaciones específicas sobre muerte indirecta, microambiente, perfusión,
+hipoxia, activación inmunitaria y peso relativo del endotelio.
+
+De acuerdo con \archivo{PROJECT_RULES.md}, esos documentos deben incorporarse y
+verificarse, o las afirmaciones deben sustentarse con una fuente que ya forme
+parte del corpus. Una entrada BibTeX por sí sola no constituye evidencia
+autorizada.
+
+\subsection{La referencia de 10 Gy no define un umbral transferible}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, línea 942.
+
+\paragraph{Hallazgo.}
+El texto utiliza ``el orden de \(10~\mathrm{Gy}\)'' como referencia de dosis
+alta en SBRT, sin citar en el mismo pasaje la definición, el tejido, la dosis por
+fracción ni el efecto biológico considerado. La comparación enfrenta un máximo
+microscópico acumulado durante el decaimiento de \(^{90}\mathrm{Y}\) con una
+dosis macroscópica por fracción de radioterapia externa.
+
+El manuscrito aclara correctamente que las irradiaciones no son biológicamente
+equivalentes. Aun así, el valor de 10 Gy debe presentarse solo como convención
+del marco bibliográfico específico que se incorpore, no como un umbral universal
+ni como criterio de toxicidad para radioembolización.
+
+\subsection{El comportamiento en serie de la arteriola se presenta con exceso de certeza}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, línea 963.
+
+\paragraph{Hallazgo.}
+La tesis afirma que la arteriola ``se comporta como una estructura
+funcionalmente en serie''. La fuente disponible formula esta idea de modo
+hipotético: plantea que \emph{se podría pensar} que cada tracto portal es un
+sistema secuencial y que el daño de pocas células podría bloquear su función
+(\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 642--659).
+
+La redacción de la tesis convierte una hipótesis de interpretación en una
+propiedad demostrada. Debe conservarse el carácter condicional hasta disponer
+de evidencia vascular o clínica específica. La propuesta de desarrollar
+métricas vasculares futuras sí es coherente con esa limitación.
+
+\subsection{Debe distinguirse una función implementada de una integración conceptual}
+
+\prioridadmedia
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 938 y 965--967.
+
+\paragraph{Hallazgo.}
+El texto alterna entre ``dentro de 3Dosim'', ``lectura espacial'' e
+``integración conceptual'' de una simulación PHITS. No se presenta un algoritmo
+propio del módulo de altas dosis, una interfaz, archivos de salida generados por
+3Dosim ni una regla implementada para identificar esos focos.
+
+Debe indicarse inequívocamente si el análisis es:
+
+\begin{enumerate}
+    \item una función ejecutable de 3Dosim;
+    \item un posprocesamiento externo de salidas PHITS; o
+    \item una discusión conceptual que relaciona ambos resultados.
+\end{enumerate}
+
+En el estado actual, la tercera interpretación es la única documentada de forma
+explícita. Presentarla como un módulo integrado excedería la evidencia mostrada
+en el capítulo.
+
+\section{Elementos metodológicos correctamente delimitados}
+
+\begin{itemize}
+    \item \verificado: el capítulo distingue microdosimetría de microanatomía y
+    diferencia las magnitudes \(y\) y \(z\) en su introducción.
+
+    \item \verificado: las dimensiones generales del modelo lobulillar y la
+    localización periportal de las microesferas son coherentes con Gulec.
+
+    \item \verificado: el uso de superficies reflectantes se presenta como una
+    aproximación del fuego cruzado, no como una anatomía literal.
+
+    \item \verificado: la tesis reconoce que los parámetros HSG no corresponden
+    a hepatocitos, endotelio ni tumor, y limita la BED a una comparación interna
+    del modelo.
+
+    \item \verificado: la comparación entre T-SED y estructura de trazas ya se
+    califica como verificación cualitativa parcial y no como validación completa.
+
+    \item \verificado: el módulo de microestructuras reconoce que aplica
+    factores precalculados y no reconstruye la distribución microscópica real
+    del paciente.
+
+    \item \verificado: la sección de altas dosis advierte que una fracción de
+    SBRT no es biológicamente equivalente a la irradiación prolongada de
+    \(^{90}\mathrm{Y}\).
+\end{itemize}
+
+\section{Orden recomendado de resolución}
+
+\begin{enumerate}
+    \item Determinar la fuente exacta y la versión del conjunto MKM; corregir
+    \(r_d\) o justificar \(0.2920~\mu\mathrm{m}\), y recalcular toda magnitud
+    dependiente si cambia el parámetro.
+
+    \item Documentar el flujo completo desde el sitio T-SED hasta
+    \(y_D\), \(z_{1D}\), \(\alpha\), \(G\), sobrevida y BED, diferenciando la
+    esfera espacial de \(1~\mu\mathrm{m}\) del dominio MKM.
+
+    \item Incorporar número de historias, semillas, versión de PHITS,
+    incertidumbres y resultados sin redondeo; repetir la validación con el mismo
+    observable y una métrica cuantitativa.
+
+    \item Sustituir o validar la correspondencia por umbrales de ocupación,
+    incluir el escenario intermedio de 1 y evaluar sensibilidad en las
+    discontinuidades.
+
+    \item Definir completamente los siete componentes y los pesos volumétricos
+    del DVH de microestructuras.
+
+    \item Reconstruir la normalización de la figura de altas dosis y explicar la
+    coexistencia de \(4400~\mathrm{Gy}\) con valores inferiores a
+    \(1~\mathrm{Gy}\).
+
+    \item Incorporar al corpus las fuentes de SBRT y daño vascular, o retirar
+    las afirmaciones que la base no permite verificar.
+
+    \item Presentar el comportamiento en serie del tracto como hipótesis y
+    distinguir claramente el posprocesamiento PHITS de las funciones realmente
+    implementadas en 3Dosim.
+\end{enumerate}
+
+\section*{Conclusión}
+
+El contenido especializado tiene una base conceptual útil y varios resultados
+bibliográficos correctamente reproducidos, en particular los factores
+estructurales, el fuego cruzado de Gulec y la heterogeneidad lobulillar de
+Walrand. Los principales problemas no son la plausibilidad general de la
+microdosimetría ni la existencia de picos locales, sino la trazabilidad del
+cálculo: parámetros MKM mezclados o incorrectamente atribuidos, escalas de sitio
+no explicitadas, ausencia de incertidumbres, discretización no validada de la
+ocupación y una figura de altas dosis con normalizaciones incompatibles.
+
+Antes de utilizar estos resultados como conclusión cuantitativa de la tesis,
+debe quedar reproducible la cadena que conecta fuente, geometría, actividad,
+transporte, tally, normalización, parámetro radiobiológico y resultado final.
+
+\end{document}

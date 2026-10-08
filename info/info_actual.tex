@@ -1,0 +1,195 @@
+% !TeX program = xelatex
+% ChkTeX: abreviaturas bibliográficas, intervalos, DOI y espacios tras comandos
+% se conservan con la notación editorial del informe.
+% chktex-file 1 chktex-file 8 chktex-file 12 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,booktabs,longtable,tabularx,array,enumitem,xurl,ragged2e}
+\usepackage[hidelinks]{hyperref}
+\setlist{leftmargin=*,itemsep=3pt}
+\setlength{\emergencystretch}{6em}
+\newcommand{\paper}[1]{\textit{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\title{Investigación bibliográfica actualizada para la tesis\\
+\large Microestructura, microdosimetría y dosimetría multiescala de radioembolización con \texorpdfstring{\(^{90}\mathrm{Y}\)}{90Y}}
+\author{}
+\date{Búsqueda cerrada el 24 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se analizaron 22 artículos que conectan la distribución vascular de microesferas, la dosimetría voxelizada, la deposición microscópica y la respuesta biológica. La literatura de 2024--2026 confirma que una dosis media correcta puede ocultar errores clínicamente relevantes en regiones frías y calientes. El avance más directamente aplicable a la tesis es el modelo estocástico de Henry, Lopez y Kappadath (2026), que identifica la distancia entre clústeres como determinante de las regiones frías y la población por clúster como determinante de los puntos calientes. La consecuencia metodológica es clara: 3Dosim puede conservar su cadena Monte Carlo macroscópica, pero debería añadir trazabilidad reproducible, comparación pre/post, control de incertidumbre y un módulo probabilístico vóxel--microesfera. La literatura no permite reconstruir la microdistribución real del paciente ni validar el caso mientras persistan la discrepancia de máscaras, la BED no reproducible y la ausencia de datos originales.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introducción}
+
+La tesis integra dosimetría compartimental, imágenes, geometrías voxelizadas, transporte Monte Carlo, histogramas dosis--volumen, modelos radiobiológicos y escenarios microanatómicos. La pregunta de esta revisión no es si esos componentes existen por separado, sino qué evidencia actual permite conectarlos sin confundir escalas. Se priorizó la cadena
+\[
+\text{vasculatura}\rightarrow\text{transporte}\rightarrow\text{depósito}\rightarrow
+\text{energía}\rightarrow\text{microdosis}\rightarrow\text{efecto}.
+\]
+
+\section{Estrategia de búsqueda}
+
+Se buscaron publicaciones disponibles hasta el 24 de agosto de 2026 en PubMed/MEDLINE, sitios editoriales y Crossref, con combinaciones de \textit{Y-90 radioembolization}, \textit{voxel dosimetry}, \textit{microdosimetry}, \textit{microsphere distribution}, \textit{cluster}, \textit{liver microvasculature}, \textit{Monte Carlo}, \textit{dose kernel}, \textit{BED}, \textit{EUD}, \textit{response} y \textit{toxicity}. Se verificaron título, autores, revista, DOI y PMID. Se priorizaron artículos 2021--2026 y se conservaron trabajos anteriores solo cuando son la base histológica o física de los modelos actuales. También se contrastó la selección con la guía EANM, ICRU 96, Gulec, Walrand, Cremonesi, Pasciak y el estudio de Moretti disponibles en \nolinkurl{base_conocimiento/}. No se modificó ese corpus.
+
+\section{Estado actual del conocimiento}
+
+La evidencia converge en cinco puntos:
+\begin{enumerate}
+  \item la actividad es heterogénea desde el territorio vascular hasta el clúster;
+  \item la dosis media es necesaria, pero no suficiente para describir cobertura o toxicidad;
+  \item MAA y la distribución terapéutica difieren especialmente en tumor y en las colas del DVH;
+  \item actividad por esfera, número de esferas y distancia entre depósitos no son variables intercambiables;
+  \item el enlace entre microdosis simulada y efecto clínico sigue sin validación paciente-específica.
+\end{enumerate}
+
+\section{Microestructura hepática}
+
+El modelo lobulillar de Gulec et al.\ continúa siendo el fundamento más directo de la dosimetría estructural usada en la tesis. Su principal resultado no es un único factor numérico, sino que la actividad periportal produce dosis distintas en arteria, vena porta, vía biliar, parénquima y vena central. El alcance beta genera fuego cruzado, pero no borra el gradiente espacial. Walrand et al.\ añadieron transporte por un árbol arterial y mostraron que una cantidad menor de partículas genera mayor granularidad de ocupación.
+
+La literatura nueva no invalida esos modelos; muestra cómo ampliarlos. Zarei et al.\ (2025) modelaron vasos visibles y parénquima poroso, y observaron distribución heterogénea dependiente de anatomía, porosidad y condiciones de entrada. Su sustancia no son microesferas y la inyección es portal, por lo que el aporte es arquitectónico, no una validación de radioembolización.
+
+\section{Microestructura tumoral y microvasculatura}
+
+Zhao et al.\ (2025) reconstruyeron microvasculatura tridimensional en HCC murino y documentaron remodelado de densidad, conectividad y organización vascular. La aplicación defendible a la tesis es cualitativa: tumor y parénquima requieren parametrizaciones vasculares diferentes. No es correcto transferir dimensiones murinas al paciente.
+
+La histología humana de Kennedy et al.\ sigue siendo una evidencia directa importante: los depósitos aparecen agrupados y coexisten regiones necróticas y viables. Sin embargo, cuatro explantes y un análisis tridimensional detallado no definen una distribución universal. Los parámetros histológicos deben emplearse como distribuciones previas con incertidumbre.
+
+\section{Distribución de microesferas de \texorpdfstring{\(^{90}\mathrm{Y}\)}{90Y}}
+
+Henry, Lopez y Kappadath (2026) generaron modelos con vóxeles de 30~\(\mu\mathrm{m}\) a partir de distribuciones de diámetro del clúster, distancia entre clústeres y población por clúster. Simplificar la distancia produjo un error de 16\% en D99; simplificar la población produjo un error de -12\% en D1; la dosis media se desvió solo -0,3\%. Este resultado demuestra que la media puede conservarse mientras se degradan las colas microscópicas.
+
+Pasciak et al.\ (2016) ya habían mostrado que, al disminuir la densidad de esferas, disminuyen D70 y la pendiente del DVH microscópico. Sandow et al.\ (2024) trasladaron parte de esta discusión a clínica al estimar concentración de esferas y encontrar asociación de D99 con necrosis patológica completa en segmentectomía con vidrio. Villalobos et al.\ (2026) mostraron en resina de alta actividad específica que el día poscalibración modifica la relación entre actividad por esfera, densidad de partículas y dosis. Por ello, \(50\,\mathrm{Bq/esfera}\) no debe tratarse como constante sin tiempo de referencia.
+
+\section{Microdosimetría}
+
+Conviene separar tres usos del término:
+\begin{itemize}
+  \item \textbf{dosimetría microanatómica}: dosis absorbida en componentes del lobulillo;
+  \item \textbf{microdosis espacial}: mapa de dosis a 30--100~\(\mu\mathrm{m}\) alrededor de esferas y clústeres;
+  \item \textbf{microdosimetría estocástica ICRU}: distribuciones de energía lineal \(y\), energía específica \(z\) y magnitudes derivadas.
+\end{itemize}
+
+Henry y Pasciak pertenecen principalmente al segundo nivel; Gulec, al primero; T-SED/MKM de la tesis, al tercero. La nueva literatura no justifica cambiar los valores T-SED ni los parámetros MKM actuales, pero sí exige explicar que un kernel microscópico de dosis no reemplaza un espectro \(y\) o \(z\), y viceversa.
+
+El \textit{self-dose} domina cerca de una esfera o clúster; el \textit{cross-fire} cobra importancia a distancias comparables con el alcance de los electrones y suaviza el campo. El clustering aumenta simultáneamente puntos calientes y probabilidad de regiones frías. Una herramienta necesita al menos producto, actividad por esfera, concentración, distancia entre clústeres, población por clúster, geometría del tejido y kernel validado.
+
+\section{Dosimetría voxelizada y análisis multiescala}
+
+Chen et al.\ (2023) compararon siete métodos VSV con Monte Carlo y mostraron que kernels específicos de hígado/pulmón con correcciones de densidad mejoran interfaces y DVH. Liu et al.\ (2025) demostraron que Monte Carlo acelerado por GPU puede reducir el costo de cálculo. Estos resultados sugieren dos funciones distintas en 3Dosim: Monte Carlo como referencia y VSV corregido como control rápido independiente.
+
+Demir et al.\ (2025) compararon MAA-SPECT/CT y PET/MRI de \(^{90}\mathrm{Y}\): MAA predijo mejor hígado sano que tumor; D90 fue mayor con MAA y D10 mayor con PET/MRI. Esto indica que la discrepancia no es un sesgo uniforme. El nivel voxel debe reportar actividad total, registro, resolución efectiva, reconstrucción, incertidumbre de segmentación y curvas Dxx/Vxx.
+
+\section{Monte Carlo y deposición de energía}
+
+Moretti et al.\ (2026) compararon modelos de fuente y Monte Carlo en diez pacientes. El modelo particional fue adecuado para dosis tumoral media si la información de planificación era correcta, pero perdió heterogeneidad y dosis cruzada; no identificó dosis gástricas superiores a 20~Gy en dos pacientes. La consecuencia para 3Dosim es incorporar pulmón y órganos extrahepáticos, separar contribuciones propias y cruzadas y conservar un balance energético.
+
+El depósito local puede ser razonable dentro de regiones grandes y homogéneas, pero no debe asumirse en fronteras, pulmón, estómago o microestructuras. Un kernel o MC fino es necesario cuando la distancia a la fuente es parte de la pregunta científica.
+
+\section{Radiobiología}
+
+La evidencia clínica reciente respalda con mayor solidez la dosis absorbida y
+el DVH. El apoyo es menor para BED, EUD, TCP y NTCP. Kokabi et al.\ (2023)
+hallaron, en resina, umbrales de cohorte para respuesta y toxicidad; di Gaeta
+et al.\ (2026) reforzaron la asociación entre personalización y respuesta;
+Fong et al.\ (2026) mostraron que REILD se concentra en pacientes con factores
+clínicos adversos y mayor extensión tratada. Por tanto, la respuesta biológica
+depende de dosis, distribución, producto, técnica y reserva hepática.
+
+Los modelos BED/EUD pueden utilizarse como análisis exploratorio si son reproducibles y si \(\lambda\), \(\mu\), \(G\), \(\alpha\), \(\beta\) y \(\alpha/\beta\) quedan archivados. La literatura no respalda mezclar parámetros efectivos de vidrio y resina como un modelo validado. Tampoco existe validación clínica del MKM con parámetros HSG para hepatocitos; su uso debe conservarse como comparación relativa interna.
+
+\section{Aplicación a la herramienta}
+
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.20\textwidth}>{\RaggedRight\arraybackslash}p{0.33\textwidth}>{\RaggedRight\arraybackslash}p{0.37\textwidth}}
+\toprule
+Área & Evidencia & Mejora concreta \\
+\midrule
+\endhead
+Trazabilidad & Kubo 2026 & manifiesto por ejecución, escena, máscaras, transformaciones, hashes y versiones \\
+Fuente & Demir 2025; Villalobos 2026 & comparación pre/post, producto, actividad por esfera y tiempo de calibración \\
+Cálculo & Chen 2023; Liu 2025 & VSV corregido como control y benchmark GPU--MCNP \\
+Órganos en riesgo & Moretti 2026 & dosis cruzada, pulmón, estómago y balance de energía \\
+Microescala & Henry 2026 & generador estocástico condicionado por actividad voxelizada \\
+Incertidumbre & Demir 2026 & sensibilidad a movimiento, reconstrucción, registro y segmentación \\
+Radiobiología & Kokabi 2023; Fong 2026 & parámetros por producto/técnica y covariables clínicas \\
+\bottomrule
+\end{longtable}
+
+\section{Aplicación al paciente}
+
+La literatura puede contextualizar, pero no validar, el caso. Antes de una comparación clínica deben resolverse: (i) 1961 frente a 170~cm\(^3\); (ii) BED no reproducible; (iii) D98/D95/D70 idénticos en tumor e hígado; (iv) actividad BSA reconstruida de 2,24 frente a 2,70~GBq; (v) definición del volumen peritumoral; (vi) adquisición y calibración PET; (vii) archivos e incertidumbres Monte Carlo; y (viii) Child--Pugh, ALBI, BCLC C y seguimiento.
+
+Los datos actuales describen la máscara procesada, no el HCC completo. Los trabajos de Demir apoyan interpretar Dxx como cobertura; Henry permite formular escenarios microscópicos; ninguno autoriza afirmar que un clúster concreto produjo una zona fría concreta. Los umbrales de vidrio no deben trasladarse a resina, y los umbrales de segmentectomía no deben trasladarse a tratamiento lobar.
+
+\section{Vacíos de conocimiento}
+
+No existe una validación completa de la cadena PET paciente-específico \(\rightarrow\) depósito microscópico \(\rightarrow\) dosis celular/nuclear \(\rightarrow\) desenlace. Faltan series histológicas modernas por producto, modelos celulares hepáticos validados, relaciones microdosis--respuesta, parámetros radiobiológicos por tejido/producto y propagación conjunta de incertidumbres.
+
+Un preprint de 2026 sobre reconstrucción conjunta PET/SPECT de \(^{90}\mathrm{Y}\) fue identificado, pero no se incorporó entre los papers analizados por no constar aún como artículo revisado por pares al cierre de la búsqueda.
+
+\section{Oportunidades concretas de mejora}
+
+\begin{enumerate}
+  \item Puente probabilístico vóxel--microesfera que produzca bandas de D1/D50/D99.
+  \item Comparación MIRD--LED--VSV--Monte Carlo--microkernel en un fantoma reproducible.
+  \item Propagación separada de incertidumbre de imagen, segmentación, actividad, clustering y biología.
+  \item Registro obligatorio de actividad específica y número de partículas en administración.
+  \item Índice de pérdida de información al cambiar de 30~\(\mu\mathrm{m}\) a vóxel clínico.
+  \item Paquete abierto de validación de 3Dosim comparable con YRDose.
+\end{enumerate}
+
+\section{Papers clave}
+
+Los trabajos de mayor impacto directo son Henry 2026, Kubo 2026, Moretti 2026, di Gaeta 2026, Villalobos 2026, Demir 2025, Chen 2023, Kokabi 2023, Garin 2021, Pasciak 2016, Walrand 2014, Gulec 2010 y Kennedy 2004. Los archivos Markdown temáticos contienen fichas completas, prioridad y aplicación a herramienta/paciente.
+
+\section{Recomendaciones para cada capítulo}
+
+\subsection*{Microdosimetría}
+Añadir la distinción terminológica entre microanatomía, microdosis espacial y microdosimetría ICRU; discutir Henry 2026 y Pasciak 2016; no modificar T-SED/MKM sin datos nuevos.
+
+\subsection*{Herramienta}
+Añadir manifiesto reproducible, comparación pre/post, VSV de control, órganos extrahepáticos, incertidumbre y prototipo estocástico de clústeres.
+
+\subsection*{Paciente}
+No incorporar umbrales hasta reconciliar máscaras y recalcular métricas. Agregar producto, tiempo de calibración, dosis pulmonar, PET y trazabilidad MC.
+
+\subsection*{Discusión y conclusiones}
+Presentar el puente multiescala como oportunidad original y declarar explícitamente qué transiciones son medidas, modeladas o hipotéticas.
+
+\section{Conclusiones}
+
+El estado del arte no exige reemplazar la metodología central de 3Dosim; exige hacerla reproducible, separar escalas y cuantificar incertidumbre. La contribución científica con mayor potencial es conectar el mapa voxelizado con distribuciones microscópicas plausibles sin fingir que son observaciones del paciente. El resultado debe ser un conjunto de escenarios y bandas de incertidumbre. La prioridad inmediata para el caso clínico sigue siendo recuperar trazabilidad y corregir inconsistencias antes de cualquier interpretación biológica definitiva.
+
+\section{Bibliografía verificada}
+
+\begin{enumerate}
+\item Henry EC, Lopez BP, Kappadath SC. \paper{The impact of microsphere deposition algorithm complexity on microdosimetry following Yttrium-90 radioembolization}. 2026. DOI: \doi{10.1088/2057-1976/ae5972}. PMID 41916326.
+\item Kubo TTA et al. \paper{An open-source framework for image-based planning and PET/CT dosimetry in yttrium-90 radioembolization}. 2026. DOI: \doi{10.1097/MNM.0000000000002228}. PMID 42553010.
+\item Moretti T et al. \paper{Dosimetric impact of clinical planning methodology for Yttrium-90 microsphere radioembolization}. 2026. DOI: \doi{10.1002/mp.70465}. PMID 42121336.
+\item di Gaeta E et al. \paper{Personalized dosimetry enhances hepatocellular carcinoma response in Yttrium-90 resin microsphere radioembolization}. 2026. DOI: \doi{10.1007/s00330-026-12562-z}. PMID 42047802.
+\item Villalobos A et al. \paper{High-Specific-Activity Resin Yttrium-90 Radiation Segmentectomy of Hepatocellular Carcinoma}. 2026. DOI: \doi{10.1007/s00270-026-04553-w}. PMID 42527617.
+\item Demir B et al. \paper{Utility of respiratory motion correction and effects on dosimetry in integrated Y-90 PET/MRI}. 2026. DOI: \doi{10.1016/j.ejmp.2026.105717}. PMID 41494332.
+\item Fong JRE et al. \paper{Clinical impact of Yttrium-90 resin microsphere radioembolization-induced hepatic adverse events}. 2026. DOI: \doi{10.1097/MNM.0000000000002082}. PMID 41327848.
+\item Liu H et al. \paper{Optimizing dosimetry in Y-90 microsphere radioembolization: GPU-accelerated Monte Carlo}. 2025. DOI: \doi{10.1186/s40658-025-00794-9}. PMID 40890332.
+\item Demir B et al. \paper{Comparative voxel-based dosimetry with pre-treatment Tc-99m SPECT/CT and post-treatment Y-90 PET/MRI}. 2025. DOI: \doi{10.1007/s12149-025-02052-5}. PMID 40266440.
+\item Zhao Y et al. \paper{High-Resolution Quantitative Reconstruction of Microvascular Architectures in Mouse HCC Models}. 2025. DOI: \doi{10.3390/cancers17162653}. PMID 40867282.
+\item Zarei S et al. \paper{Computational exploration of injection strategies for improving medicine distribution in the liver}. 2025. DOI: \doi{10.1016/j.compbiomed.2024.109585}. PMID 39729858.
+\item Srinivas S et al. \paper{Increased Voxel-Based Y90 Radioembolization Dose to HCC Improves Imaging Response}. 2025. DOI: \doi{10.1007/s00270-025-04001-1}. PMID 40064654.
+\item Demir B et al. \paper{Voxel-based dosimetry with integrated Y-90 PET/MRI and prediction of response}. 2025. DOI: \doi{10.1007/s12149-024-01974-w}. PMID 39207630.
+\item Sandow T et al. \paper{Using Voxel-Based Dosimetry to Evaluate Sphere Concentration and Tumor Dose}. 2024. DOI: \doi{10.1016/j.jvir.2024.05.020}. PMID 39047936.
+\item Chen G et al. \paper{Voxel-S-Value based 3D treatment planning methods}. 2023. DOI: \doi{10.1038/s41598-023-30824-4}. PMID 36899031.
+\item Kokabi N et al. \paper{Voxel-based dosimetry predicting response and toxicity with resin Y90}. 2023. DOI: \doi{10.1007/s00259-023-06111-9}. PMID 36650357.
+\item Veenstra EB et al. \paper{Post-treatment 3D voxel-based dosimetry after Y-90 resin radioembolization in HCC}. 2022. DOI: \doi{10.1186/s13550-022-00879-x}. PMID 35122166.
+\item Garin E et al. \paper{DOSISPHERE-01}. 2021. DOI: \doi{10.1016/S2468-1253(20)30290-9}. PMID 33166497.
+\item Pasciak AS et al. \paper{A Microdosimetric Analysis of Absorbed Dose to Tumor as a Function of Number of Microspheres}. 2016. DOI: \doi{10.2967/jnumed.115.163444}. PMID 26912424.
+\item Walrand S et al. \paper{The low hepatic toxicity per Gray of Y-90 glass microspheres}. 2014. DOI: \doi{10.2967/jnumed.113.126839}. PMID 24296766.
+\item Gulec SA et al. \paper{Hepatic structural dosimetry in Y-90 microsphere treatment}. 2010. DOI: \doi{10.2967/jnumed.109.069278}. PMID 20080888.
+\item Kennedy AS et al. \paper{Pathologic response and microdosimetry of Y-90 microspheres in man}. 2004. DOI: \doi{10.1016/j.ijrobp.2004.09.004}. PMID 15590187.
+\end{enumerate}
+
+\end{document}

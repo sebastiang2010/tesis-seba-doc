@@ -1,0 +1,390 @@
+% ChkTeX: marcadores de estado, rayas técnicas y espaciado español deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{estadobloqueado}{RGB}{150,25,35}
+\definecolor{prioridadalta}{RGB}{155,75,0}
+\definecolor{verificacion}{RGB}{20,105,70}
+
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+\newcommand{\bloqueado}{\textcolor{estadobloqueado}{\textbf{BLOCKED}}}
+\newcommand{\confirmado}{\textcolor{verificacion}{\textbf{Verificado}}}
+
+\setlist[itemize]{leftmargin=*,itemsep=4pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\title{Resultado de la revisión de \texttt{info2.tex}\\
+\large Aplicación de las instrucciones disponibles en \texttt{md/}}
+\author{}
+\date{21 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Alcance}
+
+La revisión abarcó el único archivo Markdown de \archivo{md/},
+\archivo{md/Informe_2_revision_Prism.md}. Sus instrucciones se compararon con
+\archivo{PROJECT_RULES.md}, el contenido completo de
+\archivo{info/info2.tex}, los capítulos de microdosimetría y de la herramienta,
+y las fuentes pertinentes de \archivo{base_conocimiento/}. Para comprobar la
+nomenclatura de las magnitudes microdosimétricas se consultaron los dos libros
+disponibles en \archivo{micro/libros}:
+\textit{Microdosimetry and Its Applications} y \textit{Microdosimetry:
+Experimental Methods and Applications}.
+
+El documento Markdown menciona \texttt{info2.text}. Se interpretó que se refiere
+a \archivo{info/info2.tex}, el archivo que existe en el proyecto. La duda se
+mantiene abierta porque los nombres y las extensiones no coinciden.
+
+La revisión no modifica \archivo{info/info2.tex}. En la tesis solo corrige la
+nomenclatura de la introducción breve y del capítulo de microdosimetría. No
+altera cálculos, ecuaciones, resultados, parámetros, bibliografía ni la base de
+conocimiento. El informe no forma parte de \archivo{main.tex}; se compila por
+separado para comprobar su integridad tipográfica.
+
+\section*{REVIEW\_STATUS: \bloqueado}
+
+El estado es \texttt{BLOCKED}. No se ha demostrado que los cálculos sean
+incorrectos; el bloqueo se debe a que faltan datos para aplicar y verificar
+todas las instrucciones del documento Markdown:
+
+\begin{itemize}
+    \item no existe aún una base de conocimiento específica y delimitada para
+    altas dosis;
+    \item varios apartados del documento Markdown remiten a observaciones
+    numeradas del ``Informe 2'' sin reproducir su contenido, por lo que no puede
+    establecerse con certeza qué hallazgo de \archivo{info/info2.tex} corresponde
+    a cada número;
+    \item \archivo{info/info2.tex} contiene recomendaciones expresamente
+    incompatibles con las nuevas instrucciones de ``NO HACER NADA'' y no debe
+    utilizarse como plan de modificación hasta depurarlas.
+\end{itemize}
+
+\section*{CRITICAL}
+
+\begin{enumerate}
+    \item \textbf{No debe ejecutarse la recomendación de cambiar el radio MKM o
+    recalcular resultados.}
+
+    \archivo{info/info2.tex} propone revisar
+    \(r_d=0.2920~\mu\mathrm{m}\), sustituirlo eventualmente por
+    \(0.282~\mu\mathrm{m}\) y recalcular las magnitudes dependientes. Las
+    instrucciones de \archivo{md/Informe_2_revision_Prism.md} ordenan conservar
+    los parámetros y cálculos MKM y prohíben modificar el radio por una
+    observación relacionada con el sitio de muestreo. Esa recomendación de
+    \archivo{info/info2.tex} queda suspendida y no debe trasladarse a la tesis.
+
+    La instrucción no vuelve equivalentes ambos valores ni resuelve su
+    trazabilidad bibliográfica. Solo exige conservar el cálculo actual.
+
+    \item \textbf{No debe relacionarse el sitio de muestreo con el dominio MKM
+    para proponer cambios.}
+
+    La sección de \archivo{info/info2.tex} que compara la esfera de
+    \(1~\mu\mathrm{m}\) con \(2r_d\) contradice directamente la instrucción
+    2.2 del documento Markdown. No debe emplearse esa comparación para inferir
+    un error, modificar el texto, alterar la geometría de T-SED ni recalcular
+    \(z_{1D}\).
+
+    \item \textbf{La comparación T-SED/estructura de trazas y las conclusiones
+    deben permanecer intactas.}
+
+    El documento Markdown ordena conservar la comparación, sus resultados y las
+    conclusiones del capítulo. Por ello, esta revisión no autoriza la propuesta
+    de \archivo{info/info2.tex} de repetir la validación con otro observable o
+    cambiar su interpretación.
+
+    Puede conservarse como antecedente metodológico para un trabajo futuro solo
+    si no se presenta como corrección exigida por el Informe 2.
+\end{enumerate}
+
+\section*{HIGH}
+
+\subsection*{Terminología de microdosimetría}
+
+\confirmado
+
+El corpus de \archivo{base_conocimiento/} no contiene una copia completa e
+independiente de ICRU Report 98. Una indicación posterior autorizó el uso de
+\archivo{micro/libros} para resolver la nomenclatura.
+
+Los dos libros disponibles distinguen claramente las magnitudes
+\textit{specific energy}, \(z\), y \textit{lineal energy}, \(y\). Rossi y
+Zaider presentan ambas como las magnitudes microdosimétricas principales y
+definen \(z\) como energía impartida por unidad de masa, expresada en gray, e
+\(y\) como energía impartida en un evento dividida por la longitud media de
+cuerda. Lindborg y Waker mantienen la misma separación en las secciones
+``Specific Energy, \(z\)'' y ``Lineal Energy, \(y\)''.
+
+Los nombres en español son:
+
+\begin{itemize}
+    \item \textbf{energía específica}, \(z\), con unidad Gy;
+    \item \textbf{energía lineal}, \(y\), habitualmente expresada en
+    \(\mathrm{keV}/\mu\mathrm{m}\);
+    \item \textbf{energía lineal media de dosis}, \(y_D\), cuando corresponda
+    al promedio ponderado por dosis.
+\end{itemize}
+
+La expresión ``energía lineal específica'' mezcla los nombres de dos magnitudes
+distintas y no debe emplearse. La falta del texto primario de ICRU Report 98 es
+una limitación documental, pero ya no impide corregir la terminología. La
+corrección se aplicó en el objetivo específico y en el capítulo de
+microdosimetría sin cambiar magnitudes, símbolos ni resultados.
+
+\subsection*{Documentación del factor G}
+
+\confirmado
+
+El capítulo de la herramienta ya explica:
+
+\begin{itemize}
+    \item el significado del factor de Lea--Catcheside;
+    \item la integral general de \(G(\tau)\) en la ecuación
+    \texttt{eq:G\_integral};
+    \item la conversión de semiperíodo de reparación a
+    \(\mu=\ln 2/T_{1/2,\mathrm{rep}}\);
+    \item el caso prolongado
+    \(G(\infty)=\lambda/(\lambda+\mu)\) en la ecuación
+    \texttt{eq:G\_inf};
+    \item los valores de los semiperíodos usados para tejido normal y HCC.
+\end{itemize}
+
+La explicación figura en
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 302--340 y
+527--532. El documento Markdown solo permite añadir una referencia cruzada
+desde microdosimetría. Podría redactarse así:
+
+\begin{quote}
+El factor \(G\) utilizado en este cálculo se obtiene mediante el procedimiento
+implementado en 3Dosim, descrito en el
+Capítulo~\verb|\ref{herramienta}| y en las
+ecuaciones~\verb|\ref{eq:G_integral}| y
+\verb|\ref{eq:G_inf}|.
+\end{quote}
+
+La referencia cruzada no cambia el valor de \(G\), las ecuaciones, la BED, la
+sobrevida, los parámetros MKM ni los resultados de T-SED.
+
+\subsection*{Modelos discretos y umbral mayor que 0.7}
+
+\confirmado, con corrección de nomenclatura.
+
+La base muestra escenarios discretos de ocupación de 1/12, 6/16, 1/2, 1, 22,
+24, 43 y \(64~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\). Para ocupaciones altas,
+los factores \(R\) presentan variaciones pequeñas para el propósito de la
+clasificación:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Escenario} & \textbf{Arteriola} & \textbf{Vena porta} &
+\textbf{Conducto biliar} \\
+\midrule
+Resina, 22 & 3.1 & 1.7 & 1.7 \\
+Resina, 24--43 & 3.2 & 1.7 & 1.7 \\
+Vidrio, 22--43 & 2.9 & 1.6--1.7 & 1.7 \\
+Itrio, 64 & 2.9 & 1.7 & 1.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 399--424,
+contiene estos valores.
+
+El documento Markdown contiene una ambigüedad: 22--64 son valores de
+\textbf{ocupación en microesferas por arteriola}, no valores de \(R\). Los
+factores \(R\) asociados están aproximadamente entre 1.6 y 3.2 para las
+estructuras portales de los escenarios tabulados.
+
+Las instrucciones admiten la siguiente explicación editorial:
+
+\begin{quote}
+Los escenarios empleados por 3Dosim son modelos discretos y representan bandas
+de ocupación; no se supone una variación continua de los factores estructurales
+entre todos los valores posibles. Para ocupaciones superiores a 0.7,
+la herramienta adopta el escenario de alta ocupación de
+\(22~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\) como modelo representativo. Esta
+agrupación es una decisión de implementación: en los escenarios publicados de
+alta ocupación, entre 22 y
+\(64~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\), los factores \(R\) de las
+estructuras portales muestran variaciones pequeñas para el propósito de esta
+clasificación. Esto no implica que todas las ocupaciones ni sus distribuciones
+físicas sean idénticas.
+\end{quote}
+
+La redacción conserva el umbral y los datos originales. La base muestra que los
+factores son similares en los escenarios de alta ocupación, pero no demuestra
+que cualquier ocupación apenas superior a 0.7 sea físicamente equivalente al
+modelo de 22. El umbral debe describirse como una convención de discretización
+de 3Dosim, no como una frontera biológica o anatómica validada.
+
+\subsection*{Base de conocimiento para altas dosis}
+
+La base específica para altas dosis aún no está implementada. El corpus contiene
+material sobre picos locales, heterogeneidad, tasa de dosis y respuesta
+radiobiológica, pero no hay una selección delimitada que funcione como base
+especializada. Tampoco están incorporadas como documentos independientes todas
+las fuentes que cita el marco SBRT de la tesis.
+
+Antes de crearla deben definirse:
+
+\begin{itemize}
+    \item su ubicación dentro de \archivo{base_conocimiento/};
+    \item el alcance: alta dosis por fracción, alta dosis acumulada local,
+    efectos vasculares, validez del modelo LQ y tasa de dosis;
+    \item las fuentes primarias autorizadas;
+    \item la separación entre resultados comprobados, hipótesis biológicas y
+    decisiones de implementación de 3Dosim.
+\end{itemize}
+
+La nueva base no debe convertir automáticamente umbrales de SBRT en reglas para
+\(^{90}\mathrm{Y}\) ni alterar los cálculos actuales.
+
+\section*{MEDIUM}
+
+\begin{enumerate}
+    \item \textbf{Hallazgos de \archivo{info/info2.tex} no mapeados.}
+
+    El documento Markdown no permite asociar inequívocamente sus apartados 3.1,
+    3.3, 3.4, 3.5 y 3.6 con las observaciones sobre DVH, agrupamiento,
+    normalización de \(4400~\mathrm{Gy}\), comportamiento vascular en serie o
+    integración conceptual con 3Dosim. Los puntos marcados ``NO HACER NADA'' no
+    deben modificarse, pero falta conocer a qué hallazgo corresponde cada
+    número.
+
+    \item \textbf{La observación de 4400 Gy no queda anulada expresamente.}
+
+    El Markdown ordena preservar los cálculos y, a la vez, solicita una base de
+    altas dosis. El resultado de \(4400~\mathrm{Gy}\) no debe recalcularse ni
+    cambiarse en esta revisión. Aun así, convendría documentar su normalización,
+    la actividad, el volumen de scoring y el significado del recuadro de la
+    figura. Esa información puede añadirse sin cambiar el resultado, salvo que el
+    apartado correspondiente sea uno de los puntos no identificados como ``NO
+    HACER NADA''.
+
+    \item \textbf{Incertidumbres Monte Carlo.}
+
+    El documento Markdown prohíbe alterar resultados, pero no prohíbe documentar
+    el número de historias y las incertidumbres. La mejora sería compatible con
+    \archivo{PROJECT_RULES.md}, aunque el Informe 2 no la pide. Antes de
+    incluirla en una edición mínima habría que confirmar su alcance.
+\end{enumerate}
+
+\section*{LOW}
+
+\begin{itemize}
+    \item La extensión \texttt{.text} utilizada en el documento Markdown no
+    coincide con la extensión real \texttt{.tex}.
+    \item La numeración salta de 2.4 a 2.7, lo que sugiere que faltan
+    observaciones o que se conservaron números de un informe anterior.
+    \item La frase ``valores R = 22--63'' debe evitarse porque confunde la
+    ocupación con el factor de dosis relativa \(R\).
+\end{itemize}
+
+\section*{ROOT\_CAUSE}
+
+\begin{itemize}
+    \item \archivo{info/info2.tex} fue redactado como una auditoría científica
+    independiente, mientras
+    \archivo{md/Informe_2_revision_Prism.md} funciona como una instrucción
+    correctiva que restringe explícitamente qué observaciones pueden producir
+    cambios.
+    \item El documento Markdown presupone el acceso a un ``Informe 2'' más
+    amplio, pero este no aparece completo dentro de \archivo{md/}. ICRU Report
+    98 tampoco está incorporado como documento independiente; para la cuestión
+    terminológica, esta ausencia se resolvió usando los libros autorizados de
+    \archivo{micro/libros}.
+    \item Se mezclan dos magnitudes bajo la expresión 22--63: ocupación
+    arteriolar y factor relativo \(R\), lo que puede conducir a una
+    justificación científicamente incorrecta del umbral.
+\end{itemize}
+
+\section*{REQUIRED\_ACTIONS}
+
+\begin{enumerate}
+    \item Confirmar que \texttt{info2.text} significa
+    \archivo{info/info2.tex}.
+    \item Depurar \archivo{info/info2.tex} para marcar como no aplicables las
+    recomendaciones de modificar \(r_d\), relacionar el sitio con el dominio
+    MKM, recalcular resultados o ampliar la comparación T-SED.
+    \item Limitar la intervención sobre \(G\) a una referencia cruzada hacia el
+    Capítulo~\verb|\ref{herramienta}| y sus ecuaciones.
+    \item Explicar los modelos como bandas discretas y corregir la confusión
+    entre ocupación 22--64 y factores \(R\).
+    \item Definir la arquitectura y las fuentes de la futura base de altas
+    dosis, sin introducir reglas automáticas en el modelo.
+    \item Proporcionar la correspondencia entre las observaciones numeradas
+    3.1--3.6 y las secciones concretas del informe original.
+\end{enumerate}
+
+\section*{VERIFICATION}
+
+\begin{itemize}
+    \item \confirmado: se leyó el archivo Markdown completo localizado en
+    \archivo{md/}.
+    \item \confirmado: se revisó \archivo{PROJECT_RULES.md} y se mantuvo
+    \archivo{base_conocimiento/} como única evidencia científica autorizada.
+    \item \confirmado: se leyó \archivo{info/info2.tex} completo.
+    \item \confirmado: las ecuaciones y los resultados de la tesis no fueron
+    modificados.
+    \item \confirmado: el factor \(G\) está desarrollado en el capítulo de la
+    herramienta y admite una referencia cruzada desde microdosimetría.
+    \item \confirmado: los factores \(R\) varían poco entre los escenarios
+    tabulados de alta ocupación, pero 22--64 representan ocupaciones, no valores
+    de \(R\).
+    \item \confirmado: no se localizó ICRU Report 98 completo como documento
+    independiente dentro del corpus.
+    \item \confirmado: los dos libros de \archivo{micro/libros} distinguen
+    \(y\) como energía
+    lineal y \(z\) como energía específica; con esta evidencia se cerró la
+    revisión de los nombres.
+    \item \confirmado: ya no aparece la expresión ``energía lineal específica''
+    en los capítulos de la tesis.
+    \item \confirmado: este informe se compiló de manera independiente, sin
+    incorporarlo a \archivo{main.tex}.
+\end{itemize}
+
+\section*{REGRESSIONS}
+
+No se modificó ninguna ecuación, resultado numérico, referencia ni conclusión.
+Los cambios en la tesis se limitaron a sustituir la expresión ambigua ``energía
+lineal específica'' por el nombre correspondiente a cada símbolo: energía
+lineal para \(y\) y energía específica para \(z\) o \(z_{1D}\).
+
+\section*{OPEN\_QUESTIONS}
+
+\begin{enumerate}
+    \item ¿La referencia a \texttt{info2.text} corresponde efectivamente a
+    \archivo{info/info2.tex}?
+    \item ¿Qué observaciones concretas del Informe 2 corresponden a los
+    apartados 3.1, 3.3, 3.4, 3.5 y 3.6 del documento Markdown?
+    \item ¿La documentación de la normalización de
+    \(4400~\mathrm{Gy}\) está autorizada, o ese punto corresponde a uno de los
+    apartados marcados ``NO HACER NADA''?
+    \item ¿La futura base de altas dosis debe ser un subdirectorio nuevo, un
+    archivo índice o una selección documentada de fuentes ya existentes?
+\end{enumerate}
+
+\section*{CONFIDENCE: MEDIUM}
+
+La nomenclatura microdosimétrica, las comprobaciones de \(G\), los factores
+\(R\) y los conflictos explícitos entre ambos documentos tienen un respaldo
+sólido. La confianza global es media porque todavía no se conoce la
+correspondencia entre la numeración abreviada del Markdown y las observaciones
+originales.
+
+\end{document}

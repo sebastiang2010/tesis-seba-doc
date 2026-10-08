@@ -1,0 +1,1204 @@
+% !TeX root = ../../main.tex
+% !TeX program = xelatex
+% ChkTeX: subíndices tras delimitadores y rayas técnicas son notación deliberada.
+% chktex-file 3 chktex-file 8 chktex-file 35
+\section{Descripción del sistema computacional 3Dosim}
+
+En este capítulo describimos la herramienta computacional 3Dosim, desarrollada para integrar imágenes médicas, segmentaciones anatómicas, transporte Monte Carlo y análisis dosimétrico en terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) en hígado.
+
+La Figura~\ref{fig:lanzador} muestra la interfaz principal de 3Dosim. El lanzador permite al usuario seleccionar y ejecutar cada módulo de forma independiente, siguiendo la secuencia lógica del flujo de trabajo dosimétrico.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{imagenes/lanzador.png}
+\caption{Interfaz principal del sistema 3Dosim. El lanzador organiza el acceso a los cuatro módulos de procesamiento.}\label{fig:lanzador}
+\end{figure}
+
+\subsection{Introducción}
+
+Los capítulos anteriores establecieron la base dosimétrica necesaria para interpretar la terapia con radiomicroesferas. El formalismo \gls{mird} y los modelos clínicos permiten estimar actividades administradas y dosis medias, pero no describen por sí solos las heterogeneidades espaciales de dosis que pueden evaluarse mediante dosimetría tridimensional basada en imágenes~\cite{mird_21,sgouros2021icru}. Además, los estudios a escala microscópica muestran que la localización vascular y la distribución de las microesferas pueden modificar significativamente la deposición local de energía, incluso cuando la dosis media macroscópica es similar~\cite{manuel_aatn,Manu_Gulec,GULEC_ultimo}. Estas consideraciones ponen de manifiesto la necesidad de un enfoque que mantenga la trazabilidad entre la actividad corregida al tiempo de referencia, la masa y la región anatómica, de acuerdo con el formalismo \gls{mird}, las recomendaciones de la \gls{icru} en su Informe 96 y las guías clínicas recientes~\cite{mird_21,sgouros2021icru,EANM}. Asimismo, la verificación postratamiento resulta necesaria, dado que la distribución real de las microesferas puede diferir de la estimada a partir de \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} debido, entre otros factores, a cambios en la posición del catéter, la heterogeneidad vascular y el atrapamiento no uniforme~\cite{knesaurek2010quantitative,walrand2014low}. En este contexto, se desarrolló la herramienta computacional 3Dosim, que integra en un mismo flujo de trabajo la evaluación macrodosimétrica tridimensional basada en vóxeles y el análisis posterior de las microestructuras, permitiendo abordar de manera diferenciada pero complementaria las escalas macroscópica y microscópica de la dosimetría.
+
+Diseñamos el sistema 3Dosim para estimar y evaluar la dosis posterior a la terapia con radiomicroesferas de \(^{90}\mathrm{Y}\). Realizamos la implementación en MATLAB\textsuperscript{\textregistered}~\cite{MATLAB}, utilizando sus herramientas de procesamiento numérico y visualización.
+
+La herramienta se organiza en cuatro módulos principales:
+
+\begin{enumerate}
+\item \textbf{Procesamiento y adecuación de imágenes:} este módulo realiza el registro y el remuestreo de las imágenes médicas para que las distintas modalidades queden representadas en una misma grilla espacial. Este paso integra de forma coherente la información anatómica y funcional.
+
+\item \textbf{Segmentación y generación de archivos de entrada:} en esta etapa segmentamos las regiones macroscópicas de interés y preparamos el archivo de entrada para la simulación Monte Carlo. Dicho archivo incluye las propiedades del medio y las características de la fuente radiactiva necesarias para el cálculo dosimétrico.
+
+\item \textbf{Evaluación macrodosimétrica:} este módulo calcula la distribución espacial de la dosis absorbida y genera los datos necesarios para el análisis dosimétrico del tratamiento.
+
+\item \textbf{Evaluación dosimétrica en microestructuras:} este módulo estima la dosis en microestructuras del parénquima hepático, considerando distintos escenarios de distribución de microesferas y la arquitectura de los lobulillos hepáticos.
+\end{enumerate}
+
+La Figura~\ref{fig:Esquema_3dosim} muestra \comentariopdf{la organización estructural de los módulos que componen el sistema 3Dosim}{C042 — Pendiente: redibujar esta figura con mayor resolución y ampliar los resultados finales, identificando claramente la distribución tridimensional de dosis y el histograma dosis--volumen (DVH).}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=15,width=1\linewidth]{imagenes/Imagenes.pdf}
+\caption{Esquema de la herramienta 3Dosim.}\label{fig:Esquema_3dosim}
+\end{figure}
+
+En las secciones siguientes describimos el funcionamiento de cada módulo y su papel en la evaluación dosimétrica.
+
+\subsection{Procesamiento y adecuación de imágenes}
+
+La geometría voxelizada\footnote{Un vóxel es el elemento volumétrico mínimo de una estructura tridimensional digital, equivalente en \gls{d3} a un píxel en \gls{d2}. Sus dimensiones pueden ser diferentes en cada eje. El término vóxel proviene de \textit{volumetric pixel}.} y la distribución de la fuente en 3Dosim se generan a partir de imágenes de tomografía computada (\gls{ct}) y tomografía por emisión de positrones (\gls{pet}). Las imágenes de \gls{ct} definen la geometría del volumen de interés, mientras que las de \gls{pet} determinan la distribución espacial de la fuente radiactiva de \(^{90}\mathrm{Y}\).
+
+En la Figura~\ref{fig:PET/CT} se muestra un esquema de un equipo híbrido \gls{pet}/\gls{ct}, que combina ambas modalidades de imagen y permite adquirir imágenes anatómicas y funcionales en un mismo estudio.
+
+Las imágenes obtenidas se almacenan en formato \glsfirst{dicom}, el estándar internacional para la gestión, almacenamiento, impresión y transmisión de información en imágenes médicas. Previamente a su procesamiento en 3Dosim, las imágenes \gls{pet} y \gls{ct} son anonimizadas para eliminar cualquier identificador del paciente.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{imagenes/pet-ct.png}
+\caption{Esquema de un equipo híbrido \gls{pet}/\gls{ct}.}\label{fig:PET/CT}
+\end{figure}
+
+Aunque las imágenes de \gls{pet} y \gls{ct} se adquieren en el mismo equipo, la adquisición se realiza en posiciones distintas, como se observa en la Figura~\ref{fig:PET/CT}. Por esta razón, aplicamos un proceso de corregistro para alinear ambas modalidades de imagen. Este paso asegura que la información anatómica y funcional quede superpuesta de forma consistente.
+Cuando trabajamos con información preterapéutica, también puede incorporarse una adquisición \gls{spect}/\gls{ct} con \(^{99\mathrm{m}}\)Tc-\gls{maa}, siempre que consideremos las limitaciones de correspondencia entre la distribución del trazador de planificación y la distribución terapéutica real de las radiomicroesferas~\cite{EANM,knesaurek2010quantitative}.
+
+Si el equipo \gls{pet} está calibrado para cuantificar la actividad de \(^{90}\mathrm{Y}\) por unidad de volumen, los datos de cada vóxel pueden reescalarse para obtener la actividad expresada en becquereles (Bq).
+
+Además de corregistrar las imágenes, es necesario modificar la imagen \gls{pet} para ajustar sus dimensiones a las de la imagen \gls{ct}. Típicamente, las imágenes de \gls{ct} tienen un tamaño de \(512 \times 512 \times 171\) píxeles con un tamaño de vóxel de \(1 \times 1 \times 2\)~mm\(^3\), mientras que las imágenes \gls{pet} suelen tener un tamaño de \(200 \times 200 \times 171\) píxeles con un tamaño de vóxel de \(4 \times 4 \times 5\)~mm\(^3\).
+
+Para obtener una distribución de actividad que coincida con las dimensiones y el tamaño de vóxel de la imagen \gls{ct}, se aplican transformaciones afines e interpolación tridimensional por vecino más cercano, implementadas en \gls{matlab}~\cite{MATLAB}. Esta técnica asigna a cada punto de la imagen transformada el valor del vóxel más cercano en la imagen original y evita introducir valores intermedios durante el remuestreo.
+
+Dado que el remuestreo modifica el tamaño de los vóxeles de la imagen \gls{pet}, 3Dosim controla explícitamente las unidades de entrada de la imagen funcional. Los valores de actividad están originalmente definidos en los vóxeles de la imagen \gls{pet}. Cuando los datos se expresan como concentración de actividad, la actividad contenida en cada vóxel de \gls{pet} se determina a partir de dicha concentración y del volumen del vóxel correspondiente. Durante el remuestreo, la distribución de actividad definida originalmente en los vóxeles del \gls{pet} se representa en la grilla anatómica de destino establecida por la imagen de \gls{ct} del paciente, cuyos vóxeles pueden presentar dimensiones diferentes a las de la imagen \gls{pet}. Como control de conservación, se verifica la actividad total antes y después del remuestreo, con el objetivo de detectar posibles pérdidas asociadas al cambio de grilla.
+
+El corregistro y el remuestreo permiten representar la distribución de actividad originalmente definida en los vóxeles de \gls{pet} sobre la grilla anatómica del paciente definida por la \gls{ct}. De este modo, los datos funcionales del \gls{pet} quedan asociados espacialmente con la anatomía correspondiente, utilizando una grilla común para las etapas posteriores del cálculo dosimétrico.
+
+La Figura~\ref{fig:fusion_pet_ct} presenta un corte del registro \gls{pet}/\gls{ct} obtenido mediante el módulo de procesamiento y adecuación de imágenes de 3Dosim.
+
+\begin{figure}[htbp]
+\centering
+\textbf{Fusión CT--PET \#46}\par\smallskip
+\includegraphics[width=1\linewidth,trim=0 0 0 22,clip]{imagenes/fusion_petct_es.png}
+\caption{Fusión \gls{ct}/\gls{pet} generada mediante el módulo de procesamiento y adecuación de imágenes de 3Dosim. Los colores \gls{pet} son arbitrarios.}\label{fig:fusion_pet_ct}
+\end{figure}
+
+Toda la información relevante obtenida al finalizar cada módulo se guarda en un archivo denominado \texttt{paciente.mat}, que contiene los datos necesarios para su utilización en los módulos posteriores de procesamiento y análisis.
+
+\subsection{Módulo de segmentación de imágenes \texorpdfstring{\gls{ct}}{CT}}
+
+Para modelar la geometría del paciente en el código \gls{mcnp}, es necesario segmentar la anatomía en distintas regiones, tales como aire, pulmón, hueso, hígado no tumoral y tumor. Este módulo comienza cargando el archivo \texttt{paciente.mat}, que contiene las imágenes y la información necesaria para realizar la segmentación.
+
+La eliminación de la camilla y la segmentación automática de regiones como aire exterior, aire intraluminal, tejido blando, pulmones y hueso se realizan dentro de 3Dosim mediante rutinas implementadas en \gls{matlab}~\cite{MATLAB}. Estas rutinas combinan umbralización, binarización y operaciones morfológicas, como apertura y clausura, para refinar las regiones segmentadas, reducir el ruido y conectar componentes anatómicos. La detección de contornos identifica además los bordes de las estructuras presentes en la imagen.
+
+En la Figura~\ref{fig:blando-pulmones} se muestra un corte transversal con la segmentación del aire exterior, el tejido blando y los pulmones, obtenida mediante el módulo Segmentación de la herramienta 3Dosim. En esta representación no se observa el tejido óseo, el cual es visible en la segmentación presentada posteriormente en la Figura~\ref{fig:higado-tumor}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{imagenes/segmentacion_general_es.png}
+\par\smallskip
+{\footnotesize\textbf{Leyenda:} azul oscuro, aire exterior; amarillo, tejido blando; rojo oscuro, pulmones.}
+\caption{Segmentación del tejido blando, aire y pulmones mediante el módulo Segmentación y Generación de Archivos de la herramienta 3Dosim.}\label{fig:blando-pulmones}
+\end{figure}
+
+Como la morfología hepática varía entre pacientes y el contraste con los tejidos blandos es limitado, el hígado no tumoral y las lesiones se segmentan con un programa externo. En este trabajo se empleó MITK~\cite{MITK}, que proporciona herramientas especializadas para delinear estas regiones. Las segmentaciones se exportan en formato \glsfirst{nifti}, un estándar de almacenamiento de datos médicos volumétricos.
+
+La Figura~\ref{fig:mitk} muestra el entorno de MITK utilizado para segmentar el hígado no tumoral. Las regiones de interés definidas en esta etapa se incorporan posteriormente a la representación geométrica utilizada en \gls{mcnp}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=39,width=1\linewidth]{imagenes/Imagenes.pdf}
+\caption{Segmentación del hígado no tumoral utilizando el programa \gls{mitk}.}\label{fig:mitk}
+\end{figure}
+
+
+Las segmentaciones del hígado y de los tumores, exportadas en formato \gls{nifti}, se incorporan a la segmentación general obtenida previamente en este módulo mediante un proceso de integración vóxel a vóxel. Para ello, cargamos las máscaras segmentadas del hígado y del tumor sobre la matriz de segmentaciones existente y las combinamos mediante una operación de sustracción lógica. Esta integración se realiza dentro de la herramienta 3Dosim, lo que garantiza que todas las regiones anatómicas estén representadas de forma coherente en el modelo final. En la Figura~\ref{fig:higado-tumor} se muestra un corte transversal con la segmentación del hígado no tumoral y el tumor. En esta representación no se visualiza el hueso. La región peritumoral no forma parte de esta segmentación anatómica inicial, sino que se genera posteriormente como un volumen auxiliar para el análisis dosimétrico.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{imagenes/segmentacion_higado_tumor_es.png}
+\par\smallskip
+{\footnotesize\textbf{Leyenda:} azul oscuro, aire exterior; celeste, tejido blando; rojo, hígado no tumoral; rojo oscuro, tumor.}
+\caption{Segmentación del hígado no tumoral y del tumor obtenida mediante la integración, realizada en la herramienta 3Dosim, de la segmentación general y de las lesiones definidas con el programa \gls{mitk}.}\label{fig:higado-tumor}
+\end{figure}
+
+\subsection{Generación de archivo de entrada para \texorpdfstring{\gls{mcnp}}{MCNP}}
+
+En este módulo, 3Dosim genera el archivo de entrada requerido para ejecutar en \gls{mcnp} los cálculos dosimétricos macroscópicos mediante métodos Monte Carlo directos~\cite{mcnp}. El archivo contiene todos los parámetros necesarios para estimar la dosimetría a nivel vóxel, considerando tanto la anatomía como la distribución espacial de la fuente de \(^{90}\mathrm{Y}\) en el paciente.
+
+El modelo geométrico de \gls{mcnp} se construye a partir de la imagen segmentada del paciente. El conjunto de vóxeles reproduce el tamaño y la disposición de la imagen \gls{ct}, mediante estructuras repetitivas que discretizan el volumen de interés.
+
+La composición elemental de los tejidos se basa en el Informe 44 de la \gls{icru}~\cite{ICRU44} y en la Publicación 110 de la \gls{icrp}~\cite{ICRP110}.
+
+En la Figura~\ref{fig:geo_mcnp} se muestra un corte transversal de la geometría generada en \gls{mcnp}, donde podemos observar el tejido blando, el hígado no tumoral y el tumor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=50,width=1\linewidth]{imagenes/geo_mcnp.JPG}
+\caption{Corte transversal del modelo voxelizado en \gls{mcnp}, mostrando el tejido blando, el hígado no tumoral y el tumor.}\label{fig:geo_mcnp}
+\end{figure}
+
+
+
+Una vez generada la geometría voxelizada, la fuente de \(^{90}\mathrm{Y}\) se define a partir de las imágenes \gls{pet} transformadas. Como estas poseen la misma resolución espacial que los vóxeles geométricos, la distribución de la fuente conserva su correspondencia con el modelo anatómico.
+
+Modelamos una única fuente distribuida espacialmente sobre los vóxeles de la imagen \gls{pet}. Cada vóxel constituye una región posible de muestreo de la fuente y, una vez seleccionado, la posición de emisión se distribuye uniformemente en su interior. La probabilidad de seleccionar cada vóxel se determina mediante el cociente \(A_{\text{voxel}} / A_{\text{total}}\), donde \(A_{\text{voxel}}\) representa la actividad contenida en ese vóxel y \(A_{\text{total}}\) corresponde a la actividad total presente en el hígado.
+
+Los espectros de emisión \(\beta^-\), así como los fotones monoenergéticos (rayos X y gamma), electrones monoenergéticos (por emisión Auger o conversión interna) y positrones generados por producción interna de pares, son tomados por 3Dosim del \glsfirst{nndc}, perteneciente al \textit{Brookhaven National Laboratory}~\cite{NNDC_ENSDF}.
+
+La dosis absorbida en cada vóxel se estima mediante una malla rectangular superpuesta a la geometría del modelo con el \gls{tmesh}. La discretización se ajusta al tamaño de los vóxeles, de modo que la resolución de la malla coincide con la del modelo geométrico y cada celda representa el volumen de un vóxel.
+
+La energía depositada por unidad de volumen se estima con el \gls{tmesh} de tipo 3, que calcula esta magnitud en las celdas de la malla definida sobre la geometría voxelizada del paciente.
+
+El cálculo de la dosis en la malla para electrones implica los siguientes pasos:
+
+\begin{itemize}
+    \item \textbf{Seguimiento de trayectorias (\textit{track length}):} el código \gls{mcnp} rastrea las trayectorias individuales de los electrones a medida que cruzan las celdas del modelo geométrico. En cada cruce, se calcula la longitud recorrida dentro de la celda correspondiente.
+
+    \item \textbf{Pérdida de energía continua:} al tratarse de partículas cargadas, los electrones pierden energía de forma continua a través de procesos de ionización y excitación; \gls{mcnp} aplica el modelo de poder de frenado por colisión (\textit{collision stopping power}), basado en datos tabulados del código, para determinar la pérdida de energía por unidad de longitud \(dE/dx\) en cada tipo de tejido~\cite{mcnp}.
+
+    \item \textbf{Interacciones discretas:} además de la pérdida continua, los electrones pueden generar eventos discretos, como la emisión de rayos X por frenado (\textit{bremsstrahlung}) o colisiones que producen electrones secundarios. Cuando estas interacciones ocurren dentro de una celda, su contribución energética también se incorpora al cálculo total.
+\end{itemize}
+
+La energía total depositada en cada celda de la malla se obtiene integrando la energía perdida por todos los trayectos de electrones (tanto por mecanismos continuos como discretos) dentro del volumen correspondiente.
+
+La energía depositada en una celda se calcula como:
+
+\begin{equation}\label{eq:ecuacion_mcnp}
+E_{\text{dep}} = \sum_i \left( w_i \cdot l_i \cdot \left( \frac{dE}{dx} \right)_i \right),
+\end{equation}
+con
+\begin{itemize}
+    \item \(w_i\): peso estadístico de la partícula en la \(i\)-ésima trayectoria.
+    \item \(l_i\): longitud de la trayectoria del electrón en la celda (cm).
+    \item \(\left(\frac{dE}{dx}\right)_i\): tasa de pérdida de energía del electrón (en \(\mathrm{MeV\cdot cm^{-1}}\)) en el material de la celda, que depende de la energía del electrón y de las propiedades del material.
+\end{itemize}
+
+El código \gls{mcnp} permite emplear tablas de poder de frenado con una mejor resolución de energía mediante el \gls{efac}~\cite{manuel_aatn}, que fijamos en 0.99. Esto garantiza una mayor precisión en los cálculos de deposición de energía.
+
+Dado que la malla \gls{tmesh} es independiente de la geometría física definida en el código, una misma celda de la malla podría abarcar regiones con distintas composiciones y densidades. Por esta razón, los resultados se normalizan por unidad de volumen ($\mathrm{MeV\cdot cm^{-3}}$) por transformación nuclear ($\mathrm{Bq\cdot s}$), y la conversión posterior a dosis absorbida se realiza usando la densidad asignada a cada vóxel. En este modelo, cada celda de la malla se construye para coincidir con un vóxel de la segmentación y se asocia con un único tipo de tejido.
+
+El \gls{tmesh} reporta el error relativo en cada celda de la malla; por esta razón, para verificar la convergencia de los resultados seleccionamos estimadores de dosis en vóxeles representativos de tumor e hígado no tumoral. Estos estimadores se asocian a indicadores estadísticos extendidos, como la \glsfirst{vov} y la \glsfirst{fom}, que permiten evaluar la convergencia de los resultados~\cite{mcnp}.
+
+Como resultado final, el módulo genera un archivo de texto con el \textit{input} para ejecutar el código Monte Carlo \gls{mcnp}.
+
+\subsection{Módulo de evaluación dosimétrica}
+
+Una vez ejecutado el código \gls{mcnp} y generado un número de historias suficiente para satisfacer los criterios de convergencia estadística definidos para los estimadores seleccionados, el primer paso para la evaluación dosimétrica consiste en cargar las imágenes correspondientes a la segmentación anatómica, junto con todos los parámetros relevantes que se utilizarán para dicha evaluación.
+
+El análisis dosimétrico incorpora una región adicional de aproximadamente 1~cm alrededor del tumor, denominada región peritumoral. Esta región se obtiene mediante operaciones morfológicas sobre la segmentación original y funciona únicamente como volumen auxiliar de análisis; no modifica los materiales ni la configuración física del modelo. El módulo genera una visualización tridimensional del hígado no tumoral, la región peritumoral y el tumor.
+
+A partir de las imágenes \gls{pet}, que contienen la distribución de actividad, generamos también un histograma acumulado que refleja la distribución espacial de las microesferas en las regiones consideradas, asumiendo una actividad promedio de 50~Bq por \gls{us}, correspondiente a esferas de resina. Tanto la visualización tridimensional de las regiones como el histograma de microesferas se presentan aplicados al caso real en el Capítulo~\ref{ejemplo}.
+
+Luego, cargamos el archivo \textit{mctal} generado por \gls{mcnp}, que contiene la información de los \textit{tallies}. Este archivo proporciona la distribución de energía depositada por unidad de volumen y por transformación nuclear (\(\mathrm{Bq\cdot s}\)), expresada en \(\mathrm{MeV\cdot cm^{-3}}\) en cada uno de los vóxeles.
+
+El número total de transformaciones nucleares (\(\mathrm{Bq\cdot s}\)), también denominado actividad integrada en el tiempo ($\widetilde{A}$), se obtiene mediante la integración directa de la ley de decaimiento radiactivo.
+
+\begin{equation}\label{eq:N_trans}
+\widetilde{A}~(\mathrm{Bq\cdot s}) = \int_{0}^{\infty} A_{0} e^{-\lambda t}\, dt = \frac{A_{0}}{\lambda}
+\end{equation}
+
+\noindent Una vez conocida la energía depositada \(E_{\text{dep}}\) en cada vóxel, la dosis absorbida se calcula a partir de la densidad local, la actividad integrada (\(\widetilde{A}\)) y el factor \(k\), que convierte \(\mathrm{MeV/g}\) en \(\mathrm{J/kg}\). El resultado es la dosis, expresada en \(\mathrm{Gy}\), de cada vóxel del volumen discretizado.
+
+\begin{equation}
+ D_{\text{voxel}}~(\mathrm{Gy}) = \frac{E_{\text{dep, voxel}}~(\mathrm{MeV\cdot cm^{-3}}) \cdot \widetilde{A}~(\mathrm{Bq\cdot s}) \cdot k}{\rho_{\text{voxel}}~(\mathrm{g\cdot cm^{-3}})}
+\end{equation}
+
+\noindent A partir de la distribución voxelizada de dosis, el módulo genera su superposición sobre la geometría anatómica y los \gls{dvh} acumulados correspondientes al hígado no tumoral, la región peritumoral y el tumor. Estos resultados se muestran en detalle para el paciente analizado en el Capítulo~\ref{ejemplo}.
+
+Las curvas acumuladas de los \gls{dvh} se resumen mediante métricas dosis--volumen compatibles con la notación recomendada por la \gls{icru} para distribuciones no uniformes. En esta convención, \(D_x\) es la dosis absorbida que recibe al menos el \(x\)~\% del volumen evaluado; por ejemplo, \(D_{98}\) aproxima el mínimo, \(D_{50}\) corresponde a la mediana y \(D_2\) aproxima el máximo. A su vez, \(V_y\) es el porcentaje del volumen que recibe una dosis mayor o igual que \(y\), expresada en \(\mathrm{Gy}\). 3Dosim calcula estas magnitudes sobre el \gls{dvh} acumulado y normalizado de cada región. Se utilizan como descriptores dosimétricos, no como límites clínicos automáticos~\cite{ICRU83,sgouros2021icru}.
+
+También podemos obtener curvas de isodosis, que representan contornos de igual valor de dosis sobre un plano de la imagen. Esta representación, incluida su superposición sobre la imagen \gls{ct}, se presenta aplicada al caso real en el Capítulo~\ref{ejemplo}.
+
+\subsection{Modelado de bioefectos en la terapia con radiomicroesferas}
+
+En la física médica y la radiobiología clínica se reconoce que la dosis
+absorbida, si bien es un factor fundamental, no es el único determinante del
+efecto biológico de la radiación. Por ello, 3Dosim incorpora distintos
+enfoques para cuantificar y modelar los efectos radiobiológicos asociados al
+tratamiento con radiomicroesferas.
+
+La muerte celular inducida por radiación ionizante es consecuencia,
+principalmente, de roturas irreparables de doble cadena en el
+\gls{adn}. Sin embargo, la mayor parte del daño generado al \gls{adn}
+en las condiciones típicas de irradiación es subletal y puede repararse,
+dependiendo de factores como el tipo y la energía de la radiación, la tasa de
+dosis y la fase del ciclo celular. Si la radiación se administra con una baja
+tasa de dosis, aumenta la probabilidad de reparación; en cambio, a medida que
+la tasa de dosis se incrementa, las lesiones subletales pueden acumularse
+rápidamente antes de completarse su reparación, lo que contribuye a la
+letalidad celular.
+
+En radioterapia con radiomicroesferas, la dosis absorbida se administra durante
+períodos prolongados, lo que permite la reparación del daño producido en el
+\gls{adn} en las zonas con bajas tasas de dosis, que corresponden a gran parte
+del tejido sano alejado de las microesferas. Sin embargo, en el entorno
+inmediato de cada microesfera la tasa de dosis es extremadamente alta, capaz de
+generar daño letal directo en las células circundantes. En contraste, las
+regiones más alejadas, donde la tasa de dosis es considerablemente menor,
+permiten una mayor supervivencia celular debido a la reparación eficiente del
+daño subletal. Esta heterogeneidad espacial en la distribución de dosis y en
+los efectos biológicos asociados constituye un aspecto central en la
+comprensión y el modelado de la respuesta tisular a este tipo de terapias.
+
+El \gls{lq} es uno de los marcos más ampliamente
+utilizados para describir la respuesta de una población celular a la radiación
+ionizante~\cite{Dale1985,Dale1986}. Este modelo relaciona la dosis absorbida
+($D$) con la fracción de células supervivientes ($S$) y permite cuantificar la
+contribución de los componentes lineal y cuadrático del daño radiobiológico,
+asociados respectivamente a lesiones simples e interacciones de daño subletal.
+La relación se expresa mediante:
+
+\begin{equation}\label{eq:SS}
+S(D)=\exp(-\alpha D-\beta D^2).
+\end{equation}
+
+\noindent El término lineal ($\alpha D$) representa el daño letal causado por una única
+trayectoria de radiación, mientras que el término cuadrático
+($\beta D^{2}$) representa el daño letal producido por la interacción entre
+dos o más \glsfirstplural{dsb} originadas en trayectorias de
+radiación distintas. Esta interacción, es decir, la combinación de dos \glspl{dsb} en
+un mismo evento letal, puede ocurrir en momentos diferentes, lo cual
+constituye un factor clave para explicar los efectos de la irradiación
+fraccionada.
+
+\subsubsection*{Término lineal ($\alpha D$)}
+
+\begin{itemize}
+    \item \textbf{Causa:} Una única trayectoria de radiación produce una
+    \gls{dsb} que genera una lesión letal.
+    \item \textbf{Mecanismo:} Se trata de un evento de ``impacto único''
+    (\textit{single hit}), directamente proporcional a la dosis ($D$).
+    \item \textbf{Contribución:} Es el principal responsable de la muerte
+    celular a bajas dosis.
+\end{itemize}
+
+\subsubsection*{Término cuadrático ($\beta D^{2}$)}
+
+\begin{itemize}
+    \item \textbf{Causa:} Dos \glspl{dsb} producidas por trayectorias de radiación
+    independientes interactúan para formar una lesión letal.
+    \item \textbf{Mecanismo:} Es un evento de ``múltiples impactos''
+    (\textit{multiple hit}). La probabilidad de que dos \glspl{dsb} ocurran e
+    interactúen es proporcional al cuadrado de la dosis ($D^{2}$).
+    \item \textbf{Contribución:} Es el principal mecanismo de muerte celular a
+    dosis más altas.
+\end{itemize}
+
+El término cuadrático representa la combinación de dos \glspl{dsb}, aunque no
+necesariamente generadas en el mismo instante. Estas roturas son producidas
+por diferentes trayectorias de radiación y pueden estar separadas en el
+tiempo. La célula puede reparar la primera \gls{dsb}, pero si ocurre una segunda
+antes de completarse la reparación, ambas pueden unirse incorrectamente y dar
+lugar a una lesión letal. Esta interacción está influenciada por la tasa de
+dosis y el esquema de fraccionamiento, ya que depende del intervalo temporal
+entre exposiciones a la radiación.
+
+El efecto de la reparación celular, en el contexto del modelo lineal--cuadrático,
+se representa mediante el factor de Lea-Catcheside, $G(\tau)$, el cual
+introduce una corrección temporal asociada a la reparación del daño subletal
+durante exposiciones prolongadas~\cite{Dale1985}. En este modelo,
+$\mu$ es la constante de tasa de reparación y se expresa en
+$\mathrm{h}^{-1}$ bajo el supuesto de una cinética de tipo exponencial.
+
+\begin{equation}\label{eq:G_integral}
+G(\tau) = \frac{2}{D^{2}}\int_{0}^{\infty} \frac{dD(t)}{dt}\,dt
+\int_{0}^{t}\frac{dD(t')}{dt'}\,e^{-\mu(t-t')}\,dt',
+\end{equation}
+
+\noindent En el caso particular de la dosimetría con radiomicroesferas marcadas con
+\(^{90}\mathrm{Y}\), $\lambda$ corresponde a la constante de decaimiento radiactivo
+de dicho isótopo.
+
+Para irradiaciones prolongadas, como las que se presentan en terapia con
+radiomicroesferas, la ecuación de sobrevida para la fracción de células
+supervivientes se convierte en:
+
+\begin{equation}\label{eq:S_G}
+S(D)=\exp(-\alpha D-\beta G(\tau)D^2)
+\end{equation}
+
+\noindent En tratamientos con \(^{90}\mathrm{Y}\), las microesferas quedan retenidas en las
+arteriolas de los lobulillos hepáticos y no son biodegradables. Por ello, la
+integral en el tiempo de la ecuación~\ref{eq:G_integral} debe extenderse a
+infinito:
+ 
+\begin{equation}\label{eq:G_inf}
+G(\infty)=\frac{\lambda}{\lambda + \mu}
+\end{equation}
+
+Dado que la irradiación se extiende en el tiempo, la repoblación tumoral puede
+incorporarse como una extensión del modelo. En este contexto, la
+fracción de células clonogénicas viables durante el tratamiento puede
+describirse mediante un término adicional que representa el crecimiento celular
+neto a lo largo del tiempo de irradiación~\cite{Dale1989Repopulation,Konijnenberg2011}.
+
+Según Nathani \textit{et al.}, el tiempo de duplicación tumoral ($T_d$) del
+carcinoma hepatocelular (\gls{HCC}) es de aproximadamente 4,6~meses, aunque
+presenta una amplia variabilidad entre tumores. Los tumores con patrones de
+crecimiento agresivo presentan valores de $T_d$ significativamente menores,
+mientras que las lesiones de crecimiento lento muestran tiempos de duplicación
+considerablemente mayores~\cite{repblacion_tumoral}.
+
+La tasa efectiva de repoblación celular se define como:
+
+\begin{equation}\label{eq:gamma_repoblacion}
+\gamma = \frac{\ln 2}{T_d}
+\end{equation}
+
+\noindent y permite incorporar el crecimiento tumoral durante la irradiación prolongada.
+Bajo estas condiciones, la expresión para la fracción clonogénica remanente
+luego de una dosis absorbida es:
+
+\begin{equation}\label{eq:S_G_final}
+S(D) = \exp\left(-\alpha D - \beta G(\infty) D^2 + \gamma T\right),
+\end{equation}
+
+\noindent donde $T$ es la duración total de la irradiación y $\gamma$ representa la tasa
+de repoblación celular efectiva. Aproximadamente el 94~\% de la dosis
+absorbida total se deposita durante los primeros 11~días posteriores a la
+administración, por lo que este intervalo puede adoptarse como una aproximación
+al tiempo efectivo de irradiación ($T$). En un tratamiento con tasa de dosis
+monoexponencial, una definición más estricta limita $T$ al intervalo durante el
+cual la tasa de dosis supera $\gamma/\alpha$, es decir, mientras la muerte celular
+inducida por la radiación predomina sobre el crecimiento tumoral
+neto~\cite{Dale1989Repopulation,Konijnenberg2011}. En las expresiones siguientes
+el término de repoblación se propaga de manera explícita. Cuando se desea omitir
+este proceso, las mismas ecuaciones se reducen al modelo sin repoblación al fijar
+$\gamma=0$.
+
+La \gls{bed}, que incorpora el efecto de la tasa de
+dosis y la reparación celular, permite estimar el impacto biológico de la
+radiación sobre los tejidos mediante la relación:
+
+\begin{equation}\label{eq:BED1}
+\begin{split}
+\mathrm{BED}\,(\mathrm{Gy})
+  &=\frac{-\ln(S)}{\alpha}\\
+  &=D\left(1+\frac{G(\tau)D}{\alpha/\beta}\right)
+    -\frac{\gamma T}{\alpha}.
+\end{split}
+\end{equation}
+
+Una formulación aplicable a las radiomicroesferas se obtiene a partir de la
+siguiente expresión~\cite{Dale1985,Dale1986,Dale1989Repopulation,Konijnenberg2011}:
+
+\begin{equation}\label{eq:BED_D}
+\mathrm{BED}=D\left(1+\frac{G(\tau)D}{\alpha/\beta} \right)
+-\frac{\gamma T}{\alpha},
+\end{equation}
+
+\noindent y, a nivel de cada unidad de volumen (vóxel $i$), la dosis biológicamente
+efectiva se calcula como:
+
+\begin{equation}\label{eq:BED_D2}
+\mathrm{BED}_i=D_i\left(1+\frac{G(\tau)D_i}{\alpha/\beta} \right)
+-\frac{\gamma T}{\alpha},
+\end{equation}
+
+\noindent donde $D_i$ es la dosis absorbida en el vóxel $i$. El cociente
+$\gamma T/\alpha$ tiene unidades de dosis y se resta porque la repoblación
+aumenta la fracción superviviente y, por lo tanto, reduce el efecto biológico
+neto. Para que $\gamma T$ sea adimensional, $T$ y $T_d$ deben expresarse en las
+mismas unidades de tiempo.
+
+Representar la distribución de dosis en un tejido o tumor mediante un valor
+promedio o un único valor puede ser insuficiente para reflejar adecuadamente
+la heterogeneidad dosimétrica, lo que a su vez limita su utilidad para predecir
+el efecto biológico. Desde el punto de vista biológico, un tumor podría recibir
+una dosis promedio suficiente para inducir un efecto terapéutico, pero aún así
+presentar recurrencia si ciertas regiones internas (subvolúmenes) reciben una
+dosis por debajo del umbral tumoricida.
+
+Si bien el histograma acumulado dosis--volumen proporciona una descripción
+espacial de la distribución de la dosis en el hígado no tumoral o en el tumor, para
+representar de forma simplificada el impacto de la heterogeneidad espacial
+existen medidas resumidas como la dosis uniforme equivalente
+(\gls{eud}) y la dosis biológica efectiva uniforme equivalente
+(\gls{eubed}).
+
+La \gls{eud} condensa la distribución no uniforme de la dosis absorbida en un
+único valor que, si se distribuyera de manera uniforme en todo el volumen
+objetivo, produciría la misma fracción de células clonogénicas sobrevivientes
+que la distribución original~\cite{Niemierko1997}. En toda esta tesis, la
+\gls{eud} se utiliza exclusivamente con esta \comentariopdf{definición basada en equivalencia
+de sobrevida celular}{C051 — Pendiente de investigación: justificar la definición de EUD mediante la igualdad entre la TCP de una distribución uniforme y la TCP de la distribución no uniforme, y verificar la hipótesis de independencia estadística entre los subvolúmenes tumorales.}; no se emplea una definición alternativa de media
+generalizada. La dosis uniforme del miembro izquierdo se toma como una
+referencia aguda, mientras que el miembro derecho conserva tanto la reparación
+durante la irradiación prolongada como la repoblación. Por ello, esta definición
+resume conjuntamente la heterogeneidad espacial y la cinética temporal del
+tratamiento. La magnitud se calcula considerando $N$ vóxeles del tumor o de una
+región de interés.
+
+\hlcyan{Para hacer explícita la equivalencia se adopta un modelo poblacional de
+Poisson. Sea} $N_{0,i}$ \hlcyan{el número inicial medio de células clonogénicas
+del vóxel} $i$ \hlcyan{y sea} $S_i$ \hlcyan{su fracción superviviente. Si el
+número} $n_i$ \hlcyan{de clonógenos supervivientes se modela mediante una
+variable de Poisson de media }$N_{0,i}S_i$\hlcyan{, la probabilidad de control
+para la distribución heterogénea, bajo el supuesto de independencia
+condicional entre los recuentos de los distintos vóxeles, es}~\cite{sgouros2021icru,ODonoghue1999,Chiesa2015radioembolization}
+
+\begin{equation*}
+\mathrm{TCP}_{\mathrm{het}}
+=\Pr\!\left(\sum_{i=1}^{N}n_i=0\right)
+=\exp\!\left(-\sum_{i=1}^{N}N_{0,i}S_i\right).
+\tag{\thechapter.\arabic{equation}a}\label{eq:TCP_heterogenea}
+\end{equation*}
+
+\hlcyan{Para la irradiación uniforme equivalente, con}
+$N_0=\sum_{i=1}^{N}N_{0,i}$\hlcyan{, se obtiene}
+
+\begin{equation*}
+\mathrm{TCP}_{\mathrm{EUD}}
+=\exp\!\left(-N_0S_{\mathrm{EUD}}\right).
+\tag{\thechapter.\arabic{equation}b}\label{eq:TCP_EUD}
+\end{equation*}
+
+\hlcyan{Al imponer}
+$\mathrm{TCP}_{\mathrm{EUD}}=\mathrm{TCP}_{\mathrm{het}}$\hlcyan{, resulta}
+
+\begin{equation*}
+S_{\mathrm{EUD}}
+=\sum_{i=1}^{N}f_i S_i,
+\qquad
+f_i=\frac{N_{0,i}}{N_0},
+\qquad
+\sum_{i=1}^{N}f_i=1.
+\tag{\thechapter.\arabic{equation}c}\label{eq:supervivencia_EUD_ponderada}
+\end{equation*}
+
+\hlcyan{Por tanto, la igualdad de las probabilidades de control equivale,
+dentro de este modelo, a conservar la fracción clonogénica superviviente
+ponderada. La forma empleada a continuación, con peso }$1/N$\hlcyan{,
+corresponde al caso particular de vóxeles que representan la misma cantidad
+inicial de clonógenos; esto exige vóxeles de igual volumen y una densidad
+clonogénica uniforme. Si esas condiciones no se cumplen, debe conservarse la
+suma ponderada mediante }$f_i$\hlcyan{.}
+
+\hlcyan{La independencia estadística no se considera una propiedad demostrada
+de los subvolúmenes del tumor del paciente. Es una hipótesis condicional de
+cálculo, una vez fijadas las dosis y los parámetros radiobiológicos, que
+excluye del modelo la migración celular, los efectos de vecindad, la
+señalización intercelular y otras interacciones entre vóxeles. Por ello, esta
+hipótesis debe declararse como una limitación del formalismo y no como una
+verificación experimental de independencia biológica.}
+
+\begin{equation}\label{eq:EUD1}
+\begin{split}
+S &=e^{-\alpha \mathrm{EUD} - \beta \mathrm{EUD}^{2}}, \\
+  &=\frac{\sum_{i=1}^{N}
+  e^{-\alpha D_{i}- \beta G(\tau) D_{i}^{2}+\gamma T}}{N}.
+\end{split}
+\end{equation}
+
+\noindent Al resolver la igualdad~\ref{eq:EUD1}, se obtiene la expresión final para la
+\gls{eud}~\cite{Hobbs2011a}:
+
+\begin{equation}\label{eq:EUD2}
+\mathrm{EUD}=\frac{1}{2\beta}\left( -\alpha +
+\sqrt{\alpha^2-4\beta\ln\left(
+\frac{\sum_{i=1}^{N}
+e^{-\alpha D_{i}-\beta G(\tau) D_{i}^2+\gamma T}}{N}
+\right)} \right).
+\end{equation}
+
+En paralelo, se define la \gls{eubed} como la dosis biológica efectiva que,
+distribuida de manera uniforme, produciría el mismo efecto biológico que la
+distribución real de dosis.
+
+Si asumimos que la distribución de dosis absorbida en la región de interés está
+descripta por la densidad de probabilidad $p_D(D)$ y la distribución de
+\gls{bed} resultante por $p_B(B)$, entonces $p_B(B)\,dB$ representa la fracción
+del volumen cuya dosis biológicamente efectiva está comprendida entre $B$ y
+$B+dB$. Denotamos por $\mathcal{B}$ el soporte de esta distribución.
+
+La sobrevida celular puede expresarse como~\cite{ODonoghue1999}:
+
+\begin{equation}\label{eq:ODonoghue}
+\begin{split}
+S
+&=\int_{0}^{\infty}p_D(D)\,
+e^{-\alpha D-\beta G(\tau)D^2+\gamma T}\,dD\\
+&=\int_{\mathcal{B}}p_B(B)\,e^{-\alpha B}\,dB,
+\end{split}
+\end{equation}
+
+y, en consecuencia, la \gls{eubed} queda:
+
+\begin{equation}\label{eq:EUBED_formula}
+\begin{split}
+\mathrm{EUBED} &=-\frac{1}{\alpha}\ln(S)\\
+     &=-\frac{1}{\alpha}\ln\!\left(
+        \int_{\mathcal{B}}p_B(B)\,e^{-\alpha B}\,dB
+        \right).
+\end{split}
+\end{equation}
+
+En la práctica clínica no se dispone, por lo general, de una función continua
+$p(\mathrm{BED})$; en su lugar la distribución de \gls{bed} se discretiza en $N$
+intervalos (o en los $N$ vóxeles de la región de interés). Sea
+$\mathrm{BED}_i$ el valor representativo en el intervalo (o en el vóxel) $i$
+y $p_i$ la fracción de volumen que corresponde a ese intervalo
+(con $\sum_{i=1}^{N} p_i = 1$). Entonces la sobrevida se aproxima por la suma
+discreta
+\begin{equation*}
+\begin{split}
+S &\approx \sum_{i=1}^{N}p_i\,e^{-\alpha\,\mathrm{BED}_i}\\
+  &=\sum_{i=1}^{N}p_i\,
+  e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T},
+\end{split}
+\tag{\thechapter.\arabic{equation}a}\label{eq:supervivencia_discreta_EUBED}
+\end{equation*}
+y la \gls{eubed} queda
+\begin{equation*}
+\begin{split}
+\mathrm{EUBED}
+&=-\frac{1}{\alpha}\ln\!\left(
+\sum_{i=1}^{N}p_i\,e^{-\alpha\,\mathrm{BED}_i}\right)\\
+&=-\frac{1}{\alpha}\ln\!\left(
+\sum_{i=1}^{N}p_i\,
+e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}\right).
+\end{split}
+\tag{\thechapter.\arabic{equation}b}\label{eq:EUBED_discreta}
+\end{equation*}
+Si los intervalos (o vóxeles) tienen igual volumen, entonces
+$p_i = 1/N$ y las expresiones anteriores se reducen a
+\begin{align*}
+S &\approx \frac{1}{N}\sum_{i=1}^{N}
+e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T},
+\tag{\thechapter.\arabic{equation}c}\label{eq:supervivencia_volumen_igual}\\
+\mathrm{EUBED}
+&=-\frac{1}{\alpha}\ln\!\left(
+\frac{1}{N}\sum_{i=1}^{N}
+e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}\right).
+\tag{\thechapter.\arabic{equation}d}\label{eq:EUBED_volumen_igual}
+\end{align*}
+
+Dada la amplia cantidad de datos disponibles provenientes de tratamientos de
+radioterapia externa fraccionada (\gls{ebrt}), especialmente con esquemas de
+fraccionamiento de 2~Gy por fracción, se ha definido la magnitud
+\gls{eqdii}.
+
+La \gls{eqdii} se define como la dosis absorbida total que debe entregar un
+tratamiento de referencia con fracciones de 2~Gy para producir el mismo efecto
+biológico que un tratamiento administrado con un tamaño de fracción cualquiera
+y una dosis total $D$~\cite{Cremonesi_2014}:
+
+\begin{equation}\label{eq:EQD2}
+\begin{split}
+\mathrm{EQD2}
+&=\mathrm{BED}\cdot
+\frac{\alpha/\beta}{2~\mathrm{Gy}+\alpha/\beta}\\
+&=\left[
+D\left(1+\frac{G(\tau)D}{\alpha/\beta}\right)
+-\frac{\gamma T}{\alpha}
+\right]
+\frac{\alpha/\beta}{2~\mathrm{Gy}+\alpha/\beta}.
+\end{split}
+\end{equation}
+
+Una vez establecidos los conceptos teóricos que sustentan el modelado
+biológico, a continuación se describen los parámetros específicos considerados
+en el módulo correspondiente de 3Dosim.
+
+Para el cálculo del factor $G(\tau)$ se adoptaron los semiperíodos de reparación
+utilizados en el modelado radiobiológico de la radioembolización hepática:
+2.5~h para el hígado no tumoral y 1.5~h para el \gls{HCC}. Estos valores proceden
+del conjunto de parámetros presentado por Cremonesi \textit{et al.}; el valor
+tumoral de 1.5~h también fue utilizado por Strigari \textit{et al.} en pacientes
+con \gls{HCC}~\cite{Cremonesi_2014,Strigari2010}.
+
+Los parámetros $\alpha$ y $\alpha/\beta$ utilizados en los cálculos de la
+\gls{bed}, la \gls{eud} y la \gls{eubed} dependen del modelo radiobiológico
+y del contexto de irradiación del que fueron obtenidos; por lo tanto, no se
+interpretan aquí como constantes biológicas universales de cada tejido. Para
+el tumor se adoptan los valores efectivos derivados por Strigari \textit{et
+al.}~\cite{Strigari2010} a partir de tratamientos de \gls{HCC} con
+microesferas de resina: $\alpha=0.001~\mathrm{Gy}^{-1}$ para los tumores más
+resistentes y $\alpha=0.005~\mathrm{Gy}^{-1}$ para los menos resistentes, con
+$\alpha/\beta=10~\mathrm{Gy}$ en ambos casos. Para el parénquima hepático se
+adopta el conjunto efectivo específico para radioembolización con microesferas
+de vidrio empleado por Chiesa \textit{et al.}~\cite{Chiesa2015radioembolization},
+denotado en el trabajo original como $\alpha'=0.002~\mathrm{Gy}^{-1}$ y
+$\alpha'/\beta'=10~\mathrm{Gy}$; en las ecuaciones y tablas de esta tesis estos
+valores se representan mediante $\alpha$ y $\alpha/\beta$.
+
+La proximidad numérica entre algunos de los valores asignados al tumor y al
+parénquima no implica que ambos tejidos presenten la misma radiosensibilidad
+intrínseca, ya que proceden de ajustes clínicos y contextos terapéuticos
+diferentes. En los cálculos posteriores se utilizan exclusivamente los
+parámetros resumidos en las Tablas~\ref{table:parametros_Strigari} y~\ref{table:parametros_Chiesa}; no se incorpora el conjunto alternativo derivado
+de radioterapia externa analizado por Chiesa \textit{et al.}, porque no
+corresponde al modelo de radioembolización implementado en 3Dosim.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros radiobiológicos tumorales derivados de datos clínicos con
+microesferas de resina~\cite{Strigari2010}.}\label{table:parametros_Strigari}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Población tumoral} &
+\(\boldsymbol{\alpha}\) \textbf{(Gy\(^{-1}\))} &
+\(\boldsymbol{\alpha/\beta}\) \textbf{(Gy)} &
+\(\ln(N_0)\) & \% \textbf{de pacientes} \\
+\midrule
+Tumores más resistentes   & 0.001 & 10 & 23  & 60\% \\
+Tumores menos resistentes & 0.005 & 10 & 6.9 & 40\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Parámetros radiobiológicos efectivos del parénquima hepático
+adoptados para el modelo de radioembolización con microesferas de vidrio~\cite{Chiesa2015radioembolization}.}\label{table:parametros_Chiesa}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Tejido} &
+\(\boldsymbol{\alpha}\) \textbf{(Gy\(^{-1}\))} &
+\(\boldsymbol{\alpha/\beta}\) \textbf{(Gy)} \\
+\midrule
+Parénquima hepático & 0.002 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Al finalizar la ejecución del módulo de dosimetría, se genera un reporte que
+incluye la siguiente información: identificación del paciente, actividad
+administrada (GBq), dosis promedio, mínima y máxima con su desviación estándar
+en el hígado no tumoral, la región peritumoral y el tumor, obtenidas de las imágenes
+\gls{pet}. Para cada una de estas regiones se presentan las magnitudes
+biológicamente relevantes: \gls{bed} promedio, \gls{eud},
+\gls{eubed} y \gls{eqdii}. Además, se incluye la dosis calculada
+mediante la metodología \gls{mird} y el volumen correspondiente de cada región.
+
+\subsection{Microestructuras}
+
+La dosis media hepática no determina por sí sola la exposición de las tríadas
+portales. Las imágenes clínicas no resuelven la localización de cada microesfera
+y, por tanto, una misma dosis media puede corresponder a distribuciones espaciales
+de las microesferas muy distintas a escala microscópica. Las microesferas se
+alojan en las arteriolas hepáticas de los tractos portales. A partir de esta
+localización anatómica, Gulec \textit{et al.} calcularon la dosis en las estructuras
+del lobulillo hepático para distintos escenarios de ocupación arteriolar,
+definidos por el número de arteriolas hepáticas ocupadas con microesferas~\cite{Manu_Gulec}.
+
+Para administrar una misma actividad total, el número de microesferas necesario
+depende de la actividad de cada microesfera. Gulec \textit{et
+al.} modelaron microesferas de baja actividad, \(50~\mathrm{Bq}\) por esfera,
+mediante administraciones de \(60\) millones de partículas, y microesferas de
+alta actividad, \(2500~\mathrm{Bq}\) por esfera, mediante \(1{,}2\) millones de
+partículas~\cite{Manu_Gulec}. Estas configuraciones corresponden a microesferas
+de resina y de vidrio, respectivamente. Como se describió en la
+Sección~\ref{sec:distribucion_multiescala}, la diferencia no se limita al número
+de microesferas alojadas en cada arteriola, sino que también afecta al número
+de arteriolas ocupadas. Para una misma actividad total, el mayor número de
+microesferas de resina favorece una ocupación arteriolar más extendida,
+mientras que el menor número de microesferas de vidrio puede dejar una
+proporción mayor de arteriolas sin microesferas~\cite{Handbook,walrand2014low}.
+
+El número total de microesferas no basta para describir esta ocupación
+diferencial. Walrand \textit{et al.} mostraron mediante simulaciones que un
+reparto asimétrico de las microesferas entre las ramas hijas del árbol arterial
+puede amplificar las diferencias de captación entre los tractos portales.
+En el modelo con probabilidades de reparto del 60~\% y 40~\% en
+cada bifurcación, la sucesión de repartos desiguales aumentó la proporción de
+tractos portales sin microesferas de vidrio y produjo una distribución de dosis
+lobulillar más heterogénea que un reparto equiprobable. Sin embargo, la ausencia
+de microesferas en una arteriola no garantiza una dosis baja en sus estructuras
+asociadas, porque también reciben irradiación de fuentes vecinas por fuego
+cruzado~\cite{walrand2014low}.
+
+En un trabajo posterior de 2014, Walrand \textit{et al.} incorporaron la distribución de dosis
+entre las estructuras lobulillares a un modelo de toxicidad hepática. Una de
+sus hipótesis fue que la conservación de una tríada portal podía permitir la
+recuperación del lobulillo; los propios autores señalaron esta hipótesis como
+una simplificación del modelo~\cite{walrand2014hepatic}. Estos resultados
+motivan distinguir las estructuras asociadas con arteriolas ocupadas y no
+ocupadas, sin interpretar la ausencia de microesferas como una garantía de
+preservación funcional.
+
+El aporte de 3Dosim en este contexto consiste en vincular los modelos
+microanatómicos con la distribución de actividad del paciente obtenida mediante
+\gls{pet}. A partir de la actividad de cada vóxel y de la actividad por
+microesfera, se estima el número de microesferas contenido en ese volumen.
+Este valor se divide por el número equivalente de lobulillos representados en
+el vóxel para obtener un número medio estimado de microesferas por lobulillo.
+Así, la selección del escenario de ocupación se apoya en una estimación local
+derivada de la imagen del paciente, mientras que los factores de dosis provienen
+de los modelos bibliográficos. Se trata de una estimación a escala lobulillar
+a partir de la información del vóxel, no de la visualización de microesferas
+o lobulillos individuales mediante \gls{pet}.
+
+Los escenarios de ocupación utilizados en 3Dosim son
+\(1/12\), \(6/16\), \(3/6\) y \(6/6\). Sus factores de dosis proceden del
+trabajo de Sztejnberg y Gulec de 2014~\cite{manuel_aatn}.
+
+Los factores de dosis relativa constituyen el mecanismo mediante el cual
+3Dosim incorpora el efecto de la distribución microestructural de las
+microesferas sobre la dosis absorbida en las distintas estructuras anatómicas
+del hígado. Estos factores relacionan la dosis correspondiente a cada
+microestructura con la dosis media lobulillar de referencia y permiten
+utilizar la dosis macroscópica como referencia para estimar la dosis en cada
+microestructura a partir de los modelos microanatómicos.
+
+En la implementación de 3Dosim, estos factores no se obtienen mediante un
+cálculo adicional durante la ejecución del programa, sino que se incorporan
+directamente a partir de los valores previamente tabulados para cada
+combinación de microestructura, condición de ocupación y escenario de distribución
+considerados~\cite{manuel_aatn}.
+
+El factor adimensional de dosis relativa se define como:
+
+\begin{equation}
+R_{s,g}^{(M)}=\frac{D_{s,g}^{(M)}}{D_{\mathrm{lob}}^{(M)}},
+\label{eq:definicion_R_microestructural}
+\end{equation}
+
+\noindent donde:
+\begin{itemize}
+\item \(s\) identifica la microestructura anatómica: arteriola hepática,
+vénula portal, ductillo biliar, parénquima o vénula central.
+\item \(g\) distingue dos condiciones de ocupación: arteriola hepática
+\(\mathrm{con}\) microesferas y arteriola hepática \(\mathrm{sin}\) microesferas.
+Las microesferas se alojan exclusivamente en las arteriolas hepáticas.
+Las vénulas portales, los ductillos biliares, el parénquima y las vénulas
+centrales no contienen microesferas. Para estas otras microestructuras,
+\(g\) identifica la condición de la arteriola hepática del tracto portal
+o de la capa correspondiente. Calcular su dosis para ambas condiciones
+no implica que puedan alojar microesferas.
+\item \(M\) identifica el escenario seleccionado: \(1/12\), \(6/16\),
+\(3/6\) o \(6/6\).
+\item \(D_{s,g}^{(M)}\) es la dosis absorbida en la microestructura \(s\)
+para la condición de ocupación \(g\) en el modelo \(M\).
+\item \(D_{\mathrm{lob}}^{(M)}\) es la dosis media lobulillar de referencia
+para ese mismo modelo.
+\end{itemize}
+
+La aplicación de estos factores a la dosis macroscópica local se presenta
+en la ecuación~\ref{eq:R_dosis_estructura}.
+
+Como se comentó en la Sección~\ref{sec:distribucion_multiescala}, los estudios
+histológicos han descripto agrupamientos o \textit{clusters} de microesferas
+dentro de los vasos. Estos cúmulos pueden concentrar la actividad y modificar
+los gradientes locales de dosis~\cite{numero_uS_hogberg2015increased}. Sin
+embargo, los factores \(R\) utilizados por 3Dosim proceden de modelos con
+fuentes individuales no agrupadas. La herramienta no posiciona microesferas
+paciente-específicas ni genera cúmulos intravasculares, por lo que no incorpora
+un modelo de \textit{clustering} ni estima la heterogeneidad adicional que
+podría producir ese fenómeno.
+
+\paragraph{Descripción de los escenarios.}
+
+Las denominaciones \(1/12\), \(6/16\), \(3/6\) y \(6/6\) se utilizan aquí
+para describir la ocupación arteriolar, no cantidades fraccionarias de una
+microesfera. En esta notación \(n/m\), \(n\) indica el número de arteriolas
+ocupadas y \(m\) el total de arteriolas hepáticas de la unidad de referencia.
+La configuración de cada modelo incluye,
+además, la disposición espacial de las fuentes definida en el trabajo de 2014;
+por ejemplo, el modelo \(6/16\) alterna estratos con y sin microesferas.
+El escenario \(3/6\) representa tres arteriolas ocupadas de las seis de
+referencia y corresponde al caso denominado \(1/2\) en las tablas de la
+fuente; se conserva aquí la denominación \(3/6\) para explicitar esa unidad
+de referencia~\cite{manuel_aatn}.
+En los tres escenarios de ocupación parcial, cada arteriola ocupada contiene
+una microesfera. En el escenario \(6/6\), las seis arteriolas están ocupadas.
+Esta ocupación completa no determina cuántas microesferas contiene cada una:
+3Dosim adopta para este escenario los factores del caso con 22 microesferas
+por arteriola~\cite{manuel_aatn}. En las expresiones se utiliza \(6/6\) como
+identificador del modelo; el valor 22 indica la carga por arteriola del caso
+tabulado seleccionado.
+
+La elección de \(22~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\) para el modelo
+\(6/6\), en el que las seis arteriolas hepáticas están ocupadas, se apoya en el
+escenario de resina de Gulec \textit{et al.}, con una administración de
+\(3~\mathrm{GBq}\), \(60\) millones de microesferas y un volumen tumoral de
+\(300~\mathrm{cm}^{3}\), del que se obtuvo una carga de 22 microesferas por
+tracto portal~\cite{Manu_Gulec}. Además, la Tabla 3 de Sztejnberg y Gulec
+muestra que, para resina, los casos de 22, 24 y 43 microesferas por arteriola
+presentan los mismos factores \(R\) tabulados en las estructuras consideradas,
+salvo en la arteriola hepática, donde son 3,1, 3,2 y 3,2, respectivamente.
+Por ello, se adopta el caso de 22 como representante del escenario de
+ocupación completa, sin identificar la notación \(6/6\) con una carga única
+obligatoria~\cite{manuel_aatn}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{threeparttable}
+\caption{Factores de dosis relativa \(R\) seleccionados por 3Dosim para los
+cuatro modelos microanatómicos, a partir de las Tablas 1--3 de Sztejnberg y
+Gulec~\cite{manuel_aatn}.}\label{tabla:factores_microestructurales}
+\begin{tabular}{@{}l cc cc cc c@{}}
+\toprule
+& \multicolumn{2}{c}{\(1/12\)} & \multicolumn{2}{c}{\(6/16\)} &
+\multicolumn{2}{c}{\(3/6\)} & \(6/6\) \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-8}
+\textbf{Estructura} & Sin & Con & Sin & Con & Sin & Con & Único \\
+\midrule
+Arteriola hepática & 0.7 & 26.9 & 0.8 & 6.9 & 0.9 & 5.5 & 3.1 \\
+Conducto biliar & 0.8 & 11.1 & 0.8 & 3.4 & 0.9 & 2.7 & 1.7 \\
+Vénula portal & 0.8 & 11.5 & 0.8 & 3.3 & 0.9 & 2.6 & 1.7 \\
+Parénquima & 1.0 & 1.0 & 0.8 & 1.2 & 1.0 & 1.0 & 1.0 \\
+Vénula central & 0.9 & 0.9 & 0.8 & 1.1 & 0.9 & 0.9 & 0.9 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \(R\) es adimensional. Sin y Con identifican las dos condiciones de
+ocupación de la arteriola hepática: sin y con microesferas, respectivamente.
+Las demás microestructuras no contienen microesferas. Los factores
+de ambas condiciones se aplican por separado, sin mezclarlos. En el escenario
+\(6/6\) todas las arteriolas están ocupadas y se utiliza un único factor por
+estructura, tomado del caso de \(22~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Para cada modelo \(M\) se puede calcular una carga media de referencia
+\(\eta_M\). Esta magnitud resume el número de microesferas por arteriola, pero
+no describe su disposición espacial ni sustituye la identidad del modelo:
+
+\begin{equation}
+\eta_M=\frac{N_{\mu\mathrm{S},M}}{N_{\mathrm{ah},M}},
+\label{eq:carga_media_modelo_microestructuras}
+\end{equation}
+
+\noindent donde \(N_{\mu\mathrm{S},M}\) es el número de microesferas del modelo,
+\(N_{\mathrm{ah},M}\) el número de arteriolas y \(\eta_M\) el número medio de
+microesferas por arteriola hepática. Si \(q_M\) representa la fracción de
+arteriolas ocupadas y \(\overline{k}_{\mathrm{ocup},M}\) el número medio de
+microesferas entre las arteriolas ocupadas, se cumple
+
+\begin{equation}
+\eta_M=q_M\overline{k}_{\mathrm{ocup},M}.
+\label{eq:relacion_eta_q_microestructuras}
+\end{equation}
+
+\noindent En los modelos \(1/12\), \(6/16\) y \(3/6\), la hipótesis de una
+microesfera por arteriola ocupada implica \(q_M=n/m\). Aunque la carga media
+y la fracción ocupada coinciden numéricamente en estos casos, son conceptos
+distintos: \(\eta_M\) cuenta microesferas por arteriola y \(q_M\) expresa la
+proporción de arteriolas ocupadas. Así, el modelo \(3/6\) tiene
+\(\eta_M=0{,}5~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\), pero ese promedio no
+identifica por sí solo la configuración. Una microesfera en una de cada dos
+arteriolas y dos microesferas en una de cada cuatro producen el mismo promedio,
+pero distintas fracciones ocupadas. Por tanto, la carga media puede obtenerse
+del modelo, mientras que el modelo no puede deducirse de forma única a partir
+de la carga media. En el escenario \(6/6\), implementado con el caso 22,
+\(q_{6/6}=1\) y
+\(\overline{k}_{\mathrm{ocup},6/6}=22\), por lo que
+\(\eta_{6/6}=22~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\).
+
+Las columnas sin \(\mu\mathrm{S}\) y con \(\mu\mathrm{S}\) de las tablas
+identifican las dos condiciones de ocupación: ausencia o presencia de
+microesferas en la arteriola hepática del tracto portal o de la capa
+correspondiente. Estas condiciones se refieren exclusivamente a la arteriola
+hepática: las demás microestructuras reciben dosis, pero no alojan microesferas.
+
+\subsubsection{Implementación en 3Dosim}
+
+A partir de la distribución de actividad cuantificada mediante \gls{pet},
+3Dosim estima el número de microesferas por vóxel y el número medio por
+lobulillo, calcula la carga media por arteriola y selecciona un escenario
+estructural representativo. El cálculo estima cuántas microesferas hay,
+pero no identifica en qué arteriolas del paciente están alojadas ni su
+posición dentro de ellas. Esa distribución se representa mediante el
+escenario seleccionado, no mediante la localización individual de las
+microesferas en la imagen. La herramienta
+considera el volumen del vóxel, el volumen del lobulillo, el número efectivo de
+arteriolas por lobulillo y una actividad nominal por esfera de
+\(50~\mathrm{Bq}\) para resina o \(2500~\mathrm{Bq}\) para vidrio.
+
+El volumen del vóxel se obtiene de sus dimensiones en la imagen:
+
+\begin{equation}
+V_v=\Delta x_v\,\Delta y_v\,\Delta z_v,
+\label{eq:volumen_voxel_microestructuras}
+\end{equation}
+
+\noindent donde \(v\) identifica el vóxel y \(\Delta x_v\), \(\Delta y_v\) y
+\(\Delta z_v\) son sus dimensiones espaciales. Si \(c_{A,v}(t)\) es su
+concentración de actividad en el instante \(t\), la actividad total contenida
+en ese vóxel es
+
+\begin{equation}
+A_v(t)=c_{A,v}(t)V_v.
+\label{eq:actividad_voxel_microestructuras}
+\end{equation}
+
+El número esperado de microesferas se calcula como
+
+\begin{equation}
+\nu_{\mu\mathrm{S},v}
+=\frac{A_v(t)}{a_{\mu\mathrm{S}}(t)}
+=\frac{c_{A,v}(t)V_v}{a_{\mu\mathrm{S}}(t)},
+\label{eq:numero_microesferas_voxel_herramienta}
+\end{equation}
+
+\noindent donde \(a_{\mu\mathrm{S}}(t)\) es la actividad de una microesfera referida al
+mismo instante y \(\nu_{\mu\mathrm{S},v}\) es un número esperado, no
+necesariamente entero. Si \(V_{\mathrm{lob}}\) es el volumen lobulillar y
+\(\gamma_{\mathrm{geom}}\) el número efectivo de arteriolas hepáticas
+independientes por lobulillo, entonces
+
+\begin{equation}
+N_{\mathrm{lob},v}=\frac{V_v}{V_{\mathrm{lob}}},
+\qquad
+N_{\mathrm{ah},v}
+=\gamma_{\mathrm{geom}}N_{\mathrm{lob},v}
+=\gamma_{\mathrm{geom}}\frac{V_v}{V_{\mathrm{lob}}},
+\label{eq:numero_arteriolas_voxel_herramienta}
+\end{equation}
+
+\noindent donde \(N_{\mathrm{lob},v}\) es el número equivalente de lobulillos y
+\(N_{\mathrm{ah},v}\) el número de arteriolas representadas en el vóxel. En la
+convención de tractos únicos adoptada aquí, los seis tractos portales de los
+vértices se comparten entre tres lobulillos y
+\(\gamma_{\mathrm{geom}}=6/3=2\).
+
+El número medio estimado de microesferas por lobulillo dentro del vóxel es
+
+\begin{equation}
+\overline{\nu}_{\mu\mathrm{S},\mathrm{lob},v}
+=\frac{\nu_{\mu\mathrm{S},v}}{N_{\mathrm{lob},v}}
+=\frac{c_{A,v}(t)V_{\mathrm{lob}}}{a_{\mu\mathrm{S}}(t)}.
+\label{eq:numero_microesferas_lobulillo_herramienta}
+\end{equation}
+
+\noindent Esta estimación asigna a un lobulillo de volumen \(V_{\mathrm{lob}}\) la
+concentración de actividad media del vóxel que lo contiene. El resultado es
+un número promedio de microesferas por lobulillo dentro de ese vóxel; no
+significa que todos sus lobulillos contengan esa misma cantidad. El cálculo
+no permite distinguir cuántas microesferas contiene cada uno. Al dividirla por
+el número efectivo de arteriolas por lobulillo, se obtiene la carga media
+arteriolar utilizada para seleccionar el escenario:
+
+\begin{equation}
+\eta_v
+=\frac{\nu_{\mu\mathrm{S},v}}{N_{\mathrm{ah},v}}
+=\frac{\overline{\nu}_{\mu\mathrm{S},\mathrm{lob},v}}{\gamma_{\mathrm{geom}}}
+=\frac{c_{A,v}(t)V_{\mathrm{lob}}}
+{a_{\mu\mathrm{S}}(t)\gamma_{\mathrm{geom}}}.
+\label{eq:carga_media_voxel_herramienta}
+\end{equation}
+
+\noindent La magnitud \(\eta_v\), expresada en
+\(\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\), es el número medio estimado de
+microesferas por arteriola hepática. No es, en general, una fracción ni un
+porcentaje de arteriolas ocupadas, ni permite reconstruir su distribución.
+3Dosim utiliza este promedio como criterio de selección de un modelo discreto,
+cuya geometría se adopta como hipótesis para aplicar los factores \(R\).
+
+La Tabla~\ref{tabla:escenarios_modelos} detalla los intervalos de carga
+media utilizados por 3Dosim para seleccionar el escenario. El procedimiento
+consiste en comparar el valor calculado de \(\eta_v\) con los límites
+\(0{,}2\), \(0{,}4\) y \(0{,}7~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\),
+y utilizar los factores de dosis relativa \(R\) del escenario asignado,
+sin interpolar entre escenarios.
+
+\begin{sidewaystable}[p]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Regla de selección del modelo microanatómico en 3Dosim a partir de
+la carga media estimada. Los intervalos son una convención de implementación,
+no una equivalencia física entre carga y distribución. La configuración y las
+propiedades de referencia corresponden al modelo adoptado de Sztejnberg y
+Gulec~\cite{manuel_aatn}.}\label{tabla:escenarios_modelos}
+\begin{tabularx}{\textheight}{@{}>{\raggedright\arraybackslash}p{0.13\textheight}
+>{\raggedright\arraybackslash}p{0.08\textheight}
+>{\raggedright\arraybackslash}p{0.18\textheight}
+>{\raggedright\arraybackslash}p{0.14\textheight}
+>{\raggedright\arraybackslash}p{0.10\textheight}
+>{\raggedright\arraybackslash}p{0.13\textheight}
+>{\raggedright\arraybackslash}X@{}}
+\toprule
+Carga estimada \(\eta_v\) (\(\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\)) &
+Modelo \(M\) & Configuración adoptada &
+Carga media de referencia \(\eta_M\) (\(\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\)) &
+Fracción ocupada del modelo \(q_M\) &
+Microesferas por arteriola ocupada
+\(\overline{k}_{\mathrm{ocup},M}\) & Interpretación \\
+\midrule
+\(\eta_v=0\) & Ninguno & No corresponde & 0 & 0 & No corresponde &
+Este caso debe excluirse explícitamente antes de aplicar la regla por
+umbrales. \\
+\(0<\eta_v\leq0{,}2\) & \(1/12\) & Una de cada 12 arteriolas
+ocupada por una microesfera, según la geometría publicada &
+\(\approx0{,}0833\) & \(1/12\) & 1 &
+Modelo de muy baja carga utilizado como representante del intervalo; factores
+procedentes de la Tabla 1 de 2014. \\
+\(0{,}2<\eta_v\leq0{,}4\) & \(6/16\) & Seis de cada 16 arteriolas
+ocupadas por una microesfera cada una; estratos con y sin fuentes &
+\(0{,}375\) & \(6/16\) & 1 &
+Modelo de baja carga utilizado como representante del intervalo; factores
+procedentes de la Tabla 2 de 2014. \\
+\(0{,}4<\eta_v\leq0{,}7\) & \(3/6\) & Tres de las seis arteriolas
+ocupadas por una microesfera cada una, según la geometría publicada &
+\(0{,}5\) & \(3/6\) & 1 &
+Modelo de ocupación parcial; factores procedentes de la Tabla 3 de 2014. \\
+\(\eta_v>0{,}7\) & \(6/6\) & Todas las arteriolas ocupadas, con 22
+microesferas por arteriola y distribución uniforme & \(22\) & 1 & 22 &
+Modelo de alta carga adoptado como representante. La selección no sustituye el
+valor calculado de \(\eta_v\) por 22; los factores proceden de la Tabla 3 de
+2014. \\
+\bottomrule
+\end{tabularx}
+\end{sidewaystable}
+
+La selección se realiza en cuatro pasos: se calcula \(\eta_v\) mediante la
+ecuación~\ref{eq:carga_media_voxel_herramienta}; se identifica su intervalo en
+la primera columna de la Tabla~\ref{tabla:escenarios_modelos}; se selecciona el
+modelo \(M\); y se recupera de las tablas de 2014 el factor correspondiente a
+la microestructura solicitada y a la condición con o sin microesferas
+en la arteriola hepática asociada. Es importante distinguir
+\(\eta_v\), calculada a partir del vóxel, de \(\eta_M\), que caracteriza el
+modelo bibliográfico elegido como representante. Por ejemplo,
+\(\eta_v=0{,}8~\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\) selecciona el escenario \(6/6\) y
+se adoptan la geometría y los factores de ese escenario.
+
+\paragraph{Cálculo de la dosis en las microestructuras.}
+
+Una vez seleccionado el modelo, la dosis de cada microestructura se calcula
+según la condición de ocupación de la arteriola hepática: con microesferas
+o sin microesferas. Ambas condiciones se refieren únicamente a la arteriola
+hepática, no a la presencia de microesferas en las demás estructuras:
+
+\begin{equation}\label{eq:R_dosis_estructura}
+D_{s,g,v}^{(M)}
+=R_{s,g}^{(M)}D_{\mathrm{ref},v},
+\end{equation}
+
+\noindent donde:
+\begin{itemize}
+\item \(D_{s,g,v}^{(M)}\) es la dosis absorbida estimada para la microestructura
+\(s\), para la condición de ocupación \(g\), dentro del vóxel \(v\), para el modelo
+\(M\).
+\item \(R_{s,g}^{(M)}\) es el factor de dosis relativa para la
+microestructura \(s\), la condición de ocupación \(g\) de la arteriola hepática
+y el modelo \(M\), definido en la ecuación~\ref{eq:definicion_R_microestructural}.
+\item \(D_{\mathrm{ref},v}\) es la dosis en el lobulillo hepático.
+\end{itemize}
+
+De forma explícita, las dosis de cada microestructura para las dos condiciones
+de ocupación se calculan mediante
+
+\begin{align}
+D_{s,\mathrm{con},v}^{(M)}
+&=R_{s,\mathrm{con}}^{(M)}D_{\mathrm{ref},v},
+&&\text{arteriola hepática con \(\mu\mathrm{S}\)},
+\label{eq:dosis_microestructura_con_us}\\
+D_{s,\mathrm{sin},v}^{(M)}
+&=R_{s,\mathrm{sin}}^{(M)}D_{\mathrm{ref},v},
+&&\text{arteriola hepática sin \(\mu\mathrm{S}\)}.
+\label{eq:dosis_microestructura_sin_us}
+\end{align}
+
+\noindent Ambas expresiones utilizan la misma dosis en el lobulillo hepático; la
+diferencia entre los resultados depende del factor de dosis relativa
+correspondiente a cada condición de ocupación de la arteriola hepática.
+
+En el modelo \(6/6\), \(q_{6/6}=1\): todas las arteriolas hepáticas contienen
+microesferas. Por tanto, para cada microestructura se calcula la dosis
+únicamente para esta condición de ocupación:
+
+\begin{equation}
+D_{s,\mathrm{con},v}^{(6/6)}
+=R_{s,\mathrm{con}}^{(6/6)}D_{\mathrm{ref},v}.
+\label{eq:dosis_ah_modelo_22}
+\end{equation}
+
+\noindent Cada microestructura utiliza el factor de dosis relativa correspondiente al
+modelo \(6/6\), indicado en la Tabla~\ref{tabla:factores_microestructurales}.
+El valor \(3{,}1\) corresponde únicamente a la arteriola hepática, no a las
+demás microestructuras.
+
+Para resumir la distribución resultante construimos un histograma diferencial y
+un histograma acumulado dosis--volumen para cada microestructura, ponderando la
+fracción de arteriolas cargadas y no cargadas del modelo adoptado, no una
+fracción determinada de forma única por la carga media del vóxel. El histograma diferencial se
+define como:
+
+\begin{equation}\label{eq:DVH_diferencial}
+\text{DVH}(D_k)
+=\sum_{i=1}^{7} f_i \cdot
+\sum_{j \in i}
+\delta\bigl(d_{i,j} \in \intervaloc{D_k}{D_{k+1}}\bigr).
+\end{equation}
+
+\noindent El límite superior 7 corresponde a las siete combinaciones posibles de
+escenario y condición de ocupación para una misma microestructura: dos condiciones
+(con y sin microesferas en las arteriolas hepáticas asociadas) para cada escenario
+\(1/12\), \(6/16\) y \(3/6\), y una sola condición (con microesferas) para
+\(6/6\). La suma recorre siempre esos siete componentes; aquellos que no
+contienen datos aportan cero, ya que su suma interna es vacía. De este modo,
+se utiliza una expresión común para todos los escenarios sin introducir una
+condición sin microesferas en el modelo \(6/6\).
+
+\begin{itemize}
+\item \(i\): índice que representa cada componente o subgrupo de datos de dosis.
+\item \(f_i\): peso o fracción asociada a cada componente \(i\).
+\item \(j \in i\): índice de los elementos dentro del componente \(i\).
+\item \(d_{i,j}\): dosis recibida por el elemento \(j\) en el componente \(i\).
+\item \(\delta\bigl(d_{i,j} \in \intervaloc{D_k}{D_{k+1}}\bigr)\): función indicadora que vale 1 si \(d_{i,j}\) está en el intervalo \(\intervaloc{D_k}{D_{k+1}}\), y 0 en caso contrario.
+\item \(D_k\): límite inferior del intervalo \(k\) de dosis.
+\item \glslink{dvh}{\(\text{DVH}(D_k)\)}: valor del histograma diferencial en el intervalo \(k\), que representa el volumen efectivo ponderado en ese intervalo de dosis.
+\end{itemize}
+
+El histograma acumulado normalizado se define como:
+
+\begin{equation}\label{eq:DVH_acumulativo}
+\text{DVH}_{\text{acum}}(D) = \frac{\sum_{k \mid D_k \ge D} \text{DVH}(D_k)}{\sum_k \text{DVH}(D_k)} \times 100
+\end{equation}
+
+\noindent donde:
+
+\begin{itemize}
+\item \glslink{dvh}{\(\text{DVH}(D_k)\)}: valor del histograma diferencial no normalizado en el intervalo \(k\).
+\item \glslink{dvh}{\(\sum_k \text{DVH}(D_k)\)}: suma total del \gls{dvh} diferencial sobre todos los intervalos, que representa el volumen total efectivo utilizado para la normalización.
+\item \glslink{dvh}{\(\text{DVH}_{\text{acum}}(D)\)}: valor del histograma acumulado normalizado, que indica el porcentaje de volumen efectivo que recibe una dosis mayor o igual que \(D\).
+\end{itemize}
+
+La estimación de probabilidades de control tumoral o de complicación en tejido normal no se incluye como resultado final de este módulo, ya que requiere parámetros radiobiológicos y clínicos específicos para cada estructura y criterio de toxicidad. Por esta razón, 3Dosim limita esta etapa a la estimación de dosis absorbida, histogramas dosis--volumen y magnitudes radiobiológicas definidas explícitamente en las ecuaciones anteriores.
+
+
+\subsection{Análisis de altas dosis}
+
+El marco conceptual de altas dosis proviene principalmente de la radioterapia de haz externo, en particular de la radioterapia corporal estereotáctica (\gls{sbrt}) y de la radiocirugía estereotáctica, donde se administran dosis elevadas por fracción con alta conformación geométrica. En ese contexto, la respuesta tumoral se interpreta como la combinación de daño directo al \gls{adn} y mecanismos indirectos asociados al microambiente, especialmente daño vascular, reducción de perfusión, hipoxia secundaria y activación inmunitaria~\cite{sbrt_altasdosis,Farhat2019vascular}.
+
+La evidencia experimental sobre altas dosis no establece un único blanco crítico universal. Algunos modelos señalan la contribución del endotelio tumoral y de la disrupción vascular, mientras que otros muestran que la radiosensibilización de la célula tumoral puede pesar más en el control local que el aumento aislado del daño endotelial~\cite{altas_dosis_3}. Esta discusión evita extrapolar directamente umbrales de \gls{sbrt} a la terapia con radiomicroesferas de \(^{90}\mathrm{Y}\), donde cambian la tasa de dosis, el tiempo de irradiación, la escala espacial de deposición y la distribución microvascular de la actividad.
+
+Dentro de 3Dosim, el análisis de altas dosis se incorpora como una lectura espacial complementaria de los resultados calculados por la herramienta, no como un modelo radiobiológico independiente. Las distribuciones voxelizadas, los \gls{dvh}, las curvas de isodosis y las magnitudes \gls{bed}, \gls{eud}, \gls{eubed} y \gls{eqdii} localizan subvolúmenes tumorales o peritumorales con dosis elevadas y los comparan con las regiones anatómicas segmentadas. En esta tesis, esta lectura se completa con la simulación microanatómica de la tríada portal realizada con \gls{phits}, porque allí se observan los gradientes locales más intensos de la terapia con radiomicroesferas.
+
+La simulación con \gls{phits} emplea una geometría lobulillar basada en el modelo de Gulec \textit{et al.}, con una vena central, seis tríadas portales en los vértices y microesferas de \(^{90}\mathrm{Y}\) retenidas en las arteriolas terminales del tracto portal~\cite{Manu_Gulec}. Se definieron regiones esféricas de análisis de \(1~\mu\mathrm{m}\) de diámetro y escenarios con una microesfera en cada tríada portal o con una única tríada cargada. Las condiciones con superficies reflectantes aproximan el aporte de lobulillos vecinos por irradiación cruzada; las condiciones sin esas superficies aíslan el aporte local.
+
+Los resultados obtenidos con \gls{phits}, presentados en la Figura~\ref{fig:altas_dosis_resultados_propios}, muestran que la dosis queda fuertemente concentrada alrededor de las tríadas portales que contienen microesferas. Al escalar esos resultados a la actividad de las microesferas y al decaimiento de \(^{90}\mathrm{Y}\), las dosis locales acumuladas superan ampliamente el orden de \(10~\mathrm{Gy}\) usado como referencia de dosis alta en \gls{sbrt}. El valor de aproximadamente \(4400~\mathrm{Gy}\) corresponde al \textbf{máximo local} de la distribución de dosis en la región más próxima a la microesfera. En cambio, los valores indicados en el recuadro de la figura corresponden a las \textbf{dosis medias} calculadas para cada microestructura: \(0.8362~\mathrm{Gy}\) en la arteria hepática, \(0.3527~\mathrm{Gy}\) en la vena porta y \(0.2533~\mathrm{Gy}\) en el conducto biliar. Por tanto, el máximo local y esos valores medios describen magnitudes espaciales diferentes y no deben interpretarse como resultados directamente equivalentes. La presencia del máximo local evidencia que la dosis promedio lobulillar no representa adecuadamente la exposición de las regiones vasculares inmediatamente cercanas a las microesferas. Esta comparación no significa que una fracción de \gls{sbrt} sea biológicamente equivalente a la irradiación prolongada de \(^{90}\mathrm{Y}\); su utilidad es mostrar que, a escala microscópica, la terapia con radiomicroesferas puede producir focos de dosis local muy superiores a los umbrales macroscópicos empleados para identificar dosis elevadas.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{imagenes/alta_d1_es.png}
+        \caption{Resultado del análisis de alta dosis local.}\label{fig:alta_d1}
+    \end{subfigure}
+    \par\medskip
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{imagenes/alta_d2_es.png}
+        \caption{Detalle de la región próxima a la microesfera.}\label{fig:alta_d2}
+    \end{subfigure}
+    \caption{Resultados del análisis de altas dosis. El valor de aproximadamente \(4400~\mathrm{Gy}\) corresponde al máximo local en la zona más próxima a la microesfera. Los valores del recuadro son las dosis medias de las microestructuras: \(0.8362~\mathrm{Gy}\) en la arteria hepática, \(0.3527~\mathrm{Gy}\) en la vena porta y \(0.2533~\mathrm{Gy}\) en el conducto biliar.}\label{fig:altas_dosis_resultados_propios}
+\end{figure}
+
+Como interpretación posible, una arteriola podría exhibir un comportamiento funcional análogo al de una estructura en serie: una lesión focal capaz de obstruir su luz podría reducir la perfusión de las regiones situadas aguas abajo~\cite{manuel_aatn}. Este planteamiento permite discutir la posible relevancia funcional de los máximos locales de dosis, pero no ha sido validado específicamente para arteriolas hepáticas irradiadas con \(^{90}\mathrm{Y}\). Por ello, no se adopta como una propiedad demostrada ni como una regla para estimar toxicidad. Su evaluación mediante métricas vasculares específicas y modelos de tolerancia para arteriolas irradiadas queda planteada como una línea de desarrollo futuro.
+
+El análisis de altas dosis queda documentado en esta sección mediante la interpretación de los resultados de \gls{phits} y su integración conceptual con los resultados dosimétricos de 3Dosim. Esta relación no constituye una función vascular implementada en la herramienta ni un modelo validado de respuesta arteriolar.
+
+Este análisis debe interpretarse con los umbrales definidos para el objetivo correspondiente y no como una traslación automática de criterios de radioterapia corporal estereotáctica a la terapia con radiomicroesferas. En este trabajo se utiliza para identificar regiones de dosis localmente elevada y relacionarlas con las estructuras y distribuciones calculadas por 3Dosim.
+
+
+\clearpage % Fuerza a colocar todas las tablas pendientes
+\section{Conclusiones}
+
+La herramienta 3Dosim integra en un mismo flujo de trabajo el procesamiento de imágenes \gls{pet}/\gls{ct}, la segmentación anatómica, la generación de archivos de entrada para \gls{mcnp}, la evaluación macrodosimétrica y el análisis de microestructuras hepáticas. Con esa cadena de módulos, una descripción basada en actividad y regiones segmentadas se traduce en distribuciones tridimensionales de dosis absorbida e histogramas dosis--volumen para las regiones de interés.
+
+El módulo de bioefectos incorpora magnitudes derivadas del modelo lineal--cuadrático, como \gls{bed}, \gls{eud}, \gls{eubed} y \gls{eqdii}, y explicita los parámetros radiobiológicos utilizados y sus fuentes bibliográficas. De este modo analiza la heterogeneidad sin reducir el tratamiento a un único valor promedio.
+
+El módulo de microestructuras extiende la evaluación hacia escalas submilimétricas mediante factores de dosis relativa asociados a modelos geométricos del lobulillo hepático. Así, 3Dosim estudia cómo distintos escenarios de ocupación arteriolar pueden modificar la dosis absorbida en arteria hepática, vena porta, conducto biliar, parénquima y vena central, y completa la dosimetría macroscópica basada en imágenes.

@@ -1,0 +1,118 @@
+# AGENTS.md — Instrucciones operativas del proyecto de tesis
+
+## 1. Lectura obligatoria
+
+Antes de trabajar en este proyecto, leer completamente:
+
+1. `RULES.md`, que contiene las reglas permanentes y la política científica,
+   bibliográfica, tipográfica y técnica de la tesis.
+2. `comentarios/PRIMS.md` cuando la tarea esté relacionada con comentarios,
+   cambios controlados o revisión del manuscrito.
+
+`RULES.md` es la base normativa principal de este archivo. En caso de conflicto,
+seguir las instrucciones explícitas del usuario y, fuera de ese caso, preservar
+la trazabilidad científica y la arquitectura existente del proyecto.
+
+## 2. Alcance y seguridad de edición
+
+- Trabajar únicamente dentro de la carpeta del proyecto.
+- Usar rutas relativas dentro del contenido LaTeX; no introducir rutas absolutas
+  en archivos `.tex`.
+- Realizar ediciones quirúrgicas y conservar comentarios, macros y estructura
+  existentes.
+- No reformatear archivos completos ni modificar contenido correcto sin necesidad.
+- No crear entornos virtuales de Python ni instalar dependencias nuevas.
+- Utilizar directamente las bibliotecas y herramientas disponibles en el entorno.
+- No modificar `preamble.tex`, `main.tex`, archivos bibliográficos, configuraciones,
+  archivos del glosario, `RULES.md` ni `comentarios/PRIMS.md` salvo autorización
+  explícita o necesidad justificada dentro de la tarea.
+- No modificar los archivos originales de exportación de la revisión.
+
+## 3. Manuscrito y compilación
+
+- El archivo raíz del documento es `main.tex`.
+- El motor de compilación es XeLaTeX.
+- Antes de modificar contenido, comprobar la estructura y la terminología ya
+  utilizadas en la tesis.
+- Al finalizar una tarea importante, verificar compilación, referencias,
+  bibliografía, glosario, figuras, tablas y advertencias relevantes según
+  `RULES.md`.
+- Las vistas previas de PDF deben generarse fuera del proyecto, por ejemplo en
+  una carpeta temporal, y nunca añadir imágenes de previsualización al manuscrito
+  salvo que el usuario lo solicite.
+
+### Compilador integrado y contingencia
+
+- Después de editar un documento LaTeX, intentar primero la compilación mediante
+  el editor integrado cuando esté disponible.
+- Si el compilador integrado devuelve `Unable to find standard directories for
+  platform` antes de procesar el código fuente, tratarlo como una limitación del
+  entorno y no como un error de LaTeX.
+- En ese caso, compilar el proyecto completo desde su raíz con XeLaTeX directo,
+  sin crear un documento sustituto ni instalar dependencias nuevas. Usar el
+  archivo raíz `main.tex` y comprobar los errores fatales en `main.log`.
+- Informar por separado si el proyecto compila correctamente con XeLaTeX pero la
+  vista previa del compilador integrado continúa sin estar disponible.
+
+## 4. Evidencia científica
+
+- Para afirmaciones científicas, bibliográficas o de revisión, buscar primero en
+  `base_conocimiento/`.
+- No usar memoria del modelo, páginas web externas ni referencias no verificadas
+  como evidencia científica del proyecto.
+- No inventar autores, títulos, DOI, claves bibliográficas, valores, resultados
+  ni metadatos.
+- Si la base de conocimiento no respalda una afirmación, declarar explícitamente
+  la ausencia de evidencia suficiente.
+- Mantener la trazabilidad entre cada afirmación, la fuente consultada y la cita
+  utilizada.
+
+## 5. Revisión PRIMS y comentarios del revisor
+
+Cuando la tarea se relacione con la revisión exportada desde Overleaf/PRISM:
+
+1. Procesar un comentario o cambio controlado por vez.
+2. Identificar el ítem mediante su identificador `Cxxx` o `Txxx`.
+3. Analizar el contexto amplio del manuscrito, no solo el fragmento exportado.
+4. Revisar el hilo completo y las respuestas disponibles.
+5. Explicar qué solicita el revisor, qué texto está involucrado y cuáles son las
+   consecuencias posibles.
+6. Preguntar al autor qué acción desea realizar.
+7. Esperar la decisión explícita del autor antes de modificar archivos `.tex`,
+   aceptar o rechazar cambios, o resolver comentarios.
+8. Después de una modificación aprobada, marcar el texto corregido con la
+   convención establecida en `RULES.md` y comprobar su impacto.
+
+Nunca aceptar, rechazar, resolver o aplicar automáticamente todos los comentarios
+o cambios controlados.
+
+## 6. Formato matemático y contenido visible en Markdown
+
+- En ecuaciones destinadas a Markdown/PRISM, mantener `\[` y `\]` en líneas
+  propias y evitar operadores al comienzo de líneas físicas.
+- Para ecuaciones multilínea, utilizar `aligned` y comenzar las continuaciones
+  con `&`.
+- No introducir caracteres Unicode invisibles en expresiones matemáticas.
+- Mantener indivisible la transición nuclear `0+ -> 0+` usando la construcción
+  indicada en `RULES.md`.
+
+## 7. Versionado de la tesis
+
+- La versión visible se controla únicamente mediante `\versiondocumento` en
+  `main.tex`.
+- Incrementar la versión solo una vez por tanda terminada que modifique el
+  contenido o la presentación de la tesis.
+- La creación o modificación de instrucciones del proyecto no incrementa la
+  versión de la tesis.
+- No preparar una entrega final ni cambiar la visibilidad de la versión sin que
+  el usuario lo solicite.
+
+## 8. Prioridad general
+
+Mantener el proyecto simultáneamente:
+
+**científicamente trazable + bibliográficamente verificable + tipográficamente
+consistente + técnicamente compilable.**
+
+Cuando falte evidencia, reconocer la ausencia antes que completar la información
+por suposición.

@@ -1,0 +1,635 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{3em}
+
+\title{Desarrollo algebraico de las ecuaciones 5.9--5.14}
+\author{}
+\date{25 de septiembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Objetivo}
+
+Este documento explicita los despejes que permiten pasar desde la ecuación de
+supervivencia celular (5.9) hasta las expresiones de dosis biológicamente
+efectiva (BED) presentadas en las ecuaciones (5.10), (5.11) y (5.12), y desde
+la definición de dosis uniforme equivalente (EUD) de la ecuación (5.13) hasta
+su solución explícita en la ecuación (5.14).
+
+\section*{1. Punto de partida: ecuación (5.9)}
+
+La fracción de células supervivientes, incorporando reparación del daño
+subletal y repoblación celular, se expresa como
+
+\begin{equation}
+S(D)=\exp\left[-\alpha D-\beta G(\infty)D^2+\gamma T\right].
+\tag{5.9}
+\end{equation}
+
+En esta expresión, $D$ es la dosis absorbida, $\alpha$ y $\beta$ son los
+parámetros del modelo lineal--cuadrático, $G$ es el factor de
+Lea--Catcheside, $\gamma$ es la tasa efectiva de repoblación y $T$ es el
+tiempo efectivo de irradiación.
+
+\section*{2. Aplicación del logaritmo natural}
+
+Se aplica el logaritmo natural a ambos miembros de la ecuación (5.9):
+
+\begin{align}
+\ln S(D)
+  &=\ln\!\left\{\exp\left[-\alpha D-\beta G(\infty)D^2
+    +\gamma T\right]\right\} \\
+  &=-\alpha D-\beta G(\infty)D^2+\gamma T.
+\end{align}
+
+Al multiplicar ambos miembros por $-1$, se obtiene
+
+\begin{equation}
+-\ln S(D)=\alpha D+\beta G(\infty)D^2-\gamma T.
+\end{equation}
+
+\section*{3. División por $\alpha$ y definición de BED}
+
+Por definición, la dosis biológicamente efectiva es
+
+\begin{equation}
+\mathrm{BED}=\frac{-\ln S(D)}{\alpha}.
+\end{equation}
+
+Al dividir la expresión anterior de $-\ln S(D)$ por $\alpha$, resulta
+
+\begin{align}
+\mathrm{BED}
+  &=\frac{\alpha D+\beta G(\infty)D^2-\gamma T}{\alpha} \\
+  &=\frac{\alpha D}{\alpha}
+    +\frac{\beta G(\infty)D^2}{\alpha}
+    -\frac{\gamma T}{\alpha} \\
+  &=D+\frac{\beta}{\alpha}G(\infty)D^2
+    -\frac{\gamma T}{\alpha}.
+\end{align}
+
+Se utiliza ahora la identidad
+
+\begin{equation}
+\frac{\beta}{\alpha}=\frac{1}{\alpha/\beta}.
+\end{equation}
+
+Por lo tanto,
+
+\begin{align}
+\mathrm{BED}
+  &=D+\frac{G(\infty)D^2}{\alpha/\beta}
+    -\frac{\gamma T}{\alpha} \\
+  &=D\left(1+\frac{G(\infty)D}{\alpha/\beta}\right)
+    -\frac{\gamma T}{\alpha}.
+\end{align}
+
+\section*{4. Forma general: ecuación (5.10)}
+
+La notación $G(\tau)$ representa el factor de Lea--Catcheside para una
+irradiación de duración o estructura temporal general $\tau$. Al escribir el
+resultado anterior con esta notación general se obtiene
+
+\begin{equation}
+\begin{aligned}
+\mathrm{BED}\,(\mathrm{Gy})
+  &=\frac{-\ln S(D)}{\alpha} \\
+  &=D\left(1+\frac{G(\tau)D}{\alpha/\beta}\right)
+    -\frac{\gamma T}{\alpha}.
+\end{aligned}
+\tag{5.10}
+\end{equation}
+
+Para las radiomicroesferas de $^{90}\mathrm{Y}$ retenidas en el tejido, la
+irradiación se modela hasta el decaimiento completo. En ese límite,
+
+\begin{equation}
+G(\tau)\longrightarrow G(\infty)
+=\frac{\lambda}{\lambda+\mu},
+\end{equation}
+
+donde $\lambda$ es la constante de decaimiento radiactivo y $\mu$ es la
+constante de reparación celular.
+
+\section*{5. Expresión aplicada a radiomicroesferas: ecuación (5.11)}
+
+La ecuación (5.11) no requiere un nuevo despeje: es la segunda igualdad de la
+ecuación (5.10), escrita como fórmula operativa:
+
+\begin{equation}
+\mathrm{BED}
+=D\left(1+\frac{G(\tau)D}{\alpha/\beta}\right)
+-\frac{\gamma T}{\alpha}.
+\tag{5.11}
+\end{equation}
+
+Si se sustituye explícitamente $G(\infty)=\lambda/(\lambda+\mu)$, la misma
+expresión queda
+
+\begin{equation}
+\mathrm{BED}
+=D\left[1+
+\frac{D}{\alpha/\beta}
+\left(\frac{\lambda}{\lambda+\mu}\right)\right]
+-\frac{\gamma T}{\alpha}.
+\end{equation}
+
+Además, dado que $\gamma=\ln(2)/T_d$, el término de repoblación puede escribirse
+como
+
+\begin{equation}
+\frac{\gamma T}{\alpha}
+=\frac{T\ln(2)}{\alpha T_d}.
+\end{equation}
+
+\section*{6. Aplicación por vóxel: ecuación (5.12)}
+
+Para calcular la BED local en el vóxel $i$, se sustituye la dosis global $D$
+por la dosis absorbida local $D_i$:
+
+\begin{equation}
+D\longrightarrow D_i,
+\qquad
+\mathrm{BED}\longrightarrow\mathrm{BED}_i.
+\end{equation}
+
+La ecuación resultante es
+
+\begin{equation}
+\mathrm{BED}_i
+=D_i\left(1+\frac{G(\tau)D_i}{\alpha/\beta}\right)
+-\frac{\gamma T}{\alpha}.
+\tag{5.12}
+\end{equation}
+
+En el límite de irradiación completa por $^{90}\mathrm{Y}$, también puede
+escribirse como
+
+\begin{equation}
+\mathrm{BED}_i
+=D_i\left[1+
+\frac{D_i}{\alpha/\beta}
+\left(\frac{\lambda}{\lambda+\mu}\right)\right]
+-\frac{T\ln(2)}{\alpha T_d}.
+\end{equation}
+
+\section*{7. Comprobación dimensional}
+
+Las dimensiones de los parámetros son
+
+\begin{equation}
+[D]=\mathrm{Gy},\qquad
+[\alpha]=\mathrm{Gy}^{-1},\qquad
+[\beta]=\mathrm{Gy}^{-2},\qquad
+[G]=1.
+\end{equation}
+
+Por consiguiente, $\alpha/\beta$ tiene unidades de $\mathrm{Gy}$ y tanto
+$G D/(\alpha/\beta)$ como $\gamma T$ son adimensionales. Los tres términos de
+las ecuaciones 5.10 a 5.12 tienen, por tanto, unidades de $\mathrm{Gy}$.
+
+\section*{8. Justificación de la ecuación (5.13) mediante la TCP}
+
+\subsection*{8.1 Qué significa equivalencia en esta definición de EUD}
+
+La EUD no se obtiene promediando directamente las dosis de los vóxeles. Se
+define como la dosis uniforme que produce la misma respuesta biológica que la
+distribución no uniforme. En la formulación utilizada aquí, la respuesta que se
+conserva es la supervivencia de células clonogénicas. Esta elección coincide
+con la definición presentada en el ICRU Report 96: una distribución de dosis y
+su EUD son equivalentes cuando producen la misma fracción superviviente de
+clonógenos en el volumen objetivo.
+
+O'Donoghue emplea el mismo principio para la dosis biológicamente efectiva
+uniforme equivalente: calcula la supervivencia global como el promedio de las
+supervivencias asociadas con la distribución de BED y define el valor uniforme
+que conserva esa supervivencia. En ambos casos, la magnitud uniforme se obtiene
+igualando efecto biológico, no promediando dosis.
+
+Chiesa \textit{et al.} aplican posteriormente este mismo principio en el
+contexto específico de la radioembolización hepática con microesferas de
+$^{90}\mathrm{Y}$. Para una distribución voxelizada, reemplazan la integral de
+O'Donoghue por una suma sobre los vóxeles y calculan la EUBED como el valor
+uniforme que conserva la fracción superviviente global. Ese trabajo aporta un
+respaldo particularmente cercano a esta tesis porque reúne en una misma
+formulación la heterogeneidad espacial, el modelo lineal--cuadrático, la
+reparación subletal y la irradiación prolongada producida por las
+radiomicroesferas. No demuestra por sí solo la independencia biológica de los
+vóxeles, pero confirma el uso de la suma voxelizada de supervivencias como
+variable radiobiológica equivalente en radioembolización.
+
+La igualdad de las TCP constituye una forma equivalente de imponer esa
+condición, pero solo después de adoptar un modelo poblacional para relacionar
+la supervivencia clonogénica con la probabilidad de control. En particular, el
+modelo de Poisson identifica el control tumoral con la ausencia de clonógenos
+supervivientes. Por ello, la derivación debe separar dos niveles:
+
+\begin{enumerate}
+  \item el modelo lineal--cuadrático determina la probabilidad de supervivencia
+  de un clonógeno expuesto a la dosis local;
+  \item el modelo de Poisson convierte el número esperado de clonógenos
+  supervivientes en una probabilidad de control tumoral.
+\end{enumerate}
+
+La hipótesis de Poisson no se deduce de la ecuación lineal--cuadrática: es un
+supuesto adicional acerca de la población celular. El ICRU Report 96 presenta
+por separado la EUD basada en supervivencia y la formulación de TCP basada en
+estadística de Poisson. La derivación siguiente explicita cómo se conectan
+ambas formulaciones.
+
+\subsection*{8.2 Supervivencia local y origen de la distribución de Poisson}
+
+Sea $N_{0,i}$ el número medio inicial de células clonogénicas asociado con el
+vóxel $i$ y sea $S_i$ la probabilidad de supervivencia de cada una de ellas.
+Para la distribución real de dosis se adopta
+
+\begin{equation}
+S_i=\exp\left[-\alpha D_i-\beta G(\tau)D_i^2+\gamma T\right].
+\end{equation}
+
+Para interpretar literalmente $S_i$ como probabilidad individual en el
+argumento binomial siguiente debe cumplirse $0\leq S_i\leq1$. Si el término de
+repoblación hace que $S_i>1$ en una región de dosis muy baja, $S_i$ debe leerse
+como un factor neto de población respecto del número inicial, no como una
+probabilidad de Bernoulli. En ese caso, la media $N_{0,i}S_i$ puede conservarse
+como parametrización efectiva del número esperado de clonógenos, pero la
+construcción mediante adelgazamiento binomial deja de ser literal y un modelo
+explícito de nacimiento--muerte sería más apropiado.
+
+Una construcción que conduce al modelo de TCP de Poisson consiste en suponer
+que el número inicial de clonógenos del vóxel, $K_i$, es una variable de
+Poisson con media $N_{0,i}$ y que cada clonógeno sobrevive de forma
+independiente con probabilidad $S_i$:
+
+\begin{equation}
+K_i\sim\operatorname{Poisson}(N_{0,i}),
+\qquad
+n_i\mid K_i\sim\operatorname{Binomial}(K_i,S_i).
+\end{equation}
+
+La propiedad de adelgazamiento de una distribución de Poisson implica entonces
+
+\begin{equation}
+n_i\sim\operatorname{Poisson}(N_{0,i}S_i).
+\end{equation}
+
+Por tanto, la probabilidad de que no sobreviva ninguna célula clonogénica en el
+vóxel $i$ es
+
+\begin{equation}
+\mathrm{TCP}_i=\Pr(n_i=0)=\exp(-N_{0,i}S_i).
+\end{equation}
+
+Este resultado debe distinguirse del caso en que el número inicial de
+clonógenos se trata como un entero fijo. Si hubiese exactamente $N_{0,i}$
+células y sus destinos fueran independientes, la probabilidad exacta de cero
+supervivientes sería
+
+\begin{equation}
+\Pr(n_i=0\mid N_{0,i}\ \text{fijo})=(1-S_i)^{N_{0,i}}.
+\end{equation}
+
+La expresión exponencial se recupera aproximadamente cuando $S_i$ es pequeño,
+porque $\ln(1-S_i)\simeq-S_i$. En consecuencia, la forma
+$\exp(-N_{0,i}S_i)$ debe interpretarse como parte del modelo de TCP de Poisson,
+no como una identidad válida para cualquier población celular finita.
+
+\subsection*{8.3 Independencia condicional entre vóxeles}
+
+Al asumir que, una vez fijadas las dosis locales y los parámetros
+radiobiológicos, los recuentos de supervivientes de los distintos vóxeles son
+estadísticamente independientes, la probabilidad de control del tumor completo
+es el producto de las probabilidades locales:
+
+\begin{align}
+\mathrm{TCP}_{\text{heterogénea}}
+  &=\prod_{i=1}^{N}\mathrm{TCP}_i \\
+  &=\prod_{i=1}^{N}\exp(-N_{0,i}S_i) \\
+  &=\exp\left(-\sum_{i=1}^{N}N_{0,i}S_i\right).
+\end{align}
+
+La misma expresión se obtiene mediante la propiedad de suma de variables de
+Poisson independientes:
+
+\begin{equation}
+n_{\mathrm{tot}}=\sum_{i=1}^{N}n_i
+\sim\operatorname{Poisson}\left(
+\sum_{i=1}^{N}N_{0,i}S_i\right),
+\end{equation}
+
+de modo que
+
+\begin{equation}
+\mathrm{TCP}_{\text{heterogénea}}
+=\Pr(n_{\mathrm{tot}}=0)
+=\exp\left(-\sum_{i=1}^{N}N_{0,i}S_i\right).
+\end{equation}
+
+La palabra \emph{independientes} tiene aquí un significado condicionado: se
+consideran conocidas las dosis $D_i$, los parámetros radiobiológicos y el
+tiempo de tratamiento, y se supone que el destino de los clonógenos de un vóxel
+no modifica la supervivencia de los clonógenos de otro. Esta hipótesis permite
+factorizar la TCP, pero no afirma que los subvolúmenes de un tumor real sean
+biológicamente aislados. La factorización dejaría de ser apropiada si el modelo
+incluyera, por ejemplo, migración celular entre vóxeles, efectos de vecindad,
+señalización intercelular, competencia por recursos, redistribución espacial de
+clonógenos o parámetros radiobiológicos correlacionados y aleatorios.
+
+\subsection*{8.4 Igualdad de TCP y promedio clonogénico de la supervivencia}
+
+Para una dosis uniforme equivalente se define la fracción superviviente aguda
+
+\begin{equation}
+S_{\mathrm{EUD}}
+=\exp\left(-\alpha\mathrm{EUD}-\beta\mathrm{EUD}^2\right).
+\end{equation}
+
+Si $N_0=\sum_{i=1}^{N}N_{0,i}$ es el número inicial total de células
+clonogénicas, su probabilidad de control es
+
+\begin{equation}
+\mathrm{TCP}_{\mathrm{EUD}}
+=\exp(-N_0S_{\mathrm{EUD}}).
+\end{equation}
+
+La comparación requiere conservar el mismo número inicial total de clonógenos
+$N_0$ en la distribución real y en la irradiación uniforme de referencia. La
+EUD se define imponiendo la igualdad entre ambas probabilidades de control:
+
+\begin{equation}
+\mathrm{TCP}_{\mathrm{EUD}}
+=\mathrm{TCP}_{\text{heterogénea}}.
+\end{equation}
+
+Por consiguiente,
+
+\begin{align}
+\exp(-N_0S_{\mathrm{EUD}})
+  &=\exp\left(-\sum_{i=1}^{N}N_{0,i}S_i\right),\\
+-N_0S_{\mathrm{EUD}}
+  &=-\sum_{i=1}^{N}N_{0,i}S_i,\\
+N_0S_{\mathrm{EUD}}
+  &=\sum_{i=1}^{N}N_{0,i}S_i,\\
+S_{\mathrm{EUD}}
+  &=\sum_{i=1}^{N}\frac{N_{0,i}}{N_0}S_i.
+\end{align}
+
+La función exponencial es inyectiva; por ello, dentro del modelo de Poisson, la
+igualdad de las TCP equivale a igualar el número esperado total de clonógenos
+supervivientes:
+
+\begin{equation}
+N_0S_{\mathrm{EUD}}
+=\sum_{i=1}^{N}N_{0,i}S_i.
+\end{equation}
+
+Así, no se está promediando la TCP de los vóxeles. Se promedian sus fracciones
+supervivientes con pesos proporcionales al número inicial de clonógenos, y la
+TCP global se calcula después a partir del número esperado total de
+supervivientes.
+
+Al definir el peso clonogénico
+
+\begin{equation}
+f_i=\frac{N_{0,i}}{N_0},
+\qquad
+\sum_{i=1}^{N}f_i=1,
+\end{equation}
+
+se obtiene la forma general
+
+\begin{equation}
+S_{\mathrm{EUD}}=\sum_{i=1}^{N}f_i\,S_i.
+\end{equation}
+
+Si se conoce la densidad clonogénica $\rho_{c,i}$ y el volumen $V_i$ de cada
+vóxel, entonces
+
+\begin{equation}
+N_{0,i}=\rho_{c,i}V_i,
+\qquad
+f_i=\frac{\rho_{c,i}V_i}
+{\displaystyle\sum_{j=1}^{N}\rho_{c,j}V_j}.
+\end{equation}
+
+Si todos los vóxeles tienen el mismo volumen y la densidad clonogénica se
+considera uniforme, entonces $N_{0,i}=N_0/N$ y $f_i=1/N$. Al sustituir la
+expresión de $S_i$, resulta
+
+\begin{equation}
+\begin{aligned}
+S_{\mathrm{EUD}}
+  &=e^{-\alpha\mathrm{EUD}-\beta\mathrm{EUD}^2}\\
+  &=\frac{1}{N}\sum_{i=1}^{N}
+  e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}.
+\end{aligned}
+\tag{5.13}
+\end{equation}
+
+La dosis uniforme del miembro izquierdo se interpreta como una irradiación
+aguda de referencia; por eso se emplea $G=1$ y no se incluye el término de
+repoblación. El miembro derecho conserva la cinética temporal del tratamiento
+real mediante $G(\tau)$ y $\gamma T$. En consecuencia, la EUD calculada no es
+solo una homogeneización espacial: es la dosis aguda y uniforme que reproduce
+la supervivencia media clonogénica del tratamiento heterogéneo y prolongado
+descrito por el miembro derecho. Si se eligiera otra irradiación uniforme de
+referencia, su factor de reparación y su término de repoblación deberían
+aparecer también en el miembro izquierdo.
+
+Por tanto, el promedio aritmético de la ecuación (5.13) no constituye la forma
+más general. Es el caso particular de vóxeles equiprobables desde el punto de
+vista clonogénico. Si los vóxeles tienen volúmenes distintos o densidades
+clonogénicas diferentes, debe emplearse la suma ponderada
+
+\begin{equation}
+S_{\mathrm{EUD}}
+=\sum_{i=1}^{N}f_i
+e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}.
+\end{equation}
+
+\subsection*{8.5 Controles de consistencia y conclusión para C051}
+
+La ecuación (5.13) satisface los siguientes controles internos:
+
+\begin{itemize}
+  \item si todos los vóxeles tienen la misma dosis, $G=1$ y $\gamma T=0$, la
+  solución es $\mathrm{EUD}=D$;
+  \item subdividir un vóxel en varios subvóxeles idénticos no cambia la EUD si
+  los pesos clonogénicos se dividen de forma conservativa;
+  \item un vóxel de baja dosis con un peso clonogénico grande aumenta la
+  supervivencia media y reduce la EUD, como corresponde al papel de las
+  regiones subdosificadas;
+  \item el promedio simple $1/N$ solo es válido cuando los vóxeles representan
+  la misma cantidad inicial de clonógenos.
+\end{itemize}
+
+Por tanto, la derivación mediante igualdad de TCP es válida dentro del conjunto
+de supuestos declarado: respuesta lineal--cuadrática local, modelo poblacional
+de Poisson, independencia condicional entre vóxeles, conservación del número
+total inicial de clonógenos y ponderación correcta de cada subvolumen. Bajo
+estas condiciones, igualar la TCP uniforme y la TCP heterogénea es equivalente
+a igualar la fracción clonogénica superviviente. La independencia no se presenta
+como una propiedad demostrada del tumor del paciente, sino como una hipótesis
+de cálculo cuya relajación exigiría un modelo espacial o poblacional más
+complejo. Esta explicitación permite cerrar el comentario C051 sin atribuir al
+formalismo un alcance biológico mayor que el que posee.
+
+\section*{9. Despeje completo desde (5.13) hasta (5.14)}
+
+Para abreviar la escritura, se define
+
+\begin{equation}
+\overline{S}
+=\frac{1}{N}\sum_{i=1}^{N}
+e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}.
+\end{equation}
+
+La ecuación (5.13) queda entonces
+
+\begin{equation}
+e^{-\alpha\mathrm{EUD}-\beta\mathrm{EUD}^2}=\overline{S}.
+\end{equation}
+
+Se aplica el logaritmo natural a ambos miembros:
+
+\begin{align}
+\ln\left(e^{-\alpha\mathrm{EUD}-\beta\mathrm{EUD}^2}\right)
+  &=\ln(\overline{S}),\\
+-\alpha\mathrm{EUD}-\beta\mathrm{EUD}^2
+  &=\ln(\overline{S}).
+\end{align}
+
+Al llevar todos los términos al primer miembro se obtiene una ecuación
+cuadrática en la variable $\mathrm{EUD}$:
+
+\begin{equation}
+\beta\mathrm{EUD}^2
++\alpha\mathrm{EUD}
++\ln(\overline{S})=0.
+\end{equation}
+
+Se identifican los coeficientes de la ecuación cuadrática:
+
+\begin{equation}
+a=\beta,
+\qquad
+b=\alpha,
+\qquad
+c=\ln(\overline{S}).
+\end{equation}
+
+Al aplicar la fórmula resolvente,
+
+\begin{align}
+\mathrm{EUD}
+  &=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\\
+  &=\frac{-\alpha\pm
+  \sqrt{\alpha^2-4\beta\ln(\overline{S})}}{2\beta}.
+\end{align}
+
+Para $\alpha>0$, $\beta>0$ y $0<\overline{S}\leq 1$, se cumple
+$\ln(\overline{S})\leq 0$ y, por tanto,
+
+\begin{equation}
+\sqrt{\alpha^2-4\beta\ln(\overline{S})}\geq\alpha.
+\end{equation}
+
+La raíz con el signo negativo produciría una dosis no positiva:
+
+\begin{equation}
+\mathrm{EUD}_{-}
+=\frac{-\alpha-
+\sqrt{\alpha^2-4\beta\ln(\overline{S})}}{2\beta}\leq 0.
+\end{equation}
+
+Se selecciona, por ello, la raíz físicamente admisible con el signo positivo:
+
+\begin{equation}
+\mathrm{EUD}
+=\frac{-\alpha+
+\sqrt{\alpha^2-4\beta\ln(\overline{S})}}{2\beta}.
+\end{equation}
+
+Finalmente, al sustituir la definición completa de $\overline{S}$, se obtiene
+
+\begin{equation}
+\mathrm{EUD}
+=\frac{1}{2\beta}\left[
+-\alpha+
+\sqrt{\alpha^2-4\beta\ln\left(
+\frac{\displaystyle\sum_{i=1}^{N}
+e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}}{N}
+\right)}
+\right].
+\tag{5.14}
+\end{equation}
+
+\section*{10. Alcance de la hipótesis de independencia}
+
+La factorización
+$\mathrm{TCP}_{\text{heterogénea}}=\prod_i\mathrm{TCP}_i$ es una hipótesis
+estadística del modelo. Resulta coherente con la descripción de Poisson cuando
+los números de supervivientes en regiones disjuntas se tratan como variables
+independientes condicionadas a sus dosis y parámetros radiobiológicos. No
+demuestra que los subvolúmenes de un tumor real sean biológicamente
+independientes.
+
+La formulación empleada requiere, además:
+
+\begin{itemize}
+  \item que la supervivencia local esté representada adecuadamente por el
+  modelo lineal--cuadrático;
+  \item que los parámetros $\alpha$ y $\beta$ sean comunes a los vóxeles, salvo
+  que se introduzca explícitamente su dependencia espacial;
+  \item que el factor $1/N$ represente correctamente la fracción de clonógenos
+  de cada vóxel;
+  \item que no se modelen de forma explícita migración celular, comunicación
+  intercelular, efectos de vecindad ni otras interacciones entre vóxeles;
+  \item que la dosis uniforme del miembro izquierdo se interprete como una
+  referencia aguda, es decir, con $G=1$ y sin repoblación, mientras que la
+  distribución real conserva $G(\tau)$ y $\gamma T$.
+\end{itemize}
+
+Por estas razones, el comentario C051 puede cerrarse declarando la
+independencia como supuesto de cálculo y no como una propiedad experimentalmente
+verificada para el paciente estudiado.
+
+\section*{11. Fuentes consultadas}
+
+\begin{itemize}
+  \item Sgouros, G.; Bolch, W. E.; Chiti, A.; Dewaraja, Y. K.; Emfietzoglou,
+  D.; Hobbs, R. F.; Konijnenberg, M.; Sjögreen-Gleisner, K.; Strigari, L.; Yen,
+  T.-C.; y colaboradores (2021). \textit{ICRU Report 96, Dosimetry-Guided
+  Radiopharmaceutical Therapy}. \textit{Journal of the ICRU}, 21(1), 1--212.
+  DOI: 10.1177/14736691211060117. Archivo consultado:
+  \nolinkurl{base_conocimiento/micro/sgouros-et-al-2022-icru-report-96-dosimetry-guided-radiopharmaceutical-therapy.md}.
+
+  \item O'Donoghue, J. A. (1999). \textit{Implications of Nonuniform Tumor
+  Doses for Radioimmunotherapy}. \textit{Journal of Nuclear Medicine}, 40(8),
+  1337--1341. El archivo consultado no consigna DOI. Archivo consultado:
+  \nolinkurl{base_conocimiento/Mejores/J Nucl Med-1999-O'Donoghue-1337-41.md}.
+
+  \item Chiesa, C.; Mira, M.; Maccauro, M.; Spreafico, C.; Romito, R.; y
+  colaboradores (2015). \textit{Radioembolization of hepatocarcinoma with
+  $^{90}$Y glass microspheres: development of an individualized treatment
+  planning strategy based on dosimetry and radiobiology}. \textit{European
+  Journal of Nuclear Medicine and Molecular Imaging}. DOI:
+  10.1007/s00259-015-3068-8. El trabajo aplica la definición de EUBED mediante
+  una suma voxelizada de fracciones supervivientes en radioembolización
+  hepática. Archivo consultado:
+  \nolinkurl{base_conocimiento/s00259-015-3068-8.md}.
+\end{itemize}
+
+\end{document}

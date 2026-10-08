@@ -1,0 +1,618 @@
+% !TeX program = xelatex
+% ChkTeX: nombres de archivo, porcentajes y espaciado cientifico deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{criticorojo}{RGB}{150,25,35}
+\definecolor{altoambar}{RGB}{155,82,0}
+\definecolor{medioazul}{RGB}{35,80,130}
+\definecolor{verificadoverde}{RGB}{20,105,70}
+
+\newcommand{\critico}{\textcolor{criticorojo}{\textbf{Crítico}}}
+\newcommand{\alto}{\textcolor{altoambar}{\textbf{Prioridad alta}}}
+\newcommand{\medio}{\textcolor{medioazul}{\textbf{Prioridad media}}}
+\newcommand{\verificado}{\textcolor{verificadoverde}{\textbf{Verificado}}}
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{3em}
+
+\title{Informe 4 de auditoría científica\\
+\large Revisión del caso clínico frente a la base de conocimiento}
+\author{}
+\date{24 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Alcance y criterio de revisión}
+
+Se revisó el capítulo
+\archivo{capitulos/Ejemplo_aplicacion/ejemplo_v1.tex} y, cuando fue necesario
+para interpretar sus resultados, las ecuaciones y parámetros declarados en
+\archivo{capitulos/Herramienta/herramienta_v1.tex}. El contraste científico se
+realizó exclusivamente con documentos contenidos en
+\archivo{base_conocimiento/}, conforme a \archivo{PROJECT_RULES.md}. No se
+utilizaron fuentes web ni conocimiento externo como evidencia.
+
+La revisión distingue tres preguntas diferentes:
+
+\begin{enumerate}
+    \item si la descripción general es compatible con la bibliografía;
+    \item si los números del capítulo son internamente consistentes entre sí;
+    \item si los datos conservados permiten afirmar que el resultado representa
+    correctamente al paciente.
+\end{enumerate}
+
+La bibliografía puede respaldar métodos, rangos y criterios de interpretación,
+pero no puede validar por sí sola una segmentación, una imagen, un cálculo Monte
+Carlo ni un resultado específico del paciente. Esa validación requiere los
+archivos originales y su trazabilidad.
+
+\section*{Fuentes principales consultadas}
+
+\begin{itemize}
+    \item \textbf{Weber, M.; Lam, M.; Chiesa, C.; Konijnenberg, M.; Cremonesi,
+    M.; y colaboradores (2022).} \textit{EANM procedure guideline for the
+    treatment of liver cancer and liver metastases with intra-arterial
+    radioactive compounds}. \textit{European Journal of Nuclear Medicine and
+    Molecular Imaging}, 49, 1682--1699. DOI:
+    \texttt{10.1007/s00259-021-05600-z}. Archivo consultado:
+    \archivo{base_conocimiento/EAMN.md}.
+
+    \item \textbf{Chiesa, C.; Maccauro, M.; Romito, R.; Spreafico, C.;
+    Pellizzari, S.; Negri, A.; y colaboradores (2011).} \textit{Need,
+    feasibility and convenience of dosimetric treatment planning in liver
+    selective internal radiation therapy with \(^{90}\mathrm{Y}\)
+    microspheres: the experience of the National Cancer Institute of Milan}.
+    \textit{The Quarterly Journal of Nuclear Medicine and Molecular Imaging},
+    55(2), 168--197. El archivo consultado no consigna DOI:
+    \archivo{base_conocimiento/Mejores/Chiesa et al dosimetry in microspheres.md}.
+
+    \item \textbf{Cremonesi, M.; Chiesa, C.; Strigari, L.; Ferrari, M.; Botta,
+    F.; y colaboradores (2014).} \textit{Radioembolization of hepatic lesions
+    from a radiobiology and dosimetric perspective}. \textit{Frontiers in
+    Oncology}, 4:210. DOI: \texttt{10.3389/fonc.2014.00210}. Archivo consultado:
+    \archivo{base_conocimiento/Mejores/Cremonesi_FrontOncol_2014 4 210.md}.
+
+    \item \textbf{Sgouros, G.; Bolch, W. E.; Chiti, A.; Dewaraja, Y. K.;
+    Emfietzoglou, D.; Hobbs, R. F.; y colaboradores (2021).}
+    \textit{ICRU Report 96: Dosimetry-Guided Radiopharmaceutical Therapy}.
+    \textit{Journal of the ICRU}, 21(1), 1--212. DOI:
+    \texttt{10.1177/14736691211060117}. Archivo consultado:
+    \archivo{base_conocimiento/micro/sgouros-et-al-2022-icru-report-96-dosimetry-guided-radiopharmaceutical-therapy.md}.
+
+    \item \textbf{Gulec, S. A.; Sztejnberg, M. L.; Siegel, J. A.; Jevremovic,
+    T.; Stabin, M. (2010).} \textit{Hepatic structural dosimetry in
+    \(^{90}\mathrm{Y}\) microsphere treatment: a Monte Carlo modeling approach
+    based on lobular microanatomy}. \textit{Journal of Nuclear Medicine}, 51,
+    301--310. DOI: \texttt{10.2967/jnumed.109.069278}. Archivo consultado:
+    \archivo{base_conocimiento/manuel-gulec/301.full.md}.
+
+    \item \textbf{Sztejnberg, M.; Gulec, S. (2014).} \textit{Terapia por
+    radiomicroesferas con itrio-90: algunos desafíos dosimétricos}.
+    Comunicación presentada en la XLI Reunión Anual de la Asociación Argentina
+    de Tecnología Nuclear. El archivo consultado no consigna DOI:
+    \archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}.
+
+    \item \textbf{Walrand, S.; Hesse, M.; Chiesa, C.; Lhommel, R.; Jamar, F.
+    (2014).} \textit{The Low Hepatic Toxicity per Gray of
+    \(^{90}\mathrm{Y}\) Glass Microspheres Is Linked to Their Transport in the
+    Arterial Tree Favoring a Nonuniform Trapping as Observed in Posttherapy PET
+    Imaging}. \textit{Journal of Nuclear Medicine}, 55, 135--140. DOI:
+    \texttt{10.2967/jnumed.113.126839}. Archivo consultado:
+    \archivo{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md}.
+
+    \item \textbf{Salem, R.; Padia, S. A.; Lam, M.; Bell, J.; Chiesa, C.;
+    Fowers, K.; Hamilton, B.; Herman, J.; Kappadath, S. C.; Leung, T.;
+    Portelance, L.; Sze, D.; Garin, E. (2019).} \textit{Clinical and dosimetric
+    considerations for Y90: recommendations from an international
+    multidisciplinary working group}. \textit{European Journal of Nuclear
+    Medicine and Molecular Imaging}. DOI:
+    \texttt{10.1007/s00259-019-04340-5}. Archivo consultado:
+    \archivo{base_conocimiento/s00259-019-04340-5.md}.
+
+    \item \textbf{Spreafico, C.; Maccauro, M.; Mazzaferro, V.; Chiesa, C.
+    (2014).} \textit{The dosimetric importance of the number of
+    \textsuperscript{90}Y microspheres in liver transarterial radioembolization
+    (TARE)}. \textit{European Journal of Nuclear Medicine and Molecular
+    Imaging}, 41, 634--638. DOI: \texttt{10.1007/s00259-013-2674-6}. Archivo
+    consultado: \archivo{base_conocimiento/s00259-013-2674-6.md}.
+\end{itemize}
+
+\section{Síntesis ejecutiva}
+
+El capítulo está redactado con prudencia y presenta correctamente el caso como
+una demostración metodológica, no como una validación clínica. También reconoce
+varias limitaciones decisivas: ausencia de validación médica de las máscaras,
+falta de parámetros Monte Carlo, ausencia de controles cuantitativos del
+remuestreo y discrepancia entre los volúmenes clínicos y los procesados.
+
+No obstante, el análisis identifica dos problemas críticos:
+
+\begin{itemize}
+    \item la máscara tumoral utilizada por 3Dosim representa solo
+    \(170/1961=8.7\,\text{\%}\) del volumen tumoral de planificación; por tanto, las
+    dosis, el DVH y las métricas biológicas no pueden atribuirse sin más al HCC
+    de 17~cm descrito al comienzo;
+
+    \item los valores de BED de la tabla no se reproducen con las ecuaciones,
+    los semiperíodos de reparación, las medias y las desviaciones estándar que
+    la propia tesis declara.
+\end{itemize}
+
+Hay, al mismo tiempo, una comprobación positiva importante: las dosis MIRD de
+33~Gy y 76~Gy son casi exactamente compatibles con la actividad administrada de
+2.70~GBq, una fracción de derivación pulmonar de 12~\% y los volúmenes
+segmentados de 3200 y 170~cm\(^3\). Esta coherencia permite identificar la
+normalización compartimental aplicada, aunque no valida la geometría ni la
+distribución voxelizada.
+
+En términos bibliográficos, una dosis tumoral media de 61~Gy para microesferas
+de resina queda por debajo de los objetivos de 100--120~Gy resumidos por la guía
+EANM para HCC. La dosis media de 27~Gy en hígado no tumoral queda por debajo de
+los límites de 30--40~Gy indicados para varios escenarios con resina. Esta
+comparación es solo descriptiva: no debe presentarse como evaluación clínica
+del tratamiento mientras no se resuelvan las máscaras, el volumen perfundido,
+la función hepática exacta y la trazabilidad de la actividad.
+
+\section{Hallazgos críticos}
+
+\subsection{La región tumoral calculada no representa el volumen tumoral clínico informado}
+
+\critico
+
+\paragraph{Datos del capítulo.}
+El volumen tumoral de planificación es 1961~cm\(^3\), mientras que el tumor
+procesado por 3Dosim tiene 170~cm\(^3\). La razón es
+
+\[
+\frac{170}{1961}=0.0867.
+\]
+
+Por tanto, la máscara calculada contiene aproximadamente el 8.7~\% del volumen
+tumoral clínico consignado. Si se suman únicamente hígado no tumoral y tumor,
+el volumen hepático segmentado es 3370~cm\(^3\), un 7.3~\% menor que los
+3637~cm\(^3\) de planificación. El desacuerdo principal no es el volumen total
+del hígado, sino su partición: la fracción tumoral pasa de
+\(1961/3637=53.9\,\text{\%}\) en planificación a
+\(170/3370=5.0\,\text{\%}\) en el cálculo.
+
+\paragraph{Consecuencia.}
+El mapa de dosis, la dosis media tumoral de 61~Gy, el DVH, la EUD de 37~Gy y la
+EUBED de 43~Gy BED describen la máscara de 170~cm\(^3\), no necesariamente el
+tumor clínico completo. No es suficiente atribuir la diferencia a una
+segmentación manual: deben identificarse la fecha de cada estudio, la modalidad
+utilizada, si los 170~cm\(^3\) corresponden a tumor viable, a una sola lesión o
+a un subvolumen, y si hubo respuesta a TACE entre ambas mediciones.
+
+\paragraph{Acción requerida.}
+Antes de presentar valores como ``dosis tumoral del paciente'', se debe:
+
+\begin{enumerate}
+    \item recuperar y comparar las máscaras clínicas y las de 3Dosim;
+    \item informar la fecha y fase terapéutica de cada volumen;
+    \item indicar si los dos componentes de 1185 y 776~cm\(^3\) fueron incluidos;
+    \item definir si la máscara representa tumor total, tumor viable o una
+    región demostrativa;
+    \item repetir el cálculo si la máscara de 170~cm\(^3\) no corresponde al
+    objetivo tratado.
+\end{enumerate}
+
+\subsection{La BED publicada no es reproducible con el modelo declarado}
+
+\critico
+
+\paragraph{Modelo declarado.}
+El capítulo de la herramienta define, para cada vóxel,
+
+\[
+\mathrm{BED}_i=D_i\left(1+\frac{G D_i}{\alpha/\beta}\right),
+\qquad
+G=\frac{\lambda}{\lambda+\mu},
+\qquad
+\mu=\frac{\ln 2}{T_{1/2,\mathrm{rep}}}.
+\]
+
+Se declaran \(T_{1/2,\mathrm{rep}}=2.5~\mathrm{h}\) para hígado normal,
+\(1.5~\mathrm{h}\) para HCC y \(\alpha/\beta=10~\mathrm{Gy}\). Con un
+semiperíodo físico de \(^{90}\mathrm{Y}\) cercano a 64.1~h se obtienen
+\(G\simeq0.0375\) para hígado y \(G\simeq0.0229\) para tumor.
+
+Como la BED es cuadrática en la dosis, su media puede comprobarse a partir de la
+media y la desviación estándar, salvo pequeñas diferencias de redondeo:
+
+\[
+\overline{\mathrm{BED}}
+=\overline{D}+\frac{G}{\alpha/\beta}
+\left(\overline{D}^{2}+\sigma_D^2\right).
+\]
+
+\begin{table}[ht]
+\centering
+\caption{Comparación entre la BED informada y la estimada con los parámetros declarados.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Región} & \(\overline D\) & \(\sigma_D\) & \textbf{BED esperada} & \textbf{BED informada} \\
+ & \textbf{(Gy)} & \textbf{(Gy)} & \textbf{(Gy BED)} & \textbf{(Gy BED)} \\
+\midrule
+Hígado no tumoral & 27 & 48 & 38.4 & 71 \\
+Tumor & 61 & 80 & 84.1 & 98 \\
+Peritumoral & 33 & 56 & 48.9 & 96 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las diferencias son demasiado grandes para explicarse por el redondeo de las
+medias y desviaciones estándar. Además, los factores \(G\) implícitos en las
+BED publicadas serían diferentes de los declarados y no serían iguales entre
+las regiones tratadas como tejido hepático.
+
+\paragraph{Consecuencia.}
+Las BED, EUBED y EQD2 no deben interpretarse hasta recuperar el código, las
+unidades temporales y los parámetros efectivamente utilizados. La EQD2 está
+aritméticamente bien calculada a partir de la BED tabulada mediante
+\(\mathrm{EQD2}=5\mathrm{BED}/6\), pero hereda cualquier error de la BED.
+
+\paragraph{Comprobaciones requeridas.}
+
+\begin{itemize}
+    \item verificar que \(\lambda\) y \(\mu\) estén expresadas en la misma unidad;
+    \item comprobar que los semiperíodos no se hayan introducido directamente
+    como tasas de reparación;
+    \item confirmar qué población tumoral de Strigari se utilizó para
+    \(\alpha\);
+    \item exportar \(G\), \(\alpha\), \(\beta\), BED media, EUD y EUBED en el
+    reporte de cada ejecución;
+    \item recalcular las tablas desde los vóxeles originales, sin copiar valores
+    de ejecuciones anteriores.
+\end{itemize}
+
+\section{Hallazgos de prioridad alta}
+
+\subsection{La actividad administrada no se reproduce con la fórmula BSA estándar}
+
+\alto
+
+La fuente disponible en
+\archivo{base_conocimiento/Mejores/Chiesa et al dosimetry in microspheres.md}
+presenta
+
+\[
+\mathrm{BSA}=0.20247\,h^{0.725}w^{0.425},
+\qquad
+A(\mathrm{GBq})=(\mathrm{BSA}-0.2)+\frac{V_T}{V_H}.
+\]
+
+Con \(h=1.72~\mathrm{m}\), \(w=77~\mathrm{kg}\),
+\(V_T=1961~\mathrm{cm^3}\) y \(V_H=3637~\mathrm{cm^3}\), se obtiene
+
+\[
+\mathrm{BSA}=1.901~\mathrm{m^2},
+\qquad
+A_{\mathrm{BSA}}=2.240~\mathrm{GBq}.
+\]
+
+El capítulo informa 2.70~GBq administrados. La diferencia es 0.46~GBq, cerca
+del 21~\% respecto del valor BSA reconstruido. El texto acierta al conservar
+2.70~GBq como dato hospitalario y no presentarlo como cálculo propio; sin
+embargo, las figuras y captions sugieren que el método BSA determinó la
+actividad. Debe explicarse si hubo modificación médica, corrección por
+actividad residual, cambio de volumen, otro algoritmo de Sirtex o una actividad
+prescrita distinta de la finalmente administrada.
+
+La guía EANM de 2022 recomienda para resina un modelo particional de tres
+compartimentos o dosimetría voxelizada y desaconseja BSA como método actual de
+prescripción. En este caso BSA debe describirse como el método histórico
+utilizado por el hospital, no como la referencia clínica preferida.
+
+\subsection{La estadificación y la reserva hepática no pueden verificarse con los datos mostrados}
+
+\alto
+
+El capítulo informa BCLC C, Child--Pugh B y ECOG 0. La base de conocimiento
+describe BCLC C como enfermedad avanzada asociada a patrón invasivo,
+particularmente invasión vascular o diseminación extrahepática, y también
+reconoce escenarios sintomáticos. El capítulo no documenta invasión vascular,
+metástasis extrahepáticas ni el criterio concreto que produjo BCLC C. El tamaño
+de 17~cm, por sí solo, no demuestra esa categoría dentro de la información
+presentada.
+
+Tampoco puede reconstruirse Child--Pugh. Se informan bilirrubina, albúmina y
+tiempo de protrombina en porcentaje, pero faltan ascitis, encefalopatía y la
+conversión del tiempo de protrombina al criterio utilizado. Se debe informar el
+puntaje exacto, por ejemplo B7, B8 o B9. Esto es relevante porque EANM considera
+Child--Pugh mayor que B7 una contraindicación relativa y recomienda cautela
+incluso en B7 para tratamientos no segmentarios.
+
+La carga tumoral de planificación es 53.9~\%, dentro del intervalo de 50--70~\%
+que EANM menciona como carga intrahepática alta y contraindicación relativa
+dependiente del contexto. Esto no demuestra que el tratamiento fuese
+incorrecto, pero sí exige documentar la discusión multidisciplinaria, el
+volumen hepático de reserva y el objetivo terapéutico.
+
+\subsection{Falta informar la dosis pulmonar derivada del LSF}
+
+\alto
+
+EANM utiliza, suponiendo una masa pulmonar de 1~kg,
+
+\[
+D_{\text{pulmón}}(\mathrm{Gy})
+=A_{\mathrm{iny}}(\mathrm{GBq})\times\mathrm{LSF}\times50.
+\]
+
+Con los datos del capítulo:
+
+\[
+D_{\text{pulmón}}=2.70\times0.12\times50=16.2~\mathrm{Gy}.
+\]
+
+El valor queda por debajo del límite de 30~Gy por sesión resumido en la guía.
+Esta es una comprobación favorable, condicionada a que 2.70~GBq sea la actividad
+inyectada neta y a la aproximación de masa pulmonar de 1~kg. Conviene incluirla
+en el caso, porque actualmente se informa el LSF pero no su consecuencia
+dosimétrica.
+
+\subsection{La comparación con objetivos clínicos muestra probable infradosificación tumoral, pero no es concluyente}
+
+\alto
+
+Para microesferas de resina en HCC, EANM resume objetivos tumorales de
+100--120~Gy en modelos multicompartimentales y límites de hígado normal
+perfundido que dependen del escenario, aproximadamente 30--40~Gy. Frente a esos
+valores:
+
+\begin{itemize}
+    \item tumor: 61~Gy voxelizados y 76~Gy MIRD, ambos por debajo de
+    100--120~Gy;
+    \item hígado no tumoral: 27~Gy voxelizados y 33~Gy MIRD, dentro o cerca de
+    los límites recomendados según función hepática, tratamiento unilobar o
+    bilobar y definición del volumen perfundido.
+\end{itemize}
+
+La distribución tumoral también presenta \(D_{50}=16~\mathrm{Gy}\),
+\(V_{30}=44\,\text{\%}\) y \(V_{70}=33\,\text{\%}\), compatibles con cobertura incompleta de
+la máscara utilizada. Sin embargo, no debe afirmarse fracaso o infradosificación
+del tumor clínico completo porque la máscara de 170~cm\(^3\) no está conciliada
+con los 1961~cm\(^3\) de planificación y no se dispone de seguimiento de
+respuesta o toxicidad.
+
+\subsection{Los parámetros radiobiológicos mezclan contextos de resina y vidrio}
+
+\alto
+
+El capítulo de la herramienta declara parámetros tumorales derivados por
+Strigari de tratamientos con microesferas de resina, pero para parénquima usa
+parámetros efectivos de Chiesa obtenidos con microesferas de vidrio. Aplicarlos
+a este paciente tratado con resina puede ser útil como exploración, pero no
+constituye un modelo clínicamente validado para este caso. La tabla del paciente
+debe identificar explícitamente esta combinación y presentar las métricas como
+dependientes del modelo, no como propiedades observadas del tejido.
+
+\subsection{Tres cuantiles idénticos entre tumor e hígado requieren verificación}
+
+\alto
+
+La tabla del DVH asigna exactamente a tumor e hígado no tumoral
+\(D_{98}=0.029~\mathrm{Gy}\), \(D_{95}=0.073~\mathrm{Gy}\) y
+\(D_{70}=0.44~\mathrm{Gy}\), aunque las demás métricas difieren de forma marcada.
+La igualdad no es matemáticamente imposible, pero la repetición exacta de tres
+cuantiles en regiones tan distintas es sospechosa de copia, indexación común o
+redondeo excesivo. Debe regenerarse la tabla directamente desde cada máscara y
+comprobar la definición computacional de \(D_x\).
+
+\section{Hallazgos de prioridad media}
+
+\subsection{La dosimetría MIRD es coherente, pero revela la normalización utilizada}
+
+\verificado
+
+La actividad hepática posterior a derivación pulmonar es
+
+\[
+2.70(1-0.12)=2.376~\mathrm{GBq}.
+\]
+
+Usando la aproximación MIRD de 50~Gy por GBq y kg para \(^{90}\mathrm{Y}\), las
+actividades implícitas en las dosis tabuladas son
+
+\[
+A_N=\frac{33\times3.2}{50}=2.112~\mathrm{GBq},
+\qquad
+A_T=\frac{76\times0.170}{50}=0.2584~\mathrm{GBq}.
+\]
+
+Su suma es 2.3704~GBq, apenas 0.24~\% menor que 2.376~GBq, diferencia compatible
+con el redondeo de dosis y volúmenes. Además, \(76/33=2.30\), igual a la razón
+de concentración de actividad implícita entre tumor e hígado no tumoral. Esta
+es una comprobación interna sólida de la tabla MIRD.
+
+No obstante, esa coherencia solo prueba el balance compartimental. No valida la
+actividad PET, el transporte Monte Carlo ni la máscara tumoral.
+
+\subsection{La región peritumoral debe definirse como subconjunto o región excluyente}
+
+\medio
+
+La herramienta describe la región peritumoral como una banda de aproximadamente
+1~cm adyacente al tumor y afirma que no cambia los materiales. El informe debe
+aclarar si esos 120~cm\(^3\) están incluidos también dentro de los
+3200~cm\(^3\) de hígado no tumoral o si se sustraen de esa máscara. Sin esa
+definición no se sabe si las regiones son mutuamente excluyentes y no deben
+sumarse sus volúmenes ni comparar sus estadísticas como compartimentos
+independientes.
+
+La diferencia de dosis media, 33 frente a 27~Gy, justifica examinar la banda,
+pero no demuestra que sea un tejido física o biológicamente independiente.
+
+\subsection{La cuantificación PET se presenta de forma más categórica que en el método}
+
+\medio
+
+El caso afirma que el PET ``proporciona'' concentración de \(^{90}\mathrm{Y}\)
+por vóxel. El capítulo metodológico formula correctamente la condición: esto es
+válido si el equipo está calibrado para cuantificación de \(^{90}\mathrm{Y}\).
+Para que el resultado sea auditable deben conservarse calibración, correcciones
+de decaimiento, tiempo entre administración y adquisición, reconstrucción,
+tamaño de vóxel, recuperación parcial, actividad total antes y después del
+remuestreo y actividad residual.
+
+\subsection{Los máximos están correctamente limitados en el texto}
+
+\verificado
+
+El capítulo evita interpretar 760, 500 y 370~Gy como estimadores robustos y
+prioriza \(D_2\), mapas y DVH. Esta cautela es correcta porque faltan historias,
+errores relativos por vóxel, VOV, FOM y criterios de aceptación Monte Carlo. Se
+recomienda conservar esta redacción y añadir los datos de convergencia cuando
+se recuperen.
+
+\subsection{La actividad nominal de 50 Bq por microesfera es plausible, no universal}
+
+\verificado
+
+Sztejnberg y Gulec informan para microesferas de resina un intervalo inicial de
+30--80~Bq y utilizan ejemplos de 50~Bq por esfera. Por tanto, el valor adoptado
+por 3Dosim es bibliográficamente plausible. El propio capítulo acierta al
+advertir que actividad PET y actividad nominal por esfera deben referirse al
+mismo instante. Sin fecha de calibración y tiempo de administración no puede
+validarse el número absoluto de microesferas del paciente.
+
+\subsection{La interpretación microanatómica es exploratoria y está bien acotada}
+
+\verificado
+
+Los factores \(R=3.1\) y \(R=26.9\) están presentes en la base de conocimiento
+para escenarios concretos. El capítulo aclara correctamente que aplicarlos a
+27~Gy elimina la heterogeneidad espacial y no genera un DVH estructural
+específico del paciente. También es correcta la cautela de no convertir la
+preservación de tríadas portales en una garantía individual de tolerancia.
+
+\subsection{La referencia bibliográfica de Dale sigue siendo incorrecta}
+
+\medio
+
+El caso cita \texttt{Dale1985} y \texttt{Dale1986} para BED. Como ya puede
+comprobarse en la base, las entradas de
+\archivo{referencias/ref_v1.bib} cruzan metadatos de trabajos distintos. El
+artículo \textit{Dose-rate effects in targeted radiotherapy} disponible en la
+base corresponde a 1996, volumen 41, páginas 1871--1884. Deben corregirse las
+entradas antes de considerar cerrada la trazabilidad radiobiológica del caso.
+
+\section{Aspectos correctamente presentados}
+
+\begin{itemize}
+    \item \verificado: el caso se presenta como demostración metodológica y no
+    como evidencia de eficacia clínica.
+
+    \item \verificado: se reconoce que la ausencia de validación médica de las
+    máscaras impide conclusiones terapéuticas definitivas.
+
+    \item \verificado: la función de la derivación pulmonar y de la captación
+    extrahepática está correctamente descrita.
+
+    \item \verificado: la heterogeneidad espacial de las microesferas y la
+    necesidad de integrar dosis media, mapa, isodosis y DVH están respaldadas
+    por Cremonesi, Gulec y Walrand.
+
+    \item \verificado: la diferencia entre MIRD compartimental y dosimetría
+    voxelizada no se interpreta automáticamente como una medida de
+    heterogeneidad.
+
+    \item \verificado: la EUD y EUBED se presentan como magnitudes dependientes
+    del modelo; su menor valor frente a la media es compatible con una
+    distribución heterogénea, aunque los números concretos requieren
+    recálculo.
+
+    \item \verificado: las conclusiones finales evitan establecer umbrales
+    clínicos propios y reconocen la falta de normalización, remuestreo e
+    incertidumbre Monte Carlo documentados.
+\end{itemize}
+
+\section{Información faltante para validar el caso}
+
+\begin{longtable}{@{}p{0.29\textwidth}p{0.65\textwidth}@{}}
+\toprule
+\textbf{Área} & \textbf{Información requerida} \\
+\midrule
+\endhead
+Estadificación & Criterio de BCLC C; invasión vascular; extensión
+extrahepática; número, localización y viabilidad de las lesiones. \\
+Función hepática & Puntaje Child--Pugh completo y exacto; ascitis;
+encefalopatía; INR o prolongación del tiempo de protrombina; MELD si está
+disponible. \\
+Planificación & Fecha de CT/MRI; volumen perfundido; reserva hepática;
+posición del catéter; distribución de MAA; método exacto que produjo la
+actividad prescrita. \\
+Administración & Actividad prescrita, preparada, residual y neta inyectada;
+hora de calibración y hora de administración. \\
+PET/CT & Fecha y hora; calibración para \(^{90}\mathrm{Y}\); reconstrucción;
+correcciones; actividad integrada; recuperación parcial; control antes y
+después del remuestreo. \\
+Segmentación & Máscaras originales; responsable y validación médica; fecha;
+definición de tumor viable; relación entre 1961 y 170~cm\(^3\); definición y
+solapamiento de la región peritumoral. \\
+Monte Carlo & Versión de MCNP; archivo de entrada; espectro; tally; historias;
+semilla; incertidumbre por vóxel y región; VOV; FOM; criterios de exclusión. \\
+Radiobiología & Valores efectivos de \(\lambda\), \(\mu\), \(G\),
+\(\alpha\), \(\beta\) y \(\alpha/\beta\) en cada región; código y datos
+voxelizados usados para BED, EUD y EUBED. \\
+Resultado clínico & Toxicidad, función hepática posterior, respuesta por
+imagen, seguimiento y fecha de evaluación. \\
+\bottomrule
+\end{longtable}
+
+\section{Orden recomendado de corrección}
+
+\begin{enumerate}
+    \item Conciliar los volúmenes tumorales y reemplazar o redefinir la máscara
+    de 170~cm\(^3\).
+    \item Recalcular BED, EUD, EUBED y EQD2 desde los datos voxelizados,
+    registrando todos los parámetros.
+    \item Explicar la diferencia entre 2.24~GBq por BSA y 2.70~GBq
+    administrados.
+    \item Incorporar la dosis pulmonar estimada de 16.2~Gy y su supuesto de
+    masa pulmonar.
+    \item Completar el puntaje Child--Pugh y el criterio de BCLC C.
+    \item Regenerar la tabla DVH y comprobar los cuantiles repetidos.
+    \item Definir el solapamiento de la región peritumoral.
+    \item Documentar calibración PET, balance de actividad e incertidumbre
+    Monte Carlo.
+    \item Corregir las referencias de Dale.
+    \item Solo después, comparar los resultados con objetivos clínicos de
+    tumor y límites de hígado no tumoral.
+\end{enumerate}
+
+\section{Conclusión de la auditoría}
+
+Lo presentado es correcto en su marco metodológico general y en varias
+relaciones internas, especialmente el balance MIRD, la interpretación prudente
+de la heterogeneidad y las limitaciones declaradas. No se detecta una razón
+bibliográfica para considerar inverosímil la actividad, el LSF o el orden de
+magnitud de las dosis.
+
+Sin embargo, el caso todavía no es una demostración paciente-específica
+validada. La diferencia entre 1961 y 170~cm\(^3\) cambia la identidad del volumen
+tumoral analizado, y la inconsistencia de BED afecta las métricas biológicas.
+En el estado actual, la formulación más defendible es que 3Dosim procesó un
+conjunto de máscaras operativas asociadas al caso y produjo resultados
+exploratorios internamente analizables, pero no que haya reconstruido de forma
+validada la dosimetría completa del HCC descrito.
+
+\end{document}

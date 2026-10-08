@@ -1,0 +1,813 @@
+% ChkTeX: nombres de archivo, intervalos y espaciado español deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{criticorojo}{RGB}{150,25,35}
+\definecolor{altoambar}{RGB}{155,82,0}
+\definecolor{medioazul}{RGB}{35,80,130}
+\definecolor{verificadoverde}{RGB}{20,105,70}
+
+\newcommand{\critico}{\textcolor{criticorojo}{\textbf{Crítico}}}
+\newcommand{\alto}{\textcolor{altoambar}{\textbf{Prioridad alta}}}
+\newcommand{\medio}{\textcolor{medioazul}{\textbf{Prioridad media}}}
+\newcommand{\verificado}{\textcolor{verificadoverde}{\textbf{Verificado}}}
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{3em}
+
+\title{Informe 3 de auditoría científica\\
+\large Revisión desde cero frente a la base de conocimiento, con exclusión de BCLC}
+\author{}
+\date{23 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Alcance y condiciones}
+
+Esta revisión se realizó desde cero sobre los archivos activos incorporados por
+\archivo{main.tex}: resumen, abstract, introducción breve, antecedentes,
+dosimetría clínica, microdosimetría, desarrollo de 3Dosim, caso de aplicación y
+conclusiones. También se revisaron las entradas pertinentes de
+\archivo{referencias/ref_v1.bib}, las figuras y las tablas asociadas.
+
+Por indicación expresa, se excluyó todo el contenido relacionado con BCLC. No se
+utilizaron informes anteriores como evidencia, guía de hallazgos ni criterio de
+prioridad. La única evidencia científica autorizada fue el contenido actual de
+\archivo{base_conocimiento/}, de acuerdo con \archivo{PROJECT_RULES.md}. No se
+emplearon fuentes web ni conocimiento externo.
+
+La auditoría contrasta lo escrito con documentos concretos del corpus. Los
+resultados propios de la tesis, como los valores de un caso clínico o de una
+simulación particular, solo pueden evaluarse bibliográficamente en cuanto a su
+plausibilidad y metodología; su reproducción exige los datos y archivos de
+cálculo originales.
+
+\section*{Fuentes consultadas durante esta auditoría}
+
+La siguiente lista identifica de forma explícita los artículos, libros,
+capítulos, guías e informes que fueron consultados para elaborar este Informe 3.
+No se trata de una lista general de toda la base de conocimiento, sino de los
+documentos efectivamente utilizados en el contraste presentado en las secciones
+posteriores.
+
+\subsection*{Guías, informes y libros}
+
+\begin{itemize}
+    \item \textbf{Weber, M.; Lam, M.; Chiesa, C.; Konijnenberg, M.; Cremonesi,
+    M.; y colaboradores (2022).} \textit{EANM procedure guideline for the
+    treatment of liver cancer and liver metastases with intra-arterial
+    radioactive compounds}. \textit{European Journal of Nuclear Medicine and
+    Molecular Imaging}, 49, 1682--1699. DOI:
+    \texttt{10.1007/s00259-021-05600-z}. Archivo consultado:
+    \archivo{base_conocimiento/EAMN.md}. Se utilizó para propiedades del
+    \(^{90}\mathrm{Y}\), características de las microesferas, planificación,
+    MAA, BSA, modelo particional y dosimetría voxelizada.
+
+    \item \textbf{Sgouros, G.; Bolch, W. E.; Chiti, A.; Dewaraja, Y. K.;
+    Emfietzoglou, D.; Hobbs, R. F.; y colaboradores (2021).}
+    \textit{ICRU Report 96: Dosimetry-Guided Radiopharmaceutical Therapy}.
+    \textit{Journal of the ICRU}, 21(1), 1--212. DOI:
+    \texttt{10.1177/14736691211060117}. Archivo consultado:
+    \archivo{base_conocimiento/micro/sgouros-et-al-2022-icru-report-96-dosimetry-guided-radiopharmaceutical-therapy.md}.
+    Se utilizó para nomenclatura dosimétrica, dosimetría guiada por imágenes y
+    comprobación bibliográfica de los trabajos de Dale.
+
+    \item \textbf{Pasciak, A. S.; McKinney, J. M.; Bradley, Y. C., editores
+    (2017).} \textit{Handbook of Radioembolization: Physics, Biology, Nuclear
+    Medicine, and Imaging}. CRC Press/Taylor \& Francis. Archivo consultado:
+    \archivo{base_conocimiento/Mejores/handbook-of-radioembolization-physics-biology-nuclear-medicine-and-imaging.md}.
+    Se utilizó para propiedades físicas del \(^{90}\mathrm{Y}\), productos,
+    planificación, imagen postratamiento, fundamentos radiobiológicos y las
+    definiciones clínicas e histopatológicas de RILD y REILD.
+
+    \item \textbf{Gadan, M.; Miller, M.; Sztejnberg, M. (informe técnico).}
+    \textit{Dosis de Tolerancia de Hígado para BNCT de Órgano Explantado:
+    Revisión Bibliográfica}, IN-06Y-078, CNEA. Archivo consultado:
+    \archivo{base_conocimiento/IN-06Y-078_Dosis de tolerancia de higado_2013.01.md}.
+    Se utilizó para comprobar los valores de tolerancia hepática y sus
+    equivalentes en fracción única citados en la introducción.
+\end{itemize}
+
+\subsection*{Radioembolización, dosimetría y microanatomía hepática}
+
+\begin{itemize}
+    \item \textbf{Cremonesi, M.; Chiesa, C.; Strigari, L.; Ferrari, M.; Botta,
+    F.; y colaboradores (2014).} \textit{Radioembolization of hepatic lesions
+    from a radiobiology and dosimetric perspective}. \textit{Frontiers in
+    Oncology}, 4:210. DOI: \texttt{10.3389/fonc.2014.00210}. Archivo consultado:
+    \archivo{base_conocimiento/Mejores/Cremonesi_FrontOncol_2014 4 210.md}.
+    Se utilizó para los métodos de prescripción, propiedades de microesferas,
+    MAA, BED, EUD/EUBED, heterogeneidad microdosimétrica y la interpretación
+    que relaciona RILD con la región centrolobulillar y REILD con los tractos
+    portales.
+
+    \item \textbf{Gulec, S. A.; Sztejnberg, M. L.; Siegel, J. A.; Jevremovic,
+    T.; Stabin, M. (2010).} \textit{Hepatic structural dosimetry in
+    \(^{90}\mathrm{Y}\) microsphere treatment: a Monte Carlo modeling approach
+    based on lobular microanatomy}. \textit{Journal of Nuclear Medicine}, 51,
+    301--310. DOI: \texttt{10.2967/jnumed.109.069278}. Archivo consultado:
+    \archivo{base_conocimiento/manuel-gulec/301.full.md}. Se utilizó para la
+    geometría lobulillar, localización periportal, dosis estructurales y fuego
+    cruzado.
+
+    \item \textbf{Sztejnberg, M.; Gulec, S. (2014).} \textit{Terapia por
+    radiomicroesferas con itrio-90: algunos desafíos dosimétricos}.
+    Comunicación presentada en la XLI Reunión Anual de la Asociación Argentina
+    de Tecnología Nuclear. Archivo consultado:
+    \archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}. Se utilizó para los
+    escenarios de ocupación, factores relativos \(R\), máximos locales y la
+    interpretación funcional de los tractos portales.
+
+    \item \textbf{Walrand, S.; Hesse, M.; Chiesa, C.; Lhommel, R.; Jamar, F.
+    (2014).} \textit{The Low Hepatic Toxicity per Gray of \(^{90}\mathrm{Y}\)
+    Glass Microspheres Is Linked to Their Transport in the Arterial Tree
+    Favoring a Nonuniform Trapping as Observed in Posttherapy PET Imaging}.
+    \textit{Journal of Nuclear Medicine}, 55, 135--140. DOI:
+    \texttt{10.2967/jnumed.113.126839}. Archivo consultado:
+    \archivo{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md}.
+    Se utilizó para la distribución no uniforme y los porcentajes de lobulillos
+    y estructuras por debajo de \(40~\mathrm{Gy}\).
+\end{itemize}
+
+\subsection*{Microdosimetría y radiobiología}
+
+\begin{itemize}
+    \item \textbf{Sato, T.; Furuta, T.; Liu, Y.; Naka, S.; Nagamori, S.; Kanai,
+    Y.; Watabe, T. (2021).} \textit{Individual dosimetry system for targeted
+    alpha therapy based on PHITS coupled with microdosimetric kinetic model}.
+    \textit{EJNMMI Physics}, 8:4. DOI:
+    \texttt{10.1186/s40658-020-00350-7}. Archivo consultado:
+    \archivo{base_conocimiento/micro/sato/PHITS-interna.md}. Se utilizó para
+    \(r_d\), \(y_0\), \(\beta\), \(\alpha_0\), saturación y acoplamiento
+    PHITS--MKM.
+
+    \item \textbf{Dale, R. G. (1996).} \textit{Dose-rate effects in targeted
+    radiotherapy}. \textit{Physics in Medicine and Biology}, 41, 1871--1884.
+    Archivo consultado:
+    \archivo{base_conocimiento/Mejores/Dale_PhysMedBiol_1996.41.1871.md}. Se
+    utilizó para comprobar la identidad bibliográfica del artículo y el marco
+    de efectos de tasa de dosis.
+
+    \item \textbf{O'Donoghue, J. A. (1999).} \textit{Implications of
+    Nonuniform Tumor Doses for Radioimmunotherapy}. \textit{Journal of Nuclear
+    Medicine}, 40, 1337--1341. Archivo consultado:
+    \archivo{base_conocimiento/Mejores/J Nucl Med-1999-O'Donoghue-1337-41.md}.
+    Se utilizó para la definición de EUBED mediante equivalencia de sobrevida y
+    distribuciones no uniformes de BED.
+\end{itemize}
+
+\subsection*{Radioterapia de altas dosis y daño vascular}
+
+\begin{itemize}
+    \item \textbf{Song, C. W.; Glatstein, E.; Marks, L. B.; Emami, B.; Grimm,
+    J.; y colaboradores (2019/2021).} \textit{Biological Principles of
+    Stereotactic Body Radiation Therapy (SBRT) and Stereotactic Radiation
+    Surgery (SRS): Indirect Cell Death}. \textit{International Journal of
+    Radiation Oncology, Biology, Physics}. DOI:
+    \texttt{10.1016/j.ijrobp.2019.02.047}. Archivo consultado:
+    \archivo{base_conocimiento/Altas dosis/j.ijrobp.2019.02.047.md}. Se utilizó
+    para daño vascular, hipoxia, inmunidad y muerte celular indirecta.
+
+    \item \textbf{Farhat, G.; Sharma, D.; Czarnota, G. J. (2019).}
+    \textit{Vascular-Mediated Mechanisms and SRS/SBRT}. Capítulo de libro. DOI:
+    \texttt{10.1007/978-3-030-16924-4\_1}. Archivo consultado:
+    \archivo{base_conocimiento/Altas dosis/Vascular-Mediated.md}. Se utilizó
+    para el marco de mecanismos vasculares en irradiaciones estereotácticas.
+
+    \item \textbf{Castle, K. D.; Kirsch, D. G. (2019).}
+    \textit{Establishing the Impact of Vascular Damage on Tumor Response to
+    High-Dose Radiation Therapy}. \textit{Cancer Research}, 79, 5685--5692.
+    DOI: \texttt{10.1158/0008-5472.CAN-19-1323}. Archivo consultado:
+    \archivo{base_conocimiento/Altas dosis/5685.md}. Se utilizó para la
+    controversia sobre el peso relativo del daño endotelial y de la muerte
+    directa de células tumorales.
+\end{itemize}
+
+\section{Síntesis ejecutiva}
+
+El marco general de dosimetría de radioembolización, la distinción entre métodos
+empíricos, compartimentales y tridimensionales, la terminología
+microdosimétrica y la mayor parte del modelo microanatómico están bien alineados
+con la base autorizada. La sección de altas dosis también está respaldada en su
+descripción general del daño directo, vascular e inmunitario y conserva una
+redacción prudente al trasladar esos conceptos a \(^{90}\mathrm{Y}\).
+
+Los principales problemas identificados directamente frente al corpus son:
+
+\begin{itemize}
+    \item las dos entradas bibliográficas de Dale combinan datos de trabajos
+    diferentes;
+    \item el \(^{90}\mathrm{Y}\) se denomina ``emisor exclusivo'' pese a que la
+    guía EANM documenta su emisión positrónica muy poco frecuente;
+    \item la densidad de las microesferas de vidrio indicada en la tabla no
+    coincide con las fuentes citadas;
+    \item el conjunto MKM atribuye a Sato un valor fijo de \(\alpha_0\) que la
+    fuente no presenta como parámetro directamente adoptado;
+    \item la conclusión sobre el método BSA es más permisiva que la
+    recomendación clínica actual disponible en la base;
+    \item la distinción RILD--vena central y REILD--tractos portales está
+    respaldada como interpretación microdosimétrica por Cremonesi, pero el
+    \textit{Handbook} describe una afectación histopatológica más amplia y no
+    permite convertirla en una separación anatómica exclusiva;
+    \item el resultado de Walrand del 17 por ciento se generaliza a
+    ``estructuras'' cuando la fuente diferencia parénquima, vena central y
+    tríadas portales;
+    \item varios resultados propios y ecuaciones de implementación carecen de
+    la documentación necesaria para ser reproducidos, aunque no contradicen por
+    sí mismos la bibliografía.
+\end{itemize}
+
+\section{Hallazgo crítico}
+
+\subsection{Las referencias de Dale contienen metadatos cruzados}
+
+\critico
+
+\paragraph{Ubicación.}
+\archivo{referencias/ref_v1.bib}, claves \texttt{Dale1985} y
+\texttt{Dale1986}; citas en microdosimetría, 3Dosim y el caso de aplicación.
+
+\paragraph{Contraste con la base.}
+El documento \textit{Dose-rate effects in targeted radiotherapy} disponible en
+\archivo{base_conocimiento/Mejores/Dale_PhysMedBiol_1996.41.1871.md} corresponde
+a \textit{Physics in Medicine and Biology}, volumen 41, páginas 1871--1884,
+año 1996. La entrada \texttt{Dale1985} le asigna 1985, volumen 30 y páginas
+341--351.
+
+ICRU Report 96 identifica
+\textit{The application of the linear-quadratic dose-effect equation to
+fractionated and protracted radiotherapy} como Dale 1985,
+\textit{British Journal of Radiology}, volumen 58, páginas 515--528
+(\archivo{base_conocimiento/micro/sgouros-et-al-2022-icru-report-96-dosimetry-guided-radiopharmaceutical-therapy.md},
+líneas 57102--57110). La entrada \texttt{Dale1986} le asigna 1986 y volumen 59.
+La misma fuente reserva 1986 para otro trabajo de Dale, dedicado a un método
+gráfico para simplificar la aplicación del modelo LQ.
+
+\paragraph{Acción requerida.}
+Reconstruir ambas entradas con los documentos del corpus y revisar qué trabajo
+respalda cada cita. El problema es bibliográfico y de trazabilidad; no demuestra
+por sí solo que las ecuaciones citadas sean incorrectas.
+
+\section{Hallazgos de prioridad alta}
+
+\subsection{La expresión ``emisor exclusivo'' contradice la guía EANM}
+
+\alto
+
+\paragraph{Ubicación.}
+\archivo{capitulos/introduccion/introduccion_v2.tex}, propiedades físicas del
+\(^{90}\mathrm{Y}\).
+
+La guía EANM describe al \(^{90}\mathrm{Y}\) como radionúclido emisor beta,
+pero también informa aproximadamente 32 emisiones de positrones por cada millón
+de decaimientos y explica que esa rama permite la adquisición PET
+(\archivo{base_conocimiento/EAMN.md}, líneas 103--115). Por ello, ``emisor
+exclusivo de partículas beta'' es demasiado absoluto y además contradice la
+explicación posterior del propio capítulo sobre producción interna de pares.
+
+La energía máxima de \(2.28~\mathrm{MeV}\), la energía media de
+\(0.94~\mathrm{MeV}\), los alcances máximo y medio cercanos a 11 y
+\(4~\mathrm{mm}\), y el semiperíodo de unas 64 horas sí coinciden con EANM. El
+valor escrito de \(4.1~\mathrm{mm}\) también aparece en Cremonesi y no debe
+considerarse un error frente al corpus. Solo debe sustituirse el término
+``exclusivo'' por una formulación como ``emisor beta prácticamente puro'' o
+``decae principalmente por emisión beta''.
+
+\subsection{La densidad tabulada de las microesferas de vidrio no coincide con las fuentes}
+
+\alto
+
+\paragraph{Ubicación.}
+Tabla de comparación de microesferas en
+\archivo{capitulos/introduccion/introduccion_v2.tex}.
+
+La tabla informa una densidad de \(3.3~\mathrm{g\,cm^{-3}}\) para
+TheraSphere. Cremonesi informa una gravedad específica alta de
+\(3.6~\mathrm{g\,cm^{-3}}\)
+(\archivo{base_conocimiento/Mejores/Cremonesi_FrontOncol_2014 4 210.md}, líneas
+108--118), mientras la guía EANM informa 3.7 en su tabla de características
+(\archivo{base_conocimiento/EAMN.md}, líneas 126--180). Ninguna de esas fuentes
+respalda el valor 3.3 usado por el manuscrito.
+
+El tamaño, la actividad por esfera, la vida útil y el número de esferas por
+actividad sí son coherentes en términos generales con esas fuentes. Debe
+corregirse la densidad o identificarse otra fuente del corpus que sustente
+explícitamente 3.3.
+
+\subsection{El conjunto MKM mezcla parámetros fijados y parámetros derivados}
+
+\alto
+
+\paragraph{Ubicación.}
+\archivo{capitulos/micro/micro_v1.tex}, lista de parámetros del MKM.
+
+Sato fija para células HSG \(r_d=0.282~\mu\mathrm{m}\) y
+\(y_0=93.4~\mathrm{keV}/\mu\mathrm{m}\), y emplea
+\(\beta=0.0615~\mathrm{Gy}^{-2}\) en las simulaciones de prueba. Esos valores
+están respaldados por
+\archivo{base_conocimiento/micro/sato/PHITS-interna.md}, líneas 345--361.
+
+La misma fuente explica que \(\alpha_0\) se calcula a partir de \(\alpha\) y de
+la energía específica de la radiación de referencia; no presenta
+\(\alpha_0=0.155~\mathrm{Gy}^{-1}\) como uno de los valores fijados en el
+conjunto transcripto. Por tanto, el capítulo debe identificar la procedencia o
+la derivación de 0.155 en lugar de atribuir toda la lista de manera conjunta a
+\texttt{Sato\_interna}.
+
+Esta observación se limita a la trazabilidad del parámetro. La base confirma el
+radio actual de \(0.282~\mu\mathrm{m}\); este informe no propone modificarlo ni
+recalcula resultados dependientes.
+
+\subsection{La frase final sobre BSA no refleja la recomendación EANM actual}
+
+\alto
+
+\paragraph{Ubicación.}
+\archivo{capitulos/dosimetria_mird/dosimetria_v1.tex}, sección final sobre las
+implicancias para 3Dosim.
+
+El capítulo desarrolla correctamente el origen histórico y las limitaciones del
+método basado en superficie corporal. Sin embargo, concluye que el método BSA
+``puede ser suficiente como regla operacional simple''. La guía EANM disponible
+en el corpus señala que la falta de personalización y los resultados de ensayos
+multicéntricos llevaron a recomendar el modelo particional de tres
+compartimentos o la dosimetría voxelizada, y a dejar de utilizar BSA o el modelo
+monocompartimental para prescribir actividad en microesferas de resina
+(\archivo{base_conocimiento/EAMN.md}, líneas 1177--1192).
+
+Si se conserva BSA en 3Dosim como función histórica, educativa o de referencia,
+debe indicarse expresamente ese propósito. La redacción actual puede
+interpretarse como una recomendación clínica contemporánea y debe ajustarse a
+la guía citada.
+
+\subsection{La distinción anatómica entre RILD y REILD requiere una formulación
+no excluyente}
+
+\alto
+
+\paragraph{Ubicaciones revisadas.}
+La explicación principal se encuentra en
+\archivo{capitulos/introduccion/introduccion_v2.tex}, líneas 264--269. La
+interpretación microestructural vuelve a aparecer en
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 758--765. Las
+definiciones de los acrónimos en \archivo{glosario/glosario.tex}, líneas 17--24,
+son correctas y no requieren modificación.
+
+\paragraph{Qué está respaldado sobre RILD.}
+La RILD clásica corresponde al cuadro asociado con radioterapia externa. Tanto
+Cremonesi como el \textit{Handbook of Radioembolization} describen su aparición
+durante las semanas posteriores a la irradiación, con hepatomegalia anictérica,
+ascitis y aumento predominante de la fosfatasa alcalina. La lesión vascular de
+la región centrolobulillar y la enfermedad venooclusiva constituyen elementos
+característicos de su forma clásica. La separación que realiza la tesis entre
+RILD clásica y no clásica es además coherente con QUANTEC.
+
+\paragraph{Qué está respaldado sobre REILD.}
+La REILD es una lesión hepática subaguda posterior a la radioembolización, que
+aparece habitualmente entre cuatro y ocho semanas o dentro de los dos primeros
+meses. Su identificación clínica requiere descartar progresión tumoral y
+obstrucción biliar. Los hallazgos descritos incluyen ascitis, ictericia y un
+aumento marcado de bilirrubina; también pueden presentarse alteraciones de la
+fosfatasa alcalina y de la gamma-glutamil transferasa. En sus formas graves
+puede evolucionar a insuficiencia hepática y muerte.
+
+\paragraph{Diferencia entre Cremonesi y el \textit{Handbook}.}
+Cremonesi expone explícitamente la interpretación según la cual la RILD se
+relaciona principalmente con lesión de la vena central, mientras que la REILD
+podría afectar principalmente los tractos portales. En este marco, una
+triaditis portal subaguda o crónica, la hipertensión presinusoidal y la
+colangiopatía serían compatibles con la mayor dosis microscópica estimada en
+las tríadas portales
+(\archivo{base_conocimiento/cremonesi.md}, líneas 1389--1412).
+
+El \textit{Handbook of Radioembolization}, sin embargo, no reduce la REILD al
+tracto portal. Sus distintos capítulos la describen como un espectro de lesión
+hepática conceptualmente similar a la RILD y señalan congestión sinusoidal,
+oclusión de vénulas por endotelio necrótico, fibrosis, colestasis y necrosis
+perivenular compatibles con enfermedad venooclusiva
+(\archivo{base_conocimiento/Mejores/handbook-of-radioembolization-physics-biology-nuclear-medicine-and-imaging.md},
+líneas 1524--1538, 6836--6854 y 15421--15436).
+
+Estas descripciones no obligan a descartar la interpretación portal de
+Cremonesi y Gulec. Indican que esa interpretación no debe convertirse en una
+separación anatómica exclusiva: la REILD clínica puede involucrar componentes
+sinusoidales, venulares, perivenulares y portales, además de estar condicionada
+por la reserva funcional previa, el volumen tratado, la cirrosis y la
+quimioterapia.
+
+\paragraph{Evaluación de la redacción de la tesis.}
+La frase de la introducción que resume la distinción como ``RILD (lesión en la
+vena central)'' frente a ``REILD (lesión en los tractos portales)'' reproduce de
+manera fiel la formulación de Cremonesi, pero puede leerse como una definición
+universal y excluyente. En cambio, el capítulo de 3Dosim ya utiliza una
+redacción más adecuada: atribuye la propuesta a Gulec, emplea formas
+condicionales y aclara que la REILD no se origina necesariamente en un único
+compartimento anatómico.
+
+La corrección sugerida es únicamente editorial y bibliográfica. No requiere
+modificar modelos, cálculos ni resultados. Una formulación compatible con las
+dos fuentes principales sería:
+
+\begin{quote}
+En la RILD clásica asociada con radioterapia externa predomina la lesión
+venooclusiva centrolobulillar. Para la REILD se ha propuesto que las dosis
+microscópicas elevadas en los tractos portales pueden contribuir a una
+triaditis portal, hipertensión presinusoidal o colangiopatía. Esta
+interpretación microdosimétrica no implica que la REILD se limite al
+compartimento portal, ya que también se han descrito congestión sinusoidal,
+oclusión venular y necrosis perivenular.
+\end{quote}
+
+\paragraph{Conclusión del contraste.}
+La descripción clínica y temporal de RILD y REILD en la tesis es, en términos
+generales, correcta. El único ajuste sustantivo recomendado es evitar presentar
+la localización ``vena central frente a tractos portales'' como una dicotomía
+anatómica demostrada. Debe conservarse como una interpretación mecanística
+respaldada por Cremonesi y Gulec, complementada con la descripción más amplia
+del \textit{Handbook}.
+
+\subsection{El resultado del 17 por ciento de Walrand está generalizado}
+
+\alto
+
+\paragraph{Ubicación.}
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, discusión del fuego cruzado
+y la tolerancia hepática.
+
+\paragraph{Aclaración de autoría.}
+La tesis \textbf{no presenta esta simulación como un cálculo realizado por el
+autor ni como un resultado producido por 3Dosim}. Se trata de una simulación
+publicada por Walrand \textit{et al.} que el capítulo utiliza como antecedente
+bibliográfico para discutir la distribución microanatómica de dosis. Este
+Informe 3 tampoco atribuye esa simulación al autor de la tesis.
+
+\paragraph{Párrafo exacto de la tesis.}
+La única mención activa que contiene el valor del 17 por ciento se encuentra en
+\archivo{capitulos/Herramienta/herramienta_v1.tex}, líneas 767--776. El párrafo
+es el siguiente:
+
+\begin{quote}
+Walrand \textit{et al.} estudiaron la granularidad de las microesferas de vidrio
+mediante un modelo de transporte arterial. En una simulación específica de
+\(120~\mathrm{Gy}\) medios con reparto asimétrico en las bifurcaciones,
+alrededor del 17 por ciento de los lobulillos recibió menos de
+\(40~\mathrm{Gy}\) en sus estructuras. Estas regiones de baja carga pueden
+interpretarse como reservorios funcionales: porciones relativamente preservadas
+que contribuirían a la tolerancia global del órgano. El término se utiliza aquí
+como una hipótesis funcional derivada de la distribución modelada, no como una
+categoría anatómica demostrada ni como garantía de preservación en un paciente
+individual.
+\end{quote}
+
+El sujeto de la primera oración es ``Walrand \textit{et al.}'': por tanto,
+``en una simulación específica'' se refiere al modelo publicado en el artículo
+de Walrand, no a las simulaciones PHITS o MCNP realizadas para esta tesis. No se
+localizó en el resumen, el abstract, el caso de aplicación ni las conclusiones
+otra atribución del 17 por ciento a un cálculo propio.
+
+\paragraph{Qué estudió Walrand.}
+El artículo de Walrand modeló el transporte de microesferas a través de un árbol arterial
+virtual. En cada bifurcación, el reparto de microesferas entre los vasos hijos
+podía ser simétrico o asimétrico. El reparto asimétrico genera una distribución
+lobulillar muy heterogénea: algunos lobulillos reciben varias microesferas y
+otros reciben pocas o ninguna. El artículo comparó, entre otros escenarios,
+microesferas de vidrio que entregaban una dosis media hepática de
+\(120~\mathrm{Gy}\) y microesferas de resina que entregaban
+\(40~\mathrm{Gy}\).
+
+\paragraph{Qué representa el 17 por ciento.}
+Cuando el modelo incluyó el reparto asimétrico, aproximadamente el 17 por ciento
+de los lobulillos del escenario de \textbf{microesferas de vidrio} tuvo una
+dosis inferior a \(40~\mathrm{Gy}\) en dos componentes concretos:
+
+\begin{itemize}
+    \item el parénquima hepatocelular del lobulillo;
+    \item la vena centrolobulillar.
+\end{itemize}
+
+El artículo no afirma que el 17 por ciento de los lobulillos tuviera
+simultáneamente \emph{todas} sus estructuras por debajo de
+\(40~\mathrm{Gy}\). Tampoco asigna ese porcentaje a las tríadas portales. Para
+las microesferas de resina, en el escenario de \(40~\mathrm{Gy}\) medios, la
+fracción correspondiente al parénquima y a la vena centrolobulillar fue mucho
+mayor, cercana al 70 por ciento.
+
+\paragraph{Qué representa el 25 por ciento.}
+Las tríadas portales fueron evaluadas con otro criterio. Aproximadamente el 25
+por ciento de los lobulillos, tanto para vidrio como para resina en los
+escenarios comparados, tuvo \textbf{al menos una tríada portal} que recibió
+menos de \(40~\mathrm{Gy}\). Esto no significa que todas las tríadas del
+lobulillo estuvieran por debajo de ese valor; basta con que una de ellas cumpla
+la condición.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}
+    >{\raggedright\arraybackslash}p{0.29\textwidth}
+    >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Porcentaje} & \textbf{Estructura evaluada} &
+\textbf{Significado en el modelo} \\
+\midrule
+17 por ciento & Parénquima y vena centrolobulillar & Lobulillos del escenario
+de vidrio a \(120~\mathrm{Gy}\) medios en los que esos componentes recibieron
+menos de \(40~\mathrm{Gy}\). \\
+70 por ciento & Parénquima y vena centrolobulillar & Resultado equivalente
+para el escenario de resina a \(40~\mathrm{Gy}\) medios. \\
+25 por ciento & Tríadas portales & Lobulillos con al menos una tríada portal por
+debajo de \(40~\mathrm{Gy}\), con resultados semejantes para vidrio y resina. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Los valores proceden de
+\archivo{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md}, líneas
+315--333.
+
+\paragraph{Por qué debe corregirse la frase de la tesis.}
+La expresión ``menos de \(40~\mathrm{Gy}\) en sus estructuras'' agrupa
+compartimentos que el artículo analiza por separado y puede interpretarse como
+si el 17 por ciento se aplicara a parénquima, vena central y todas las tríadas
+portales simultáneamente. Esa lectura no está respaldada por la fuente. La
+distinción importa porque el posible tejido relativamente preservado y su
+función dependen de qué componente anatómico recibe la dosis baja.
+
+\paragraph{Alcance exacto de la recomendación.}
+La recomendación se limita a \textbf{precisar una frase que resume un resultado
+bibliográfico}. No se propone realizar una simulación nueva, repetir cálculos,
+modificar 3Dosim ni cambiar resultados obtenidos por el autor de la tesis. Los
+porcentajes del 17 y del 25 por ciento deben conservarse como resultados del
+modelo publicado por Walrand \textit{et al.}; el único cambio sugerido consiste
+en indicar a qué componentes anatómicos corresponde cada porcentaje. Por tanto,
+esta observación es una corrección de atribución y precisión científica del
+texto, no una observación sobre las simulaciones propias de la tesis.
+
+Una redacción fiel a la fuente sería:
+
+\begin{quote}
+En el modelo de transporte arterial publicado por Walrand \textit{et al.}, el
+escenario simulado con microesferas de vidrio y una dosis media hepática
+de \(120~\mathrm{Gy}\), el reparto arterial asimétrico produjo que
+aproximadamente el 17 por ciento de los lobulillos recibiera menos de
+\(40~\mathrm{Gy}\) en el parénquima y la vena centrolobulillar. En cambio,
+alrededor del 25 por ciento de los lobulillos presentó al menos una tríada
+portal por debajo de \(40~\mathrm{Gy}\). Estos porcentajes corresponden al
+modelo de transporte estudiado y no constituyen valores universales para todos
+los pacientes.
+\end{quote}
+
+\subsection{Los resultados propios de altas dosis requieren trazabilidad de cálculo}
+
+\alto
+
+La base de altas dosis respalda el marco general: Song describe daño vascular,
+hipoxia, respuesta inmunitaria y muerte indirecta para dosis superiores a
+aproximadamente \(10~\mathrm{Gy}\) por fracción en SBRT
+(\archivo{base_conocimiento/Altas dosis/j.ijrobp.2019.02.047.md}, introducción y
+resumen). Castle y Kirsch muestran que continúa abierto el debate sobre el peso
+relativo de las células tumorales y endoteliales
+(\archivo{base_conocimiento/Altas dosis/5685.md}, líneas 919--941). La redacción
+de la tesis refleja correctamente esa controversia y evita declarar equivalencia
+con la irradiación prolongada de \(^{90}\mathrm{Y}\).
+
+La comunicación de Sztejnberg y Gulec documenta que pueden aparecer máximos
+locales extremadamente altos y que el promedio disminuye con el volumen de
+evaluación
+(\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, líneas 606--641).
+Esto respalda cualitativamente la existencia de picos, pero el valor propio de
+aproximadamente \(4400~\mathrm{Gy}\) y las medias de 0.8362, 0.3527 y
+\(0.2533~\mathrm{Gy}\) no proceden de esas fuentes.
+
+El manuscrito ya distingue máximo y medias, lo cual es correcto. Para que esos
+resultados sean reproducibles debe documentarse su archivo de simulación,
+actividad, número de fuentes, tally, volumen de evaluación, integración del
+decaimiento y factor de conversión. La base bibliográfica no puede sustituir la
+trazabilidad del resultado propio.
+
+\subsection{La procedencia de una figura permanece sin resolver}
+
+\alto
+
+\archivo{capitulos/introduccion/introduccion_v2.tex} conserva una marca de
+``Referencia bibliográfica pendiente'' en la figura que compara la distribución
+de \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA y las microesferas. EANM y Cremonesi
+respaldan la afirmación general de que MAA es un sustituto imperfecto y que la
+concordancia depende, entre otros factores, de la posición del catéter y de las
+condiciones de administración. Sin embargo, esas fuentes no identifican
+automáticamente la procedencia de la imagen concreta usada en la tesis.
+
+Debe localizarse su fuente exacta dentro del corpus o declararse como figura
+propia. La misma verificación de autoría debe extenderse a las figuras cuyos
+captions no indiquen si son propias, reproducidas o adaptadas.
+
+\section{Hallazgos de prioridad media}
+
+\subsection{Las equivalencias hepáticas están respaldadas, pero carecen de cita directa}
+
+\medio
+
+Los valores de tolerancia de 90, 43 y \(31~\mathrm{Gy}\) para irradiaciones de
+un tercio, dos tercios y todo el hígado en fracciones de \(1.5~\mathrm{Gy}\),
+junto con sus equivalentes aproximados de 19, 12 y \(10~\mathrm{Gy}\) en
+fracción única, aparecen en
+\archivo{base_conocimiento/IN-06Y-078_Dosis de tolerancia de higado_2013.01.md},
+líneas 424--441. Por tanto, los valores de la introducción no contradicen la
+base.
+
+El pasaje no contiene una cita directa y mantiene un comentario de revisión.
+Debe incorporarse una referencia verificable y explicar que se trata de valores
+de TD5 procedentes de la revisión resumida en ese documento, no de límites
+universales aplicables a cualquier técnica o estado hepático.
+
+\subsection{La justificación de la omisión de saturación es incompleta}
+
+\medio
+
+El capítulo microdosimétrico justifica no aplicar la corrección de saturación
+porque \(y_D\) es menor que \(y_0\). Sato define \(y^*\) mediante la
+distribución en dosis \(d(y)\) y explica que \(y_0\) indica la región en la que
+la corrección se vuelve importante
+(\archivo{base_conocimiento/micro/sato/PHITS-interna.md}, líneas 300--312).
+
+La comparación de promedios es una indicación útil, pero la fuente no establece
+que \(y_D<y_0\) sea por sí solo una demostración cuantitativa de que
+\(y^*\simeq y_D\). Para cerrar la afirmación debería informarse el valor de
+\(y^*\) o la diferencia respecto de \(y_D\), sin necesidad de modificar los
+resultados si la diferencia resulta despreciable.
+
+\subsection{La ecuación de EUD no puede verificarse directamente con la fuente citada}
+
+\medio
+
+El corpus contiene fuentes que respaldan el principio de definir EUD o EUBED
+mediante equivalencia de sobrevida para distribuciones no uniformes. O'Donoghue
+desarrolla la EUBED a partir de una distribución de BED y la fracción de
+sobrevida
+(\archivo{base_conocimiento/Mejores/J Nucl Med-1999-O'Donoghue-1337-41.md},
+líneas 120--190), y Cremonesi presenta esa formulación en el contexto de
+radioembolización.
+
+La expresión específica de EUD usada por la tesis se atribuye a
+\texttt{Hobbs2011a}, pero no se localizó en la base un documento independiente
+con el texto completo de ese artículo; solo aparecen referencias o menciones en
+otros documentos. En consecuencia, el principio general está respaldado, pero
+la derivación exacta y la combinación del término uniforme con \(G(\tau)\)
+deben verificarse incorporando la fuente primaria o citando una fuente del
+corpus que reproduzca explícitamente la misma ecuación.
+
+\subsection{El DVH de microestructuras necesita una definición operativa completa}
+
+\medio
+
+Los factores \(R\) de las tablas están respaldados por
+\archivo{base_conocimiento/manuel-gulec/Manuel_AATN.md}, especialmente las
+Tablas 1--3 de las líneas 344--424. Sin embargo, la ecuación propia de 3Dosim
+para construir el histograma suma siete componentes sin identificarlos ni
+definir el origen y la normalización de todos los pesos \(f_i\).
+
+Al ser una implementación propia, esta carencia no es una contradicción con la
+base. Es un problema de reproducibilidad: deben definirse los siete grupos, su
+volumen o multiplicidad, la combinación de estructuras con y sin microesferas y
+el criterio de intervalos de dosis.
+
+\subsection{Faltan metadatos de las simulaciones propias}
+
+\medio
+
+Los capítulos mencionan PHITS y MCNP, pero no reúnen de forma sistemática la
+versión exacta, el número de historias, las semillas, el criterio de
+convergencia y las incertidumbres estadísticas de las ejecuciones que generaron
+los resultados. Las fuentes del corpus documentan las capacidades y modelos de
+los códigos, pero no pueden certificar cómo se ejecutaron las simulaciones de
+esta tesis.
+
+Estos datos deben incorporarse para permitir una reproducción independiente,
+especialmente cuando se interpretan diferencias pequeñas entre regiones.
+
+\subsection{Los resultados paciente-específicos no son verificables bibliográficamente}
+
+\medio
+
+EANM, Cremonesi, MIRD e ICRU respaldan el uso de imágenes cuantitativas,
+segmentaciones, mapas voxelizados, DVH y métricas radiobiológicas. Sin embargo,
+la base bibliográfica no puede confirmar las dosis, volúmenes, EUD, BED o
+microesferas calculadas para el paciente de la tesis.
+
+El capítulo reconoce correctamente que las máscaras no fueron validadas
+médicamente, que el volumen tumoral de planificación no coincide con el volumen
+procesado y que faltan datos de normalización y remuestreo. Esas limitaciones
+deben conservarse. La validación de los números requiere imágenes, máscaras,
+archivos MCNP y registros de cálculo originales, no una comparación con la
+literatura.
+
+\section{Elementos verificados frente a la base}
+
+\begin{itemize}
+    \item \verificado: la energía media y máxima, el alcance medio y máximo y el
+    semiperíodo del \(^{90}\mathrm{Y}\) coinciden con EANM y Cremonesi.
+
+    \item \verificado: la descripción de microesferas de resina y vidrio, sus
+    tamaños, actividades nominales, número de partículas y vida útil coincide
+    en términos generales con EANM y Cremonesi, salvo la densidad de vidrio ya
+    señalada.
+
+    \item \verificado: la explicación de las limitaciones del MAA, el cálculo
+    de derivación pulmonar y la necesidad de reproducir las condiciones de
+    inyección está respaldada por EANM y Cremonesi.
+
+    \item \verificado: la clasificación de los métodos empírico, BSA,
+    monocompartimental, particional y voxelizado refleja las fuentes clínicas
+    del corpus; debe actualizarse únicamente la valoración final de BSA.
+
+    \item \verificado: la terminología energía lineal \(y\), energía lineal
+    media de dosis \(y_D\) y energía específica \(z\) es coherente con las
+    fuentes microdosimétricas disponibles.
+
+    \item \verificado: \(r_d=0.282~\mu\mathrm{m}\),
+    \(y_0=93.4~\mathrm{keV}/\mu\mathrm{m}\) y
+    \(\beta=0.0615~\mathrm{Gy}^{-2}\) están presentes en la fuente de Sato.
+
+    \item \verificado: las dimensiones lobulillares, el alojamiento periportal
+    de las microesferas y los valores de fuego cruzado de 59/12 Gy en vena
+    central y 109/59 Gy en vena porta coinciden con Gulec.
+
+    \item \verificado: los factores \(R\) principales de los escenarios
+    \(1/12\), \(6/16\), \(1/2\) y alta ocupación coinciden con la comunicación
+    de Sztejnberg y Gulec.
+
+    \item \verificado: la explicación de que los escenarios de ocupación de
+    3Dosim son discretos y que el umbral mayor que 0.7 es una convención de
+    implementación está adecuadamente limitada; la base muestra variaciones
+    pequeñas de \(R\) entre los escenarios tabulados de alta ocupación.
+
+    \item \verificado: la discusión de altas dosis está respaldada por Song,
+    Farhat, Castle y Kirsch, y conserva la controversia científica sobre daño
+    vascular y control tumoral.
+
+    \item \verificado: la redacción condicional sobre un comportamiento
+    arteriolar análogo al de una estructura en serie es fiel al carácter
+    especulativo de la comunicación de Sztejnberg y Gulec.
+
+    \item \verificado: el resumen, el abstract y las conclusiones limitan el
+    caso a una demostración metodológica y no lo presentan como validación
+    clínica poblacional.
+\end{itemize}
+
+\section{Orden recomendado de resolución}
+
+\begin{enumerate}
+    \item Corregir las referencias de Dale y revisar todas sus citas.
+    \item Sustituir ``emisor exclusivo'' por una formulación compatible con la
+    emisión positrónica infrecuente documentada por EANM.
+    \item Corregir o justificar la densidad de las microesferas de vidrio.
+    \item Separar en el conjunto MKM los parámetros fijados por Sato de los
+    parámetros derivados o procedentes de otra fuente.
+    \item Reformular el papel de BSA como método histórico o de referencia, de
+    acuerdo con la recomendación EANM actual.
+    \item Mantener la interpretación portal de REILD como una propuesta
+    mecanística de Cremonesi y Gulec, aclarando mediante el \textit{Handbook}
+    que no constituye una localización anatómica exclusiva.
+    \item Precisar únicamente la redacción del resultado bibliográfico de
+    Walrand, distinguiendo parénquima, vena centrolobulillar y tríadas portales;
+    esta acción no requiere simulaciones ni cambios en resultados propios.
+    \item Añadir la fuente de las equivalencias de tolerancia hepática y cerrar
+    la procedencia de las figuras pendientes.
+    \item Documentar los cálculos propios: simulaciones, DVH de
+    microestructuras, normalización de altas dosis y datos del caso clínico.
+    \item Verificar la ecuación de EUD con una fuente primaria incorporada al
+    corpus.
+    \item Actualizar finalmente resumen, abstract y conclusiones solo si las
+    correcciones modifican la interpretación general.
+\end{enumerate}
+
+\section*{Conclusión}
+
+La tesis se encuentra bien alineada con la base autorizada en su estructura
+dosimétrica general, en la descripción de la heterogeneidad, en la terminología
+microdosimétrica y en el marco de altas dosis. Las correcciones científicas más
+claras son puntuales: metadatos bibliográficos de Dale, carácter no exclusivo
+de la emisión beta, densidad de las microesferas de vidrio, atribución de
+\(\alpha_0\), recomendación contemporánea sobre BSA y precisión del resultado
+de Walrand.
+
+El resto de las observaciones principales corresponde a reproducibilidad de
+resultados propios. Esos puntos no pueden resolverse solo con bibliografía:
+requieren los archivos, parámetros y datos originales de las simulaciones y del
+caso de aplicación.
+
+\end{document}

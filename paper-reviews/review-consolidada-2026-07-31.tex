@@ -1,0 +1,256 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\geometry{margin=2.4cm}
+\setmainfont{Latin Modern Roman}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=*,topsep=3pt,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=4pt}
+
+\newcommand{\clasificacion}[1]{\par\noindent\textbf{Clasificación:} #1\par}
+\newcommand{\ubicacion}[1]{\par\noindent\textbf{Ubicación:} #1\par}
+\newcommand{\problema}{\par\noindent\textbf{Problema.} }
+\newcommand{\importancia}{\par\noindent\textbf{Por qué importa.} }
+\newcommand{\correccion}{\par\noindent\textbf{Corrección sugerida.} }
+
+\title{Revisión técnica consolidada de la tesis\\
+\large \textit{Estudio avanzado de la relación dosis--efecto en el tratamiento por microesferas con $^{90}\mathrm{Y}$ para tumores de hígado}}
+\author{Consolidación de los reviews del 30 y 31 de julio de 2026}
+\date{31 de julio de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Alcance y criterio de consolidación}
+
+Este documento analiza y combina los reviews \path{paper-reviews/review-2026-07-30-154816.tex} y \path{paper-reviews/review-2026-07-31-131045.tex}. La consolidación no consiste en sumar mecánicamente todos los hallazgos: se eliminaron duplicaciones, se resolvieron contradicciones mediante el review más reciente y el manuscrito actual, y se aplicaron las reglas vigentes de \path{ThesisPhD_Sebas/AGENTS.md}.
+
+De acuerdo con esas reglas, se excluyeron por completo del análisis \path{ThesisPhD_Sebas/formulas.tex}, la ecuación identificada por \texttt{eq:handbook\_etot\_numerico} y cualquier recálculo o cuestionamiento de la actividad BSA consignada para el caso. Tampoco se utilizaron fuentes de internet. Los puntos que requieren artículos primarios o el registro clínico original se separan de los errores internos comprobables.
+
+La revisión consolidada distingue entre:
+\begin{itemize}
+  \item \textbf{hallazgos vigentes}, que todavía aparecen en las fuentes actuales;
+  \item \textbf{hallazgos resueltos o superados}, cuya corrección ya está incorporada;
+  \item \textbf{hallazgos retirados por alcance}, que no deben volver a reportarse bajo las reglas del proyecto.
+\end{itemize}
+
+\section*{Evaluación general}
+
+La tesis tiene una contribución metodológica valiosa: integra imágenes \(\mathrm{PET/CT}\), segmentación, transporte Monte Carlo, dosimetría voxelizada, métricas radiobiológicas, microdosimetría y análisis dosimétrico de microestructuras hepáticas. El manuscrito actual también reconoce mejor que las versiones previas las limitaciones de segmentación, la ausencia de incertidumbres Monte Carlo archivadas y el carácter demostrativo del caso clínico.
+
+Sin embargo, todavía se requiere una \textbf{revisión mayor}. Los problemas centrales no son de estilo: las BED medias publicadas no se reproducen a partir de la ecuación, las estadísticas de dosis y los parámetros declarados; el tratamiento de la repoblación no es coherente entre las ecuaciones; la Tabla 3.2 representa una exposición aguda normalizada aunque se discute en el contexto temporal del \(^{90}\mathrm{Y}\); y la normalización PET--MCNP y el módulo de ocupación arteriolar no están documentados con detalle suficiente para reproducir sus resultados. Además, la cifra de alta dosis no coincide con la figura que la respalda y el paquete computacional necesario para regenerar los resultados no está disponible.
+
+\section{Hallazgos técnicos prioritarios vigentes}
+
+\subsection{Las BED medias no son compatibles con la ecuación y las estadísticas publicadas}
+
+\clasificacion{Error definido y reproducible.}
+\ubicacion{Capítulo 4, modelo radiobiológico; Capítulo 5, Tablas de estadísticas físicas y métricas radiobiológicas.}
+
+\problema El manuscrito actual ya interpreta correctamente los valores de 2.5 y 1.5~h como semiperíodos de reparación y calcula \(\mu=0.28\,\mathrm{h}^{-1}\) y \(0.46\,\mathrm{h}^{-1}\). Con \(T_{1/2}=64.24\,\mathrm{h}\), esto implica aproximadamente
+\[
+G_{\mathrm{no\ tumoral}}=0.0375,
+\qquad
+G_{\mathrm{HCC}}=0.0228.
+\]
+Si la DE tabulada es la desviación estándar de la distribución voxelizada, la ecuación
+\[
+\mathrm{BED}_i=D_i\left(1+\frac{G D_i}{\alpha/\beta}\right)
+\]
+obliga a que
+\[
+\overline{\mathrm{BED}}
+=\overline D+
+\frac{G}{\alpha/\beta}
+\left(\overline D^{\,2}+\sigma_D^2\right).
+\]
+Con \(\alpha/\beta=10\,\mathrm{Gy}\), las estadísticas publicadas implican aproximadamente 38~Gy BED para hígado no tumoral, 84~Gy BED para tumor y 49~Gy BED para región peritumoral. Las BED publicadas son, respectivamente, 71, 98 y 96~Gy BED.
+
+\importancia La discrepancia no puede explicarse por redondeo. Afecta también la relación BED/media, la EUBED y la interpretación de EQD2. La EQD2 actual sí satisface \(\mathrm{EQD2}=(5/6)\cdot\mathrm{BED}\), pero esa identidad solo valida la conversión de las BED publicadas, no el cálculo de las BED de entrada.
+
+\correccion Recalcular la BED directamente desde el mapa voxelizado y exportar por región \(\overline D\), \(\overline{D^2}\), DE, \(\lambda\), \(\mu\), \(G\), \(\alpha\), \(\beta\), \(\alpha/\beta\) y \(\overline{\mathrm{BED}}\). Añadir una prueba automática que compare el promedio voxel a voxel con la identidad anterior antes de conservar las tablas radiobiológicas.
+
+\subsection{La repoblación se introduce, pero no se propaga a BED, EUD y EUBED}
+
+\clasificacion{Error definido de consistencia matemática e implementación.}
+\ubicacion{Capítulo 4, ecuaciones de supervivencia, BED, EUD y EUBED.}
+
+\problema La supervivencia se escribe como
+\[
+S(D)=\exp\!\left[-\alpha D-\beta G D^2+\gamma T\right],
+\]
+pero las ecuaciones posteriores de BED y las expresiones de EUD/EUBED omiten \(\gamma T\). Si la repoblación forma parte del modelo, la BED tumoral compatible es
+\[
+\mathrm{BED}_{\mathrm{rep}}
+=D+\frac{G D^2}{\alpha/\beta}-\frac{\gamma T}{\alpha}.
+\]
+El texto combina además \(G(\infty)\) para reparación con un horizonte de 11 días para repoblación sin justificar esa combinación temporal.
+
+\importancia No queda claro qué ecuación ejecuta 3Dosim ni si las tablas incluyen repoblación. Esto impide interpretar de forma única BED, EUD y EUBED.
+
+\correccion Definir una sola versión implementada. Si la repoblación no se utilizó, presentarla como extensión futura y retirarla del flujo operativo. Si se utilizó, propagar el término a todas las métricas, especificar el tiempo de inicio, las unidades de \(\gamma\) y \(T\), y documentar una prueba numérica del código.
+
+\subsection{La Tabla 3.2 corresponde al límite agudo y no a la cinética prolongada de \texorpdfstring{$^{90}$Y}{90Y}}
+
+\clasificacion{Error definido de interpretación.}
+\ubicacion{Capítulo 3, Tabla 3.2 y sección de verificación del tally T-SED.}
+
+\problema Para \(z_{1D}=1.5\,\mathrm{Gy}\), los parámetros tabulados producen
+\[
+\alpha=0.155+0.0615\cdot1.5=0.24725\,\mathrm{Gy}^{-1}.
+\]
+Con \(D=1\,\mathrm{Gy}\) y \(G=1\), se obtiene \(S=0.7345\) y \(\mathrm{BED}=1.249\,\mathrm{Gy}\), exactamente los valores redondeados de la tabla. El texto declara haber determinado el tiempo para alcanzar 1~Gy, pero ese tiempo y un parámetro de reparación para las células HSG no aparecen en el cálculo.
+
+La verificación T-SED se describe como buena entre 0.02 y 0.2~\(\mathrm{keV}/\mu\mathrm{m}\), mientras que la interpretación usa valores medios de \(y\) del orden de 2.4~\(\mathrm{keV}/\mu\mathrm{m}\). No se cuantifica si el intervalo verificado domina realmente \(y_D\).
+
+\importancia La tabla es válida como comparación espectral aguda normalizada, pero no puede presentarse sin aclaración como respuesta temporal clínica del tratamiento con \(^{90}\mathrm{Y}\).
+
+\correccion Declarar explícitamente una de dos opciones: comparación MKM aguda equivalente a 1~Gy con \(G=1\), o cálculo terapéutico con historia de tasa de dosis, semiperíodo de reparación y \(G(\tau)\). Ampliar la verificación T-SED al intervalo relevante para \(y_D\) y reportar una métrica de diferencia integral o el error relativo de \(y_D\).
+
+\subsection{La normalización PET--MCNP y las unidades del tally no son reproducibles}
+
+\clasificacion{Ambigüedad de implementación con riesgo de error de escala.}
+\ubicacion{Capítulos 2 y 4, generación de la fuente, archivo \textit{mctal}, actividad integrada y dosis voxelizada.}
+
+\problema Los símbolos de actividad no conservan un único rol entre actividad administrada, actividad hepática retenida, actividad cuantificada por PET y actividad corregida a un tiempo de referencia. El texto describe el tally como energía por unidad de volumen y por transformación nuclear, pero muestra únicamente \(\mathrm{MeV\cdot cm^{-3}}\). La dosis multiplica esa salida por \(\widetilde A\), aunque no queda explícito el factor por historia o transformación fuente ni el valor y las unidades completas de \(k\).
+
+Tampoco se documentan de forma cuantitativa la conservación de actividad durante el remuestreo, las matrices de transformación, los volúmenes físicos de los vóxeles, el tratamiento de actividad fuera de las máscaras ni la definición exacta de la media voxelizada. El manuscrito ya aclara correctamente que la diferencia entre 33~Gy MIRD y 27~Gy voxelizados no mide heterogeneidad, pero sigue faltando el balance que explique esa discrepancia de escala.
+
+\importancia La escala absoluta de todas las dosis depende de que la fuente Monte Carlo, la actividad integrada y el tiempo de referencia sean coherentes. Sin esa trazabilidad no se puede decidir si una diferencia proviene de física de transporte, máscaras, masa, actividad o normalización.
+
+\correccion Añadir una subsección reproducible con el conjunto fuente, \(t_{\mathrm{ref}}\), la corrección por decaimiento y LSF, las unidades por historia, el valor de \(k\), la actividad total antes y después del remuestreo y la tolerancia aceptada. Incluir por región un balance de actividad, masa, energía emitida, energía depositada y energía que cruza los límites de la máscara.
+
+\subsection{La conversión a ocupación arteriolar y el DVH de microestructuras no están completamente definidos}
+
+\clasificacion{Ambigüedad de implementación; posible error de ponderación.}
+\ubicacion{Capítulo 4, modelos de ocupación, ecuaciones del DVH de microestructuras; Capítulo 5, aplicación de los factores \(R\).}
+
+\problema Falta la ecuación completa que convierte actividad PET por vóxel en \(\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\), incluido el tiempo de referencia, el número de lobulillos o arteriolas representados y la actividad por microesfera al mismo instante. La clasificación asigna todo valor mayor que 0.7 al escenario de 22 microesferas por arteriola, aunque los escenarios de baja ocupación se expresan como fracciones de arteriolas ocupadas. Los umbrales 0.2, 0.4 y 0.7 no tienen una derivación visible ni análisis de sensibilidad.
+
+La ecuación del histograma usa siete componentes sin enumerarlos. Si \(f_i\) es la fracción volumétrica total del grupo, la suma interna vuelve a multiplicarla por el número de elementos. Para elementos equivalentes, una forma consistente sería
+\[
+H_k=\sum_i\frac{f_i}{N_i}\sum_{j=1}^{N_i}
+\mathbf{1}\!\left(d_{i,j}\in[D_k,D_{k+1})\right),
+\qquad \sum_i f_i=1.
+\]
+El manuscrito actual ya reconoce que multiplicar todos los factores \(R\) por la media regional de 27~Gy elimina la heterogeneidad y limita esa salida a una estimación exploratoria. Falta documentar la ruta que usa la dosis local cuando se pretende obtener una distribución espacial.
+
+\importancia Los umbrales, pesos y dosis de referencia pueden cambiar artificialmente la forma del histograma y las dosis asignadas a cada microestructura.
+
+\correccion Documentar por vóxel o lobulillo la ocupación calculada, el modelo seleccionado, el estado con/sin microesferas, el factor \(R\), la dosis macroscópica local y el peso del elemento. Definir los siete componentes, comprobar que el DVH acumulado comience en 100~\% y sea monótonamente decreciente, y validar los umbrales contra el material primario de \texttt{manuel\_aatn}.
+
+\subsection{La cifra de alta dosis no coincide con la figura y carece de incertidumbre recuperable}
+
+\clasificacion{Error de coherencia entre texto y figura, con incertidumbre no documentada.}
+\ubicacion{Capítulo 4, Figura 4.14 y archivos \path{ThesisPhD_Sebas/imagenes/alta_d1.JPG} y \path{ThesisPhD_Sebas/imagenes/alta_d2.JPG}.}
+
+\problema Una versión anterior del texto y la leyenda informaba un valor superior al mostrado. El perfil visible termina en 4500~Gy y presenta un máximo próximo a 4400~Gy; el manuscrito fue corregido para adoptar este valor. La figura no muestra la ecuación de escalado, la actividad, el tiempo integrado ni una tabla que permita reproducirlo. Para el caso clínico tampoco se conservaron historias, error relativo por vóxel, VOV ni FOM; por tanto, los máximos y las colas no tienen una incertidumbre Monte Carlo asociada.
+
+\importancia La cifra de alta dosis es una conclusión cuantitativa destacada. Un máximo puntual sin volumen asociado ni incertidumbre puede representar una cola física, un artefacto estadístico o una diferencia de normalización.
+
+\correccion Mantener el máximo de 4400~Gy mostrado en la figura y añadir una tabla con actividad, número de fuentes, tiempo integrado, normalización, dosis media, máximo y volumen asociado. Para el caso clínico, priorizar \(D_2\) u otra métrica volumétrica y declarar que no puede recuperarse una incertidumbre definitiva con los archivos disponibles.
+
+\subsection{La contribución computacional no dispone de un paquete reproducible}
+
+\clasificacion{Limitación metodológica mayor.}
+\ubicacion{Capítulos 3--5 y materiales asociados.}
+
+\problema No se incluyen una versión identificable de 3Dosim ni el código MATLAB. Tampoco se proporcionan las entradas y salidas de MCNP y PHITS, las semillas, los parámetros de transporte, las transformaciones de registro, las pruebas de conservación de actividad, los archivos \textit{mctal} ni los scripts que regeneran las tablas centrales.
+
+\importancia La principal contribución declarada es computacional. Sin un caso mínimo reproducible no puede distinguirse un error de transcripción de un error de implementación o normalización.
+
+\correccion Preparar un paquete suplementario anonimizado con un fantoma sintético, configuración de software, entradas y salidas, parámetros radiobiológicos y pruebas que regeneren al menos las Tablas 3.2 y las tablas físicas y biológicas del caso.
+
+\section{Coherencia de alcance, términos y evidencia}
+
+\subsection{El resumen en inglés sobrestima el alcance}
+
+El resumen español declara que el caso demuestra el flujo y no valida exactitud clínica paciente-específica. El resumen inglés conserva la afirmación \textit{``patient-specific, reproducible, and physically interpretable''}. La reproducibilidad no está demostrada y la discrepancia entre 1961~\(\mathrm{cm^3}\) de planificación y 170~\(\mathrm{cm^3}\) procesados impide hablar de validación paciente-específica. Ambos resúmenes deben comunicar el mismo alcance.
+
+\subsection{La terminología clínica cambia entre ``hígado sano'' y ``hígado no tumoral''}
+
+El paciente tiene cirrosis y función Child--Pugh B. Por eso, la máscara no tumoral no debe denominarse sistemáticamente ``hígado sano''. El manuscrito ya usa ``parénquima no tumoral'' en algunos pasajes, pero tablas, figuras y módulos conservan la denominación anterior. Debe unificarse como ``hígado no tumoral'' o ``parénquima hepático no tumoral'', reservando ``hígado sano'' para referencias o modelos que realmente lo supongan.
+
+\subsection{La distinción entre microdosimetría y análisis de microestructuras debe mantenerse}
+
+El Capítulo 3 reúne microanatomía y microdosimetría estocástica. El Capítulo 4 actualmente respeta la prohibición terminológica y no contiene derivados de \textit{microdosimetría}; denomina su procedimiento ``análisis dosimétrico de las microestructuras''. Esta corrección debe conservarse. En el resumen, las conclusiones y el caso de aplicación conviene evitar que el lector interprete que los espectros PHITS/T-SED se integran directamente en el módulo paciente-específico, porque esa integración se presenta todavía como trabajo futuro.
+
+\section{Hallazgos editoriales y bibliográficos vigentes}
+
+\begin{enumerate}
+  \item En la introducción aparecen ``diseminación extrahepática1'', ``estado funciona'' y ``microsferas terapéuticas''. Deben corregirse a ``diseminación extrahepática'', ``estado funcional'' y ``microesferas terapéuticas''.
+  \item La prosa indica 12 días de vida útil para las microesferas de vidrio, mientras que la Tabla 1.1 y el extracto local del \textit{Handbook} indican 15 días. La tabla ya está corregida; falta armonizar el párrafo.
+  \item En español, ``2,500 Bq'' puede leerse como 2.5~Bq. Debe escribirse \(2500\) o \(2\,500\)~Bq.
+  \item La organización anuncia un apéndice de Fórmulas que no se incluye en \path{ThesisPhD_Sebas/main.tex} y está excluido de la versión final. Debe eliminarse esa oración, sin revisar ni reutilizar \path{ThesisPhD_Sebas/formulas.tex}.
+  \item En el glosario, la primera expansión de EBRT dice ``Radioterapia de haz externa''; debe ser ``Radioterapia de haz externo''.
+  \item ``Strigari et. al.'' y ``Chiesa et. al.'' deben escribirse ``Strigari et al.'' y ``Chiesa et al.''.
+  \item La leyenda ``Métricas dosis volumen extraídas del DVH acumulado'' debe usar ``dosis--volumen'' y evitar la duplicación producida por la expansión del acrónimo. Una forma clara es ``Métricas dosis--volumen extraídas del DVH''.
+  \item La oración sobre RILD/REILD al final de la introducción carece de punto final y utiliza tres órdenes de cita consecutivos. Debe unificarse la cita antes del punto.
+  \item La entrada \texttt{Niemierko1997} contiene dos campos \texttt{doi}; debe conservarse uno.
+  \item La Tabla 3.2 imprime \(1.000\,\mathrm{Gy}\). Según la regla general de dos cifras significativas, debe usarse \(1.0\,\mathrm{Gy}\) o declararse expresamente que es un valor exacto de normalización.
+  \item La anotación clínica sobre ``aproximadamente 17 cm'' usa actualmente el comando aprobado \verb|\comentariopdf|. El mecanismo de comentario ya es correcto, pero el dato sigue pendiente de verificación y la nota no debe permanecer en la versión final.
+\end{enumerate}
+
+\section{Elementos que requieren verificación del registro o de fuentes primarias}
+
+Estos puntos no deben presentarse como errores definitivos hasta consultar el material correspondiente:
+\begin{itemize}
+  \item tamaño tumoral de aproximadamente 17~cm y clasificación BCLC C en el momento del caso;
+  \item parámetros radiobiológicos y convención temporal de \texttt{Strigari2010}, \texttt{chiesa2011need} y \texttt{chiesa2014pretreatment};
+  \item factores \(R\), umbrales de ocupación y alta dosis atribuidos a \texttt{manuel\_aatn};
+  \item recomendaciones clínicas BCLC de las etapas 0--D;
+  \item interpretación de EFAC, TMESH y unidades exactas de la versión de MCNP utilizada.
+\end{itemize}
+
+Los artículos completos necesarios para varias de estas verificaciones no están disponibles en el workspace. La bibliografía local permite identificar las referencias, pero no sustituye la consulta del texto primario.
+
+\section{Hallazgos resueltos o superados entre ambos reviews}
+
+\begin{itemize}
+  \item La tasa de reparación \(\mu\) ya se distingue de los semiperíodos de 2.5 y 1.5~h y se expresa en \(\mathrm{h}^{-1}\).
+  \item La tabla de EQD2 fue recalculada a 59, 82 y 80~Gy y ahora satisface la ecuación declarada. Se retira el antiguo hallazgo que atribuía valores 15, 51 y 18~Gy a la versión actual.
+  \item La actividad de 2.70~GBq se presenta como dato clínico recibido y no como recálculo independiente por BSA, en conformidad con \path{ThesisPhD_Sebas/AGENTS.md}.
+  \item La comparación entre 33~Gy MIRD y 27~Gy voxelizados ya se describe como discrepancia de escala y no como demostración directa de heterogeneidad.
+  \item El caso ya declara que no se conservaron historias, error relativo, VOV ni FOM y limita la robustez de los máximos; queda pendiente incorporar incertidumbres en trabajos reproducibles futuros.
+  \item El Capítulo 4 ya distingue el análisis dosimétrico de las microestructuras del análisis estocástico del Capítulo 3 y no usa el término prohibido.
+  \item El objetivo anterior de comparar explícitamente con irradiación externa ya no aparece en la formulación actual de objetivos.
+  \item La tabla de productos comerciales fue actualizada con los valores locales del \textit{Handbook}; persisten únicamente las contradicciones del párrafo adyacente.
+  \item La entrada bibliográfica \texttt{Fisiologia-Houssay} ya contiene editorial, año y lugar de publicación, por lo que se retiraron sus marcadores provisionales.
+\end{itemize}
+
+\section{Hallazgos retirados por las reglas del proyecto}
+
+No deben trasladarse a futuras revisiones generales los siguientes puntos del review del 30 de julio:
+\begin{itemize}
+  \item auditoría o corrección de \path{ThesisPhD_Sebas/formulas.tex};
+  \item análisis dimensional, cuestionamiento o reformulación de \texttt{eq:handbook\_etot\_numerico};
+  \item recálculo, auditoría o impugnación de la actividad BSA recibida para el caso.
+\end{itemize}
+
+\section{Orden recomendado de corrección}
+
+\begin{enumerate}
+  \item Recalcular BED, EUD y EUBED desde los datos voxelizados y verificar automáticamente las identidades de promedio; conservar la EQD2 solo después de validar la BED de entrada.
+  \item Definir una única implementación temporal para reparación y repoblación, y separar claramente la comparación MKM aguda de un modelo terapéutico prolongado.
+  \item Documentar la normalización PET--MCNP, las unidades por historia, el remuestreo y los balances de actividad, masa y energía.
+  \item Completar la conversión a ocupación arteriolar, validar umbrales y pesos del DVH de microestructuras y documentar el uso de dosis local.
+  \item Corregir o sustituir la figura de alta dosis y preparar un caso computacional mínimo reproducible.
+  \item Verificar segmentaciones, tamaño tumoral y estadio; después, armonizar el resumen inglés con el español y las conclusiones.
+  \item Resolver las inconsistencias editoriales, terminológicas y bibliográficas restantes.
+\end{enumerate}
+
+\section*{Dictamen sintético}
+
+La tesis presenta una contribución computacional y multiescala con potencial, y varias observaciones del primer review ya fueron corregidas de manera adecuada. La prioridad actual no es ampliar el manuscrito, sino cerrar la trazabilidad de los resultados centrales. Antes de una versión final deben reproducirse las BED desde las ecuaciones y estadísticas declaradas, fijarse un único modelo temporal, documentarse la normalización cuantitativa y hacerse auditable el módulo de microestructuras. Una vez resueltos esos puntos, las restantes correcciones son localizadas y principalmente editoriales.
+
+\end{document}

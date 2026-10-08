@@ -1,0 +1,408 @@
+% ChkTeX: nombres de archivo, porcentajes y espaciado científico deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{criticorojo}{RGB}{150,25,35}
+\definecolor{altoambar}{RGB}{155,82,0}
+\definecolor{medioazul}{RGB}{35,80,130}
+\definecolor{verificadoverde}{RGB}{20,105,70}
+\newcommand{\critico}{\textcolor{criticorojo}{\textbf{Crítico}}}
+\newcommand{\alto}{\textcolor{altoambar}{\textbf{Prioridad alta}}}
+\newcommand{\medio}{\textcolor{medioazul}{\textbf{Prioridad media}}}
+\newcommand{\verificado}{\textcolor{verificadoverde}{\textbf{Verificado}}}
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{3em}
+
+\title{Informe 5 de auditoría científica\\
+\large Revisión de la tesis y del caso clínico frente al estudio de Moretti
+\textit{et al.}}
+\author{}
+\date{24 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Alcance}
+
+Se revisó la tesis activa incorporada por \archivo{main.tex}, principalmente
+\archivo{capitulos/dosimetria_mird/dosimetria_v1.tex},
+\archivo{capitulos/Herramienta/herramienta_v1.tex},
+\archivo{capitulos/Ejemplo_aplicacion/ejemplo_v1.tex} y
+\archivo{conclusiones/conclusiones.tex}. El contraste se realizó frente al único
+archivo que coincide con el patrón solicitado:
+\archivo{base_conocimiento/Dosimetric_impact_of_clinical_planning_methodology.md}.
+No se utilizaron fuentes web ni se modificaron los capítulos de la tesis.
+
+\section*{Fuente principal consultada}
+
+\begin{itemize}
+    \item \textbf{Moretti, T.; Roa, D.; Olguin, E.; Leon, S. (2026).}
+    \textit{Dosimetric impact of clinical planning methodology for
+    Yttrium-90 microsphere radioembolization}. \textit{Medical Physics},
+    53:e70465. DOI: \texttt{10.1002/mp.70465}. Recibido el 27 de junio de
+    2025, revisado el 15 de abril de 2026 y aceptado el 19 de abril de 2026.
+    Archivo consultado:
+    \archivo{base_conocimiento/Dosimetric_impact_of_clinical_planning_methodology.md}.
+\end{itemize}
+
+\section{Contenido y límites de la fuente}
+
+Moretti \textit{et al.} analizaron retrospectivamente diez pacientes con HCC
+tratados con microesferas de \textbf{vidrio}. Compararon mediante PHITS:
+
+\begin{enumerate}
+    \item una fuente pretratamiento basada en
+    \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA SPECT/CT;
+    \item una fuente postratamiento basada en SPECT/CT de bremsstrahlung de
+    \(^{90}\mathrm{Y}\);
+    \item una fuente uniforme que reproduce el modelo particional clínico.
+\end{enumerate}
+
+El estudio empleó la actividad realmente administrada, segmentó tumor visible,
+hígado, pulmones y diversos órganos de riesgo, y simuló
+\(5\times10^8\) electrones por modelo. Los autores buscaron errores voxelizados
+inferiores al 10~\% en tumor e hígado circundante. Los órganos fueron revisados
+por oncólogos radioterapeutas y los tumores por un radiólogo intervencionista.
+
+Los resultados relevantes para esta tesis fueron:
+
+\begin{itemize}
+    \item el modelo particional y el modelo pretratamiento concordaron
+    razonablemente en la dosis media tumoral; sin un caso atípico, la diferencia
+    porcentual media fue 9.7~\%;
+    \item dosis medias próximas podían corresponder a DVH y distribuciones
+    tridimensionales muy diferentes;
+    \item la dosis pulmonar dependió de la LSF, la masa pulmonar y el fuego
+    cruzado desde el hígado;
+    \item el modelo particional omitió dosis a órganos no definidos como
+    compartimentos; se observaron dosis gástricas superiores a 20~Gy en dos
+    pacientes;
+    \item registro, movimiento, posición del catéter y diferencias entre MAA y
+    microesferas podían alterar la biodistribución;
+    \item la SPECT postratamiento de bremsstrahlung sin calibración cuantitativa
+    no fue adecuada para verificación dosimétrica cuantitativa.
+\end{itemize}
+
+El paciente de la tesis recibió microesferas de \textbf{resina}. El artículo no
+evalúa BSA, BED, EUD, EUBED, microdosimetría ni desenlaces clínicos. Sus
+conclusiones metodológicas son transferibles, pero sus diferencias numéricas no
+constituyen umbrales para este caso.
+
+\section{Síntesis ejecutiva}
+
+La tesis coincide con Moretti \textit{et al.} al afirmar que:
+
+\begin{itemize}
+    \item un modelo más complejo no es automáticamente más correcto si sus
+    imágenes, contornos o normalización son deficientes;
+    \item el modelo particional conserva utilidad para dosis medias, pero no
+    representa heterogeneidad intrarregional;
+    \item MAA y la distribución terapéutica pueden diferir;
+    \item mapas, DVH y métricas de subvolumen aportan información que la media
+    compartimental oculta;
+    \item el transporte entre vóxeles y compartimentos debe considerarse.
+\end{itemize}
+
+La fuente no contradice el fundamento de 3Dosim. Sin embargo, expone tres
+brechas importantes del caso:
+
+\begin{enumerate}
+    \item se informa LSF, pero no dosimetría pulmonar anatómica;
+    \item se informa ausencia de captación extrahepática, pero no dosis a
+    órganos extrahepáticos;
+    \item no se compara de forma equivalente planificación, MAA y distribución
+    postratamiento sobre las mismas máscaras.
+\end{enumerate}
+
+\section{Revisión del capítulo del paciente}
+
+\subsection{La diferencia MIRD--voxel es plausible, pero no está validada}
+
+\verificado
+
+En el tumor:
+
+\[
+\frac{|76-61|}{76}\times100=19.7~\%.
+\]
+
+En hígado no tumoral:
+
+\[
+\frac{|33-27|}{33}\times100=18.2~\%.
+\]
+
+Moretti \textit{et al.} observaron que muchos resultados medios quedaban dentro
+de aproximadamente 20~\% de la prescripción aunque los DVH fueran diferentes.
+Por ello, las diferencias del caso no demuestran por sí solas un error.
+
+Tampoco quedan validadas. En el artículo, los modelos usaron actividad,
+geometría y contornos comunes. En la tesis faltan actividad integrada por
+máscara, balance energético, control cuantitativo del registro y validación
+clínica de contornos. Es correcto que el capítulo trate los 6~Gy de diferencia
+como una discrepancia que requiere verificación y no como medida directa de
+heterogeneidad.
+
+\subsection{Debe distinguirse territorio prescrito de tumor visible}
+
+\critico
+
+Moretti \textit{et al.} distinguen volumen prescrito, territorio perfundido,
+lóbulo tratado, tumor visible e hígado no tumoral. También muestran que la dosis
+prescrita a un lóbulo puede diferir de la dosis al tumor visible por captación
+diferencial.
+
+Esta distinción refuerza el problema de los 1961~cm\(^3\) informados por el
+hospital frente a la máscara de 170~cm\(^3\). Debe aclararse si 1961~cm\(^3\)
+corresponde a tumor total, dos lesiones, territorio perfundido, tumor viable o
+una medición anterior a TACE, y qué representa exactamente la máscara menor.
+El artículo ofrece una explicación posible para volúmenes conceptualmente
+distintos, pero no los vuelve equivalentes.
+
+\subsection{La dosimetría pulmonar es incompleta}
+
+\critico
+
+Con LSF de 12~\%, actividad de 2.70~GBq y masa pulmonar supuesta de 1~kg:
+
+\[
+D_{\text{pulmón}}=2.70\times0.12\times50=16.2~\mathrm{Gy}.
+\]
+
+Moretti \textit{et al.} muestran que el cálculo también depende de:
+
+\begin{itemize}
+    \item medición planar o SPECT/CT de la LSF;
+    \item masa pulmonar real y cobertura del campo de visión;
+    \item fuego cruzado desde fuentes hepáticas próximas al diafragma.
+\end{itemize}
+
+En su cohorte, la masa pulmonar contenida en el campo de visión varió entre
+0.095 y 1.23~kg. Dos pacientes conservaron dosis mayores que las previstas
+debido al fuego cruzado. Estos valores no se extrapolan al paciente, pero
+demuestran que la LSF aislada no completa la evaluación.
+
+Como 3Dosim segmenta pulmones y transporta radiación, el caso debería informar
+la masa pulmonar modelada y la dosis calculada. Si la CT o el PET no cubren los
+pulmones, debe declararse que no es posible verificar esta dosis.
+
+\subsection{Captación extrahepática y dosis extrahepática no son equivalentes}
+
+\critico
+
+La ausencia de captación extrahepática descarta depósito directo visible de
+microesferas, pero no descarta energía recibida por fuego cruzado. Moretti
+\textit{et al.} encontraron dosis gástricas superiores a 20~Gy en dos pacientes
+sin depósito gástrico informado.
+
+El caso solo presenta dosis en hígado no tumoral, tumor y región peritumoral.
+No informa pulmón, estómago, intestino, riñones, bazo, corazón o esófago. Esta
+omisión limita la demostración de una ventaja central del transporte Monte
+Carlo. Debe incorporarse una tabla de órganos de riesgo o declararse que el
+campo de visión y las segmentaciones no permiten calcularla.
+
+\subsection{Falta una comparación MAA--postratamiento equivalente}
+
+\alto
+
+El artículo compara pretratamiento MAA, postratamiento \(^{90}\mathrm{Y}\) y
+modelo uniforme sobre una geometría común. Así separa efectos de
+biodistribución, uniformidad, registro y fuego cruzado.
+
+El caso presenta BSA, DAVYR, MIRD y PET postratamiento, pero no una
+distribución MAA cuantitativa calculada sobre las mismas máscaras. No puede
+determinarse si las zonas frías estaban previstas o surgieron por cambios de
+catéter, diferencias MAA--microesferas, registro, máscara o cuantificación.
+
+\subsection{Los contornos requieren validación clínica}
+
+\alto
+
+En Moretti \textit{et al.}, los órganos y tumores fueron revisados por
+especialistas. Las máscaras del caso de 3Dosim no tuvieron validación médica
+independiente. Esta diferencia afecta masa, actividad integrada, dosis media,
+DVH y comparación con MIRD. La discrepancia de volumen debe resolverse mediante
+revisión clínica de las imágenes.
+
+\subsection{Cuantificación y registro PET}
+
+\alto
+
+El artículo muestra que una localización funcional incorrecta puede producir una
+dosis tumoral artificialmente baja. El caso debe documentar:
+
+\begin{itemize}
+    \item calibración PET para \(^{90}\mathrm{Y}\);
+    \item tiempo de adquisición y corrección de decaimiento;
+    \item método y métrica de calidad del registro;
+    \item balance de actividad antes y después del remuestreo;
+    \item movimiento respiratorio y correspondencia tumor--captación.
+\end{itemize}
+
+Sin estos controles, un vóxel frío puede representar captación baja, volumen
+parcial, error de registro o una máscara desplazada.
+
+\subsection{Debe confirmarse la actividad neta administrada}
+
+\alto
+
+Moretti \textit{et al.} emplearon la actividad realmente administrada. En el
+caso no se distingue con precisión actividad prescrita, preparada, inyectada y
+residual. El balance MIRD sugiere que 2.70~GBq se trató como actividad neta
+inyectada, pero esto debe confirmarse porque una actividad residual modifica
+todas las dosis proporcionalmente.
+
+\subsection{Falta trazabilidad Monte Carlo}
+
+\alto
+
+El artículo informa código, resolución, materiales, energía de corte,
+\(5\times10^8\) historias y objetivo de error estadístico. El caso no conserva
+historias, semilla, error relativo, VOV ni FOM.
+
+No se propone adoptar el mismo número de historias, sino informar número de
+historias, criterios de convergencia, error por región, versión del código y
+normalización desde energía por historia hasta Gy.
+
+\section{Revisión del resto de la tesis}
+
+\subsection{Dosimetría clínica}
+
+\verificado
+
+El capítulo está bien alineado con la fuente: no establece una jerarquía
+automática entre métodos; presenta el modelo particional como una estimación
+media; reconoce uniformidad, segmentación, T:N, posición del catéter,
+MAA--microesferas, fuego cruzado, calibración, volumen parcial y registro.
+
+Conviene añadir que el modelo particional puede ser adecuado para la dosis media
+tumoral cuando sus entradas son correctas, aunque sea insuficiente para DVH y
+órganos extrahepáticos. Así, la dosimetría tridimensional se presenta como una
+extensión espacial y no como sustituto automático.
+
+\subsection{Derivación pulmonar}
+
+\medio
+
+La ecuación de la tesis incluye una masa pulmonar genérica
+\(M_{\text{pulmón}}\), lo cual es correcto. El texto debería distinguir el
+cálculo histórico con 1~kg, la masa paciente-específica obtenida de CT, la
+diferencia entre LSF planar y tridimensional, y la contribución de fuego cruzado
+ausente en el cálculo simple.
+
+\subsection{Herramienta 3Dosim}
+
+\alto
+
+3Dosim dispone conceptualmente de la ventaja de transportar energía fuera del
+compartimento fuente. Sin embargo, su reporte se limita a hígado, tumor y región
+peritumoral. Para demostrar esa ventaja debería informar dosis en pulmones y
+órganos extrahepáticos incluidos en la geometría.
+
+También debe indicarse si el PET cubre dichos órganos. El transporte no puede
+recuperar una fuente fuera del campo de visión ni corregir una anatomía
+incompleta.
+
+\subsection{Introducción y conclusiones}
+
+\verificado
+
+La tesis evita afirmar que un modelo tridimensional sea siempre más exacto y
+condiciona su validez a imágenes, segmentaciones y normalización. Esta posición
+coincide con Moretti \textit{et al.} La expresión análisis específico del
+paciente debe conservar un alcance metodológico o exploratorio hasta validar
+contornos, PET, pulmones y órganos de riesgo.
+
+\section{Qué no valida este artículo}
+
+La fuente no permite validar:
+
+\begin{itemize}
+    \item BSA para microesferas de resina;
+    \item actividad de 50~Bq por microesfera;
+    \item factores microanatómicos \(R\);
+    \item BED, EUD, EUBED o EQD2;
+    \item parámetros radiobiológicos;
+    \item BCLC, Child--Pugh, respuesta o toxicidad del paciente.
+\end{itemize}
+
+La inconsistencia de BED identificada en el Informe 4 permanece abierta.
+
+\section{Matriz de correspondencia}
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.32\textwidth}p{0.34\textwidth}@{}}
+\toprule
+\textbf{Tema} & \textbf{Moretti \textit{et al.}} &
+\textbf{Estado en la tesis} \\
+\midrule
+\endhead
+Modelo particional & Útil para dosis media si los datos son correctos &
+Correctamente descrito; conviene remarcar esa utilidad. \\
+Heterogeneidad & Medias similares pueden ocultar DVH diferentes &
+Bien representada mediante mapas, DVH y métricas. \\
+MAA frente a terapia & Puede diferir por catéter, movimiento y flujo &
+Reconocido, pero no cuantificado en el caso. \\
+Registro & Puede alterar artificialmente la dosis tumoral & Falta métrica de
+calidad en el paciente. \\
+Masa pulmonar & La hipótesis de 1~kg es incierta & El caso no calcula dosis
+anatómica. \\
+Fuego cruzado & Puede elevar dosis pulmonar y extrahepática & Contemplado por
+el transporte, pero no informado. \\
+Órganos de riesgo & El modelo uniforme omite su dosis & El caso solo reporta
+tres regiones hepáticas. \\
+Monte Carlo & Parámetros e incertidumbre documentados & Faltan historias,
+semilla, VOV, FOM y error regional. \\
+Contornos & Revisados por especialistas & Máscaras sin validación médica. \\
+Imagen postratamiento & SPECT no cuantitativa; PET preferible & Se usa PET,
+pero falta demostrar calibración. \\
+\bottomrule
+\end{longtable}
+
+\section{Orden recomendado}
+
+\begin{enumerate}
+    \item Definir clínicamente qué representan 1961 y 170~cm\(^3\).
+    \item Incorporar o declarar imposible la dosimetría pulmonar anatómica.
+    \item Reportar dosis a órganos extrahepáticos si el campo de visión lo
+    permite.
+    \item Confirmar actividad neta administrada y actividad residual.
+    \item Documentar calibración, tiempo de referencia y balance de actividad.
+    \item Cuantificar la calidad del registro.
+    \item Recuperar parámetros e incertidumbres Monte Carlo.
+    \item Comparar MAA y PET sobre máscaras comunes si los datos existen.
+    \item Añadir al marco teórico la utilidad del modelo particional para dosis
+    medias.
+    \item No extrapolar resultados de vidrio a resina ni a métricas
+    radiobiológicas.
+\end{enumerate}
+
+\section{Conclusión}
+
+Moretti \textit{et al.} respaldan el fundamento central de la tesis: la dosis
+media y la distribución tridimensional responden preguntas distintas. El
+artículo vuelve plausible la diferencia MIRD--voxel del caso, pero no la
+valida.
+
+Las debilidades principales siguen siendo la identidad de la máscara tumoral,
+la validación clínica de contornos y la trazabilidad PET. La nueva fuente añade
+dos prioridades: dosimetría pulmonar paciente-específica y evaluación de dosis
+en órganos extrahepáticos. El caso demuestra el flujo de 3Dosim dentro de las
+regiones analizadas, pero todavía no una reconstrucción completa de la
+dosimetría del paciente y de todos sus órganos de riesgo.
+
+\end{document}

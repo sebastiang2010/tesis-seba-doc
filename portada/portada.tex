@@ -1,0 +1,55 @@
+% !TeX root = ../main.tex
+% !TeX program = xelatex
+% ChkTeX: «dosis--efecto» usa una raya técnica deliberada.
+% chktex-file 8
+%% \usepackage{graphicx} % Para insertar gráficos
+%% colocar en un archivo preambulo.tex
+
+\begin{titlepage}
+    \centering
+
+    \includegraphics[page=1, width=0.35\textwidth]{portada/im_portada.pdf} % Reducción del tamaño
+
+    \vspace{0.8cm} % Espacio reducido
+    
+    {\Large \textbf{UNIVERSIDAD NACIONAL DE SAN MARTÍN}}\\[0.2cm]
+    {\large \textbf{COMISIÓN NACIONAL DE ENERGÍA ATÓMICA}}\\[0.2cm]
+    {\large \textbf{Instituto de Tecnología Nuclear Dan Beninson}}\\[1.2cm] % Espacio reducido
+    
+    {\LARGE \textbf{Estudio avanzado de la relación dosis--efecto en la terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) para tumores hepáticos}}
+    \ifmostrarversion%
+        \\[0.25cm]
+        \colorbox{Pantone211C!45}{%
+            \shortstack{%
+                {\LARGE\bfseries Versión \versiondocumento}\\[3pt]
+                {\small\bfseries RETIRAR ESTA MARCA ANTES DE LA ENTREGA FINAL}%
+            }%
+        }\\[0.45cm]
+    \else
+        \\[1.2cm] % Espacio reducido
+    \fi
+    
+    {\large Tesis presentada para aspirar al título de}\\[0.2cm]
+    {\large \textbf{Doctor/a en Tecnología Nuclear}}\\[1.2cm] % Espacio reducido
+    
+    {\large \textbf{Sebastián Gossio}}\\[1.2cm] % Espacio reducido
+    
+    {\large Director: Dr.\ Manuel Sztejnberg}\\[0.2cm]
+    {\large Codirectora: Dra. Sara González}\\[1.2cm] % Espacio reducido
+    
+    {\large Buenos Aires, julio de 2026}
+
+    \vspace{\fill} % Espacio flexible ajustado
+
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[page=2, width=0.8\linewidth]{portada/im_portada.pdf} % Tamaño reducido
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[page=3, width=0.8\linewidth]{portada/im_portada.pdf} % Tamaño reducido
+    \end{minipage}
+    
+    \vspace*{0.5cm} % Espacio de seguridad inferior
+\end{titlepage}

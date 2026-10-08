@@ -1,0 +1,65 @@
+% !TeX root = main.tex
+% !TeX program = xelatex
+% ChkTeX: los comandos estructurales se escriben deliberadamente en líneas independientes.
+% chktex-file 1
+\documentclass[a4paper,12pt,twoside,openright,final]{book}
+\def\compilingmain{}
+\newcommand{\versiondocumento}{11.1}
+\newif\ifmostrarversion
+\mostrarversiontrue
+\input{preamble.tex}
+
+\begin{document}
+
+\input{portada/portada}
+
+\chapter*{Agradecimientos}
+\input{agradecimientos.tex}
+
+\chapter*{Resumen}
+\input{resumen.tex}
+
+\chapter*{Abstract}
+\input{abstract.tex}
+
+\glsaddall[types={\acronymtype}]
+\printnoidxglossary[type=\acronymtype, title={Acrónimos y abreviaturas}]
+\glsresetall
+
+\tableofcontents
+\customlistoffigures
+\customlistoftables
+
+\mainmatter
+
+\chapter{Introducción}\label{intro}
+\input{capitulos/introduccion/introduccion_breve}
+
+\chapter{Antecedentes clínicos y fundamentos de la terapia con radiomicroesferas}\label{marco_general}
+\input{capitulos/introduccion/introduccion_v2}
+
+\chapter{Dosimetría clínica en terapia con radiomicroesferas}\label{dosimetria}
+\input{capitulos/dosimetria_mird/dosimetria_v1}
+
+\chapter{Microdosimetría del lobulillo hepático}\label{micro}
+\input{capitulos/micro/micro_v1}
+
+\chapter{Desarrollo e implementación de 3Dosim}\label{herramienta}
+\input{capitulos/Herramienta/herramienta_v1}
+
+\chapter{Aplicación de 3Dosim a un caso clínico}\label{ejemplo}
+\input{capitulos/Ejemplo_aplicacion/ejemplo_v1}
+
+\chapter{Conclusiones y trabajo futuro}\label{conclusiones}
+\input{conclusiones/conclusiones}
+
+\begingroup
+\setlength{\emergencystretch}{8em}
+\hbadness=10000
+\let\hrefsinresaltado\href
+\renewcommand{\href}[2]{\hrefsinresaltado{#1}{\hlceleste{#2}}}
+\bibliographystyle{unsrturl}
+\bibliography{referencias/ref_v1}
+\endgroup
+
+\end{document}

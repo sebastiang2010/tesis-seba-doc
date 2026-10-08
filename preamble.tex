@@ -1,0 +1,420 @@
+% !TeX root = main.tex
+% !TeX program = xelatex
+% ChkTeX: condicionales, guiones técnicos y cadenas literales del preámbulo.
+% chktex-file 1 chktex-file 8 chktex-file 18
+\ifdefined\compilingmain
+  \let\preambleredirect\relax
+\else
+  \def\preambleredirect{\input{main.tex}\endinput}
+\fi
+\preambleredirect
+
+% =============================================================================
+% FILTROS DE ADVERTENCIAS NO ACCIONABLES
+% =============================================================================
+
+\usepackage{silence}
+\WarningFilter{tracklang}{No `datatool' support for dialect `spanish'}
+\WarningFilter{latex}{`h' float specifier changed to `ht'}
+\WarningFilter{latex}{`!h' float specifier changed to `!ht'}
+\WarningFilter{hyperref}{Option `xetex' has already been used}
+
+
+% =============================================================================
+% CONFIGURACIÓN BÁSICA Y GEOMETRÍA
+% =============================================================================
+
+% Paquetes básicos
+\usepackage[english,spanish]{babel}
+\decimalpoint
+\usepackage[
+  a4paper,
+  inner=32mm,
+  outer=24mm,
+  top=25mm,
+  bottom=27mm,
+  headheight=25pt,
+  headsep=9mm,
+  footskip=12mm
+]{geometry}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\allowdisplaybreaks[2]
+
+% Paleta institucional sobria, legible también en impresión.
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{ThesisBlue}{HTML}{173B5E}
+\definecolor{ThesisTeal}{HTML}{1D6668}
+\definecolor{ThesisBurgundy}{HTML}{7A3045}
+\definecolor{ThesisAccent}{HTML}{4F83A6}
+\definecolor{ThesisGray}{HTML}{56616B}
+\definecolor{ThesisLightGray}{HTML}{D9E0E5}
+
+% Flexibilidad moderada para evitar desbordes sin ocultar advertencias reales.
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\overfullrule=0pt
+
+
+% =============================================================================
+% FIGURAS, TABLAS Y CAPTIONS
+% =============================================================================
+
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage[figuresright]{rotating}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{threeparttable}
+
+% Configuración de captions
+\usepackage{caption}
+\captionsetup{%
+    font={small,it},
+    labelfont={bf},
+    textfont={it},
+    skip=10pt
+}
+
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+
+% Intervalo semiabierto [a,b), escrito sin delimitadores desbalanceados para
+% que los verificadores estáticos de LaTeX puedan analizarlo correctamente.
+\newcommand{\intervaloc}[2]{\mathopen{\lbrack}#1,#2\mathclose{\char"29}}
+
+\addto\captionsspanish{%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\listtablename}{Índice de tablas}%
+}
+
+% =============================================================================
+% FUENTES Y TEXTO
+% =============================================================================
+
+\usepackage{iftex}
+\ifPDFTeX
+  \pdfsuppresswarningpagegroup=1
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{textcomp}
+  \DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+  \DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+  \DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+  \DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+  \DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+  \DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+  \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+  \DeclareUnicodeCharacter{2070}{\ensuremath{^0}}
+  \DeclareUnicodeCharacter{00B9}{\ensuremath{^1}}
+  \DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+  \DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+  \DeclareUnicodeCharacter{2074}{\ensuremath{^4}}
+  \DeclareUnicodeCharacter{2075}{\ensuremath{^5}}
+  \DeclareUnicodeCharacter{2076}{\ensuremath{^6}}
+  \DeclareUnicodeCharacter{2077}{\ensuremath{^7}}
+  \DeclareUnicodeCharacter{2078}{\ensuremath{^8}}
+  \DeclareUnicodeCharacter{2079}{\ensuremath{^9}}
+  \DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+  \DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+  \DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+  \DeclareUnicodeCharacter{2083}{\ensuremath{_3}}
+  \DeclareUnicodeCharacter{2084}{\ensuremath{_4}}
+  \DeclareUnicodeCharacter{2085}{\ensuremath{_5}}
+  \DeclareUnicodeCharacter{2086}{\ensuremath{_6}}
+  \DeclareUnicodeCharacter{2087}{\ensuremath{_7}}
+  \DeclareUnicodeCharacter{2088}{\ensuremath{_8}}
+  \DeclareUnicodeCharacter{2089}{\ensuremath{_9}}
+  \DeclareUnicodeCharacter{207A}{\ensuremath{^+}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \DeclareUnicodeCharacter{2013}{--}
+  \DeclareUnicodeCharacter{2014}{---}
+  \DeclareUnicodeCharacter{2019}{'}
+  \DeclareUnicodeCharacter{201C}{``}
+  \DeclareUnicodeCharacter{201D}{''}
+  \DeclareUnicodeCharacter{00AE}{\textregistered}
+  \DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+  \DeclareUnicodeCharacter{2061}{}
+  \DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+  \DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+  \DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+  \DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+  \DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+  \DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+  \DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\fi
+\usepackage{url}
+\usepackage{multicol}
+\usepackage{hyphenat}
+
+% =============================================================================
+% COLORES
+% =============================================================================
+
+\definecolor{Pantone635C}{cmyk}{0.32, 0, 0.1, 0}
+\definecolor{Pantone2184C}{cmyk}{0.87, 0.32, 0, 0}
+\definecolor{Pantone2267C}{cmyk}{0.36, 0, 0.49, 0}
+\definecolor{Pantone2285C}{cmyk}{0.44, 0, 0.86, 0}
+\definecolor{Pantone236C}{cmyk}{0.5, 0.38, 0, 0}
+\definecolor{Pantone211C}{cmyk}{0, 0.60, 0, 0}
+\definecolor{Pantone106C}{cmyk}{0.1, 0, 0.79, 0}
+\definecolor{Pantone012C}{cmyk}{0, 0.2, 1, 0}
+\definecolor{Pantone2395C}{cmyk}{0.23,0.96,0,0}
+\definecolor{PantonePurpleC}{cmyk}{0.36,0.89,0,0}
+\definecolor{Pantone213C}{cmyk}{0, 0.95, 0.09, 0}
+\definecolor{ChangeHighlightCyan}{RGB}{170,230,245}
+
+% Resaltado de texto. Se carga después de xcolor para que todos los nombres de
+% color estén definidos antes de usar \sethlcolor.
+\usepackage{soul}
+\soulregister\cite7
+\soulregister\ref7
+\soulregister\pageref7
+\soulregister\textsuperscript7
+\soulregister\path7
+\soulregister\gls7
+\soulregister\glsfirst7
+\sethlcolor{yellow}
+\newcommand{\hlceleste}[1]{{\sethlcolor{ChangeHighlightCyan}\hl{#1}}}
+\let\hlgreen\hlceleste
+\let\hlcyan\hlceleste
+\newcommand{\hlred}[1]{{\sethlcolor{red}\hl{#1}}}
+\newcommand{\hlorange}[1]{{\sethlcolor{orange}\hl{#1}}}
+\newcommand{\hlpurple}[1]{{\sethlcolor{purple}\hl{#1}}}
+
+% Marca de lectura temporal para material que no forma parte de la tesis final.
+\usepackage{eso-pic}
+\newcommand{\StartTemporaryStrikethrough}{%
+  \AddToShipoutPictureFG{%
+    \AtPageLowerLeft{%
+      \setlength{\unitlength}{1pt}%
+      \begin{picture}(0,0)%
+        \color{red!35}%
+        \linethickness{0.7pt}%
+        \multiput(35,95)(0,28){24}{\line(1,0){525}}%
+      \end{picture}%
+    }%
+  }%
+}
+\newcommand{\StopTemporaryStrikethrough}{%
+  \clearpage
+  \ClearShipoutPictureFG
+}
+
+% =============================================================================
+% FORMATO Y ESTILO
+% =============================================================================
+
+\usepackage{mdframed}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{emptypage}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{needspace}
+
+% Jerarquía visual de capítulos y secciones.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{ThesisBlue}}
+  {\raggedleft\fontsize{38}{40}\selectfont\color{ThesisAccent}\thechapter}
+  {-1.1ex}
+  {\raggedright\Huge}
+  [\vspace{0.8ex}\color{ThesisAccent}\titlerule]
+
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\Huge\bfseries\color{ThesisBlue}}
+  {}
+  {0pt}
+  {\raggedright}
+  [\vspace{0.8ex}\color{ThesisAccent}\titlerule]
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{ThesisBlue}}
+  {\thesection}
+  {0.75em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{ThesisTeal}}
+  {\thesubsection}
+  {0.75em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{ThesisBlue}}
+  {\thesubsubsection}
+  {0.75em}
+  {}
+
+\titlespacing*{\chapter}{0pt}{0pt}{30pt}
+\titlespacing*{\section}{0pt}{3.0ex plus 0.8ex minus 0.3ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2.4ex plus 0.6ex minus 0.3ex}{0.9ex}
+\titlespacing*{\subsubsection}{0pt}{2.0ex plus 0.5ex minus 0.2ex}{0.7ex}
+
+% Evitar títulos aislados al final de una página. Si no queda espacio para el
+% título y varias líneas de texto, el encabezado se desplaza a la página siguiente.
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+
+% Listas compactas pero respiradas, con sangría consistente.
+\setlist[itemize]{%
+  leftmargin=*,
+  itemsep=0.2\baselineskip,
+  topsep=0.35\baselineskip,
+  parsep=0pt,
+  partopsep=0pt
+}
+\setlist[enumerate]{%
+  leftmargin=*,
+  itemsep=0.2\baselineskip,
+  topsep=0.35\baselineskip,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% Encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\bfseries\color{ThesisBlue}\thepage}
+\fancyhead[RE]{\small\color{ThesisGray}\nouppercase{\leftmark}}
+\fancyhead[LO]{\small\color{ThesisGray}\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{ThesisAccent}\leaders\hrule height \headrulewidth\hfill}%
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{ThesisGray}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% Tabla de contenidos y listas: números y jerarquías más claros.
+\setcounter{tocdepth}{2}
+\setlength{\cftbeforechapskip}{0.55em}
+\setlength{\cftbeforesecskip}{0.08em}
+\setlength{\cftchapnumwidth}{2.8em}
+\setlength{\cftsecnumwidth}{3.2em}
+\renewcommand{\cftchapfont}{\bfseries\color{ThesisBlue}}
+\renewcommand{\cftchappagefont}{\bfseries\color{ThesisBlue}}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\color{ThesisGray}}
+\renewcommand{\cftsecpagefont}{\color{ThesisGray}}
+\renewcommand{\cfttoctitlefont}{\Huge\bfseries\color{ThesisBlue}}
+\renewcommand{\cftaftertoctitle}{%
+  \par\vspace{0.8ex}%
+  {\color{ThesisAccent}\hrule height 0.4pt}%
+  \vspace{1.5em}%
+}
+% Se aplica al comenzar el documento porque hyperref y glossaries pueden
+% redefinir el comando después de cargar tocloft.
+\AtBeginDocument{\pretocmd{\tableofcontents}{\cleardoublepage}{}{}}
+
+% =============================================================================
+% ÍNDICES Y LISTAS
+% =============================================================================
+
+\makeatletter
+\newcommand{\customlistoffigures}{%
+  \chapter*{\listfigurename}%
+  \markboth{\listfigurename}{\listfigurename}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\listfigurename}%
+  \@starttoc{lof}%
+}
+
+\newcommand{\customlistoftables}{%
+  \chapter*{\listtablename}%
+  \markboth{\listtablename}{\listtablename}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\listtablename}%
+  \@starttoc{lot}%
+}
+\makeatother
+
+% =============================================================================
+% REFERENCIAS Y GLOSARIOS
+% =============================================================================
+
+\usepackage{cite}
+
+% =============================================================================
+% HIPERVÍNCULOS (SIEMPRE ENTRE LOS ÚLTIMOS)
+% =============================================================================
+
+\PassOptionsToPackage{pdfpagelabels=false,unicode=true}{hyperref}
+\usepackage{hyperref}
+\usepackage{pdfcomment}
+% Asociar la nota al propio texto resaltado. De este modo Foxit muestra el
+% comentario al pulsar el resaltado y también lo incluye en su panel de
+% comentarios; no queda escondido como un icono en el borde de la página.
+\newcommand{\comentariopdf}[2]{%
+  \pdfmarkupcomment[
+    author={Revisión},
+    subject={Comentario},
+    markup=Highlight,
+    color={1 1 0},
+    opacity=1,
+    open=true
+  ]{#1}{#2}%
+}
+\usepackage{bookmark}
+\usepackage[acronym,nomain,nonumberlist,toc]{glossaries}
+\ifdefined\compilingmain
+  \makenoidxglossaries
+\fi
+\input{glosario/glosario}
+
+% Las formas \glsfirst y \glsfirstplural muestran la definición completa y,
+% a continuación, marcan la entrada como usada para que las menciones
+% posteriores empleen solo la sigla.
+\let\thesisoriginalglsfirst\glsfirst
+\renewcommand{\glsfirst}[2][]{%
+  \thesisoriginalglsfirst[#1]{#2}\glsunset{#2}%
+}
+\let\thesisoriginalglsfirstplural\glsfirstplural
+\renewcommand{\glsfirstplural}[2][]{%
+  \thesisoriginalglsfirstplural[#1]{#2}\glsunset{#2}%
+}
+
+% =============================================================================
+% CONFIGURACIONES ADICIONALES DEL HIPERVÍNREF
+% =============================================================================
+
+\hypersetup{%
+    hypertexnames=false,
+    colorlinks=true,
+    linkcolor=ThesisBlue,
+    citecolor=ThesisTeal,
+    urlcolor=ThesisBurgundy,
+    filecolor=ThesisBurgundy,
+    anchorcolor=ThesisBlue,
+    linktoc=all,
+    breaklinks=true,
+    pdfborder={0 0 0},
+    bookmarksopen=true,
+    bookmarksnumbered=true,
+    pdfdisplaydoctitle=true,
+    pdfpagemode=UseOutlines,
+    pdftitle={Estudio avanzado de la relación dosis--efecto en la terapia con radiomicroesferas de 90Y para tumores hepáticos},
+    pdfauthor={Sebastián Gossio},
+    pdfsubject={Tesis doctoral en Tecnología Nuclear},
+    pdfkeywords={dosimetría, microdosimetría, radioembolización, microesferas, 90-Y, 3Dosim}
+}
+
+\urlstyle{same}
+\Urlmuskip=0mu plus 1mu\relax

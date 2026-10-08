@@ -1,0 +1,46 @@
+# Archivos auxiliares regenerables de LaTeX.
+# Los PDF se conservan: main.pdf y los documentos fuente forman parte del proyecto.
+*.aux
+*.bbl
+*.blg
+*.log
+*.toc
+*.lof
+*.lot
+*.xdv
+*.dvi
+*.upa
+*.upb
+*.synctex
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ind
+*.ilg
+*.nav
+*.snm
+*.vrb
+
+# Archivos temporales y caches.
+/tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Archivos del sistema.
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuracion local sensible.
+.env
+.env.*
+!.env.example

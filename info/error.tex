@@ -1,0 +1,311 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=2.4cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Informe de incidente de versiones y restauración del manuscrito},
+  pdfauthor={Auditoría técnica del proyecto}
+}
+
+\setlist[itemize]{leftmargin=*,itemsep=0.35em,topsep=0.4em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em,topsep=0.4em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\archivo}[1]{\path{#1}}
+\newcommand{\estado}[1]{\textbf{#1}}
+
+\title{Informe de incidente de versiones\\
+       y restauración del manuscrito}
+\author{Auditoría técnica del proyecto}
+\date{27 de agosto de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+El retroceso percibido en el manuscrito fue real, pero no respondió a una única
+causa. La frase sobre radioterapia de haz externo fue solamente un ejemplo que
+permitió detectar un problema más amplio. La revisión encontró, por un lado, un
+artefacto de compilación desactualizado que mostraba una versión anterior del
+texto y, por otro, correcciones aceptadas que efectivamente habían desaparecido
+de algunos archivos fuente. Además, durante la intervención se observó una
+rematerialización automática del espacio de trabajo que reemplazó el estado
+local de Git y los artefactos de compilación. Se realizó una auditoría integral
+de los cambios y comentarios disponibles, se restauraron las regresiones
+identificadas y se verificó el manuscrito mediante una compilación limpia.
+\end{abstract}
+
+\section{Objeto y alcance}
+
+Este documento registra el incidente de persistencia y versiones observado el
+27 de agosto de 2026. Su propósito es dejar constancia de:
+
+\begin{itemize}
+  \item qué se observó y qué evidencias permitieron confirmarlo;
+  \item por qué una gran cantidad de cambios parecían haberse perdido;
+  \item qué regresiones reales se localizaron y restauraron;
+  \item qué comprobaciones se realizaron después de la restauración; y
+  \item qué medidas reducen el riesgo de que el problema vuelva a pasar
+        inadvertido.
+\end{itemize}
+
+La auditoría no se limitó a la oración señalada inicialmente. Se reconciliaron
+los 130 cambios controlados y los 103 hilos conservados en
+\archivo{comentarios/comments.json} y
+\archivo{comentarios/comments-2026-08-11.md} con los archivos fuente incluidos
+por \archivo{main.tex}.
+
+\section{Resumen ejecutivo del diagnóstico}
+
+Se distinguieron tres fenómenos diferentes:
+
+\begin{enumerate}
+  \item \estado{Vista compilada desactualizada.} El archivo
+        \archivo{main.xdv} disponible al comenzar el diagnóstico contenía texto
+        anterior al que figuraba en los archivos \archivo{.tex}. Por lo tanto,
+        abrir o regenerar el PDF a partir de ese artefacto daba la impresión de
+        que muchas modificaciones del manuscrito habían sido revertidas.
+
+  \item \estado{Regresiones reales en el fuente.} La comparación con el registro
+        de revisiones mostró que varias correcciones aceptadas ya no estaban en
+        los archivos \archivo{.tex}. Estas pérdidas no podían explicarse solo
+        por una previsualización vieja y debieron restaurarse explícitamente.
+
+  \item \estado{Reemplazo del estado local.} Durante la reparación, al comenzar
+        un nuevo turno el 27 de agosto de 2026 a las 12:24:58 UTC, se observó que
+        el espacio de trabajo volvió a materializar el directorio
+        \archivo{.git}, \archivo{main.xdv} y otros artefactos correspondientes a
+        una instantánea anterior. Los commits locales y el PDF limpio generados
+        minutos antes dejaron de estar presentes.
+\end{enumerate}
+
+La conclusión práctica es que la frase citada inicialmente no era un caso
+aislado: funcionó como indicador de una combinación entre caché de compilación,
+regresiones del contenido y persistencia inestable del estado local.
+
+\section{Evidencias}
+
+\subsection{Diferencia entre el fuente y el artefacto compilado}
+
+En el archivo fuente
+\archivo{capitulos/introduccion/introduccion_v2.tex} se encontraba la redacción
+corregida:
+
+\begin{quote}
+``\ldots{} un equipo situado fuera del cuerpo genera un haz de radiación
+\ldots{}; es el haz, no el equipo, el que atraviesa la piel y los tejidos
+interpuestos hasta alcanzar el tumor.''
+\end{quote}
+
+Sin embargo, la extracción de texto del \archivo{main.xdv} existente al inicio
+mostró una formulación anterior según la cual la radiación era emitida por una
+máquina externa que atravesaba la piel. Esa versión no coincidía con el fuente
+incluido por \archivo{main.tex}.
+
+La incoherencia también se manifestó en los recursos gráficos: el artefacto
+antiguo conservaba una referencia a \archivo{imagenes/alta_d1.JPG}, mientras que
+el fuente vigente utilizaba \archivo{imagenes/alta_d1_es.png}. La presencia
+simultánea de texto y recursos pertenecientes a estados distintos confirmó que
+el artefacto compilado no representaba fielmente el árbol de fuentes disponible.
+
+\subsection{Estado de control de versiones}
+
+En la primera inspección, el historial Git local contenía únicamente un commit
+inicial que registraba \archivo{.gitignore}; la mayor parte de la tesis aparecía
+sin seguimiento. En esas condiciones, Git no permitía reconstruir de manera
+confiable la secuencia completa de cambios del manuscrito.
+
+Durante el primer intento de reparación se generaron commits locales y una
+compilación limpia. Tras la rematerialización de las 12:24:58 UTC, esos commits
+y el PDF recién generado ya no estaban disponibles, y reapareció el estado
+anterior. Posteriormente, el proyecto pasó a mostrar un historial de
+instantáneas generado por la aplicación. Esta secuencia demuestra que el
+directorio local de Git no se mantuvo inmutable durante el incidente.
+
+\subsection{Regresiones confirmadas mediante los comentarios}
+
+Los archivos de comentarios proporcionaron una fuente independiente para
+comprobar cuáles correcciones habían sido aceptadas. La comparación mostró que
+no todo el problema pertenecía al PDF o al XDV: algunas formulaciones antiguas
+habían reaparecido en el propio LaTeX.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}
+                              >{\raggedright\arraybackslash}X
+                              >{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+\textbf{Área} & \textbf{Regresión o inconsistencia encontrada} & \textbf{Resultado} \\
+\midrule
+Introducción & Pérdida del título ``Radioterapia interna con radiomicroesferas de
+\(^{90}\mathrm{Y}\)''. & Restaurado \\
+Organización de la tesis & Omisión de la discusión de resultados y de la
+integración entre los desarrollos dosimétricos y microdosimétricos. & Restaurado \\
+Fusión de imágenes & Reaparición del título incrustado y ausencia del rótulo
+LaTeX ``Fusión CT--PET \#46''. & Restaurado \\
+Segmentaciones & Ausencia de las leyendas que identifican hígado no tumoral,
+región peritumoral y tumor. & Restaurado \\
+Geometría voxelizada & Descripciones que suponían vóxeles o fuentes cúbicas,
+aunque sus dimensiones pueden diferir entre ejes. & Corregido \\
+Convergencia Monte Carlo & Uso de la expresión imprecisa ``estadística
+confiable'' sin indicar el criterio aplicado. & Corregido \\
+Representación de dosis & Denominación de isosuperficies para elementos que en
+la imagen son contornos planos de igual dosis. & Corregido \\
+Edición menor & Retrocesos de puntuación matemática, mayúsculas, espacios y
+tabulaciones registrados en las revisiones. & Restaurado \\
+\bottomrule
+\end{tabularx}
+\caption{Principales regresiones encontradas en la auditoría integral.}
+\label{tab:regresiones}
+\end{table}
+
+\section{Análisis causal}
+
+\subsection{Hechos comprobados}
+
+\begin{itemize}
+  \item El fuente y el XDV inicial no pertenecían al mismo estado del documento.
+  \item Varias correcciones aceptadas faltaban realmente en los archivos fuente.
+  \item El estado local de Git y los artefactos de compilación fueron reemplazados
+        entre dos turnos de trabajo.
+  \item El control de versiones inicial no registraba la mayor parte del proyecto
+        y, por lo tanto, no era una copia de seguridad suficiente.
+\end{itemize}
+
+\subsection{Interpretación más probable}
+
+La evidencia es compatible con una rematerialización automática del espacio de
+trabajo a partir de una instantánea administrada por la aplicación. Esa
+rematerialización habría repuesto simultáneamente metadatos de Git y artefactos
+de compilación antiguos. A su vez, la instantánea utilizada ya contenía algunas
+regresiones en los archivos fuente.
+
+No se dispone, dentro del proyecto, de los registros internos del servicio que
+permitirían atribuir el incidente a un componente específico. Por ello, esta
+explicación debe considerarse una inferencia técnica respaldada por la secuencia
+observada, y no una identificación definitiva del fallo del sistema.
+
+\section{Restauración realizada}
+
+La restauración se efectuó sobre el conjunto del manuscrito, no mediante una
+sustitución aislada de la frase de ejemplo. En particular:
+
+\begin{itemize}
+  \item se revisaron los cambios controlados y los hilos de comentarios contra
+        los capítulos que realmente incluye \archivo{main.tex};
+  \item se recuperaron las modificaciones resumidas en la
+        Tabla~\ref{tab:regresiones};
+  \item se conservaron los cambios posteriores ya presentes en el manuscrito,
+        evitando reemplazar capítulos completos por copias antiguas;
+  \item se eliminó la dependencia de la previsualización desactualizada mediante
+        una compilación limpia; y
+  \item se dejó un registro adicional en
+        \archivo{comentarios/auditoria-restauracion-2026-08-27.md}.
+\end{itemize}
+
+\section{Verificación posterior}
+
+Después de la restauración se ejecutó una compilación limpia con XeLaTeX y
+BibTeX mediante \archivo{latexmk}. El resultado fue un PDF de 117 páginas sin
+errores de compilación, citas indefinidas ni referencias cruzadas indefinidas.
+
+También se realizaron comprobaciones textuales y visuales. Se verificó que:
+
+\begin{itemize}
+  \item la redacción correcta sobre el haz externo está presente;
+  \item las formulaciones antiguas detectadas ya no aparecen en el PDF limpio;
+  \item el título de radioterapia interna fue recuperado;
+  \item el rótulo ``Fusión CT--PET \#46'' y las leyendas de segmentación son
+        visibles; y
+  \item las descripciones de vóxeles, convergencia e isodosis coinciden con las
+        correcciones aceptadas.
+\end{itemize}
+
+Estas pruebas validan el estado restaurado en el momento de cierre del informe;
+no garantizan por sí solas que una rematerialización futura conserve exactamente
+el mismo estado.
+
+\section{Pendientes que no deben confundirse con errores de versión}
+
+Durante la auditoría se conservaron deliberadamente varios comentarios que
+requieren respaldo bibliográfico, una decisión científica o un recurso gráfico.
+No fueron completados con contenido inventado:
+
+\begin{itemize}
+  \item C032: elección fundamentada entre ``rango'' y ``alcance'' de los
+        electrones;
+  \item C035: parámetros empleados en las equivalencias hepáticas a una fracción;
+  \item C042: rediseño de la figura general de 3Dosim;
+  \item C051: derivación de la EUD y supuesto de independencia entre
+        subvolúmenes;
+  \item C-FIG-2.10: procedencia bibliográfica de la figura de MAA y microesferas;
+        y
+  \item C-FIG-2.12: incorporación de una imagen del vial de microesferas.
+\end{itemize}
+
+Estos puntos deben resolverse por su propio flujo de revisión y no constituyen
+evidencia de que la restauración haya quedado incompleta.
+
+\section{Medidas preventivas recomendadas}
+
+\begin{enumerate}
+  \item \estado{Tomar los archivos \archivo{.tex} como fuente de verdad.} Un PDF,
+        XDV o archivo auxiliar puede pertenecer a otra versión y no debe usarse
+        para decidir si una corrección sigue vigente.
+
+  \item \estado{Compilar desde cero después de una restauración.} Conviene
+        eliminar o regenerar los auxiliares y comprobar que el PDF resultante se
+        construye exclusivamente a partir del árbol de fuentes actual.
+
+  \item \estado{Mantener bajo seguimiento todos los fuentes y recursos.} La
+        capacidad de recuperación disminuye drásticamente si capítulos,
+        bibliografía o imágenes quedan fuera del historial.
+
+  \item \estado{Crear puntos de control verificables.} Al finalizar una sesión
+        importante, debe comprobarse que la instantánea o commit visible en la
+        aplicación contiene efectivamente los archivos modificados.
+
+  \item \estado{Conservar un registro de aceptación.} Los archivos de comentarios
+        fueron esenciales para distinguir una preferencia pendiente de una
+        corrección ya aprobada. Deben mantenerse junto al manuscrito.
+
+  \item \estado{Aplicar una prueba de regresión breve.} Antes de continuar con
+        nuevas ediciones, buscar un conjunto de frases, títulos y leyendas
+        representativos y verificar también el número de páginas y la ausencia
+        de referencias indefinidas.
+
+  \item \estado{No sobrescribir capítulos completos para reparar un fragmento.}
+        La restauración debe hacerse por diferencias puntuales, porque una copia
+        antigua podría recuperar una corrección y borrar muchas otras más
+        recientes.
+\end{enumerate}
+
+\section{Conclusión}
+
+La preocupación por el retroceso del manuscrito estaba justificada. El ejemplo
+de la radioterapia de haz externo reveló un problema más extenso: coexistían una
+previsualización compilada desactualizada, regresiones auténticas en el fuente y
+un reemplazo observable del estado local del espacio de trabajo. La auditoría
+integral permitió restaurar las correcciones documentadas y validar un PDF
+limpio de 117 páginas. El incidente no debe considerarse resuelto únicamente
+porque una frase vuelva a verse bien; la protección efectiva depende de
+controlar el conjunto de fuentes, verificar las instantáneas persistidas y
+repetir comprobaciones de regresión después de cada rematerialización.
+
+\end{document}

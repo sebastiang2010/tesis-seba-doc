@@ -1,0 +1,2420 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.25cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+
+\definecolor{azul3dosim}{RGB}{34,78,121}
+\definecolor{rojoalerta}{RGB}{145,35,45}
+\definecolor{verdeexploratorio}{RGB}{30,105,72}
+\definecolor{grisCodigo}{RGB}{246,247,249}
+\definecolor{verdeCodigo}{RGB}{25,110,65}
+
+\lstdefinestyle{matlab3dosim}{
+  language=Matlab,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{azul3dosim}\bfseries,
+  commentstyle=\color{verdeCodigo},
+  stringstyle=\color{rojoalerta},
+  backgroundcolor=\color{grisCodigo},
+  frame=single,
+  rulecolor=\color{black!20},
+  numbers=left,
+  numberstyle=\tiny\color{black!55},
+  stepnumber=1,
+  numbersep=7pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=4,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\newcommand{\metrica}[1]{\textcolor{azul3dosim}{\textbf{#1}}}
+\newcommand{\advertencia}[1]{\textcolor{rojoalerta}{\textbf{#1}}}
+\newcommand{\exploratorio}[1]{\textcolor{verdeexploratorio}{\textbf{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\citaHenry}{\hyperref[ref:henry]{Henry et al. (2026)}}
+\newcommand{\citaGulec}{\hyperref[ref:gulec]{Gulec et al. (2010)}}
+\newcommand{\citaWalrand}{\hyperref[ref:walrand]{Walrand et al. (2014)}}
+\newcommand{\citaHogberg}{\hyperref[ref:hogberg]{Högberg et al. (2015)}}
+\newcommand{\citaPasciak}{\hyperref[ref:pasciak]{Pasciak et al. (2016)}}
+\newcommand{\citaFong}{\hyperref[ref:fong]{Fong et al. (2026)}}
+\newcommand{\citaMoretti}{\hyperref[ref:moretti]{Moretti et al. (2026)}}
+
+\title{Ampliación multiescala del módulo de microestructuras de 3Dosim\\
+\large Métricas espaciales, microanatómicas, funcionales y radiobiológicas para investigar mecanismos relacionados con REILD}
+\author{}
+\date{24 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este informe propone una ampliación computacional del módulo de microestructuras de 3Dosim. El objetivo es relacionar la dosimetría macroscópica voxelizada con modelos probabilísticos de deposición de microesferas, geometrías lobulillares, fuego cruzado, conectividad espacial, tasa de dosis y reserva funcional hepática. La propuesta separa inicialmente dos ramas: el modelo estructural terminal y no agrupado de \citaGulec, y el modelo estocástico de clústeres con dosimetría recalculada de \citaHenry. La imagen PET permite restringir la actividad y el número de microesferas, pero no permite decidir si un vóxel contiene clústeres; en ausencia de histología, ambas ramas deben analizarse como escenarios alternativos. La finalidad inicial no es predecir clínicamente la enfermedad hepática inducida por radioembolización (REILD), sino producir variables físicas y funcionales reproducibles que puedan evaluarse posteriormente como posibles factores asociados con toxicidad, de acuerdo con las cautelas clínicas de \citaFong. Los factores relativos de Gulec se conservan fijos únicamente como referencia del caso no agrupado; cualquier geometría clusterizada requiere una nueva convolución o simulación de transporte.
+\end{abstract}
+
+\section*{Guía de uso de las referencias}
+
+Las citas dentro del texto son enlaces navegables hacia la bibliografía final.
+Cada fuente cumple una función diferente en la propuesta:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{Referencia} & \textbf{Uso principal en este informe} \\
+\midrule
+\citaHenry & Generación estocástica de depósitos en un volumen tumoral homogéneo mediante población, diámetro y distancia entre clústeres; cálculo de microdosimetría por convolución con un kernel de $^{90}$Y. No detecta clústeres en el PET ni define arteriolas, lobulillos o parámetros validados para hígado no tumoral. \\
+\citaGulec & Geometría lobulillar, localización en ramas arteriales terminales y tractos portales, estructuras hepáticas, fuego cruzado y factores relativos de dosis bajo una representación no agrupada. \\
+\citaWalrand & Atrapamiento no uniforme, granularidad espacial, estructuras ocupadas y no ocupadas y preservación por heterogeneidad. \\
+\citaHogberg & Evidencia histológica y de transporte compatible con atrapamiento en vasos mayores antes de alcanzar ramas arteriales terminales. \\
+\citaPasciak & Dependencia de la microdistribución de dosis con el número y la densidad de microesferas. \\
+\citaFong & Variables clínicas, eventos hepáticos adversos y límites para interpretar las métricas como predictores de REILD. \\
+\citaMoretti & Diferencias entre metodologías de planificación, transporte Monte Carlo, dosis cruzada y necesidad de validación dosimétrica. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section{Problema científico}
+
+El módulo actual de 3Dosim estima la dosis absorbida en arteria hepática, vena porta, conducto biliar, parénquima y vena central mediante factores relativos (R) asociados con escenarios discretos de ocupación arteriolar, siguiendo el marco microanatómico de \citaGulec. La relación implementada es
+
+\begin{equation}
+R_s=\frac{D_s}{D_{\mathrm{lobulillo}}},
+\qquad
+D_s=R_sD_{\mathrm{lobulillo}},
+\label{eq:R_actual}
+\end{equation}
+
+donde $D_s$ es la dosis media de una estructura $s$. Esta aproximación permite trasladar relaciones microanatómicas bibliográficas a una dosis macroscópica, pero no describe explícitamente la distribución espacial de las microesferas, el tamaño de los clústeres ni la variabilidad entre lobulillos, aspectos analizados por \citaWalrand, \citaPasciak{} y \citaHenry.
+
+Para investigar REILD y otros patrones de toxicidad hepática no es suficiente considerar únicamente la dosis media del hígado no tumoral, el DVH acumulado y un valor medio por microestructura. Deben integrarse cuatro dimensiones:
+
+\begin{equation}
+\boxed{
+\text{reserva basal}
++\text{volumen funcional irradiado}
++\text{patrón espacial y microestructural}
++\text{tasa de dosis}
+}
+\label{eq:marco_general}
+\end{equation}
+
+La expresión~\eqref{eq:marco_general} es un marco conceptual, no una ecuación predictiva. REILD es un desenlace multifactorial y no debe inferirse a partir de un único umbral de dosis; esta cautela se fundamenta en el análisis clínico de eventos hepáticos adversos de \citaFong.
+
+\section{Objetivos de la ampliación}
+
+La ampliación propuesta debería permitir:
+
+\begin{enumerate}
+\item conservar la actividad y el número de microesferas al desagregar cada vóxel, utilizando la dosis macroscópica como referencia de validación;
+\item desagregar la actividad de cada vóxel en distribuciones plausibles de microesferas;
+\item incorporar ocupación arteriolar y clustering;
+\item calcular distribuciones de dosis por microestructura;
+\item separar self-dose y fuego cruzado;
+\item cuantificar tejido y lobulillos relativamente preservados;
+\item analizar conectividad portal--sinusoidal--central;
+\item incorporar tasa de dosis, BED e incertidumbre;
+\item relacionar las métricas físicas con función hepática y seguimiento clínico.
+\end{enumerate}
+
+\advertencia{El módulo no debería presentarse inicialmente como predictor clínico de REILD.} Su primera función sería generar métricas exploratorias reproducibles para una validación posterior.
+
+\section{Arquitectura computacional propuesta}
+
+La primera implementación debe bifurcarse después de calcular la actividad y
+el número de microesferas:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{Etapa} & \textbf{Operación} \\
+\midrule
+Entrada común & PET/CT, segmentaciones, actividad por vóxel, actividad por esfera y número de microesferas. \\
+Rama Gulec & Microesferas por arteriola $\rightarrow$ escenario de ocupación $\rightarrow$ factores estructurales $R^{\mathrm{G}}$. \\
+Rama Henry & Concentración de microesferas $\rightarrow$ realizaciones estocásticas de depósitos $\rightarrow$ convolución con kernel de dosis $\rightarrow$ micro-DVH. \\
+Extensión futura & Inserción de clústeres en una geometría vascular y lobulillar explícita $\rightarrow$ transporte PHITS/MCNP/TOPAS. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+El cálculo macroscópico y el microscópico deben conservar una relación verificable, pero no deben forzarse a producir la misma dosis en cada vóxel después de cambiar la geometría de las fuentes. La actividad clínica determina la restricción de la fuente microscópica; la dosis se recalcula mediante convolución o transporte y después se compara con la dosimetría macroscópica. La necesidad de comparar metodologías y conservar el transporte entre regiones se apoya en \citaMoretti; la desagregación microscópica se apoya en \citaHenry{} y \citaPasciak.
+
+\section{Conversión de actividad a número de microesferas}
+
+El número estimado de microesferas se obtiene mediante el cociente entre la actividad del vóxel y la actividad por microesfera. Ambas deben estar expresadas en el mismo instante de referencia. En ese caso, el decaimiento común se cancela y \metrica{no se aplica ninguna corrección temporal adicional al cociente}.
+
+La corrección temporal solo es necesaria para armonizar entradas referidas a instantes diferentes. Por ejemplo, si $A_v$ está referida al inicio del PET, $t_{\mathrm{PET}}$, y la actividad nominal por esfera está referida a la calibración, $t_{\mathrm{cal}}$, puede calcularse
+
+\begin{equation}
+N_{\mu\mathrm{S},v}
+=\frac{A_v(t_{\mathrm{PET}})}
+{a_{\mu\mathrm{S}}(t_{\mathrm{cal}})
+e^{-\lambda(t_{\mathrm{PET}}-t_{\mathrm{cal}})}}.
+\label{eq:armonizacion_temporal}
+\end{equation}
+
+De forma equivalente, puede retrocorregirse $A_v$ al instante de calibración. Debe verificarse en los metadatos si la reconstrucción PET ya está corregida por decaimiento para no aplicar la corrección dos veces. Esta cancelación supone que no hay migración o pérdida de microesferas y que la actividad voxelizada representa únicamente el mismo radionúclido; no elimina las incertidumbres de calibración, cuantificación PET, volumen parcial o actividad residual.
+
+Las entradas obligatorias serían:
+
+\begin{itemize}
+\item producto y material de la microesfera;
+\item actividad por esfera y su instante de referencia;
+\item mapa de actividad voxelizada, su instante de referencia y el estado de corrección por decaimiento;
+\item fecha y hora de calibración, administración y adquisición PET para armonización y trazabilidad;
+\item actividad preparada, residual e inyectada;
+\item volumen del vóxel;
+\item volumen lobulillar efectivo;
+\item número de tríadas o arteriolas representadas.
+\end{itemize}
+
+La actividad por esfera no debe tratarse como constante universal del producto: puede depender del tipo de microesfera, el lote y el instante de referencia. Sin embargo, una vez fijada para una población de microesferas, su decaimiento común con la actividad del vóxel no modifica el número inferido. Las diferencias de actividad inicial por esfera sí modifican el número y la distribución de partículas, aspectos centrales en los modelos de \citaPasciak{} y \citaHenry.
+
+\paragraph{Implementación MATLAB con las entradas actuales.}
+
+\begin{lstlisting}[style=matlab3dosim]
+A_voxel_Bq = actividadPET_Bq(i,j,k);
+D_voxel_Gy = dosisMC_Gy(i,j,k);
+
+% Ambas actividades ya estan referidas al mismo instante
+N_esferas_voxel = A_voxel_Bq / actividadEsfera_Bq;
+\end{lstlisting}
+
+\section{Ocupación arteriolar y clustering}
+
+El número de microesferas del vóxel permite calcular una carga arteriolar media,
+pero no permite observar la existencia de clústeres. Si
+$N_{\mathrm{AH},v}$ es el número de arteriolas hepáticas terminales
+representadas en el vóxel, la cantidad accesible para 3Dosim es
+
+\begin{equation}
+\eta_v=\frac{N_{\mu\mathrm{S},v}}{N_{\mathrm{AH},v}},
+\label{eq:microesferas_por_arteriola}
+\end{equation}
+
+que expresa el número medio de microesferas por arteriola. Esta variable puede
+utilizarse para seleccionar los escenarios actuales (1/12), (6/16), (3/6) o
+el escenario de ocupación total, pero \advertencia{no es un detector de
+clustering}. Dos distribuciones con el mismo $\eta_v$ pueden contener
+microesferas aproximadamente separadas o depósitos compactos muy distintos.
+
+Por ello deben definirse dos clases de cálculo y no mezclarlas dentro de una
+misma ecuación:
+
+\begin{itemize}
+\item $\mathcal M_{\mathrm{G}}$: modelo estructural basal de \citaGulec, con
+fuentes en arteriolas terminales, distribución no agrupada y dosimetría
+lobulillar mediante los factores estructurales ya implementados;
+\item $\mathcal M_{\mathrm{H}}$: modelo estocástico de depósitos inspirado en
+\citaHenry, en el que se muestrean población, diámetro y separación de los
+clústeres y la dosis microscópica se recalcula mediante convolución con un
+kernel de dosis o mediante transporte explícito.
+\end{itemize}
+
+La imagen PET no permite elegir entre $\mathcal M_{\mathrm{G}}$ y
+$\mathcal M_{\mathrm{H}}$ a escala microscópica. Además, \citaHenry{} no
+proporciona una probabilidad
+$P(\mathcal M_{\mathrm{H}}\mid\text{PET})$ ni una regla para decidir si un
+vóxel concreto contiene clústeres. En ausencia de histología específica, la
+primera implementación debe ejecutar ambos modelos como escenarios
+alternativos de sensibilidad y presentar sus resultados por separado. No debe
+sortearse aleatoriamente ``con clúster'' o ``sin clúster'' para cada vóxel sin
+una probabilidad previa sustentada por datos.
+
+\subsection{Comparación conceptual}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.16\textwidth}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{Aspecto} & \textbf{Modelo basal de Gulec/Sztejnberg} & \textbf{Modelo estocástico de Henry} \\
+\midrule
+Entrada calculable & $N_{\mu\mathrm{S},v}$ y $\eta_v=N_{\mu\mathrm{S},v}/N_{\mathrm{AH},v}$. & $N_{\mu\mathrm{S},v}$ o concentración de microesferas, más distribuciones histológicas de los depósitos. \\
+Hipótesis espacial & Fuentes no agrupadas que alcanzan arteriolas terminales del modelo lobulillar. & Depósitos estocásticos caracterizados por población, diámetro y separación. \\
+Geometría & Lobulillos, tractos portales y microestructuras hepáticas explícitas. & Volumen homogéneo de 2.2~cm de lado discretizado a 30~$\mu$m; sin árbol vascular ni lobulillos. \\
+Cálculo de dosis & Transporte Monte Carlo estructural y factores relativos para arteria, porta, vía biliar, parénquima y vena central. & Convolución de la distribución de actividad con un kernel de dosis de $^{90}$Y calculado con TOPAS. \\
+Salida principal & Dosis media por microestructura y efecto de fuego cruzado. & Mapa microscópico, DVH y percentiles fríos y calientes. \\
+Limitación para 3Dosim & No representa clústeres histológicos. & No identifica arteriolas, nivel proximal/terminal ni estructuras lobulillares. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Por tanto, \advertencia{carga arteriolar y clustering son conceptos distintos,
+pero no debe suponerse que sean estadísticamente independientes}. El propio
+análisis discutido por \citaHenry{} reconoce que población, tamaño y distancia
+entre depósitos no son estrictamente independientes. La cantidad $\eta_v$
+restringe cuántas microesferas deben distribuirse; no determina cómo quedan
+agrupadas.
+
+\paragraph{Implementación MATLAB de la ocupación actual.}
+
+\begin{lstlisting}[style=matlab3dosim]
+V_voxel_mm3 = prod(tamanoVoxel_mm);
+N_lobulillos = V_voxel_mm3 / volumenLobulillo_mm3;
+N_arteriolas = N_lobulillos * numeroTriadasPorLobulillo;
+
+% Carga arteriolar media: no detecta clustering
+uS_por_arteriola = N_esferas_voxel / N_arteriolas;
+
+if uS_por_arteriola > 0.7
+    escenario = "22";
+elseif uS_por_arteriola > 0.4
+    escenario = "3/6";
+elseif uS_por_arteriola > 0.2
+    escenario = "6/16";
+else
+    escenario = "1/12";
+end
+\end{lstlisting}
+
+Para evitar la confusión, el software debería almacenar dos bloques de parámetros:
+
+\begin{equation}
+\boldsymbol{\theta}_{\mathrm{occ}}
+=\left(q,p(N_a\mid Z_a=1)\right),
+\qquad
+\boldsymbol{\theta}_{\mathrm{cl}}
+=\left(p(C_{\mathrm{pop}}),p(C_{\mathrm{dia}}),
+p(C_{\mathrm{dist}}),p(\text{forma})\right),
+\label{eq:parametros_ocupacion_cluster}
+\end{equation}
+
+donde $\boldsymbol{\theta}_{\mathrm{occ}}$ describe la selección y carga de los sitios anatómicos y $\boldsymbol{\theta}_{\mathrm{cl}}$ describe la organización espacial de las partículas. No debe utilizarse $C_{\mathrm{dist}}$ como sustituto de $q$, ni la población del clúster como sustituto del número de microesferas por arteriola. Estos bloques pueden relacionarse mediante un modelo conjunto futuro, pero esa relación no puede deducirse del PET ni de los artículos de Gulec y Henry por separado.
+
+\subsection{Definición operacional de clúster}
+
+En este informe, un \textbf{clúster de microesferas} es una unidad de depósito microscópico formada por un conjunto espacialmente localizado de microesferas que el modelo representa mediante un centro, una extensión y una población. Es una definición computacional inspirada en observaciones histológicas, no una estructura anatómica nueva. Por tanto, un clúster no debe confundirse con:
+
+\begin{itemize}
+\item un vóxel caliente del PET, cuya escala es mucho mayor;
+\item un lobulillo hepático completo;
+\item una arteriola ocupada, porque una arteriola puede contener uno o varios depósitos separados;
+\item un grupo obtenido por un algoritmo estadístico como DBSCAN, salvo que se declare explícitamente esa regla de identificación.
+\end{itemize}
+
+Para el clúster $j$, sea $\mathcal C_j=\{\mathbf{x}_{jn}\}_{n=1}^{K_j}$ el conjunto de posiciones de sus microesferas y $\mathbf{c}_j$ su centro representativo. Una convención operacional reproducible para las tres variables mínimas utilizadas por \citaHenry{} es
+
+\begin{equation}
+C_{\mathrm{pop},j}=K_j,
+\qquad
+C_{\mathrm{dia},j}=\operatorname{diam}(\mathcal C_j),
+\qquad
+C_{\mathrm{dist},j}=\min_{h\ne j}\left\|\mathbf{c}_j-\mathbf{c}_h\right\|,
+\label{eq:definicion_cluster}
+\end{equation}
+
+donde $C_{\mathrm{pop}}$ es la población o número de microesferas, $C_{\mathrm{dia}}$ es el diámetro efectivo del depósito y $C_{\mathrm{dist}}$ es la distancia centro--centro al clúster vecino más próximo. Si la fuente histológica emplea otra definición de distancia o diámetro, esa convención debe conservarse en el software y en los metadatos. Sin esta regla, dos implementaciones pueden denominar ``clúster'' a objetos distintos.
+
+El clúster tampoco queda caracterizado únicamente por $K_j$. Dos depósitos con igual población pueden producir distribuciones de dosis diferentes si uno es compacto y el otro alargado o disperso. Conviene registrar además la forma, la orientación respecto del vaso y una medida de compactación, por ejemplo
+
+\begin{equation}
+\rho_{c,j}=\frac{K_j}{V_{c,j}},
+\qquad
+\phi_j=\frac{K_jV_{\mu\mathrm{S}}}{V_{c,j}},
+\label{eq:compactacion_cluster}
+\end{equation}
+
+donde $V_{c,j}$ es el volumen de la envolvente del clúster y $V_{\mu\mathrm{S}}$ el volumen físico de una microesfera. La fracción $\phi_j$ debe respetar una condición de empaquetamiento físicamente posible. Esta condición evita muestrear, por ejemplo, una población grande dentro de un diámetro demasiado pequeño.
+
+\paragraph{Alcance real del modelo de Henry.}
+
+\citaHenry{} no clasifica vóxeles clínicos como positivos o negativos para
+clustering. El artículo construye volúmenes matemáticos de 2.2~cm de lado,
+divididos en vóxeles isotrópicos de 30~$\mu$m, y genera distribuciones con
+concentraciones entre 5000 y 60000 microesferas por mililitro. En el modelo de
+referencia se muestrean las distribuciones histológicas de
+$C_{\mathrm{pop}}$, $C_{\mathrm{dia}}$ y $C_{\mathrm{dist}}$; después se
+colocan las microesferas dentro de los depósitos y se calcula la dosis por
+convolución con un kernel de dosis de $^{90}$Y obtenido con TOPAS.
+
+El modelo uniforme $M_{\mathrm{uni}}$ del artículo es solamente un comparador
+con microesferas equiespaciadas dentro de un volumen homogéneo. No es
+equivalente al modelo de \citaGulec, porque no contiene arteriolas terminales,
+tractos portales, lobulillos ni microestructuras hepáticas. Recíprocamente, el
+modelo de Gulec no puede convertirse en el modelo de Henry añadiendo un factor
+de corrección: al introducir clústeres debe generarse una distribución espacial
+nueva y recalcularse la dosis.
+
+Las distribuciones utilizadas por \citaHenry{} proceden originalmente de
+histología de la periferia de un único tumor metastásico colorrectal tratado
+con microesferas de resina. El artículo discute evidencias de otros tejidos y
+productos, pero reconoce la falta de datos de explantes para refinar las
+distribuciones en hígado normal y en otros tipos tumorales. Por tanto, para un
+estudio de REILD esas distribuciones deben considerarse una referencia
+metodológica y un escenario de sensibilidad, no una caracterización validada
+del hígado no tumoral de un paciente concreto.
+
+En consecuencia, el modelo de \citaHenry{} pertenece a un nivel microscópico
+generativo distinto del nivel de las imágenes clínicas. \advertencia{No es
+directamente practicable como reconstrucción paciente-específica a partir del
+PET/CT}: la imagen puede imponer la actividad total o el número de microesferas
+por vóxel, pero no revela la población, el diámetro, la separación ni la posición
+real de los clústeres. Su uso defendible en 3Dosim es generar escenarios
+microscópicos sintéticos y bandas de sensibilidad compatibles con la entrada
+macroscópica; ninguna realización debe presentarse como el patrón de deposición
+que ocurrió efectivamente en ese paciente.
+
+La salida conceptual de esta subsección es, por tanto, una descripción del
+depósito $j$ mediante su población, tamaño, separación, forma y posición
+interna. Estas variables indican \emph{cómo es} el clúster, pero todavía no
+indican \emph{dónde está} dentro del árbol vascular. Para convertirlo en una
+fuente anatómica de 3Dosim debe añadirse el nivel $L_j$ y una regla de
+asignación vascular, que son el objeto de la subsección siguiente.
+
+\subsection{Nivel anatómico del depósito: proximal o terminal}
+
+Las distribuciones de \citaHenry{} describen la geometría espacial final de los
+depósitos en un volumen matemático derivado de histología tumoral, pero no
+incluyen un árbol vascular, una tríada portal ni un identificador de lobulillo.
+Por tanto, no determinan si un clúster quedó retenido antes de una arteriola
+terminal o dentro del territorio terminal. Esa localización debe incorporarse
+como una variable anatómica adicional de 3Dosim.
+
+Esta variable anatómica no forma parte del algoritmo de Henry y el artículo no
+proporciona una distribución de probabilidad para muestrearla. Por ello, la
+distinción proximal--terminal pertenece a una extensión vascular posterior.
+No debe incluirse en la primera reproducción del modelo de Henry ni sortearse
+aleatoriamente sin una fuente histológica o hemodinámica adicional.
+
+Para cada clúster $j$ se propone registrar
+
+\begin{equation}
+L_j\in\{\mathrm{proximal},\mathrm{terminal}\},
+\label{eq:nivel_anatomico_cluster}
+\end{equation}
+
+donde $L_j=\mathrm{proximal}$ representa un depósito en una rama que alimenta a
+varias arteriolas terminales y $L_j=\mathrm{terminal}$ representa un depósito
+asociado directamente con una arteriola del tracto portal. La posibilidad de
+atrapamiento en vasos mayores antes de alcanzar las ramas terminales es
+compatible con el mecanismo discutido por \citaHogberg.
+
+Un clúster terminal puede asociarse con una arteriola $a$ mediante
+
+\begin{equation}
+g_{\mathrm{term}}(j)=a.
+\label{eq:asignacion_cluster_terminal}
+\end{equation}
+
+En cambio, un clúster proximal debe asociarse con una rama madre $b$ y con su
+territorio distal:
+
+\begin{equation}
+g_{\mathrm{prox}}(j)=b,
+\qquad
+\mathcal T(b)=\{a_1,a_2,\ldots,a_{n_b}\},
+\label{eq:asignacion_cluster_proximal}
+\end{equation}
+
+donde $\mathcal T(b)$ es el conjunto de arteriolas terminales y lobulillos que
+dependen de la rama $b$. Esta distinción impide colocar automáticamente cada
+clúster de Henry dentro de una arteriola lobulillar, asociación que el artículo
+no proporciona.
+
+Se distinguen así tres escenarios anatómicos:
+
+\begin{enumerate}
+\item \textbf{terminal basal no agrupado:} las microesferas llegan a las
+arteriolas terminales sin clustering y se recupera el modelo de \citaGulec;
+\item \textbf{proximal:} uno o varios clústeres quedan retenidos en ramas madre
+y modifican la actividad que alcanza varios lobulillos aguas abajo;
+\item \textbf{mixto:} una fracción de la actividad permanece en depósitos
+proximales y otra llega a las arteriolas terminales.
+\end{enumerate}
+
+Esta clasificación solo se utilizaría en la extensión vascular. Los clústeres
+terminales y proximales deben conservarse como fuentes explícitas y
+transportarse; su clasificación no habilita el uso automático de
+$R^{\mathrm{G}}$. En el escenario mixto, todas las fuentes agrupadas deben
+transportarse conjuntamente para incluir correctamente el fuego cruzado.
+
+\subsection{Extensión vascular opcional: relación entre ocupación y clúster}
+
+La construcción siguiente no pertenece al modelo publicado por Gulec ni al
+modelo publicado por Henry. Es una extensión futura que solo sería necesaria
+si 3Dosim quisiera colocar depósitos estocásticos dentro de una geometría
+vascular explícita. La subsección 5.2 define cada depósito, la subsección 5.3
+añade una localización anatómica hipotética y la presente subsección agrupa los
+clústeres terminales según la arteriola a la que fueron asignados.
+
+Esta relación no debe utilizarse para convertir automáticamente una
+realización de Henry en factores de Gulec. Una vez introducidas posiciones y
+clústeres, la dosis debe recalcularse. Los indicadores $Z_a$ y la fracción
+$q=m/n$ pueden utilizarse para describir posteriormente la realización, pero
+no sustituyen su mapa de dosis.
+
+Para el componente terminal, cada arteriola o sitio candidato $a$ puede
+describirse mediante
+
+\begin{equation}
+Z_a\sim\operatorname{Bernoulli}(q_a),
+\qquad
+q_a=P(Z_a=1),
+\qquad
+N_a=Z_a\sum_{j=1}^{J_a}K_{aj},
+\label{eq:ocupacion_cluster}
+\end{equation}
+
+donde $Z_a=1$ indica que la arteriola está ocupada, $J_a$ es el número de clústeres asignados a ella, $K_{aj}$ es la población del clúster $j$ y $N_a$ es la carga total de la arteriola. Debe imponerse $J_a=0$ si $Z_a=0$ y $J_a\geq1$ si $Z_a=1$. Esta ecuación muestra explícitamente que la población arteriolar es la suma de las poblaciones de sus clústeres y no la misma variable.
+
+En una realización con $n$ arteriolas terminales, la correspondencia con los
+escenarios discretos actuales queda dada por
+
+\begin{equation}
+Z_a=\mathbb{I}(J_a\geq1),
+\qquad
+m=\sum_{a=1}^{n}Z_a,
+\qquad
+q=\frac{m}{n}=\frac{1}{n}\sum_{a=1}^{n}Z_a.
+\label{eq:cluster_a_fraccion_ocupada}
+\end{equation}
+
+Esta es la unión matemática entre la descripción de clúster y la ocupación:
+las poblaciones $K_{aj}$ se suman para obtener la carga $N_a$; la existencia
+de al menos un clúster terminal determina $Z_a$; y la suma de los indicadores
+$Z_a$ determina el escenario $m/n$. El diámetro, la separación y la forma de
+los clústeres no determinan $q$, pero sí modifican la distribución espacial de
+dosis cuando sus posiciones se transportan explícitamente.
+
+En el caso terminal, la unión entre ambos modelos utiliza la asignación
+anatómica
+
+\begin{equation}
+g_{\mathrm{term}}(j)=a,
+\label{eq:asignacion_cluster_arteriola}
+\end{equation}
+
+que vincula el clúster $j$ con una arteriola terminal ocupada $a$. Para el
+componente proximal debe utilizarse, en cambio,
+$g_{\mathrm{prox}}(j)=b$ y propagarse su efecto hacia el territorio
+$\mathcal T(b)$. Henry no proporciona ninguna de estas correspondencias; son
+decisiones adicionales necesarias para integrar su estadística espacial con
+una geometría vascular y lobulillar.
+
+El valor $q_a$ puede ser constante en un primer modelo o depender del calibre vascular, el flujo, el territorio y la actividad local. Una vez seleccionadas las arteriolas ocupadas, las propiedades de sus depósitos deberían muestrearse idealmente de una distribución conjunta:
+
+\begin{equation}
+\left(C_{\mathrm{pop}},C_{\mathrm{dia}},C_{\mathrm{dist}}\right)
+\sim p\!\left(k,c,d\mid
+\text{producto, tejido, territorio y escala}\right).
+\label{eq:distribucion_conjunta_cluster}
+\end{equation}
+
+Muestrear por separado $p_K(k)$, $p_{\mathrm{dia}}(c)$ y $p_{\mathrm{dist}}(d)$ es una aproximación útil cuando no existe información conjunta, pero supone independencia y puede generar combinaciones no plausibles. Esa hipótesis debe declararse y someterse a un análisis de sensibilidad.
+
+El clúster puede variar por razones físicas y también por decisiones del modelo:
+
+\begin{itemize}
+\item producto, actividad específica y número total de microesferas administradas;
+\item calibre y ramificación vascular, flujo local y posición del catéter;
+\item tejido tumoral o no tumoral y territorio perfundido;
+\item población, diámetro, forma y compactación del depósito;
+\item distancia utilizada para separar dos depósitos próximos;
+\item resolución de la histología o de la simulación y tratamiento de los bordes.
+\end{itemize}
+
+En particular, la imagen PET clínica restringe la actividad total a escala voxelizada, pero no resuelve directamente estas variables microscópicas. Por ello, $C_{\mathrm{pop}}$, $C_{\mathrm{dia}}$ y $C_{\mathrm{dist}}$ deben introducirse como distribuciones previas histológicas o experimentales, posiblemente condicionadas por producto y tejido, y no estimarse como si fueran observables directos del PET.
+
+El orden condicional recomendado es, por tanto:
+
+\begin{equation}
+\text{geometría vascular}
+\longrightarrow L_j
+\longrightarrow
+\begin{cases}
+b,\mathcal T(b), & L_j=\mathrm{proximal},\\
+Z_a,(J_a,N_a), & L_j=\mathrm{terminal},
+\end{cases}
+\longrightarrow
+\{C_{\mathrm{pop}},C_{\mathrm{dia}},C_{\mathrm{dist}},\mathbf{x}_{jn}\}.
+\label{eq:jerarquia_ocupacion_cluster}
+\end{equation}
+
+El modo basal de Gulec se recupera manteniendo la ocupación y colocando fuentes
+no agrupadas en las ramas terminales. Si se introducen clústeres, incluso
+cuando todos estén situados en el territorio terminal, cambia la geometría de
+la fuente y debe recalcularse la dosis mediante convolución con un kernel o
+transporte Monte Carlo. Los factores bibliográficos de Gulec quedan entonces
+como referencia de control, no como operadores aplicados al resultado
+clusterizado. Un depósito proximal también requiere transporte explícito.
+
+\paragraph{Reducción al modelo determinista actual de 3Dosim.}
+
+El cálculo que sigue corresponde exclusivamente a $\mathcal M_{\mathrm{G}}$.
+No se generan clústeres ni se utilizan $J_a$, $K_{aj}$,
+$C_{\mathrm{dia}}$ o $C_{\mathrm{dist}}$. El número medio de microesferas por
+arteriola, $\eta_v$, selecciona directamente uno de los escenarios actuales y
+ese escenario fija $m$, $n$ y $q=m/n$. Por ello, la ecuación media siguiente
+es una representación determinista sin clustering y no una reducción de una
+realización de Henry.
+
+La matriz $N_{\mu\mathrm{S}}(i,j,k)$ no decide si el vóxel completo está
+ocupado o no ocupado. Esa interpretación binaria sería incorrecta. Cada vóxel
+se asocia con un escenario de ocupación arteriolar, por ejemplo (1/12), (6/16)
+o (3/6), y dentro del mismo vóxel coexisten las dos poblaciones: arteriolas
+ocupadas y arteriolas no ocupadas.
+
+Si el escenario asignado al vóxel $(i,j,k)$ contiene $m$ arteriolas ocupadas de
+un total de $n$, entonces hay $m$ arteriolas que utilizan el factor
+$R_{s,\mathrm{ocup},c_{ijk}}$ y $n-m$ que utilizan
+$R_{s,\mathrm{noOcup},c_{ijk}}$, donde $c_{ijk}$ identifica el escenario del
+vóxel. No es necesario conocer la identidad individual de esas arteriolas para
+calcular las dosis de ambas poblaciones:
+
+\begin{align}
+D_{s,\mathrm{ocup}}(i,j,k)
+&=R_{s,\mathrm{ocup},c_{ijk}}\,D_{\mathrm{lob}}(i,j,k),\\
+D_{s,\mathrm{noOcup}}(i,j,k)
+&=R_{s,\mathrm{noOcup},c_{ijk}}\,D_{\mathrm{lob}}(i,j,k).
+\label{eq:dosis_dos_poblaciones_voxel}
+\end{align}
+
+Estas dos dosis deben conservarse por separado si se desea informar qué ocurre
+en las estructuras asociadas con arteriolas ocupadas y no ocupadas. Si además
+se necesita una única dosis media para la estructura $s$ en el vóxel y todas
+las arteriolas representan la misma masa estructural, se utiliza
+
+\begin{equation}
+\begin{aligned}
+q
+&=\frac{m}{n}=\frac{1}{n}\sum_{a=1}^{n}Z_a,\\
+D_{s,\mathrm{media}}(i,j,k)
+&=\frac{1}{n}\sum_{a=1}^{n}
+\left[Z_aD_{s,\mathrm{ocup}}(i,j,k)
++(1-Z_a)D_{s,\mathrm{noOcup}}(i,j,k)\right]\\
+&=D_{\mathrm{lob}}(i,j,k)
+\left[qR_{s,\mathrm{ocup},c_{ijk}}
++(1-q)R_{s,\mathrm{noOcup},c_{ijk}}\right].
+\end{aligned}
+\label{eq:R_ponderado_por_escenario_voxel}
+\end{equation}
+
+La primera línea procede del escenario seleccionado mediante $\eta_v$; la
+segunda promedia las arteriolas ocupadas y no ocupadas del modelo basal; y la
+tercera sustituye las dos dosis por los factores estructurales de Gulec. Ninguna
+de estas operaciones representa los gradientes fríos o calientes producidos
+por clústeres.
+
+Ninguno de los tres escenarios de ocupación parcial tiene un tratamiento
+matemático privilegiado. Omitiendo temporalmente los índices $(i,j,k)$ para
+facilitar la lectura, las ponderaciones correspondientes son
+
+\begin{equation}
+\begin{aligned}
+D_{s,\mathrm{media}}^{(1/12)}
+&=\frac{1}{12}D_{s,\mathrm{ocup}}^{(1/12)}
++\frac{11}{12}D_{s,\mathrm{noOcup}}^{(1/12)},\\
+D_{s,\mathrm{media}}^{(6/16)}
+&=\frac{6}{16}D_{s,\mathrm{ocup}}^{(6/16)}
++\frac{10}{16}D_{s,\mathrm{noOcup}}^{(6/16)},\\
+D_{s,\mathrm{media}}^{(3/6)}
+&=\frac{3}{6}D_{s,\mathrm{ocup}}^{(3/6)}
++\frac{3}{6}D_{s,\mathrm{noOcup}}^{(3/6)}.
+\end{aligned}
+\label{eq:ponderaciones_escenarios_parciales}
+\end{equation}
+
+En cada línea, las dosis ocupada y no ocupada deben calcularse con los factores
+pertenecientes al mismo escenario indicado por el superíndice. La ecuación
+general~\eqref{eq:R_ponderado_por_escenario_voxel} produce respectivamente
+$q=1/12$, $q=6/16=3/8$ y $q=3/6=1/2$. En el escenario seleccionado cuando la
+carga supera 0.7 microesferas por arteriola, todas las arteriolas se consideran
+ocupadas: $m=n$ y $q=1$. En ese caso no existe una población no ocupada y la
+única dosis es
+
+\begin{equation}
+D_s(i,j,k)
+=D_{s,\mathrm{ocup}}(i,j,k)
+=R_{s,\mathrm{ocup},\mathrm{total}}D_{\mathrm{lob}}(i,j,k).
+\label{eq:dosis_ocupacion_total_voxel}
+\end{equation}
+
+Por tanto, la notación abreviada
+$D_s(i,j,k)=R_{s,ijk}D_{\mathrm{voxel}}(i,j,k)$ no debe utilizarse para los
+escenarios de ocupación parcial, porque parece asignar un único factor a todo
+el vóxel y oculta la coexistencia de las dosis ocupada y no ocupada. Solo es
+inequívoca en el escenario de ocupación total o cuando el índice de población
+se escribe explícitamente.
+
+La cantidad de microesferas almacenada en $N_{\mu\mathrm{S}}(i,j,k)$ puede
+utilizarse para seleccionar el escenario de ocupación mediante la regla ya
+implementada en 3Dosim, pero no selecciona entre
+$R_{s,\mathrm{ocup}}$ y $R_{s,\mathrm{noOcup}}$. Una vez seleccionado el
+escenario, ambos factores se aplican dentro del vóxel a sus poblaciones
+correspondientes.
+
+Una implementación conceptual común para cualquiera de los tres escenarios de
+ocupación parcial es:
+
+\begin{lstlisting}[style=matlab3dosim]
+% El escenario parcial del voxel ya fue seleccionado.
+switch escenario
+    case "1/12"
+        m = 1;  n = 12;
+    case "6/16"
+        m = 6;  n = 16;
+    case "3/6"
+        m = 3;  n = 6;
+end
+q = m/n;
+
+D_lob_ijk_Gy = dosisLobulillo_Gy(i,j,k);
+N_estructuras = numel(R_ocup);
+
+for s = 1:N_estructuras
+    % Se conservan las dos poblaciones dentro del mismo voxel.
+    D_ocup_Gy(i,j,k,s) = ...
+        D_lob_ijk_Gy * R_ocup(s);
+    D_noOcup_Gy(i,j,k,s) = ...
+        D_lob_ijk_Gy * R_noOcup(s);
+
+    % Media opcional si cada arteriola tiene el mismo peso estructural.
+    D_media_Gy(i,j,k,s) = ...
+        q*D_ocup_Gy(i,j,k,s) + ...
+        (1-q)*D_noOcup_Gy(i,j,k,s);
+end
+\end{lstlisting}
+
+Por tanto, $(i,j,k)$ continúa identificando el vóxel de las matrices de
+entrada y salida. El índice $s$ solo identifica la microestructura. No se
+convierte la matriz de microesferas en un vector ni se clasifica el vóxel
+completo como ocupado o no ocupado.
+
+\advertencia{Los dos factores utilizados en una ponderación deben pertenecer a
+la misma microestructura y al mismo escenario.} En la tabla MATLAB incluida
+más adelante en este informe, el valor 26.9 para la arteria ocupada aparece en
+el escenario (1/12), mientras que el valor 0.9 para la arteria no ocupada
+aparece en el escenario (3/6). Esos dos valores no deben combinarse como si
+formaran el par ocupado/no ocupado de un mismo escenario sin revisar la tabla
+o la fuente original.
+
+\paragraph{Extensión opcional con arteriolas explícitas dentro del vóxel.}
+
+El bloque siguiente no pertenece al cálculo determinista anterior. Solo sería
+necesario en una extensión que represente explícitamente varias
+arteriolas dentro del mismo vóxel. En esa extensión, la máscara lógica indica
+cuáles de las $n$ arteriolas subvoxelizadas están ocupadas. El parámetro $m$
+fija el número de arteriolas ocupadas y, por tanto, la fracción de ocupación
+$m/n$. Para el escenario (1/12), $n=12$ y $m=1$: inicialmente las doce
+posiciones se marcan como no ocupadas y después se selecciona una de ellas para
+marcarla como ocupada.
+
+\begin{lstlisting}[style=matlab3dosim]
+% Ejemplo para el escenario 1/12
+m = 1;   % numero de arteriolas ocupadas
+n = 12;  % numero total de arteriolas representadas
+
+% La mascara no calcula R: solo identifica el estado de cada arteriola
+ocupada = false(n,1);          % todas comienzan como no ocupadas
+idx_ocupadas = randperm(n,m);  % selecciona m indices distintos
+% Ejemplo: si idx_ocupadas contiene 7, la arteriola 7 es la ocupada.
+% Para fijar una arteriola concreta, sustituir la linea anterior por:
+% idx_ocupadas = 7;
+ocupada(idx_ocupadas) = true;  % esos indices pasan a estar ocupados
+
+% Carga total de cada arteriola ocupada
+N_por_arteriola = zeros(n,1);
+idx = find(ocupada);
+base = floor(N_esferas_voxel/numel(idx));
+resto = round(N_esferas_voxel) - base*numel(idx);
+N_por_arteriola(idx) = base;
+N_por_arteriola(idx(1:resto)) = ...
+    N_por_arteriola(idx(1:resto)) + 1;
+
+% Paso Henry: dividir la carga en depositos
+% Cpop_media es una entrada nueva, no se obtiene del PET
+K_media = parametrosCluster.Cpop_media;
+K_cluster = cell(n,1);
+
+for a = idx'
+    N_clusters = max(1,round(N_por_arteriola(a)/K_media));
+    K = floor(N_por_arteriola(a)/N_clusters)*ones(N_clusters,1);
+    resto = N_por_arteriola(a) - sum(K);
+    K(1:resto) = K(1:resto) + 1;
+    K_cluster{a} = K;
+end
+\end{lstlisting}
+
+La instrucción \texttt{false(n,1)} crea un vector lógico de $n$ filas cuyos
+elementos valen \texttt{false}; todavía no hay ninguna arteriola ocupada.
+Después, \texttt{randperm(n,m)} devuelve $m$ índices distintos elegidos entre
+las $n$ arteriolas y la asignación de \texttt{true} marca únicamente esas
+posiciones como ocupadas. La selección aleatoria decide \emph{cuáles}
+arteriolas están ocupadas, pero no cambia la fracción $m/n$ ni los valores
+bibliográficos de $R$.
+
+En consecuencia, para el escenario (1/12) la arteriola ocupada es exactamente
+la indicada por el valor de \texttt{idx\_ocupadas}. Por ejemplo, si MATLAB
+devuelve \texttt{idx\_ocupadas = 7}, entonces la séptima posición de
+\texttt{ocupada} vale \texttt{true}, la arteriola 7 utiliza $R_{s,1}$ y las
+otras once utilizan $R_{s,0}$. En otra ejecución, \texttt{randperm} puede
+seleccionar una posición diferente. La instrucción \texttt{find(ocupada)}
+devuelve los mismos índices ocupados.
+
+Si se necesita que siempre esté ocupada una arteriola concreta, no debe usarse
+\texttt{randperm}; debe asignarse directamente su índice, por ejemplo
+\texttt{idx\_ocupadas = 7}. Este número solo identifica una arteriola anatómica
+real si previamente se ha definido una correspondencia entre los índices
+$1,\ldots,n$ y la geometría vascular. Si las arteriolas son copias simétricas
+sin posición explícita, saber si fue la 1 o la 7 no modifica el cálculo
+determinista: lo relevante es que una de doce use $R_{s,1}$ y once de doce usen
+$R_{s,0}$.
+
+Por tanto, es correcto aplicar $R$ según el estado de ocupación. Si $Z_a=1$
+representa una arteriola ocupada y $Z_a=0$ una no ocupada, la máscara implementa
+
+\begin{equation}
+Z_a=
+\begin{cases}
+1, & \text{si \texttt{ocupada(a)} es \texttt{true}},\\
+0, & \text{si \texttt{ocupada(a)} es \texttt{false}},
+\end{cases}
+\qquad
+R_{s,a}=R_{s,Z_a}.
+\label{eq:mascara_ocupacion_aplicacion_R}
+\end{equation}
+
+Así, las arteriolas marcadas con \texttt{true} utilizan $R_{s,1}$ y las
+marcadas con \texttt{false} utilizan $R_{s,0}$. En el código,
+\texttt{ocupada(a)} y \texttt{N\_por\_arteriola(a)} pertenecen al modelo de
+ocupación, mientras que \texttt{K\_cluster\{a\}} describe los depósitos dentro
+de la arteriola ocupada.
+
+La máscara aleatoria solo es necesaria cuando se desea construir una geometría
+explícita y conocer la posición de cada arteriola ocupada, por ejemplo para
+simular clústeres o fuego cruzado. Si 3Dosim aplica únicamente los factores $R$
+del escenario y calcula una dosis media determinista, no es necesario utilizar
+\texttt{randperm}: basta emplear la fracción $q=m/n$ y ponderar las poblaciones
+ocupada y no ocupada mediante la
+ecuación~\eqref{eq:dosis_R_ponderada}.
+
+Este fragmento no representa depósitos proximales. Para ellos se requiere
+identificar una rama madre y el conjunto de territorios distales que alimenta.
+
+\subsection{Conservación del número de microesferas}
+
+Una vez armonizadas las actividades al mismo instante, su cociente proporciona en general un valor real
+
+\begin{equation}
+\nu_v=\frac{A_v}{a_{\mu\mathrm{S}}},
+\label{eq:numero_esperado_voxel}
+\end{equation}
+
+que debe interpretarse como un número esperado de microesferas, no necesariamente como un conteo entero. Si se conoce o fija un total entero $N_{\mathrm{tot}}$, una opción estocástica que conserva ese total es
+
+\begin{equation}
+p_v=\frac{\nu_v}{\sum_u\nu_u},
+\qquad
+(N_1,\ldots,N_V)\sim
+\operatorname{Multinomial}(N_{\mathrm{tot}};p_1,\ldots,p_V).
+\label{eq:asignacion_entera_voxeles}
+\end{equation}
+
+Así, $E[N_v]=N_{\mathrm{tot}}p_v$. Para una ejecución determinista puede utilizarse una asignación por restos mayores. Si las microesferas no tienen igual actividad, debe conservarse la actividad de las partículas en lugar de suponer una actividad única por esfera.
+
+Un clúster puede atravesar el límite entre dos vóxeles. Para no convertir esa frontera numérica en una barrera física, se define $K_{jv}$ como el número de microesferas del clúster $j$ cuyas posiciones pertenecen al vóxel $v$:
+
+\begin{equation}
+K_{jv}=\sum_{n=1}^{K_j}I(\mathbf{x}_{jn}\in v),
+\qquad
+\sum_jK_{jv}=N_v,
+\qquad
+\sum_vN_v=N_{\mathrm{tot}}=\sum_jK_j.
+\label{eq:conservacion_clusteres}
+\end{equation}
+
+Estas igualdades conservan el número tanto por vóxel como en el dominio completo sin obligar a que el depósito quede contenido en un solo vóxel. Si se utiliza un modelo simplificado que asigna cada clúster completo a un vóxel y los efectos de borde son despreciables, el número esperado de centros de clúster dentro del vóxel puede estimarse como
+
+\begin{equation}
+E[N_{c,v}]
+\simeq\frac{N_v}{E[K]}.
+\label{eq:numero_clusteres}
+\end{equation}
+
+La ecuación~\eqref{eq:numero_clusteres} es solo una aproximación para poblaciones suficientemente grandes. En el generador real, la población de clústeres y sus posiciones deben condicionarse a los balances de la ecuación~\eqref{eq:conservacion_clusteres}. La última extracción no debería truncarse de manera ingenua, porque acumularía un sesgo en el último clúster; es preferible muestrear condicionado al remanente, redistribuirlo entre los clústeres ya aceptados o realizar una asignación entera restringida.
+
+\subsection{Implementación computacional propuesta}
+
+La primera implementación debe reproducir por separado las dos ramas, sin
+introducir todavía una geometría vascular híbrida.
+
+Para $\mathcal M_{\mathrm{G}}$:
+
+\begin{enumerate}
+\item calcular $N_{\mu\mathrm{S},v}$ y $\eta_v$;
+\item seleccionar el escenario (1/12), (6/16), (3/6) u ocupación total;
+\item aplicar los factores $R^{\mathrm{G}}$ correspondientes al mismo
+escenario;
+\item conservar por separado las dosis de las poblaciones ocupada y no
+ocupada y, solo si se necesita, calcular su media ponderada.
+\end{enumerate}
+
+Para $\mathcal M_{\mathrm{H}}$, una realización microscópica debe generarse
+mediante la secuencia reproducible del artículo:
+
+\begin{enumerate}
+\item \textbf{Definir el dominio microscópico.} Utilizar una micromalla de
+30~$\mu$m y un volumen con halo suficiente para controlar el alcance beta. Para
+la validación estricta debe reproducirse el dominio de 2.2~cm de lado de
+\citaHenry.
+\item \textbf{Fijar la concentración.} Calcular el número o concentración de
+microesferas compatible con la actividad y la actividad por esfera. No
+convertir este valor en una probabilidad de clustering.
+\item \textbf{Generar centros de depósitos.} Muestrear
+$C_{\mathrm{dist}}$ y utilizar rechazo para aceptar posiciones compatibles con
+las separaciones requeridas.
+\item \textbf{Caracterizar cada depósito.} Muestrear
+$C_{\mathrm{dia}}$ y $C_{\mathrm{pop}}$ y colocar las microesferas dentro de
+los límites del clúster hasta alcanzar la concentración requerida.
+\item \textbf{Cerrar el balance.} Conservar exactamente el número o la
+actividad de la ecuación~\eqref{eq:conservacion_clusteres}. El borde de un
+vóxel clínico no debe actuar como una barrera física para un clúster.
+\item \textbf{Calcular la dosis.} Convolucionar la actividad con el kernel de
+$^{90}$Y mediante la ecuación~\eqref{eq:convolucion_Henry}. PHITS, MCNP o
+TOPAS pueden utilizarse como validación explícita del kernel o de realizaciones
+seleccionadas.
+\item \textbf{Validar la realización.} Comparar las medianas, percentiles y
+extremos de $C_{\mathrm{pop}}$, $C_{\mathrm{dia}}$ y $C_{\mathrm{dist}}$ con
+los datos publicados; verificar conservación de actividad y reproducir los
+errores de métricas dosimétricas informados para las variantes del algoritmo.
+\end{enumerate}
+
+Cada caso debe repetirse con semillas registradas hasta que las métricas de
+interés alcancen estabilidad. El resultado no es un mapa microscópico único ni
+una reconstrucción de la histología del paciente, sino una distribución de
+mapas compatibles con la concentración impuesta y con las estadísticas
+histológicas utilizadas.
+
+La asignación proximal--terminal, las arteriolas explícitas y los territorios
+lobulillares deben reservarse para una segunda fase, después de reproducir y
+validar por separado $\mathcal M_{\mathrm{G}}$ y $\mathcal M_{\mathrm{H}}$.
+
+\subsection{Escenarios sin ambigüedad}
+
+Expresiones como ``clustering moderado'' o ``clustering intenso'' son insuficientes si no se especifica qué variable cambia. La ocupación y el agrupamiento deben comunicarse mediante vectores separados:
+
+\begin{equation}
+\boldsymbol{\theta}_{\mathrm{occ}}
+=\left(q,E[N_a\mid Z_a=1]\right),
+\qquad
+\boldsymbol{\theta}_{\mathrm{cl}}
+=\left(E[J_a],E[K],E[C_{\mathrm{dia}}],
+E[C_{\mathrm{dist}}],E[\rho_c]\right).
+\label{eq:vector_cluster}
+\end{equation}
+
+Una configuración con $K$ grande y $C_{\mathrm{dia}}$ pequeño representa depósitos compactos y favorece extremos calientes; una distancia interclúster grande deja regiones frías más extensas. El valor de $q$ solo indica cuántos sitios anatómicos están ocupados y no determina ninguna de esas dos propiedades. Para análisis de sensibilidad pueden variarse por separado, pero el modelo de referencia debe muestrearlas conjuntamente porque no son estrictamente independientes. La observación de \citaHenry{} de que $C_{\mathrm{dist}}$ influye especialmente en regiones de baja dosis y $C_{\mathrm{pop}}$ en puntos calientes justifica mantener métricas separadas sin asumir independencia física.
+
+Los cuatro casos conceptuales siguientes pertenecen únicamente a una futura
+extensión híbrida. No son estados que puedan asignarse a un paciente a partir
+del PET ni forman parte de la reproducción inicial de Henry:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.23\textwidth}>{\RaggedRight\arraybackslash}p{0.25\textwidth}>{\RaggedRight\arraybackslash}X}
+\toprule
+& \textbf{Sin agrupamiento o débil} & \textbf{Agrupamiento fuerte} \\
+\midrule
+\textbf{Ocupación alta} & Muchas arteriolas con fuentes aisladas o dispersas. & Muchas arteriolas ocupadas, cada una con uno o varios depósitos compactos. \\
+\textbf{Ocupación baja} & Pocas arteriolas con microesferas aisladas. & Pocas arteriolas concentran depósitos de alta población y dejan grandes regiones sin fuente directa. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+En $\mathcal M_{\mathrm{H}}$, para cada dominio microscópico deben generarse
+múltiples realizaciones que conserven $N_v$ ---o la actividad dentro de una
+tolerancia declarada---, pero varíen de forma controlada:
+
+\begin{itemize}
+\item población y diámetro de cada clúster;
+\item distancia entre centros de clústeres;
+\item contribución de fuentes situadas en vóxeles vecinos.
+\end{itemize}
+
+La identidad y el número de arteriolas ocupadas solo se variarían en la futura
+extensión vascular, utilizando una distribución adicional que Henry no
+proporciona. Los nombres cualitativos pueden conservarse para la interfaz, pero
+cada escenario debe guardar sus parámetros numéricos, distribuciones, escala
+espacial, regla de pertenencia y semilla aleatoria.
+
+\section{Dos ramas de dosimetría y acoplamiento multiescala}
+
+Los clústeres y los factores relativos de \citaGulec{} no deben mezclarse como
+si fueran parámetros de una misma escala. La primera implementación debe
+mantener dos ramas independientes:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.20\textwidth}>{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{Rama} & \textbf{Secuencia de cálculo} \\
+\midrule
+$\mathcal M_{\mathrm{G}}$ & $N_{\mu\mathrm{S},v}\rightarrow\eta_v\rightarrow$ escenario arteriolar $\rightarrow R^{\mathrm{G}}\rightarrow$ dosis media por microestructura. \\
+$\mathcal M_{\mathrm{H}}$ & $N_{\mu\mathrm{S},v}$ o concentración $\rightarrow$ realizaciones de clústeres $\rightarrow$ mapa subvoxelizado de actividad $\rightarrow$ convolución o transporte $\rightarrow$ micro-DVH y percentiles. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+La rama de Henry produce una dosimetría diferente, no una corrección de la
+rama de Gulec. Solo en una fase posterior podría construirse una tercera rama
+híbrida que coloque clústeres dentro de una geometría vascular y lobulillar
+explícita. Esa integración sería un desarrollo original de 3Dosim: no está
+definida por ninguno de los dos artículos y requiere recalcular el transporte.
+
+\subsection{Restricción por actividad y recálculo de la dosis}
+
+En la rama $\mathcal M_{\mathrm{H}}$, la magnitud que debe conservarse al
+desagregar un vóxel clínico es su actividad, o el número de microesferas cuando
+se adopta una actividad única por esfera. Si
+$\widetilde A_y^{(r)}$ es la actividad subvoxelizada de la realización $r$,
+debe cumplirse
+
+\begin{equation}
+\sum_{y\in v}\widetilde A_y^{(r)}=A_v,
+\qquad
+\sum_{y\in v}N_y^{(r)}=N_{\mu\mathrm{S},v}.
+\label{eq:conservacion_actividad_subvoxel}
+\end{equation}
+
+Siguiendo el cálculo realizado por \citaHenry, la dosis microscópica se obtiene
+convolucionando esa distribución de actividad con un kernel de dosis de
+$^{90}$Y:
+
+\begin{equation}
+D_x^{(r)}
+=\sum_y\widetilde A_y^{(r)}K_{^{90}\mathrm{Y}}(x-y),
+\label{eq:convolucion_Henry}
+\end{equation}
+
+donde $K_{^{90}\mathrm{Y}}$ incluye la actividad integrada temporalmente y la
+deposición de energía por unidad de actividad según la convención del kernel.
+La misma operación puede realizarse mediante PHITS, MCNP o TOPAS si se escriben
+explícitamente las fuentes de la realización.
+
+La dosis media del vóxel es una salida del mapa microscópico:
+
+\begin{equation}
+\overline D_v^{(r)}
+=\frac{\sum_{x\in v}m_xD_x^{(r)}}{\sum_{x\in v}m_x}.
+\label{eq:dosis_media_voxel_Henry}
+\end{equation}
+
+El mapa de dosis macroscópica previo puede utilizarse para validación y control
+de escala, pero no debe imponerse redistribuyendo a posteriori una energía fija
+dentro de cada vóxel. El alcance beta permite transporte entre vóxeles; por
+ello, forzar simultáneamente la dosis media de cada vóxel y una nueva
+distribución subvoxelizada puede contar dos veces restricciones incompatibles.
+La comprobación apropiada es comparar promedios y energía en un dominio con
+halo suficiente y con la misma actividad fuente.
+
+\paragraph{Implementación conceptual de la rama de Henry.}
+
+\begin{lstlisting}[style=matlab3dosim]
+% El generador conserva la actividad, no una dosis voxel preasignada.
+A_micro_Bq = generar_clusteres_Henry( ...
+    A_voxel_Bq,N_esferas_voxel,parametrosHenry,semilla);
+
+errorActividad = abs(sum(A_micro_Bq(:))-A_voxel_Bq)/A_voxel_Bq;
+assert(errorActividad < toleranciaActividad)
+
+% K_Y90_Gy_por_Bq representa el kernel en la misma micromalla.
+D_micro_Gy = convn(A_micro_Bq,K_Y90_Gy_por_Bq,'same');
+
+% La dosis media es una salida para comparar con la escala macroscopica.
+D_media_micro_Gy = sum(masaMicro_kg(:).*D_micro_Gy(:)) ...
+    /sum(masaMicro_kg(:));
+\end{lstlisting}
+
+\subsection{Uso correcto del factor local de Gulec}
+
+Para evitar ambigüedad, los factores bibliográficos se denotan
+$R_{s,z}^{\mathrm{G}}$, donde $s$ es la microestructura y $z$ el escenario
+terminal. Su definición es
+
+\begin{equation}
+R_{s,z}^{\mathrm{G}}
+=\frac{\overline D_{s,z}^{\mathrm{G}}}
+{\overline D_{\mathrm{lob}}^{\mathrm{G}}}.
+\label{eq:R_Gulec_explicito}
+\end{equation}
+
+Estos factores se calcularon para fuentes situadas en ramas arteriales
+terminales, distribuidas de forma uniforme y no agrupada bajo la geometría
+lobulillar de \citaGulec. Por ello, solo deben emplearse dentro de
+$\mathcal M_{\mathrm{G}}$, cuando la fuente reproduce esos supuestos y el
+escenario $z$ fue seleccionado mediante $\eta_v$:
+
+\begin{equation}
+D_{s\ell}^{\mathrm{G}}
+=R_{s,z_\ell}^{\mathrm{G}}D_{\ell}^{\mathrm{G}}.
+\label{eq:aplicacion_R_Gulec_terminal}
+\end{equation}
+
+El número medio de microesferas por arteriola determina el escenario $z$ del
+modelo basal; el factor $R^{\mathrm{G}}$ determina la relación local entre la
+dosis lobulillar y la dosis de la microestructura. No interviene ninguna
+variable de clúster.
+
+En $\mathcal M_{\mathrm{H}}$ no se aplica la
+ecuación~\eqref{eq:aplicacion_R_Gulec_terminal}. La dosis se obtiene del mapa
+calculado mediante la ecuación~\eqref{eq:convolucion_Henry} o por transporte
+explícito. Solo después, si la simulación incluye las microestructuras
+hepáticas, puede calcularse una razón efectiva para compararla con
+$R^{\mathrm{G}}$.
+
+\subsection{Extensión posterior: depósito proximal, terminal y mixto}
+
+\citaHenry{} no distingue depósitos proximales y terminales. Si en una fase
+posterior se añade una geometría vascular a la rama estocástica, deben
+diferenciarse los siguientes casos:
+
+\begin{enumerate}
+\item \textbf{terminal no agrupado:} corresponde a
+$\mathcal M_{\mathrm{G}}$ y puede utilizar $R^{\mathrm{G}}$;
+\item \textbf{terminal con clústeres:} aunque las microesferas hayan alcanzado
+el territorio terminal, la geometría de fuente difiere de Gulec y la dosis debe
+recalcularse;
+\item \textbf{proximal con clústeres:} la fuente se encuentra fuera de la
+configuración lobulillar de Gulec y la dosis debe recalcularse;
+\item \textbf{mixto:} las fuentes terminales agrupadas y proximales se
+transportan conjuntamente para conservar el fuego cruzado.
+\end{enumerate}
+
+Para cualquier componente clusterizado, la contribución estructural se obtiene
+directamente:
+
+\begin{equation}
+D_{s\ell,\mathrm{cl}}^{(r)}
+=D_{s\ell,\mathrm{cl}}^{\mathrm{MC},(r)}.
+\label{eq:dosis_cluster_proximal}
+\end{equation}
+
+Solo si se construye deliberadamente un modelo híbrido con una parte no
+agrupada de Gulec y otra parte clusterizada, la actividad debe separarse antes
+del cálculo:
+
+\begin{equation}
+A_v=A_{v,\mathrm{G}}+A_{v,\mathrm{cl}}.
+\label{eq:actividad_proximal_terminal}
+\end{equation}
+
+La dosis estructural se obtiene como
+
+\begin{equation}
+D_{s\ell}^{(r)}
+=R_{s,z_\ell}^{\mathrm{G}}D_{\ell,\mathrm{G}}
++D_{s\ell,\mathrm{cl}}^{\mathrm{MC},(r)}.
+\label{eq:dosis_modelo_mixto}
+\end{equation}
+
+Esta suma es válida únicamente si las fuentes no agrupadas y clusterizadas se
+separaron previamente y cada componente se calculó una sola vez. No representa
+el modelo de Henry puro ni debe utilizarse como opción predeterminada.
+
+\paragraph{Implementación MATLAB del modelo híbrido.}
+
+\begin{lstlisting}[style=matlab3dosim]
+% D_cluster_MC_Gy(s,l): toda fuente agrupada transportada explicitamente
+% R_G(s,z): factores fijos para la fuente terminal NO agrupada
+% escenarioG(l): indice z de la fraccion basal no agrupada
+
+N_lob = numel(D_lobulillo_G_Gy);
+N_est = size(R_G,1);
+D_G_Gy = zeros(N_est,N_lob);
+
+for l = 1:N_lob
+    z = escenarioG(l);
+    D_G_Gy(:,l) = R_G(:,z) * D_lobulillo_G_Gy(l);
+end
+
+D_estructura_lob_Gy = D_cluster_MC_Gy + D_G_Gy;
+
+% Promedio por masa de cada estructura sobre todos los lobulillos
+D_estructura_voxel_Gy = zeros(N_est,1);
+for s = 1:N_est
+    pesos = M_estructura_kg(s,:);
+    D_estructura_voxel_Gy(s) = ...
+        sum(pesos.*D_estructura_lob_Gy(s,:))/sum(pesos);
+end
+\end{lstlisting}
+
+\subsection{Monte Carlo explícito de toda la geometría}
+
+Si PHITS o MCNP representa simultáneamente las ramas proximales, las arteriolas
+terminales, los clústeres, los lobulillos y sus microestructuras, la dosis se
+obtiene directamente:
+
+\begin{equation}
+D_{s\ell}^{(r)}
+=D_{s\ell}^{\mathrm{MC},(r)}
+\left(\text{todas las fuentes}\right).
+\label{eq:dosis_MC_completa}
+\end{equation}
+
+En esta modalidad no se aplica $R^{\mathrm{G}}$ para calcular el resultado. Los
+factores bibliográficos quedan como referencia del escenario terminal sin
+clústeres, control de regresión y comparación con la implementación anterior.
+
+\paragraph{Flujo MATLAB para preparar y leer una realización Monte Carlo.}
+
+\begin{lstlisting}[style=matlab3dosim]
+% 1. Generar depositos proximales y terminales
+fuentes = generar_fuentes_multiescala( ...
+    geometriaVascular,N_esferas_voxel,parametrosCluster,semilla);
+
+% 2. Escribir posiciones y actividades en el formato usado por 3Dosim
+archivoEntrada = escribir_entrada_transporte( ...
+    plantillaMC,geometriaLobulillar,fuentes);
+
+% 3. Ejecutar PHITS o MCNP mediante la interfaz instalada
+estado = ejecutar_transporte(archivoEntrada);
+assert(estado == 0)
+
+% 4. Leer tallies separados por lobulillo y microestructura
+resultado = leer_tallies_microestructuras(archivoEntrada);
+D_MC_estructura_Gy = resultado.D_estructura_Gy;
+D_MC_lobulillo_Gy = resultado.D_lobulillo_Gy;
+\end{lstlisting}
+
+Las funciones de escritura, ejecución y lectura deben conectarse con los
+generadores y parsers reales de 3Dosim; no son llamadas nativas de MATLAB.
+
+\subsection{Variantes de Henry y número de realizaciones}
+
+\citaHenry{} compara seis modelos iniciales de complejidad algorítmica y añade
+después un séptimo modelo híbrido. No representan niveles anatómicos ni una
+escala de probabilidad de clustering:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.16\textwidth}>{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{Modelo} & \textbf{Qué modifica} \\
+\midrule
+$M_{\mathrm{ref}}$ & Modelo de referencia: muestrea población, diámetro y distancia entre clústeres a partir de las distribuciones histológicas discretas. \\
+$M_{\mathrm{med}}$ & Fija las tres variables en sus medianas. \\
+$M_{\mathrm{dia}}$ & Solo muestrea el diámetro. \\
+$M_{\mathrm{dist}}$ & Solo muestrea la distancia entre clústeres. \\
+$M_{\mathrm{pop}}$ & Solo muestrea la población del clúster. \\
+$M_{\mathrm{uni}}$ & Distribuye las microesferas uniformemente. \\
+$M_{\mathrm{dist,pop}}$ & Modelo híbrido adicional: muestrea distancia y población, pero mantiene fijo el diámetro. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Para reproducir la metodología completa deben implementarse las siete
+variantes, pero el modelo estocástico principal es $M_{\mathrm{ref}}$. Los
+otros seis permiten estudiar qué se pierde al simplificar el algoritmo; no
+deben sortearse como si fueran modelos igualmente probables. El artículo
+encuentra que $C_{\mathrm{dist}}$ es crítico para las regiones de dosis baja,
+$C_{\mathrm{pop}}$ para los puntos calientes y $C_{\mathrm{dia}}$ tiene un
+impacto individual menor. Sin embargo, el modelo híbrido
+$M_{\mathrm{dist,pop}}$ no superó consistentemente a los modelos que muestrean
+una sola de esas variables, por lo que los autores concluyen que el muestreo
+conjunto completo sigue siendo necesario.
+
+Dentro de $M_{\mathrm{ref}}$ deben generarse realizaciones hasta alcanzar
+convergencia, en lugar de imponer un número universal. La repetición
+estocástica cuantifica la incertidumbre debida a distribuciones microscópicas
+compatibles con las mismas entradas macroscópicas; no demuestra cuál
+realización ocurrió en el paciente.
+
+Para una métrica $Q$, puede controlarse
+
+\begin{equation}
+\varepsilon_Q(n)
+=\frac{\left|\widetilde Q_n-\widetilde Q_{n-\Delta n}\right|}
+{\max\left(\left|\widetilde Q_n\right|,\epsilon\right)},
+\label{eq:convergencia_realizaciones}
+\end{equation}
+
+y detener el cálculo cuando la mediana y los límites probabilísticos cumplan la
+tolerancia elegida durante varios bloques consecutivos.
+
+\begin{lstlisting}[style=matlab3dosim]
+bloque = 50;
+N_max = 1000;
+tolerancia = 0.02;
+Q = [];
+
+for n = bloque:bloque:N_max
+    Q_nuevo = ejecutar_bloque_MC(bloque,entradas,parametros);
+    Q = [Q; Q_nuevo(:)]; %#ok<AGROW>
+
+    if n >= 2*bloque
+        actual = [median(Q) prctile(Q,5) prctile(Q,95)];
+        previo = [median(Q(1:end-bloque)) ...
+            prctile(Q(1:end-bloque),5) ...
+            prctile(Q(1:end-bloque),95)];
+        cambio = max(abs(actual-previo)./max(abs(actual),eps));
+
+        if cambio < tolerancia
+            break
+        end
+    end
+end
+\end{lstlisting}
+
+\section{Factores bibliográficos y factores efectivos multiescala}
+
+La notación debe separar dos cantidades diferentes:
+
+\begin{equation}
+R_{s,z}^{\mathrm{G}}
+\quad\text{y}\quad
+R_{s,v}^{\mathrm{ef},(r)}.
+\label{eq:dos_tipos_R}
+\end{equation}
+
+$R_{s,z}^{\mathrm{G}}$ es el factor fijo de Gulec para una geometría y un
+escenario terminal. $R_{s,v}^{\mathrm{ef},(r)}$ es una salida nueva de la
+realización multiescala y resume el efecto conjunto de clústeres, territorios,
+ocupación y transporte.
+
+La dosis media estructural del vóxel se calcula por masa:
+
+\begin{equation}
+\overline D_{s,v}^{(r)}
+=\frac{\sum_\ell M_{s\ell}D_{s\ell}^{(r)}}
+{\sum_\ell M_{s\ell}}.
+\label{eq:dosis_estructura_voxel_multiescala}
+\end{equation}
+
+El factor efectivo es
+
+\begin{equation}
+R_{s,v}^{\mathrm{ef},(r)}
+=\frac{\overline D_{s,v}^{(r)}}{D_{\mathrm{MC},v}}.
+\label{eq:R_efectivo_multiescala}
+\end{equation}
+
+Después de $M$ realizaciones se informa
+
+\begin{equation}
+R_{s,v}^{\mathrm{ef}}
+=\operatorname{mediana}\!\left(R_{s,v}^{\mathrm{ef},(r)}\right)
+\left[P_5,P_{95}\right].
+\label{eq:R_efectivo_intervalo}
+\end{equation}
+
+Por tanto, los factores bibliográficos no se convierten en distribuciones. Se
+mantienen fijos y se comparan con una distribución nueva de factores efectivos.
+
+\paragraph{Implementación MATLAB de los factores efectivos.}
+
+\begin{lstlisting}[style=matlab3dosim]
+R_efectivo = nan(N_realizaciones,N_estructuras);
+
+for r = 1:N_realizaciones
+    D_s = D_estructura_voxel_Gy(r,:);
+    R_efectivo(r,:) = D_s/D_voxel_Gy;
+end
+
+R_ef_mediana = median(R_efectivo,1);
+R_ef_P5 = prctile(R_efectivo,5,1);
+R_ef_P95 = prctile(R_efectivo,95,1);
+
+% Comparacion con los valores bibliograficos, no sustitucion
+delta_R = R_ef_mediana - R_Gulec_referencia;
+\end{lstlisting}
+
+Los escenarios discretos utilizados en la tesis conservan tres funciones:
+
+\begin{itemize}
+\item cálculo rápido determinista;
+\item referencia del caso terminal sin clústeres proximales;
+\item prueba de regresión del nuevo módulo Monte Carlo.
+\end{itemize}
+
+\section{Métricas por microestructura}
+
+Para cada estructura deberían calcularse, además de la media:
+
+\begin{equation}
+D_1,\quad D_{10},\quad D_{50},\quad D_{90},\quad D_{99}.
+\label{eq:percentiles_estructura}
+\end{equation}
+
+Se añadirían:
+
+\begin{equation}
+CV_s=\frac{\sigma(D_s)}{\overline D_s},
+\label{eq:cv}
+\end{equation}
+
+junto con índice de Gini, asimetría, curtosis, dosis máxima robusta y fracciones de volumen por encima o por debajo de niveles exploratorios.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.20\textwidth}>{\RaggedRight\arraybackslash}X}
+\toprule
+Métrica & Interpretación \\
+\midrule
+\(D_1\) & Extremo caliente recibido por una pequeña fracción de la estructura. \\
+\(D_{50}\) & Dosis mediana estructural. \\
+\(D_{99}\) & Extremo frío y posible preservación incompleta de cobertura. \\
+\(CV\) & Heterogeneidad relativa independiente de la escala media. \\
+Gini & Concentración de la dosis en una fracción pequeña de elementos. \\
+\(V_s(T)\) & Fracción de la estructura por encima de un nivel exploratorio $T$. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Estas métricas permiten detectar una dosis media moderada acompañada por focos estructurales extremos. El uso de percentiles fríos y calientes está motivado por los resultados de \citaHenry{} y \citaPasciak, en los que la media no resume la distribución microscópica.
+
+\paragraph{Implementación MATLAB de los percentiles y la heterogeneidad.}
+
+\begin{lstlisting}[style=matlab3dosim]
+d = D_estructura_Gy(mascaraEstructura);
+
+D1  = prctile(d,99);   % extremo caliente
+D10 = prctile(d,90);
+D50 = prctile(d,50);
+D90 = prctile(d,10);
+D99 = prctile(d,1);    % extremo frio
+CV = std(d)/mean(d);
+
+x = sort(max(d,0));
+n = numel(x);
+Gini = 2*sum((1:n)'.*x)/(n*sum(x)) - (n+1)/n;
+\end{lstlisting}
+
+\section{Estructuras ocupadas y no ocupadas}
+
+\subsection{Modelo determinista utilizado actualmente}
+
+En la implementación original de 3Dosim, la dosis media del lobulillo ya está
+calculada para el vóxel seleccionado. A partir de ella se estima la dosis media
+de cada microestructura $s$ mediante un factor relativo bibliográfico $R$. Es
+necesario conservar dos estados distintos en los escenarios de ocupación
+parcial:
+
+\begin{equation}
+z=1:\ \text{arteriola ocupada},
+\qquad
+z=0:\ \text{arteriola no ocupada}.
+\label{eq:estado_ocupacion}
+\end{equation}
+
+Para los escenarios (1/12), (6/16) y (3/6), ambos estados existen dentro del
+mismo vóxel. Para el escenario de ocupación total, seleccionado cuando la carga
+supera 0.7 microesferas por arteriola, solo existe el estado $z=1$; no debe
+crearse una población ficticia con $z=0$.
+
+Para cada estado, el modelo basal calcula
+
+\begin{equation}
+\overline{D}_{s,z}
+=R_{s,z}\,\overline{D}_{\mathrm{lob}}.
+\label{eq:R_fijo_estado}
+\end{equation}
+
+Por tanto, $R_{s,1}$ y $R_{s,0}$ no son funciones continuas de la ocupación:
+son valores fijos correspondientes al escenario discreto seleccionado. Esta
+modalidad debe conservarse en 3Dosim como referencia determinista del modelo de
+\citaGulec.
+
+\subsection{Ponderación correcta de las poblaciones ocupada y no ocupada}
+
+La dosis absorbida media es una magnitud promediada por masa. Si
+$W_{s,1}$ y $W_{s,0}$ representan las masas de la estructura $s$ asociadas,
+respectivamente, con arteriolas ocupadas y no ocupadas, la combinación general
+es
+
+\begin{equation}
+\overline{D}_{s}
+=\frac{
+W_{s,1}\overline{D}_{s,1}
++W_{s,0}\overline{D}_{s,0}}
+{W_{s,1}+W_{s,0}}.
+\label{eq:dosis_ponderada_ocupacion_general}
+\end{equation}
+
+Cuando la densidad es uniforme, las masas pueden sustituirse por volúmenes. Se
+define entonces el peso efectivo de la población ocupada para la estructura
+$s$ como
+
+\begin{equation}
+q_s=\frac{W_{s,1}}{W_{s,1}+W_{s,0}}.
+\label{eq:q_estructura}
+\end{equation}
+
+La ecuación~\eqref{eq:dosis_ponderada_ocupacion_general} se reduce a
+
+\begin{equation}
+\overline{D}_{s}
+=q_s\overline{D}_{s,1}
++(1-q_s)\overline{D}_{s,0}.
+\label{eq:dosis_ponderada_ocupacion_q}
+\end{equation}
+
+Solo cuando cada arteriola representa la misma masa o el mismo volumen de la
+estructura puede identificarse $q_s$ con la fracción numérica de arteriolas
+ocupadas, por ejemplo $1/12$, $6/16$ o $3/6$. Sustituyendo la
+ecuación~\eqref{eq:R_fijo_estado} se obtiene
+
+\begin{equation}
+\overline{D}_{s}
+=\overline{D}_{\mathrm{lob}}
+\left[q_sR_{s,1}+(1-q_s)R_{s,0}\right].
+\label{eq:dosis_R_ponderada}
+\end{equation}
+
+\advertencia{La fracción de arteriolas ocupadas no debe utilizarse
+automáticamente como fracción de volumen o masa.} La igualdad es válida en el
+modelo lobulillar simétrico, pero debe recalcularse si las estructuras o los
+territorios representados tienen tamaños diferentes.
+
+\paragraph{Implementación MATLAB del modelo basal.}
+
+\begin{lstlisting}[style=matlab3dosim]
+% Orden de las columnas:
+% arteria, conducto biliar, porta, parenquima, vena central
+switch escenario
+    case "1/12"
+        R_noOcup = [0.7 0.8 0.8 1.0 0.9];
+        R_ocup   = [26.9 11.1 11.5 1.0 0.9];
+        fraccionArteriolasOcupadas = 1/12;
+    case "6/16"
+        R_noOcup = [0.8 0.8 0.8 0.8 0.8];
+        R_ocup   = [6.9 3.4 3.3 1.2 1.1];
+        fraccionArteriolasOcupadas = 6/16;
+    case "3/6"
+        R_noOcup = [0.9 0.9 0.9 1.0 0.9];
+        R_ocup   = [5.5 2.7 2.6 1.0 0.9];
+        fraccionArteriolasOcupadas = 3/6;
+    case "22"
+        R_ocup   = [3.1 1.7 1.7 1.0 0.9];
+        R_noOcup = [];  % no existe poblacion no ocupada
+        fraccionArteriolasOcupadas = 1;
+end
+
+D_ocup_Gy = D_lobulillo_Gy .* R_ocup;
+
+q_s = fraccionArteriolasOcupadas;
+
+if q_s < 1
+    % Escenarios 1/12, 6/16 y 3/6: existen las dos poblaciones.
+    D_noOcup_Gy = D_lobulillo_Gy .* R_noOcup;
+
+    % Esta igualdad supone igual peso estructural por arteriola.
+    D_media_Gy = ...
+        q_s.*D_ocup_Gy + (1-q_s).*D_noOcup_Gy;
+else
+    % Ocupacion total: solo existe la dosis de la poblacion ocupada.
+    D_noOcup_Gy = nan(size(D_ocup_Gy));
+    D_media_Gy = D_ocup_Gy;
+end
+\end{lstlisting}
+
+El valor \texttt{NaN} del escenario de ocupación total indica que la dosis no
+ocupada no está definida; no representa una dosis nula. Esta separación evita
+presentar dos resultados físicamente idénticos cuando, en realidad, la segunda
+población no existe.
+
+En los escenarios de ocupación parcial, si las poblaciones no representan la
+misma masa, la ponderación debe utilizar los pesos estructurales reales:
+
+\begin{lstlisting}[style=matlab3dosim]
+% masaOcup_kg y masaNoOcup_kg pueden ser vectores por estructura.
+q_s = masaOcup_kg ./ (masaOcup_kg + masaNoOcup_kg);
+D_media_Gy = q_s.*D_ocup_Gy + (1-q_s).*D_noOcup_Gy;
+
+% Control equivalente mediante la definicion general.
+D_media_control_Gy = ...
+    (masaOcup_kg.*D_ocup_Gy + masaNoOcup_kg.*D_noOcup_Gy) ./ ...
+    (masaOcup_kg + masaNoOcup_kg);
+
+errorPonderacion = max(abs(D_media_Gy-D_media_control_Gy));
+assert(errorPonderacion < 1e-12)
+\end{lstlisting}
+
+\subsection{Extensión estocástica con clústeres}
+
+Al introducir clústeres, el estado ocupado o no ocupado continúa existiendo,
+pero deja de determinar por sí solo la dosis. La población, el diámetro, la
+separación y la posición de los depósitos cambian entre realizaciones. Para no
+confundir esta salida con el factor fijo $R^{\mathrm{G}}$, la razón calculada a
+partir del mapa Monte Carlo se denota
+
+\begin{equation}
+R_{s,z}^{\mathrm{MC},(r)}
+=\frac{\overline{D}_{s,z}^{(r)}}
+{\overline{D}_{\mathrm{lob}}^{(r)}}.
+\label{eq:R_realizacion_estado}
+\end{equation}
+
+Después de $M$ realizaciones se dispone del conjunto
+
+\begin{equation}
+\mathcal{R}_{s,z}^{\mathrm{MC}}
+=\left\{R_{s,z}^{\mathrm{MC},(1)},R_{s,z}^{\mathrm{MC},(2)},
+\ldots,R_{s,z}^{\mathrm{MC},(M)}\right\}.
+\label{eq:distribucion_empirica_R}
+\end{equation}
+
+Este conjunto es una distribución empírica, no una función analítica impuesta.
+Debe compararse con $R_{s,z}^{\mathrm{G}}$, pero no sustituye ni modifica el
+valor bibliográfico. La coincidencia solo es esperable en el caso terminal que
+reproduce los supuestos geométricos de Gulec.
+
+Conviene distinguir dos tipos de variabilidad:
+
+\begin{itemize}
+\item \textbf{variabilidad espacial dentro de una realización:} diferentes
+puntos de una misma estructura reciben dosis diferentes y forman el
+micro-DVH;
+\item \textbf{variabilidad entre realizaciones:} diferentes disposiciones de
+clústeres producen valores distintos de $R$, dosis media, percentiles y
+fracciones calientes o frías.
+\end{itemize}
+
+\subsection{Dos formas de implementar el cálculo}
+
+\subsubsection{Modelo resumido en dos poblaciones}
+
+Si el programa conserva únicamente una dosis media para la población ocupada y
+otra para la no ocupada, en cada realización debe utilizar
+
+\begin{equation}
+\overline{D}_{s}^{(r)}
+=q_s^{(r)}\overline{D}_{s,1}^{(r)}
++\left(1-q_s^{(r)}\right)\overline{D}_{s,0}^{(r)}.
+\label{eq:dosis_realizacion_resumida}
+\end{equation}
+
+En esta representación, la distribución poblacional de dosis puede escribirse
+como
+
+\begin{equation}
+p_s(D)
+=q_s p_s(D\mid Z=1)
++(1-q_s)p_s(D\mid Z=0).
+\label{eq:mezcla_ocupacion}
+\end{equation}
+
+Esta ecuación combina dos poblaciones ya resumidas; no genera las posiciones de
+las microesferas ni reemplaza al modelo de clústeres.
+
+\subsubsection{Geometría explícita}
+
+Si cada realización contiene todas las arteriolas, microestructuras y celdas de
+la micromalla, la dosis media se obtiene directamente del mapa:
+
+\begin{equation}
+\overline{D}_{s}^{(r)}
+=\frac{\sum_{x\in s}m_xD_x^{(r)}}
+{\sum_{x\in s}m_x}.
+\label{eq:dosis_directa_geometria}
+\end{equation}
+
+En este caso, la proporción de elementos ocupados y no ocupados ya está
+incorporada en la geometría. Volver a multiplicar por $q_s$ contaría dos veces
+la ocupación.
+
+\paragraph{Implementación MATLAB con geometría explícita.}
+
+\begin{lstlisting}[style=matlab3dosim]
+R_ocup = nan(N_realizaciones,N_estructuras);
+R_noOcup = nan(N_realizaciones,N_estructuras);
+D_media = nan(N_realizaciones,N_estructuras);
+
+% Acepta masa uniforme o un mapa de masa por celda.
+if isscalar(masaCelda_kg)
+    mapaMasa_kg = masaCelda_kg*ones(size(mapasMicro{1}));
+else
+    mapaMasa_kg = masaCelda_kg;
+end
+
+for r = 1:N_realizaciones
+    D_micro_Gy = mapasMicro{r};
+    assert(isequal(size(D_micro_Gy),size(mapaMasa_kg)))
+
+    idxLob = mascaraLobulillo;
+    mLob_kg = mapaMasa_kg(idxLob);
+    DLob_Gy = D_micro_Gy(idxLob);
+    D_lob_r = sum(mLob_kg.*DLob_Gy)/sum(mLob_kg);
+
+    for s = 1:N_estructuras
+        idxS = mascarasEstructura{s};
+        idxOcup = idxS & mascarasOcupadas{s};
+        idxNoOcup = idxS & mascarasNoOcupadas{s};
+
+        % Media directa: ya contiene ocupadas y no ocupadas.
+        mS_kg = mapaMasa_kg(idxS);
+        DS_Gy = D_micro_Gy(idxS);
+        D_media(r,s) = sum(mS_kg.*DS_Gy)/sum(mS_kg);
+
+        if any(idxOcup(:))
+            m1_kg = mapaMasa_kg(idxOcup);
+            D1_Gy = D_micro_Gy(idxOcup);
+            D_ocup_r = sum(m1_kg.*D1_Gy)/sum(m1_kg);
+            R_ocup(r,s) = D_ocup_r/D_lob_r;
+        end
+
+        if any(idxNoOcup(:))
+            m0_kg = mapaMasa_kg(idxNoOcup);
+            D0_Gy = D_micro_Gy(idxNoOcup);
+            D_noOcup_r = sum(m0_kg.*D0_Gy)/sum(m0_kg);
+            R_noOcup(r,s) = D_noOcup_r/D_lob_r;
+        end
+    end
+end
+\end{lstlisting}
+
+\subsection{Resumen de las realizaciones}
+
+Para cada estructura y estado deben reportarse la mediana y un intervalo
+probabilístico, además del valor fijo del modelo basal. Los percentiles se
+calculan únicamente con realizaciones válidas:
+
+\begin{lstlisting}[style=matlab3dosim]
+R_ocup_mediana = nan(1,N_estructuras);
+R_ocup_P5 = nan(1,N_estructuras);
+R_ocup_P95 = nan(1,N_estructuras);
+
+for s = 1:N_estructuras
+    valores = R_ocup(:,s);
+    valores = valores(~isnan(valores));
+
+    if ~isempty(valores)
+        R_ocup_mediana(s) = median(valores);
+        R_ocup_P5(s) = prctile(valores,5);
+        R_ocup_P95(s) = prctile(valores,95);
+    end
+end
+\end{lstlisting}
+
+El micro-DVH acumulado debe calcularse sobre un conjunto común de umbrales para
+poder comparar las realizaciones:
+
+\begin{equation}
+\operatorname{DVH}_{s}^{(r)}(T)
+=100\,
+\frac{\sum_{x\in s}V_x I(D_x^{(r)}\geq T)}
+{\sum_{x\in s}V_x}.
+\label{eq:microDVH_realizacion}
+\end{equation}
+
+\begin{lstlisting}[style=matlab3dosim]
+% Limite comun para que todas las curvas usen el mismo eje de dosis.
+D_max_Gy = 0;
+for r = 1:N_realizaciones
+    d_r = mapasMicro{r}(mascarasEstructura{s});
+    D_max_Gy = max(D_max_Gy,max(d_r));
+end
+
+umbrales_Gy = linspace(0,D_max_Gy,201);
+DVH = nan(N_realizaciones,numel(umbrales_Gy));
+
+for r = 1:N_realizaciones
+    D_micro_Gy = mapasMicro{r};
+    d = D_micro_Gy(mascarasEstructura{s});
+    if isscalar(volumenCelda_mm3)
+        v = volumenCelda_mm3*ones(size(d));
+    else
+        v = volumenCelda_mm3(mascarasEstructura{s});
+    end
+
+    for t = 1:numel(umbrales_Gy)
+        DVH(r,t) = 100*sum(v(d >= umbrales_Gy(t)))/sum(v);
+    end
+end
+
+DVH_mediano = median(DVH,1);
+DVH_P5 = prctile(DVH,5,1);
+DVH_P95 = prctile(DVH,95,1);
+\end{lstlisting}
+
+Las salidas mínimas de este punto deberían ser:
+
+\begin{itemize}
+\item fracción numérica de arteriolas ocupadas y peso efectivo $q_s$ por
+estructura;
+\item número y distribución de microesferas por arteriola ocupada;
+\item dosis y factores $R$ separados para estructuras ocupadas y no ocupadas;
+\item valor basal fijo, mediana estocástica e intervalo $P_5$--$P_{95}$;
+\item razón entre dosis ocupada y no ocupada;
+\item micro-DVH mediano con su banda entre realizaciones;
+\item probabilidad de que una estructura no ocupada supere un nivel de dosis
+por fuego cruzado.
+\end{itemize}
+
+Esta separación es especialmente importante en baja ocupación: las estructuras
+cargadas pueden recibir dosis muy elevadas mientras las no cargadas quedan
+expuestas principalmente a fuentes vecinas, como sugieren los modelos de
+\citaGulec{} y \citaWalrand.
+
+\section{Self-dose y fuego cruzado}
+
+Para una estructura (s), la dosis total puede descomponerse como
+
+\begin{equation}
+D_{s,\mathrm{total}}
+=D_{s,\mathrm{self}}
++D_{s,\mathrm{intralob}}
++D_{s,\mathrm{interlob}}
++D_{s,\mathrm{intervoxel}},
+\label{eq:descomposicion_dosis}
+\end{equation}
+
+donde los términos representan fuentes propias, otras tríadas del mismo lobulillo, lobulillos vecinos y vóxeles vecinos.
+
+La fracción de fuego cruzado, cuya relevancia espacial se observa en \citaGulec, \citaWalrand{} y \citaPasciak, sería
+
+\begin{equation}
+F_{\mathrm{cross},s}
+=1-\frac{D_{s,\mathrm{self}}}{D_{s,\mathrm{total}}}.
+\label{eq:crossfire}
+\end{equation}
+
+Esta métrica permitiría determinar si una vena central, región parenquimatosa o tríada no ocupada recibe dosis principalmente desde depósitos externos.
+
+\paragraph{Implementación MATLAB de self-dose y fuego cruzado.}
+
+\begin{lstlisting}[style=matlab3dosim]
+D_total_Gy = D_self_Gy + D_intralob_Gy + ...
+    D_interlob_Gy + D_intervoxel_Gy;
+
+F_cross = zeros(size(D_total_Gy));
+valido = D_total_Gy > 0;
+F_cross(valido) = 1 - D_self_Gy(valido)./D_total_Gy(valido);
+
+F_cross_estructura = mean(F_cross(mascaraEstructura));
+\end{lstlisting}
+
+\section{Curvas distancia--dosis}
+
+Para cada estructura se calcularía
+
+\begin{equation}
+D_s(r)=E\left[D_s\mid d(\mathbf{x},\text{clúster más próximo})=r\right].
+\label{eq:distancia_dosis}
+\end{equation}
+
+Las salidas recomendadas serían:
+
+\begin{itemize}
+\item dosis a 30, 50, 100, 250, 500 y 1000~\(\mu\mathrm{m}\);
+\item radio que recibe más de diferentes niveles de dosis;
+\item volumen de influencia de cada clúster;
+\item solapamiento de campos de clústeres vecinos;
+\item distancia desde una región fría hasta la fuente más próxima;
+\item gradiente portal--central.
+\end{itemize}
+
+Estas curvas describen de manera física la transición entre self-dose y fuego cruzado. La elección de distancia al clúster y población del depósito como variables independientes procede de \citaHenry.
+
+\paragraph{Implementación MATLAB de la curva distancia--dosis.}
+
+\begin{lstlisting}[style=matlab3dosim]
+% La micromalla debe ser isotropica
+distancia_um = bwdist(mascaraClusters)*paso_um;
+bordes_um = [0 30 50 100 250 500 1000 Inf];
+
+for b = 1:numel(bordes_um)-1
+    seleccion = mascaraEstructura & ...
+        distancia_um >= bordes_um(b) & ...
+        distancia_um < bordes_um(b+1);
+    D_distancia_Gy(b) = mean(D_micro_Gy(seleccion));
+end
+\end{lstlisting}
+
+\section{Volumen hepático preservado}
+
+Para un nivel de dosis (T), el volumen anatómico preservado sería
+
+\begin{equation}
+V_{\mathrm{pres}}(T)
+=\sum_{v\in\mathrm{HNT}}V_v I(D_v<T),
+\label{eq:volumen_preservado}
+\end{equation}
+
+donde HNT representa hígado no tumoral. Deben presentarse curvas $V_{\mathrm{pres}}(T)$, evitando inicialmente seleccionar un único límite.
+
+Las salidas incluirían:
+
+\begin{itemize}
+\item volumen y porcentaje preservado;
+\item volumen tratado y no tratado;
+\item reserva dentro y fuera del territorio perfundido;
+\item mayor región preservada conectada;
+\item número y tamaño de islas preservadas.
+\end{itemize}
+
+\paragraph{Implementación MATLAB del volumen preservado.}
+
+\begin{lstlisting}[style=matlab3dosim]
+V_voxel_mm3 = prod(tamanoVoxel_mm);
+
+for t = 1:numel(umbrales_Gy)
+    preservado = mascaraHigadoNoTumoral & ...
+        dosisMC_Gy < umbrales_Gy(t);
+    V_preservado_mm3(t) = nnz(preservado)*V_voxel_mm3;
+    porcentaje_preservado(t) = 100*nnz(preservado) / ...
+        nnz(mascaraHigadoNoTumoral);
+end
+\end{lstlisting}
+
+\section{Conectividad espacial}
+
+Dos distribuciones pueden tener el mismo DVH y diferente topología. Para representar esa diferencia deberían calcularse:
+
+\begin{itemize}
+\item volumen del mayor componente preservado;
+\item número de componentes conectados;
+\item tamaño medio de los componentes;
+\item distancia entre regiones preservadas;
+\item relación superficie/volumen;
+\item contacto entre zonas calientes y preservadas;
+\item conectividad con territorios portales y venosos.
+\end{itemize}
+
+Puede definirse
+
+\begin{equation}
+C_{\mathrm{pres}}(T)
+=\frac{V_{\mathrm{mayor\ componente}}(T)}{V_{\mathrm{pres}}(T)}.
+\label{eq:conectividad}
+\end{equation}
+
+Un valor próximo a uno indica que la mayor parte del volumen preservado pertenece a una región continua; un valor pequeño indica fragmentación. La posible relación de esta métrica con reserva funcional es una hipótesis a validar clínicamente y no un resultado demostrado por \citaFong.
+
+\paragraph{Implementación MATLAB de la conectividad.}
+
+\begin{lstlisting}[style=matlab3dosim]
+CC = bwconncomp(preservado,26);
+tamanos_voxel = cellfun(@numel,CC.PixelIdxList);
+
+if isempty(tamanos_voxel)
+    V_mayor_mm3 = 0;
+    C_pres = 0;
+else
+    V_mayor_mm3 = max(tamanos_voxel)*V_voxel_mm3;
+    C_pres = max(tamanos_voxel)/nnz(preservado);
+end
+
+N_componentes = CC.NumObjects;
+\end{lstlisting}
+
+\section{Índice de preservación lobulillar}
+
+Se propone un indicador experimental:
+
+\begin{equation}
+IPL(\mathbf{T})
+=\frac{1}{N_L}
+\sum_{\ell=1}^{N_L}
+I\!\left[
+D_{\mathrm{par},\ell}<T_{\mathrm{par}}
+\land
+\min_jD_{\mathrm{TP},\ell,j}<T_{\mathrm{TP}}
+\land
+D_{\mathrm{VC},\ell}<T_{\mathrm{VC}}
+\right],
+\label{eq:IPL}
+\end{equation}
+
+donde 
+
+\begin{itemize}
+\item $N_L$ es el número de lobulillos modelados;
+\item $D_{\mathrm{par},\ell}$ es la dosis al parénquima;
+\item $D_{\mathrm{TP},\ell,j}$ es la dosis a la tríada $j$;
+\item $D_{\mathrm{VC},\ell}$ es la dosis a la vena central;
+\item \(\mathbf{T}\) representa niveles exploratorios por estructura.
+\end{itemize}
+
+El indicador estima la fracción de lobulillos que conserva simultáneamente parénquima, al menos una entrada portal y drenaje central relativamente preservados. Su geometría conceptual parte de la organización lobulillar utilizada por \citaGulec, pero el indicador IPL es una propuesta nueva de este informe.
+
+\advertencia{No deben asignarse umbrales clínicos definitivos a (IPL) sin validación.} Deben mostrarse curvas y superficies de sensibilidad frente a \(\mathbf{T}\).
+
+\paragraph{Implementación MATLAB del IPL cuando existan etiquetas lobulillares.}
+
+\begin{lstlisting}[style=matlab3dosim]
+lobulillos = unique(etiquetaLobulillo(:));
+lobulillos(lobulillos==0) = [];
+preservado = false(numel(lobulillos),1);
+
+for n = 1:numel(lobulillos)
+    L = etiquetaLobulillo == lobulillos(n);
+    Dpar = mean(D_parenquima_Gy(L & mascaraParenquima));
+    Dvc = mean(D_venaCentral_Gy(L & mascaraVenaCentral));
+
+    triadas = unique(etiquetaTriada(L));
+    triadas(triadas==0) = [];
+    Dtp = Inf(size(triadas));
+    for j = 1:numel(triadas)
+        Mtp = L & etiquetaTriada == triadas(j);
+        Dtp(j) = mean(D_triadas_Gy(Mtp));
+    end
+
+    preservado(n) = Dpar < T_par & min(Dtp) < T_TP & Dvc < T_VC;
+end
+
+IPL = mean(preservado);
+\end{lstlisting}
+
+\section{Incorporación de sinusoides y endotelio}
+
+El modelo actual no incluye explícitamente sinusoides ni endotelio. Para extender la geometría lobulillar de \citaGulec{} e investigar patrones vasculares potencialmente relacionados con los eventos hepáticos descritos por \citaFong, se propone añadir:
+
+\begin{itemize}
+\item red sinusoidal efectiva;
+\item compartimento endotelial;
+\item espacio perisinusoidal;
+\item región centrolobulillar;
+\item vénulas hepáticas terminales.
+\end{itemize}
+
+No es necesario reproducir cada sinusoide real. Puede emplearse una red efectiva entre las tríadas y la vena central, o compartimentos radiales que conserven volumen y distancias representativas.
+
+Las métricas serían:
+
+\begin{itemize}
+\item dosis media y percentiles sinusoidales;
+\item fracción de red de alta dosis;
+\item longitud o volumen de red relativamente preservada;
+\item dosis endotelial;
+\item dosis centrolobulillar;
+\item gradiente portal--central;
+\item porcentaje de trayectos portal--central preservados.
+\end{itemize}
+
+\section{Patrones físicos de lesión}
+
+3Dosim podría clasificar patrones físicos, sin convertirlos automáticamente en diagnósticos.
+
+\subsection{Patrón portal o biliar}
+
+Caracterizado por dosis elevada en arteria hepática, vena porta, conducto biliar y tejido periportal, estructuras representadas en \citaGulec{} y afectadas por el atrapamiento no uniforme discutido por \citaWalrand. Puede utilizarse para investigar daño portal o biliar, pero no debe denominarse automáticamente REILD.
+
+\subsection{Patrón sinusoidal o centrolobulillar}
+
+Caracterizado por dosis elevada en red sinusoidal, endotelio, región centrolobulillar y vena central. Sería útil para estudiar hipótesis congestivas o venooclusivas, que deberán contrastarse con desenlaces clínicos diferenciados como los analizados por \citaFong.
+
+\subsection{Patrón mixto}
+
+Puede definirse una probabilidad conjunta:
+
+\begin{equation}
+P_{\mathrm{mixto}}
+=P\left(
+D_{\mathrm{portal}}>T_P
+\land
+D_{\mathrm{central}}>T_C
+\right).
+\label{eq:patron_mixto}
+\end{equation}
+
+La toxicidad biliar, la lesión vascular y la disfunción hepática global deben registrarse como desenlaces separados, siguiendo la cautela clínica de \citaFong.
+
+\section{Continuidad portal--central}
+
+Se propone representar el lobulillo como una red de trayectos desde entrada portal hasta drenaje central. La fracción preservada sería
+
+\begin{equation}
+F_{\mathrm{trayectos}}
+=\frac{N_{\mathrm{trayectos\ preservados}}}
+{N_{\mathrm{trayectos\ totales}}}.
+\label{eq:trayectos}
+\end{equation}
+
+Un trayecto se consideraría exploratoriamente preservado cuando mantiene una entrada portal, una red sinusoidal por debajo del criterio analizado y conexión con la vena central. Esta formulación estudia la función como una propiedad de red, no como suma de estructuras aisladas.
+
+\paragraph{Implementación MATLAB cuando exista una red de trayectos.}
+
+\begin{lstlisting}[style=matlab3dosim]
+% trayectos{p} contiene los indices de los nodos portal-central
+trayecto_preservado = false(numel(trayectos),1);
+
+for p = 1:numel(trayectos)
+    nodos = trayectos{p};
+    trayecto_preservado(p) = all(D_red_Gy(nodos) < T_red_Gy);
+end
+
+F_trayectos = mean(trayecto_preservado);
+\end{lstlisting}
+
+\section{Tasa de dosis}
+
+Para fuentes inmóviles y decaimiento físico:
+
+\begin{equation}
+\dot D_s(t)=\dot D_{s,0}e^{-\lambda t}.
+\label{eq:tasa_dosis}
+\end{equation}
+
+La dosis acumulada hasta (t) sería
+
+\begin{equation}
+D_s(t)=\frac{\dot D_{s,0}}{\lambda}
+\left(1-e^{-\lambda t}\right).
+\label{eq:dosis_tiempo}
+\end{equation}
+
+Las salidas deberían incluir:
+
+\begin{itemize}
+\item tasa inicial;
+\item dosis a 24 y 48 horas y a 7 días;
+\item tiempo para depositar 50, 90 y 95\% de la dosis;
+\item tasa máxima próxima a clústeres;
+\item histograma tasa de dosis--volumen por estructura.
+\end{itemize}
+
+\paragraph{Implementación MATLAB de tasa y dosis acumulada.}
+
+\begin{lstlisting}[style=matlab3dosim]
+T_fisico_h = 64.1;
+lambda = log(2)/T_fisico_h;
+
+dotD0_Gy_h = lambda*D_estructura_Gy;
+tiempos_h = [24 48 168];
+
+for n = 1:numel(tiempos_h)
+    D_acumulada_Gy(:,:,:,n) = D_estructura_Gy .* ...
+        (1-exp(-lambda*tiempos_h(n)));
+end
+\end{lstlisting}
+
+\section{BED estructural}
+
+Después de corregir y validar el cálculo del factor (G), la BED por estructura sería
+
+\begin{equation}
+BED_s
+=D_s\left(1+\frac{G_sD_s}{\alpha/\beta}\right).
+\label{eq:BED_estructura}
+\end{equation}
+
+Para irradiación monoexponencial y reparación monoexponencial, una formulación habitual del factor de protractación es
+
+\begin{equation}
+G=\frac{\lambda}{\lambda+\mu},
+\label{eq:G_simplificado}
+\end{equation}
+
+cuando se integra hasta tiempo infinito bajo los supuestos correspondientes. La implementación debe verificar unidades y distinguir el semiperíodo de reparación de la tasa \(\mu\):
+
+\begin{equation}
+\mu=\frac{\ln 2}{T_{1/2,\mathrm{rep}}}.
+\label{eq:mu_reparacion}
+\end{equation}
+
+Las salidas propuestas son BED media, $BED_1$, $BED_{50}$, $BED_{90}$, $BED_{99}$, histograma BED--volumen y análisis de sensibilidad a reparación.
+
+\advertencia{La BED estructural debe considerarse exploratoria} hasta validar el cálculo, los parámetros por tejido y su relación con toxicidad hepática.
+
+\paragraph{Implementación MATLAB de BED.}
+
+\begin{lstlisting}[style=matlab3dosim]
+mu = log(2)/T_reparacion_h;
+G = lambda/(lambda+mu);
+
+BED_Gy = D_estructura_Gy .* ...
+    (1 + G*D_estructura_Gy/alpha_beta_Gy);
+
+BED_media = mean(BED_Gy(mascaraEstructura));
+BED1 = prctile(BED_Gy(mascaraEstructura),99);
+BED50 = prctile(BED_Gy(mascaraEstructura),50);
+BED99 = prctile(BED_Gy(mascaraEstructura),1);
+\end{lstlisting}
+
+\section{Dosimetría ponderada por función}
+
+Si existe una imagen funcional, cada vóxel puede recibir un peso $f_v$. La dosis funcional media sería
+
+\begin{equation}
+\overline D_{\mathrm{func}}
+=\frac{\sum_v f_vD_v}{\sum_vf_v}.
+\label{eq:dosis_funcional}
+\end{equation}
+
+El histograma dosis--función se define como
+
+\begin{equation}
+DFH(D)
+=\frac{\sum_{v:D_v\ge D}f_v}{\sum_vf_v}\times100.
+\label{eq:DFH}
+\end{equation}
+
+Esta representación distingue dosis en volumen anatómico de dosis en parénquima funcionalmente activo. También permitiría estudiar compensación del territorio no tratado.
+
+\paragraph{Implementación MATLAB de dosis--función.}
+
+\begin{lstlisting}[style=matlab3dosim]
+valido = mascaraHigadoNoTumoral & mapaFuncion > 0;
+f = mapaFuncion(valido);
+d = dosisMC_Gy(valido);
+
+D_funcional_Gy = sum(f.*d)/sum(f);
+
+for n = 1:numel(umbrales_Gy)
+    DFH_porcentaje(n) = 100*sum(f(d>=umbrales_Gy(n)))/sum(f);
+end
+\end{lstlisting}
+
+\section{Variables clínicas y seguimiento}
+
+Las métricas físicas deben acompañarse de variables clínicas, sin transformarlas automáticamente en un puntaje de riesgo. La selección se apoya especialmente en los factores clínicos y eventos adversos estudiados por \citaFong. El registro mínimo sería:
+
+\begin{itemize}
+\item ALBI y Child--Pugh completo;
+\item bilirrubina, albúmina e INR;
+\item ascitis y encefalopatía;
+\item plaquetas y volumen esplénico;
+\item trombosis portal;
+\item BCLC y ECOG;
+\item tratamiento uni o bilobar;
+\item volumen perfundido;
+\item tratamientos hepáticos o sistémicos previos;
+\item progresión tumoral y obstrucción biliar.
+\end{itemize}
+
+\begin{longtable}{lcccccccc}
+\toprule
+Momento & Bil. & Alb. & INR & Ascitis & ALBI & Plaq. & Bazo & Evento \\
+\midrule
+\endhead
+Basal & & & & & & & & \\
+2 semanas & & & & & & & & \\
+1 mes & & & & & & & & \\
+2 meses & & & & & & & & \\
+3 meses & & & & & & & & \\
+6 meses & & & & & & & & \\
+\bottomrule
+\end{longtable}
+
+El desenlace REILD debe diferenciarse de progresión, obstrucción biliar, infección, cirrosis descompensada y toxicidad crónica; \citaFong{} se utiliza aquí como referencia para profundizar en esa separación clínica.
+
+\section{Propagación de incertidumbre}
+
+Cada resultado debería calcularse sobre múltiples realizaciones. Esta estrategia sigue la variabilidad de deposición explorada por \citaHenry{} y la necesidad de comparar métodos dosimétricos señalada por \citaMoretti. Las fuentes de incertidumbre incluyen:
+
+\begin{itemize}
+\item actividad total y residual;
+\item actividad por esfera;
+\item tiempo de calibración y administración;
+\item reconstrucción, movimiento y calibración PET;
+\item registro y segmentación;
+\item población y distancia entre clústeres;
+\item geometría lobulillar;
+\item geometría vascular, transporte PHITS/MCNP y estadística de los tallies;
+\item parámetros radiobiológicos.
+\end{itemize}
+
+Para una métrica (M), se informarían
+
+\begin{equation}
+M=\operatorname{mediana}(M^{(r)})
+\left[P_5(M^{(r)}),P_{95}(M^{(r)})\right].
+\label{eq:incertidumbre}
+\end{equation}
+
+También debería calcularse la probabilidad de superar criterios exploratorios y la contribución relativa de cada entrada a la varianza del resultado.
+
+\paragraph{Implementación MATLAB de las realizaciones y los intervalos.}
+
+\begin{lstlisting}[style=matlab3dosim]
+for r = 1:N_realizaciones
+    rng(semilla_base+r-1);
+
+    % Repetir ocupacion, clusters, dosis y metrica
+    M(r) = calcular_realizacion_3Dosim(entradas,parametros);
+end
+
+M_mediana = median(M);
+M_P5 = prctile(M,5);
+M_P95 = prctile(M,95);
+P_superar = mean(M > criterio_exploratorio);
+\end{lstlisting}
+
+\section{Panel propuesto para 3Dosim}
+
+Nombre sugerido:
+
+\begin{center}
+\Large\textbf{Reserva hepática espacial y microestructural}
+\end{center}
+
+El panel contendría:
+
+\begin{enumerate}
+\item mapa macroscópico de dosis y actividad;
+\item DVH y métricas \(D_x/V_y\);
+\item volumen hepático preservado;
+\item conectividad de regiones preservadas;
+\item micro-DVH por estructura;
+\item ocupación arteriolar y clustering;
+\item self-dose y fuego cruzado;
+\item curvas distancia--dosis;
+\item gradiente portal--central;
+\item índice de preservación lobulillar;
+\item dosis sinusoidal y centrolobulillar;
+\item tasa de dosis y BED estructural;
+\item intervalos de incertidumbre;
+\item función hepática y seguimiento clínico.
+\end{enumerate}
+
+\section{Orden de implementación}
+
+\subsection{Fase 1: métricas sobre el modelo actual}
+
+Esta fase conserva como referencia la geometría y los factores relativos de \citaGulec, junto con la separación entre estructuras ocupadas y no ocupadas motivada por \citaWalrand.
+
+\begin{itemize}
+\item aplicar $R^{\mathrm{G}}$ a la dosis local de cada vóxel, no solo a la media hepática;
+\item calcular percentiles y micro-DVH por estructura;
+\item separar estructuras cargadas y no cargadas;
+\item calcular CV, Gini y fracciones calientes/frías;
+\item analizar volumen preservado y conectividad.
+\end{itemize}
+
+\subsection{Fase 2: deposición estocástica}
+
+Esta fase implementa las variables de distancia y población de clústeres estudiadas por \citaHenry{} y la dependencia con el número de esferas analizada por \citaPasciak.
+
+\begin{itemize}
+\item reproducir primero $M_{\mathrm{ref}}$ en el dominio homogéneo y la micromalla de 30~$\mu$m del artículo;
+\item muestrear población, diámetro y distancia entre clústeres conservando número y actividad;
+\item reproducir las siete variantes de Henry como validación y análisis de sensibilidad;
+\item calcular la dosis mediante convolución con un kernel de $^{90}$Y, sin aplicar $R^{\mathrm{G}}$;
+\item generar realizaciones hasta convergencia de medianas y percentiles;
+\item calcular micro-DVH, $D_1$, $D_{99}$ y errores respecto de $M_{\mathrm{ref}}$.
+\end{itemize}
+
+\subsection{Fase 3: Monte Carlo explícito y fuego cruzado}
+
+Esta fase profundiza el transporte entre regiones discutido por \citaGulec, \citaWalrand{} y \citaMoretti.
+
+\begin{itemize}
+\item incorporar, solo con hipótesis adicionales declaradas, el nivel de atrapamiento proximal o terminal;
+\item generar fuentes proximales y terminales explícitas para PHITS o MCNP;
+\item incluir ramas madre, arteriolas terminales y lobulillos dependientes;
+\item separar dosis propia, intralobulillar, interlobulillar e intervoxel;
+\item comparar el escenario terminal basal con $R^{\mathrm{G}}$;
+\item calcular factores efectivos únicamente como salidas del transporte explícito;
+\item generar curvas distancia--dosis.
+\end{itemize}
+
+\subsection{Fase 4: red sinusoidal}
+
+\begin{itemize}
+\item incorporar compartimento sinusoidal y endotelial;
+\item modelar región centrolobulillar;
+\item calcular continuidad portal--central;
+\item evaluar $IPL$ y $F_{\mathrm{trayectos}}$.
+\end{itemize}
+
+\subsection{Fase 5: función y clínica}
+
+Esta fase deberá contrastarse con variables clínicas y eventos hepáticos como los considerados por \citaFong.
+
+\begin{itemize}
+\item incorporar imagen funcional;
+\item calcular DFH y dosis funcional;
+\item registrar ALBI y seguimiento;
+\item distinguir REILD, toxicidad biliar y progresión.
+\end{itemize}
+
+\subsection{Fase 6: validación}
+
+\begin{itemize}
+\item casos sintéticos con solución conocida;
+\item fantomas físicos y digitales;
+\item comparación con Monte Carlo completo;
+\item pruebas de conservación de actividad y energía;
+\item validación retrospectiva;
+\item validación externa antes de uso predictivo.
+\end{itemize}
+
+\section{Pruebas mínimas del software}
+
+El nuevo módulo debería superar pruebas derivadas de las tendencias físicas de \citaHenry, \citaGulec, \citaWalrand{} y \citaPasciak, además de controles de consistencia Monte Carlo relacionados con \citaMoretti:
+
+\begin{enumerate}
+\item conservación del número total de microesferas;
+\item conservación de actividad integrada;
+\item comparación consistente entre dosis microscópica media y dosis macroscópica para la misma actividad, kernel, dominio y condiciones de borde;
+\item reproducibilidad con semilla fija;
+\item convergencia al aumentar realizaciones;
+\item recuperación de escenarios deterministas límite;
+\item incremento de regiones frías al aumentar distancia entre clústeres;
+\item incremento de extremos calientes al aumentar población por clúster;
+\item correcta separación de self-dose y fuego cruzado;
+\item estabilidad frente a cambios de tamaño de vóxel.
+\end{enumerate}
+
+\section{Interpretación científicamente defendible}
+
+La primera implementación no debería concluir:
+
+\begin{quote}
+``3Dosim predice REILD.''
+\end{quote}
+
+La formulación apropiada sería:
+
+\begin{quote}
+``3Dosim caracteriza la distribución espacial y microestructural de la exposición hepática y genera métricas exploratorias de reserva funcional que pueden evaluarse posteriormente como posibles factores asociados con toxicidad.''
+\end{quote}
+
+La contribución original más sólida sería conservar los factores estructurales
+de Gulec como referencia terminal y calcular, mediante geometrías vasculares y
+realizaciones Monte Carlo, distribuciones nuevas de factores efectivos
+condicionados por actividad voxelizada, nivel de atrapamiento, territorio,
+ocupación y clustering. Esta formulación combina el modelo estructural de
+\citaGulec, la heterogeneidad de \citaWalrand, el atrapamiento proximal
+discutido por \citaHogberg, la dependencia con el número de partículas de
+\citaPasciak{} y el modelado espacial de \citaHenry.
+
+\section{Conclusiones}
+
+La extensión propuesta separa tres escalas: la dosis voxelizada, la distribución
+vascular de clústeres y la dosis de las microestructuras lobulillares. Los
+factores $R^{\mathrm{G}}$ de \citaGulec{} permanecen fijos y solo se aplican al
+componente terminal compatible con sus supuestos. Los depósitos proximales se
+transportan explícitamente con PHITS o MCNP, y la combinación de todas las
+fuentes produce factores efectivos $R^{\mathrm{ef}}$ como resultados nuevos.
+La actividad voxelizada y el número total de microesferas permanecen como
+restricciones físicas de la fuente. La dosis Monte Carlo macroscópica se utiliza
+como referencia de comparación y validación, no como una energía que deba
+redistribuirse obligatoriamente dentro de cada vóxel después de introducir
+clústeres, en coherencia con la comparación de metodologías de \citaMoretti.
+
+Las salidas potencialmente más útiles para investigar REILD son el volumen funcional preservado, la conectividad de regiones preservadas, los percentiles por estructura, la fracción de fuego cruzado, la preservación lobulillar, la continuidad portal--central, la dosis sinusoidal, la tasa de dosis y su incertidumbre. Ninguna de ellas debe presentarse como predictor clínico hasta ser relacionada con función hepática basal, seguimiento y una cohorte de validación, de acuerdo con la cautela exigida por la evidencia clínica de \citaFong.
+
+\section{Bibliografía principal}
+
+\begin{enumerate}
+\item\phantomsection\label{ref:henry} Henry EC, Lopez BP, Kappadath SC. \textit{The impact of microsphere deposition algorithm complexity on microdosimetry following Yttrium-90 radioembolization}. \textit{Biomedical Physics \& Engineering Express}. 2026;12:025070. DOI: \doi{10.1088/2057-1976/ae5972}. PMID: 41916326. Archivo consultado: \nolinkurl{base_conocimiento/bpex_12_2_025070.md}. \textbf{Uso en este informe:} generación estocástica de depósitos, distribuciones de población, diámetro y distancia, convolución con kernel de dosis, realizaciones y extremos fríos/calientes. Sus parámetros proceden de histología tumoral y no se interpretan como detección de clústeres en un vóxel clínico ni como caracterización validada del hígado no tumoral.
+
+\item\phantomsection\label{ref:gulec} Gulec SA, Sztejnberg ML, Siegel JA, Jevremovic T, Stabin MG. \textit{Hepatic structural dosimetry in 90Y microsphere treatment: a Monte Carlo modeling approach based on lobular microanatomy}. 2010. DOI: \doi{10.2967/jnumed.109.069278}. PMID: 20080888. \textbf{Uso en este informe:} geometría lobulillar, localización en ramas arteriales terminales y tractos portales, representación no agrupada, estructuras hepáticas, fuego cruzado y factores relativos de dosis.
+
+\item\phantomsection\label{ref:walrand} Walrand S, Hesse M, Chiesa C, Lhommel R, Jamar F. \textit{The low hepatic toxicity per Gray of 90Y glass microspheres is linked to their transport in the arterial tree favoring a nonuniform trapping}. 2014. DOI: \doi{10.2967/jnumed.113.126839}. PMID: 24296766. \textbf{Uso en este informe:} atrapamiento no uniforme, granularidad, estructuras ocupadas/no ocupadas y heterogeneidad espacial.
+
+\item\phantomsection\label{ref:hogberg} Högberg J, Rizell M, Hultborn R, Svensson J, Henrikson O, Mölne J, Gjertsson P, Bernhardt P. \textit{Increased absorbed liver dose in Selective Internal Radiation Therapy (SIRT) correlates with increased sphere-cluster frequency and absorbed dose inhomogeneity}. 2015. DOI: \doi{10.1186/s40658-015-0113-4}. \textbf{Uso en este informe:} atrapamiento en vasos mayores, formación de clústeres y reducción del transporte hacia ramas arteriales terminales.
+
+\item\phantomsection\label{ref:pasciak} Pasciak AS, Bourgeois AC, Bradley YC. \textit{A Microdosimetric Analysis of Absorbed Dose to Tumor as a Function of Number of Microspheres per Unit Volume in 90Y Radioembolization}. 2016. DOI: \doi{10.2967/jnumed.115.163444}. PMID: 26912424. \textbf{Uso en este informe:} relación entre número/densidad de microesferas, heterogeneidad microscópica y percentiles de dosis.
+
+\item\phantomsection\label{ref:fong} Fong JRE, Chen K, Goh CXY, et al. \textit{Clinical impact of Yttrium-90 resin microsphere radioembolization-induced hepatic adverse events and associations with predictive dosimetry}. 2026. DOI: \doi{10.1097/MNM.0000000000002082}. PMID: 41327848. \textbf{Uso en este informe:} variables clínicas, eventos hepáticos adversos, diferenciación de desenlaces y cautela frente a la predicción de REILD.
+
+\item\phantomsection\label{ref:moretti} Moretti T, Roa D, Olguin E, Leon S. \textit{Dosimetric impact of clinical planning methodology for Yttrium-90 microsphere radioembolization}. 2026. DOI: \doi{10.1002/mp.70465}. PMID: 42121336. \textbf{Uso en este informe:} comparación de metodologías, referencia Monte Carlo, transporte entre regiones y validación macrodosimétrica.
+\end{enumerate}
+
+\end{document}

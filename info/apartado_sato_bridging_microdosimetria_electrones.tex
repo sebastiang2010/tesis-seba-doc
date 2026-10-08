@@ -1,0 +1,833 @@
+% !TeX program = xelatex
+% ChkTeX: nombres propios, guiones técnicos y espaciado científico deliberados.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[a4paper,left=2.35cm,right=2.35cm,top=2.2cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ThesisBlue}{HTML}{173B5E}
+\definecolor{ThesisTeal}{HTML}{1D6668}
+\definecolor{ThesisBurgundy}{HTML}{7A3045}
+\definecolor{ThesisLightGray}{HTML}{D9E0E5}
+
+\setlist{leftmargin=*,itemsep=3pt}
+\setlength{\emergencystretch}{4em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\archivo}[1]{\nolinkurl{#1}}
+\newcommand{\concepto}[1]{\textcolor{ThesisBlue}{\textbf{#1}}}
+\newcommand{\advertencia}[1]{\textcolor{ThesisBurgundy}{\textbf{#1}}}
+
+\hypersetup{
+  pdftitle={Sato Bridging y microdosimetría de electrones en Y-90},
+  pdfauthor={Apartado técnico del proyecto de tesis}
+}
+
+\title{Apartado específico sobre el artículo de Sato\\
+\large El puente micro--macro y la microdosimetría de electrones
+en radioembolización con \(^{90}\mathrm{Y}\)}
+\author{Nota técnica para el proyecto de tesis}
+\date{17 de septiembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este apartado analiza por separado el artículo de Tatsuhiko Sato
+\textit{Bridging Microdosimetry and Macrodosimetry: A Comparative Review of
+Computational Approaches} y lo relaciona con los resultados microdosimétricos
+del capítulo de radioembolización con \(^{90}\mathrm{Y}\). La escasa variación
+observada entre las distribuciones \(y\,d(y)\), los valores de \(y_D\) y la
+magnitud corregida \(y^*\) no constituye por sí misma un resultado negativo.
+Los escenarios utilizan el mismo emisor beta, el mismo medio y el mismo tamaño
+de sitio; cambian sobre todo el número y la localización de las fuentes. Al
+normalizar la dosis se elimina gran parte de la diferencia de intensidad y
+puede conservarse la forma del espectro por evento. Se propone, por tanto,
+separar dos preguntas: la calidad microscópica de los eventos y su frecuencia
+espacial y temporal. A partir de esta distinción se formula un programa de
+trabajo para electrones basado en energía lineal a varios tamaños de sitio,
+distribuciones de energía específica, probabilidad de blanco no alcanzado,
+descomposición por energía del espectro beta, análisis de \textit{crossfire} y
+validación con estructura de trazas.
+\end{abstract}
+
+\section{El artículo \textit{Bridging} de Sato}
+
+\subsection{Problema que intenta resolver}
+
+Sato parte de una dificultad práctica: las magnitudes microdosimétricas
+\(y\) y \(z\) describen las fluctuaciones de la energía impartida y su
+dependencia con el tamaño del sitio, pero su evaluación mediante estructura de
+trazas es costosa en geometrías macroscópicas. La dosis absorbida y la
+transferencia lineal de energía pueden transportarse con relativa facilidad a
+escala de órgano o de paciente, mientras que las densidades de probabilidad
+\(f(y)\), \(d(y)\), \(f_1(z)\) y \(f(z;D)\) requieren información adicional
+sobre la estructura espacial y estadística de cada trayectoria
+\cite{Sato2025}.
+
+El término \concepto{puente micro--macro} designa precisamente la incorporación
+de esa información microscópica en simulaciones de objetos extensos. No es un
+nuevo modelo radiobiológico ni una equivalencia entre LET y energía lineal.
+Es una estrategia computacional para conservar, con distinto grado de detalle,
+la información microdosimétrica dentro de un cálculo macroscópico.
+
+\subsection{Las tres estrategias comparadas por Sato}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estrategias para conectar microdosimetría y macrodosimetría según
+  Sato~\cite{Sato2025}.}
+  \begin{tabularx}{\textwidth}{p{0.23\textwidth}YY}
+    \toprule
+    \textbf{Estrategia} & \textbf{Información conservada} &
+    \textbf{Limitación principal} \\
+    \midrule
+    Integración directa de estructura de trazas &
+    Trayectorias e interacciones explícitas; permite obtener distribuciones
+    completas con el menor número de aproximaciones intermedias. &
+    Costo computacional elevado cuando el volumen simulado es macroscópico. \\
+    Base de datos de valores medios &
+    Magnitudes como \(y_D\), \(z_{1D}\) o sus versiones corregidas por
+    saturación, interpoladas según partícula, energía y tamaño de sitio. &
+    Pierde parte de la distribución y, con ella, información sobre dispersión,
+    colas y eventos múltiples. \\
+    Función microdosimétrica analítica &
+    Reconstruye de manera rápida densidades de probabilidad a partir del
+    transporte macroscópico. Es la estrategia implementada en el tally
+    \textsc{t-sed} de PHITS. &
+    Depende de la calidad de los ajustes, de las simulaciones de estructura de
+    trazas que los sustentan y del intervalo de validez de la función. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La tercera vía es la más cercana al trabajo de la tesis. Sato y colaboradores
+actualizaron la función microdosimétrica de PHITS con simulaciones de estructura
+de trazas para electrones e iones en agua. La versión descrita en 2023 calcula
+densidades de energía impartida, energía lineal, energía específica y número de
+ionizaciones para sitios esféricos con diámetros entre \(3~\mathrm{nm}\) y
+\(1~\mu\mathrm{m}\)~\cite{Sato2023}. Esta amplitud de escalas permite conectar
+un transporte de \(^{90}\mathrm{Y}\) en el lobulillo con sitios micrométricos o
+submicrométricos sin seguir explícitamente cada interacción en toda la
+geometría.
+
+\subsection{Qué aporta al caso de \(^{90}\mathrm{Y}\)}
+
+En el caso estudiado, PHITS resuelve el transporte de los electrones beta en la
+geometría lobulillar y \textsc{t-sed} introduce la descripción
+microdosimétrica. La simulación ya constituye, por tanto, una aplicación del
+tercer puente de Sato. El valor del artículo de 2025 para la tesis consiste en
+ubicar el método dentro de una clasificación general y en aclarar qué
+información se conserva:
+
+\begin{itemize}
+  \item el transporte macroscópico determina dónde y con qué energía llegan
+  los electrones;
+  \item la función analítica estima la distribución microscópica asociada con
+  esas trayectorias para un material y tamaño de sitio definidos;
+  \item el MKM utiliza después uno o varios descriptores de esa distribución
+  para estimar el efecto biológico;
+  \item cada paso tiene una escala y una incertidumbre distintas, por lo que la
+  concordancia del resultado final no sustituye la validación de las
+  distribuciones intermedias.
+\end{itemize}
+
+\section{Interpretación de la escasa diferencia observada}
+
+\subsection{Distinguir \(y\,d(y)\), \(y_D\), \(y^*\) y \(y_F\)}
+
+La similitud indicada para \(y\) puede referirse a magnitudes distintas.
+Conviene separarlas antes de interpretar el resultado. Para un evento único,
+
+\begin{equation}
+  y=\frac{\varepsilon_s}{\bar{\ell}},
+\end{equation}
+
+donde \(\varepsilon_s\) es la energía impartida por el evento y
+\(\bar{\ell}\) la longitud media de cuerda del sitio. Si \(f(y)\) es la
+distribución en frecuencia,
+
+\begin{equation}
+  y_F=\int_0^\infty y f(y)\,\mathrm{d}y,\qquad
+  d(y)=\frac{y f(y)}{y_F},\qquad
+  y_D=\int_0^\infty y d(y)\,\mathrm{d}y .
+\end{equation}
+
+La curva \(y\,d(y)\) muestra la contribución por intervalo logarítmico de
+energía lineal a la dosis. \(y_D\) es un momento de esa distribución. \(y^*\)
+introduce una ponderación de saturación para reducir la contribución biológica
+de eventos muy grandes. Por último, \(y_F\) pondera cada evento por igual y no
+es intercambiable con \(y_D\).
+
+\subsection{Por qué se denomina ponderación en dosis}
+
+La palabra \emph{dosis} en \(d(y)\) y \(y_D\) no significa que la energía
+lineal se transforme directamente en una dosis ni que cambie sus unidades.
+Indica el criterio estadístico con el que se ponderan los eventos
+\cite{LindborgWaker2017,RossiZaider1996}. La distribución \(f(y)\) responde a
+la pregunta: ¿qué fracción de los eventos tiene una energía lineal comprendida
+entre \(y\) e \(y+\mathrm{d}y\)? En cambio, \(d(y)\) responde: ¿qué fracción
+de la energía impartida total, y por tanto de la dosis total en un sitio de
+masa fija, procede de esos eventos?
+
+Considérese un mismo sitio atravesado por \(N\) eventos independientes. El
+número esperado de eventos dentro del intervalo \([y,y+\mathrm{d}y]\) es
+
+\begin{equation}
+  \mathrm{d}N=Nf(y)\,\mathrm{d}y.
+\end{equation}
+
+Como la energía impartida por un evento es
+\(\varepsilon_s=y\bar{\ell}\), la energía aportada por ese intervalo es
+
+\begin{equation}
+  \mathrm{d}\varepsilon
+  =\bar{\ell}\,y\,\mathrm{d}N
+  =N\bar{\ell}\,y f(y)\,\mathrm{d}y.
+\end{equation}
+
+La energía total esperada de los \(N\) eventos es
+
+\begin{equation}
+  \varepsilon_{\mathrm{tot}}
+  =N\bar{\ell}\int_0^\infty y f(y)\,\mathrm{d}y
+  =N\bar{\ell}\,y_F.
+\end{equation}
+
+Por consiguiente, la fracción de energía impartida por el intervalo es
+
+\begin{equation}
+  \frac{\mathrm{d}\varepsilon}{\varepsilon_{\mathrm{tot}}}
+  =\frac{y f(y)}{y_F}\,\mathrm{d}y
+  =d(y)\,\mathrm{d}y.
+  \label{eq:fraccion_dosis_y}
+\end{equation}
+
+Para un sitio de masa fija \(m\), la dosis es energía impartida por unidad de
+masa. Al dividir numerador y denominador por la misma masa,
+
+\begin{equation}
+  \frac{\mathrm{d}D}{D}
+  =\frac{\mathrm{d}\varepsilon/m}{\varepsilon_{\mathrm{tot}}/m}
+  =d(y)\,\mathrm{d}y.
+\end{equation}
+
+Esta igualdad es la relación buscada con la dosis absorbida: la integral
+
+\begin{equation}
+  \int_{y_1}^{y_2}d(y)\,\mathrm{d}y
+\end{equation}
+
+es la fracción de la dosis producida por eventos con energía lineal entre
+\(y_1\) e \(y_2\). La función \(d(y)\) no es una dosis en Gy, sino una
+densidad normalizada de \emph{fracción de dosis}. De hecho,
+\(\int_0^\infty d(y)\,\mathrm{d}y=1\). Las distribuciones de evento único
+\(f(y)\) y \(d(y)\) pueden ser independientes del valor total de la dosis:
+la denominación en dosis se refiere a la ponderación por el tamaño del
+evento, no a la magnitud de \(D\)~\cite{LindborgWaker2017}.
+
+\subsubsection*{Por qué se representa \(y\,d(y)\)}
+
+Los espectros microdosimétricos suelen utilizar un eje logarítmico porque
+\(y\) puede abarcar varios órdenes de magnitud. Como
+
+\begin{equation}
+  \mathrm{d}y=y\,\mathrm{d}(\ln y),
+\end{equation}
+
+la ecuación~\eqref{eq:fraccion_dosis_y} puede escribirse
+
+\begin{equation}
+  \frac{\mathrm{d}D}{D}
+  =y\,d(y)\,\mathrm{d}(\ln y).
+\end{equation}
+
+Por eso se grafica \(y\,d(y)\) frente a \(\ln y\) o en un eje logarítmico:
+el área comprendida entre dos valores de \(y\) representa directamente la
+fracción de dosis aportada por ese intervalo. La ordenada \(y\,d(y)\) es
+adimensional; \(d(y)\) tiene unidades inversas a las de \(y\). Si el eje se
+expresa como \(\log_{10}y\), debe recordarse que
+\(\mathrm{d}(\ln y)=\ln(10)\,\mathrm{d}(\log_{10}y)\); ese factor constante
+forma parte de la normalización del área.
+
+\subsubsection*{Qué significa \(y_D\)}
+
+La energía lineal media ponderada en dosis es
+
+\begin{equation}
+  y_D=\int_0^\infty y\,d(y)\,\mathrm{d}y
+  =\frac{\int_0^\infty y^2 f(y)\,\mathrm{d}y}
+         {\int_0^\infty y f(y)\,\mathrm{d}y}.
+\end{equation}
+
+\(y_D\) conserva unidades de energía por longitud, normalmente
+\(\mathrm{keV}/\mu\mathrm{m}\). El subíndice \(D\) identifica la ponderación:
+si se seleccionara al azar una unidad de energía impartida, en lugar de un
+evento, sería más probable que procediera de un evento grande. Por eso
+\(y_D\) da más peso a valores altos de \(y\) y no debe confundirse con la
+dosis absorbida \(D\), expresada en Gy.
+
+Como ejemplo, supónganse dos clases con igual número de eventos:
+\(y=1\) y \(y=9~\mathrm{keV}/\mu\mathrm{m}\). Cada clase representa el
+\(50~\%\) de la frecuencia, pero sus contribuciones a la energía son
+proporcionales a 1 y 9. Por tanto, aportan el \(10~\%\) y el \(90~\%\) de la
+dosis, respectivamente. En este ejemplo,
+\(y_F=5~\mathrm{keV}/\mu\mathrm{m}\), mientras que
+\(y_D=8.2~\mathrm{keV}/\mu\mathrm{m}\).
+
+\subsubsection*{De energía por longitud a energía por masa}
+
+La conexión con energía por masa aparece al recuperar la energía impartida y
+dividirla por la masa del sitio:
+
+\begin{equation}
+  z_s=\frac{\varepsilon_s}{m}
+  =\frac{y\bar{\ell}}{m}.
+  \label{eq:y_a_z}
+\end{equation}
+
+Para una esfera de diámetro \(d\) y densidad \(\rho\),
+
+\begin{equation}
+  \bar{\ell}=\frac{2d}{3},
+  \qquad
+  m=\rho\frac{\pi d^3}{6},
+  \qquad
+  z_s=\frac{4y}{\rho\pi d^2},
+\end{equation}
+
+cuando todas las magnitudes se expresan en unidades coherentes. Para agua y
+las unidades prácticas utilizadas en el capítulo,
+
+\begin{equation}
+  z_s(\mathrm{Gy})
+  =\frac{0.204\,y(\mathrm{keV}/\mu\mathrm{m})}
+         {d^2(\mu\mathrm{m}^2)}.
+\end{equation}
+
+El mismo factor geométrico relaciona los promedios ponderados:
+
+\begin{equation}
+  z_{1D}(\mathrm{Gy})
+  =\frac{0.204\,y_D(\mathrm{keV}/\mu\mathrm{m})}
+         {d^2(\mu\mathrm{m}^2)}.
+\end{equation}
+
+Así, la secuencia dimensional es
+
+\begin{equation}
+  \underbrace{y}_{\text{energía/longitud}}
+  \times
+  \underbrace{\bar{\ell}}_{\text{longitud}}
+  =
+  \underbrace{\varepsilon_s}_{\text{energía}},
+  \qquad
+  \frac{\varepsilon_s}{m}
+  =
+  \underbrace{z_s}_{\text{energía/masa}}.
+\end{equation}
+
+En el caso actual, \(y_D\simeq2.4~\mathrm{keV}/\mu\mathrm{m}\) y
+\(d=0.564~\mu\mathrm{m}\) producen
+
+\begin{equation}
+  z_{1D}\simeq
+  \frac{0.204\times2.4}{0.564^2}
+  =1.54~\mathrm{Gy}.
+\end{equation}
+
+Este \(z_{1D}\) es la energía específica de evento único promediada en dosis;
+no es la dosis absorbida total \(D=1~\mathrm{Gy}\) usada para normalizar el
+escenario. Por eso ambos valores pueden ser diferentes sin contradicción.
+
+\subsection{Por qué los cuatro escenarios pueden dar espectros parecidos}
+
+Los cuatro escenarios del capítulo mantienen el mismo radionúclido, el mismo
+espectro beta, el mismo medio y el mismo tamaño de sitio. Las variables que
+cambian son el número de microesferas y la condición de contorno que representa
+el aporte de lobulillos vecinos. Esas modificaciones alteran con claridad la
+tasa de dosis y el número de electrones que contribuyen en una posición, pero
+no necesariamente cambian en la misma proporción la distribución
+\emph{condicional} del tamaño de cada evento.
+
+Además, los resultados biológicos se compararon después de normalizar cada
+región a \(1~\mathrm{Gy}\). Esta normalización pregunta cómo son los eventos
+cuando se deposita la misma dosis, pero suprime gran parte de la diferencia en
+el tiempo requerido, la fluencia y el número total de eventos. Por ello, dos
+escenarios pueden presentar:
+
+\begin{itemize}
+  \item formas muy similares de \(y\,d(y)\) y valores próximos de \(y_D\);
+  \item tasas de dosis, tiempos para alcanzar \(1~\mathrm{Gy}\) y números de
+  eventos muy diferentes;
+  \item distinta heterogeneidad espacial aunque la calidad microscópica media
+  de los eventos sea casi constante.
+\end{itemize}
+
+Esta lectura es coherente con la dosimetría estructural de Gulec
+\textit{et al.}, que sitúa las fuentes en la microvasculatura portal y muestra
+la importancia del \textit{crossfire} para las estructuras hepáticas
+\cite{Gulec2010}. Walrand \textit{et al.} amplían el problema al transporte
+aleatorio de microesferas en el árbol arterial y muestran que la distribución
+entre lobulillos puede ser fuertemente no uniforme~\cite{Walrand2014}. Ambos
+trabajos se refieren a la distribución espacial de dosis y no demuestran que
+la forma del espectro microdosimétrico deba cambiar entre escenarios.
+
+\subsection{Lectura cuantitativa de los valores ya informados}
+
+El capítulo utiliza un radio de dominio \(r_d=0.282~\mu\mathrm{m}\), por lo que
+el diámetro de dominio es
+
+\begin{equation}
+  d_d=2r_d=0.564~\mu\mathrm{m}.
+\end{equation}
+
+Con la relación empleada en el manuscrito,
+
+\begin{equation}
+  z_{1D}(\mathrm{Gy})=
+  \frac{0.204\,y_D(\mathrm{keV}/\mu\mathrm{m})}
+       {d_d^2(\mu\mathrm{m}^2)},
+\end{equation}
+
+el intervalo tabulado \(z_{1D}=1.4\)--\(1.6~\mathrm{Gy}\) equivale,
+por inversión, a \(y_D\simeq 2.18\)--\(2.49~
+\mathrm{keV}/\mu\mathrm{m}\). El valor central es aproximadamente
+\(2.34~\mathrm{keV}/\mu\mathrm{m}\), consistente con el orden de
+\(2.4~\mathrm{keV}/\mu\mathrm{m}\) informado en el texto. Estos extremos se
+derivan de valores de \(z_{1D}\) redondeados a una cifra decimal; no deben
+tratarse como límites de alta precisión.
+
+Frente a \(y_0=93.4~\mathrm{keV}/\mu\mathrm{m}\), el cociente
+\(y_D/y_0\) queda entre 0.023 y 0.027. Esto explica por qué una corrección de
+saturación intensa no resulta esperable para la parte dominante del espectro.
+Sin embargo, la sola condición \(y_D<y_0\) no demuestra matemáticamente que
+\(y^*=y_D\): la corrección depende de la distribución completa y, en
+particular, de su cola de valores altos. Deben informarse el cociente
+\(y^*/y_D\) y la contribución de la cola, aunque la diferencia resulte pequeña.
+
+\subsection{Comprobación pendiente del tamaño de sitio}
+
+\advertencia{Punto metodológico prioritario.} El capítulo describe diez
+regiones esféricas de puntuación de \(1~\mu\mathrm{m}\) de diámetro, mientras
+que el dominio del MKM tiene \(0.564~\mu\mathrm{m}\) de diámetro. No se
+encontró en el espacio de trabajo el archivo de entrada de PHITS que permita
+verificar el diámetro de sitio configurado en \textsc{t-sed}. La región
+geométrica donde se puntúa el transporte y el sitio microdosimétrico usado por
+la función pueden ser parámetros diferentes, pero ambos deben declararse.
+
+Si \(y_D\) fue calculado para un sitio de \(1~\mu\mathrm{m}\) y luego se
+convirtió a \(z_{1D}\) con \(d_d=0.564~\mu\mathrm{m}\), existe una
+inconsistencia de escala: \(y_D\) depende del tamaño y de la forma del sitio
+\cite{Famulari2017}. La corrección adecuada sería recalcular la distribución
+para el diámetro de dominio o justificar mediante una transformación validada
+el cambio de escala. Si \textsc{t-sed} ya utilizó \(0.564~\mu\mathrm{m}\), solo
+falta distinguir ese parámetro del tamaño de la región geométrica de
+puntuación.
+
+\section{Qué microdosimetría puede hacerse para electrones}
+
+\subsection{Energía lineal a varios tamaños de sitio}
+
+Famulari, Pater y Enger estudiaron electrones monoenergéticos mediante
+Geant4-DNA y mostraron que \(y_D\) depende del diámetro y de la forma del
+volumen de puntuación; incluso sitios con igual longitud media de cuerda pueden
+producir resultados distintos si cambia la geometría~\cite{Famulari2017}. En
+este caso conviene repetir \(y\,d(y)\), \(y_F\), \(y_D\) y \(y^*\) al menos
+para:
+
+\begin{enumerate}
+  \item \(1~\mu\mathrm{m}\), para conservar la comparación con el resultado
+  actual;
+  \item \(0.564~\mu\mathrm{m}\), porque coincide con el diámetro de dominio del
+  MKM adoptado;
+  \item un tamaño submicrométrico adicional, por ejemplo
+  \(0.1~\mu\mathrm{m}\), como análisis de sensibilidad y no como nuevo dominio
+  biológico asumido.
+\end{enumerate}
+
+El resultado principal sería una superficie o una familia de curvas
+\(y\,d(y\mid d,E,\mathbf{r})\), donde se vea por separado la dependencia con
+el diámetro \(d\), la energía electrónica \(E\) y la posición
+\(\mathbf{r}\).
+
+\subsection{Distribución de energía específica y probabilidad de impacto}
+
+Para emisores internos, la energía específica puede ser más informativa que un
+único valor medio de energía lineal. Markovic, Stevanovic y Nikezic calcularon
+distribuciones \(f_1(z)\) para electrones monoenergéticos entre
+\(25~\mathrm{keV}\) y \(2.3~\mathrm{MeV}\) en un modelo celular y
+reconstruyeron distribuciones de emisores beta, incluido \(^{90}\mathrm{Y}\),
+a partir de su espectro electrónico~\cite{Markovic2019}. El trabajo muestra
+además que la relación fuente--blanco cambia la probabilidad de deposición
+nula y la forma de \(f_1(z)\).
+
+Para la tesis, esta idea puede adaptarse a blancos hepáticos o a dominios del
+MKM. A partir de la distribución de evento único y de la frecuencia media de
+eventos pueden obtenerse distribuciones de evento múltiple:
+
+\begin{equation}
+  f(z;D)=\sum_{n=0}^{\infty}
+  \exp[-\lambda(D)]\frac{\lambda(D)^n}{n!}\,f_n(z),
+  \qquad
+  \lambda(D)=\frac{D}{z_F},
+\end{equation}
+
+donde \(z_F\) es la energía específica media por evento. El término
+\(n=0\) permite informar la probabilidad de que un blanco no reciba ningún
+evento,
+
+\begin{equation}
+  P_0(D)=\exp[-\lambda(D)].
+\end{equation}
+
+Esta descripción conserva una información que desaparece al comparar solo
+curvas normalizadas: cuántos blancos quedan sin impacto, cuántos reciben un
+evento y cuántos reciben varios.
+
+\subsection{Descomposición por energía del espectro beta}
+
+El espectro continuo de \(^{90}\mathrm{Y}\) no debería sustituirse por un único
+electrón de energía media cuando se pretende describir distribuciones
+microdosimétricas. Markovic \textit{et al.} muestran un procedimiento de
+biblioteca monoenergética e interpolación para reconstruir \(f(z)\) a partir
+del espectro beta~\cite{Markovic2019}. Un análisis equivalente con
+\textsc{t-sed} puede:
+
+\begin{itemize}
+  \item dividir la fluencia o la dosis electrónica en intervalos de energía;
+  \item obtener la contribución de cada intervalo a \(y_D\), \(y^*\) y
+  \(f_1(z)\);
+  \item identificar si las regiones cercanas a una microesfera contienen una
+  mezcla energética distinta de las regiones dominadas por
+  \textit{crossfire};
+  \item evaluar específicamente la contribución de electrones de baja energía,
+  que depositan su energía de forma más localizada.
+\end{itemize}
+
+\subsection{Frecuencia de eventos, espacio y tiempo}
+
+Si la forma de \(y\,d(y)\) es estable, la variable discriminante puede ser la
+intensidad. Por cada región y escenario deberían informarse, antes de
+normalizar a \(1~\mathrm{Gy}\):
+
+\begin{itemize}
+  \item número de eventos no nulos por historia y por desintegración;
+  \item tasa de eventos por blanco;
+  \item energía impartida total y tasa de dosis;
+  \item tiempo necesario para alcanzar una dosis dada;
+  \item \(P_0\), \(P_1\) y \(P_{\geq 2}\) para el blanco y la dosis de interés;
+  \item distancia del blanco a la microesfera o a la tríada portal más cercana.
+\end{itemize}
+
+El análisis espacial debe separar deposición directa próxima a una fuente y
+\textit{crossfire} de fuentes más alejadas. La geometría de Gulec proporciona
+la escala lobulillar y vascular~\cite{Gulec2010}; Walrand muestra que el
+transporte arterial aleatorio puede generar poblaciones de lobulillos con
+dosis muy diferentes~\cite{Walrand2014}. La microdosimetría puede añadirse a
+esa clasificación para preguntar si los lobulillos difieren solo en número de
+eventos o también en la distribución del tamaño de evento.
+
+La dimensión temporal también debe conservarse. Dos regiones que alcanzan
+\(1~\mathrm{Gy}\) con el mismo espectro \(y\,d(y)\) pueden hacerlo en tiempos
+distintos. La tasa de eventos y la tasa de dosis pueden combinarse después con
+el factor de reparación empleado por el modelo radiobiológico; no deben
+ocultarse dentro de la normalización final.
+
+\subsection{Escala nanométrica e ionizaciones agrupadas}
+
+La función actualizada de Sato calcula distribuciones del número de
+ionizaciones para sitios entre \(3~\mathrm{nm}\) y \(1~\mu\mathrm{m}\)
+\cite{Sato2023}. Esto abre una línea de nanodosimetría computacional para
+electrones, pero requiere cautela:
+
+\begin{itemize}
+  \item Sato informa que la conversión de ionizaciones a energía pierde
+  exactitud para blancos menores que aproximadamente \(10~\mathrm{nm}\);
+  \item las distribuciones para electrones pueden mostrar estructuras
+  asociadas con electrones Auger del oxígeno y ajustes menos satisfactorios
+  que para algunos iones;
+  \item un grupo de ionizaciones no equivale automáticamente a una rotura
+  doble de ADN ni a una lesión letal.
+\end{itemize}
+
+Como extensión, el modelo de Matsuya \textit{et al.} relaciona patrones
+espaciales de ionización y excitación producidos por electrones con
+estimaciones iniciales de roturas simples y dobles de ADN
+\cite{Matsuya2019}. Esta opción debe presentarse como modelado de un
+\emph{endpoint} físico-biológico específico y no como consecuencia directa de
+\(y_D\).
+
+\section{Plan de análisis recomendado}
+
+\begin{longtable}{p{0.08\textwidth}p{0.25\textwidth}p{0.31\textwidth}p{0.27\textwidth}}
+  \caption{Secuencia priorizada para profundizar la microdosimetría de
+  electrones en el caso estudiado.}\\
+  \toprule
+  \textbf{Nivel} & \textbf{Pregunta} & \textbf{Cálculo} &
+  \textbf{Producto esperado} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Nivel} & \textbf{Pregunta} & \textbf{Cálculo} &
+  \textbf{Producto esperado} \\
+  \midrule
+  \endhead
+  1 & ¿La similitud es real o visual? &
+  Comparar la misma magnitud y normalización en todos los escenarios; tabular
+  \(y_F\), \(y_D\), \(y^*\), \(y^*/y_D\), cuantiles e incertidumbre Monte
+  Carlo. &
+  Demostración cuantitativa de equivalencia o diferencia espectral. \\
+  2 & ¿Cambió la intensidad aunque no cambió la forma? &
+  Añadir eventos por historia, eventos por Gy, tasa de eventos, tasa de dosis y
+  tiempo para \(1~\mathrm{Gy}\). &
+  Separación entre calidad de evento e intensidad del campo. \\
+  3 & ¿El tamaño de sitio oculta diferencias? &
+  Repetir \textsc{t-sed} para \(d=1.0\), \(0.564\) y
+  \(0.1~\mu\mathrm{m}\), manteniendo igual material y criterio de
+  muestreo. &
+  Curvas de sensibilidad de \(y_D\), \(y^*\) y \(f_1(z)\) con el tamaño. \\
+  4 & ¿Qué parte del espectro beta domina? &
+  Puntuar por intervalos de energía electrónica y reconstruir los resultados
+  con los pesos del espectro completo de \(^{90}\mathrm{Y}\). &
+  Contribución energética a cada descriptor microdosimétrico. \\
+  5 & ¿Cuántos blancos no son alcanzados? &
+  Obtener \(f_1(z)\), \(z_F\), \(\lambda(D)\), \(P_0\), \(P_1\) y
+  \(P_{\geq2}\) para dominios o blancos celulares definidos. &
+  Descripción estocástica que no se reduce a un valor medio. \\
+  6 & ¿La función analítica es adecuada para los electrones usados? &
+  Comparar estructura de trazas y \textsc{t-sed} para electrones
+  monoenergéticos representativos, usando el mismo sitio, la misma
+  distribución y la misma normalización. &
+  Validación cuantitativa de la función antes de aplicarla al espectro beta. \\
+  \bottomrule
+\end{longtable}
+
+\subsection{Mínimo publicable con los datos actuales}
+
+Sin nuevas simulaciones, puede fortalecerse el capítulo con cuatro acciones:
+
+\begin{enumerate}
+  \item declarar que la escasa diferencia en \(y\,d(y)\) describe estabilidad
+  de la calidad microscópica \emph{condicional} bajo la configuración
+  estudiada;
+  \item informar la dispersión regional y entre escenarios de \(y_D\),
+  \(z_{1D}\), \(y^*\) y \(y^*/y_D\), sin apoyarse solo en inspección visual;
+  \item mostrar en paralelo la tasa de dosis o el tiempo para alcanzar
+  \(1~\mathrm{Gy}\), para no perder la diferencia de intensidad;
+  \item aclarar y verificar el diámetro microdosimétrico de \textsc{t-sed}
+  frente al diámetro de dominio del MKM.
+\end{enumerate}
+
+\subsection{Extensión con mayor valor científico}
+
+La extensión más informativa sería calcular \(f_1(z)\) y \(f(z;D)\) para el
+dominio de \(0.564~\mu\mathrm{m}\), conservar el número de eventos y repetir el
+análisis por intervalos de energía del espectro beta. Esta combinación
+permitiría decidir si la distribución de microesferas cambia:
+
+\begin{enumerate}
+  \item el tamaño de los eventos;
+  \item la frecuencia de los eventos;
+  \item la probabilidad de blancos no alcanzados;
+  \item o solo la escala temporal de acumulación de dosis.
+\end{enumerate}
+
+\section{Texto breve propuesto para la discusión de la tesis}
+
+\begin{quote}
+Las distribuciones \(y\,d(y)\) y los valores medios derivados presentaron
+variaciones acotadas entre los escenarios. Este resultado no implica que la
+distribución de microesferas carezca de efecto dosimétrico. Los escenarios
+mantienen el mismo espectro beta de \(^{90}\mathrm{Y}\), el mismo medio y el
+mismo tamaño de sitio; modifican principalmente la cantidad y la localización
+de las fuentes. Por ello, la geometría puede alterar la fluencia electrónica,
+la tasa de eventos y el tiempo necesario para alcanzar una dosis determinada
+sin producir una modificación proporcional de la distribución condicional del
+tamaño de evento. La normalización a \(1~\mathrm{Gy}\) acentúa esta
+separación, pues permite comparar la calidad microscópica para igual dosis pero
+no conserva por sí sola la diferencia de intensidad entre campos.
+
+En consecuencia, la similitud espectral debe comunicarse como un resultado
+limitado al sitio y a las configuraciones analizadas. Para profundizar su
+interpretación se requiere informar conjuntamente la distribución normalizada,
+los valores \(y_F\), \(y_D\) y \(y^*\), la frecuencia de eventos y la tasa de
+dosis. También debe verificarse que el diámetro microdosimétrico configurado
+en \textsc{t-sed} sea consistente con el diámetro de dominio utilizado en el
+MKM. Una extensión basada en distribuciones de energía específica
+\(f_1(z)\) y \(f(z;D)\) permitiría evaluar la probabilidad de blancos no
+alcanzados y distinguir si los escenarios difieren en el tamaño de los eventos
+o principalmente en su número.
+\end{quote}
+
+\section{Conclusión}
+
+El artículo \textit{Bridging} de Sato proporciona el marco conceptual adecuado
+para explicar por qué \textsc{t-sed} es útil en una geometría lobulillar:
+conserva información microdosimétrica dentro de un transporte macroscópico sin
+el costo de aplicar estructura de trazas a todo el problema. En el caso actual,
+la poca diferencia entre \(y\,d(y)\), \(y_D\) y \(y^*\) es físicamente
+plausible y compatible con campos que difieren sobre todo en intensidad y
+distribución espacial. El resultado debe cuantificarse, no descartarse.
+
+Para electrones de \(^{90}\mathrm{Y}\), el avance más directo es pasar de un
+único valor medio a un análisis conjunto de tamaño de evento, frecuencia de
+evento, energía específica, tamaño de sitio, energía electrónica, distancia a
+las fuentes y tiempo. La primera verificación debe ser la consistencia entre el
+sitio usado en \textsc{t-sed} y el dominio de \(0.564~\mu\mathrm{m}\) del MKM.
+
+\section*{Fuentes efectivamente consultadas}
+
+\begin{enumerate}
+  \item Lindborg, L.; y Waker, A. (2017).
+  \textit{Microdosimetry: Experimental Methods and Applications}. CRC Press,
+  Taylor \& Francis Group. ISBN: 978-1-4822-1740-7. El archivo consultado no
+  consigna un DOI verificable para el libro. Ruta:
+  \archivo{base_conocimiento/micro/libros/Microdosimetry experimental methods and applications.md}.
+
+  \item Rossi, H. H.; y Zaider, M. (1996).
+  \textit{Microdosimetry and Its Applications}. Springer-Verlag Berlin
+  Heidelberg. DOI: \texttt{10.1007/978-3-642-85184-1}. Ruta:
+  \archivo{base_conocimiento/micro/libros/Microdosimetry and Its Applications.md}.
+
+  \item Sato, T. (2025). \textit{Bridging Microdosimetry and
+  Macrodosimetry: A Comparative Review of Computational Approaches}.
+  \textit{Journal of Radiation Protection and Research}, publicación en línea
+  del 30 de diciembre de 2025. El archivo consultado no consigna volumen ni
+  páginas. DOI: \texttt{10.14407/jrpr.2025.00164}. Ruta:
+  \archivo{base_conocimiento/micro/sato/jrpr-2025-00164.md}.
+
+  \item Sato, T.; Ogawa, T.; Matsuya, Y.; Kai, T.; Hirata, Y.; Tsuda, S.;
+  y Parisi, A. (2023). \textit{Improvement of the hybrid approach between
+  Monte Carlo simulation and analytical function for calculating
+  microdosimetric probability densities in macroscopic matter}.
+  \textit{Physics in Medicine \& Biology}, 68, 155005. DOI:
+  \texttt{10.1088/1361-6560/ace14c}. Ruta:
+  \archivo{base_conocimiento/micro/sato/Sato_2023.md}.
+
+  \item Markovic, V. M.; Stevanovic, N.; y Nikezic, D. (documento con
+  copyright 2019). \textit{Monte Carlo investigation of electron specific
+  energy distribution in a single cell model}. \textit{Radiation and
+  Environmental Biophysics}. El archivo consultado no muestra de forma
+  verificable volumen ni páginas y no explicita una fecha de publicación
+  distinta de las fechas de recepción y aceptación de 2019. DOI:
+  \texttt{10.1007/s00411-019-00815-z}. Ruta:
+  \archivo{base_conocimiento/micro/electron specific energy distribution.md}.
+
+  \item Famulari, G.; Pater, P.; y Enger, S. A. (2017).
+  \textit{Microdosimetry calculations for monoenergetic electrons using
+  Geant4-DNA combined with a weighted track sampling algorithm}.
+  \textit{Physics in Medicine \& Biology}, 62, 5495--5508. DOI:
+  \texttt{10.1088/1361-6560/aa71f6}. La copia principal consultada es un
+  manuscrito aceptado que aún indica \textit{at press}; el volumen y las
+  páginas se verificaron en la bibliografía de la fuente auxiliar indicada en
+  el punto siguiente. Ruta principal:
+  \archivo{base_conocimiento/micro/1361-6560_2Faa71f6.md}.
+
+  \item Matsuya, Y.; Kai, T.; Yoshii, Y.; Yachi, Y.; Naijo, S.; Date, H.; y
+  Sato, T. (2019). \textit{Modeling of yield estimation for DNA strand breaks
+  based on Monte Carlo simulations of electron track structure in liquid
+  water}. \textit{Journal of Applied Physics}, 126, 124701. DOI:
+  \texttt{10.1063/1.5115519}. Esta fuente también contiene la referencia
+  bibliográfica completa de Famulari \textit{et al.} Ruta:
+  \archivo{base_conocimiento/micro/sato/1.5115519.md}.
+
+  \item Gulec, S. A.; Sztejnberg, M. L.; Siegel, J. A.; Jevremovic, T.; y
+  Stabin, M. (2010). \textit{Hepatic Structural Dosimetry in
+  \(^{90}\)Y Microsphere Treatment: A Monte Carlo Modeling Approach Based on
+  Lobular Microanatomy}. \textit{Journal of Nuclear Medicine}, 51,
+  301--310. DOI: \texttt{10.2967/jnumed.109.069278}. Ruta:
+  \archivo{base_conocimiento/Mejores/Gulec_JNuclMed_2010 51 301.md}.
+
+  \item Walrand, S.; Hesse, M.; Chiesa, C.; Lhommel, R.; y Jamar, F. (2014).
+  \textit{The Low Hepatic Toxicity per Gray of \(^{90}\)Y Glass Microspheres
+  Is Linked to Their Transport in the Arterial Tree Favoring a Nonuniform
+  Trapping as Observed in Posttherapy PET Imaging}. \textit{Journal of
+  Nuclear Medicine}, 55, 135--140. DOI:
+  \texttt{10.2967/jnumed.113.126839}. Ruta:
+  \archivo{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{LindborgWaker2017}
+L. Lindborg y A. Waker,
+\textit{Microdosimetry: Experimental Methods and Applications},
+CRC Press, Taylor \& Francis Group (2017),
+ISBN 978-1-4822-1740-7.
+
+\bibitem{RossiZaider1996}
+H. H. Rossi y M. Zaider,
+\textit{Microdosimetry and Its Applications},
+Springer-Verlag Berlin Heidelberg (1996),
+doi:10.1007/978-3-642-85184-1.
+
+\bibitem{Sato2025}
+T. Sato,
+\textit{Bridging Microdosimetry and Macrodosimetry: A Comparative Review of
+Computational Approaches},
+Journal of Radiation Protection and Research, publicado en línea (2025),
+doi:10.14407/jrpr.2025.00164.
+
+\bibitem{Sato2023}
+T. Sato, T. Ogawa, Y. Matsuya, T. Kai, Y. Hirata, S. Tsuda y A. Parisi,
+\textit{Improvement of the hybrid approach between Monte Carlo simulation and
+analytical function for calculating microdosimetric probability densities in
+macroscopic matter},
+Physics in Medicine \& Biology 68, 155005 (2023),
+doi:10.1088/1361-6560/ace14c.
+
+\bibitem{Markovic2019}
+V. M. Markovic, N. Stevanovic y D. Nikezic,
+\textit{Monte Carlo investigation of electron specific energy distribution in
+a single cell model},
+Radiation and Environmental Biophysics (documento con copyright 2019),
+doi:10.1007/s00411-019-00815-z.
+
+\bibitem{Famulari2017}
+G. Famulari, P. Pater y S. A. Enger,
+\textit{Microdosimetry calculations for monoenergetic electrons using
+Geant4-DNA combined with a weighted track sampling algorithm},
+Physics in Medicine \& Biology 62, 5495--5508 (2017),
+doi:10.1088/1361-6560/aa71f6.
+
+\bibitem{Matsuya2019}
+Y. Matsuya, T. Kai, Y. Yoshii, Y. Yachi, S. Naijo, H. Date y T. Sato,
+\textit{Modeling of yield estimation for DNA strand breaks based on Monte
+Carlo simulations of electron track structure in liquid water},
+Journal of Applied Physics 126, 124701 (2019),
+doi:10.1063/1.5115519.
+
+\bibitem{Gulec2010}
+S. A. Gulec, M. L. Sztejnberg, J. A. Siegel, T. Jevremovic y M. Stabin,
+\textit{Hepatic Structural Dosimetry in \(^{90}\)Y Microsphere Treatment: A
+Monte Carlo Modeling Approach Based on Lobular Microanatomy},
+Journal of Nuclear Medicine 51, 301--310 (2010),
+doi:10.2967/jnumed.109.069278.
+
+\bibitem{Walrand2014}
+S. Walrand, M. Hesse, C. Chiesa, R. Lhommel y F. Jamar,
+\textit{The Low Hepatic Toxicity per Gray of \(^{90}\)Y Glass Microspheres Is
+Linked to Their Transport in the Arterial Tree Favoring a Nonuniform Trapping
+as Observed in Posttherapy PET Imaging},
+Journal of Nuclear Medicine 55, 135--140 (2014),
+doi:10.2967/jnumed.113.126839.
+
+\end{thebibliography}
+
+\end{document}

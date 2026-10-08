@@ -1,0 +1,197 @@
+% !TeX root = main.tex
+% !TeX program = xelatex
+% ChkTeX: catálogo histórico de fórmulas; se conserva su notación literal y el
+% comprobador de delimitadores no interpreta correctamente algunas expresiones.
+% chktex-file 3 chktex-file 10 chktex-file 17 chktex-file 35
+
+
+\begin{equation}\label{eq:E_promedio_1}
+ E_{promedio}=\int_{0}^{\infty}E\varphi(E)dE=0.9267\,\mathrm{MeV}=1.4847\times10^{-13}\,\mathrm{J}
+\end{equation}
+
+\begin{equation}\label{eq:lambda_y90_1}
+\lambda=\frac{\ln 2}{T_{1/2}}=\frac{\ln 2}{64.041\times3600\,\mathrm{s}}
+\end{equation}
+
+\begin{equation}\label{eq:E_total_1}
+\begin{aligned}
+E_{total}\,(\mathrm{J})&=A_{0}\,(\mathrm{GBq})\cdot 10^{9}\cdot E_{promedio}\int_{0}^{\infty}e^{-\lambda t}dt \\
+&=A_{0}\,(\mathrm{GBq})\,\frac{10^{9}E_{promedio}}{\lambda}
+=A_{0}\,(\mathrm{GBq})\cdot 49.38\,\mathrm{J\cdot GBq^{-1}}
+\end{aligned}
+\end{equation}
+
+
+\begin{equation}\label{eq:FU_tumor_1}
+FU_{tumor}=(1-SF)\left[ \frac{T:NV_{tumor}}{T:NV_{tumor}+V_{normal}} \right]
+\end{equation}
+
+\begin{equation}\label{eq:FU_normal_1}
+FU_{normal}=(1-SF)\left[ \frac{V_{normal}}{T:NV_{tumor}+V_{normal}} \right]
+\end{equation}
+
+\begin{equation}\label{eq:D_normal_1}
+D_{normal}\,(\mathrm{Gy})=\frac{A_{0}\,(\mathrm{GBq}) \cdot 49.38\,\mathrm{Gy\cdot kg\cdot GBq^{-1}} \cdot FU_{normal}}{m_{normal}\,(\mathrm{kg})}
+\end{equation}
+ 
+\begin{equation}\label{eq:D_tumor_1}
+D_{tumor}\,(\mathrm{Gy})=\frac{A_{0}\,(\mathrm{GBq}) \cdot 49.38\,\mathrm{Gy\cdot kg\cdot GBq^{-1}} \cdot FU_{tumor}}{m_{tumor}\,(\mathrm{kg})}
+\end{equation}
+
+\begin{equation}\label{eq:F_dosis_acum_1}
+F(t) = \frac{D(t)}{D(\infty)} = 1 - e^{-\lambda_{\text{eff}} t}
+\end{equation}
+donde $\lambda_{\text{eff}} = \ln 2/T_{1/2,\text{eff}}$. Para $^{90}$Y con $T_{1/2}=2.67$~d:
+
+\begin{equation}\label{eq:lambda_eff_y90_1}
+\lambda_{\text{eff}} = \frac{\ln 2}{2.67\ \text{d}} \approx 0.2596\ \text{d}^{-1}
+\end{equation}
+
+Evaluando en $t = 11$~d:
+
+\begin{equation}\label{eq:F_11dias_1}
+F(11\ \text{d}) = 1 - e^{-0.2596 \times 11} = 1 - e^{-2.856} \approx 0.9425 \approx 0.94
+\end{equation}
+
+El 94~\% de la dosis total se deposita durante los primeros 11~días, por lo que este intervalo se adopta como el tiempo efectivo de irradiación $T$.
+
+factor Lea-Catcheside  
+
+a) tasa de dosis constante 
+\begin{equation}\label{eq:G1_1}
+\begin{split}
+   &= \frac{dD(t)}{dt} =  R \quad 0 \le t \le T \\ \\
+ & = 0
+\end{split}
+\end{equation}
+
+\begin{equation}\label{eq:G2_2}
+\begin{split}
+G(T) & = \frac{2}{D}\int_{0}^{\infty} \frac{dD(t)}{dt}dt \int_{0}^{t}\frac{dD(t')}{d(t')}d(t')) \\
+ & = \frac{2}{(RT)^{2}}\int_{0}^{T} Rdt \int_{0}^{t}Re^{-\mu(t-t')}dt' \\
+ & = \frac{2}{(T)^{2}}\int_{0}^{T} e^{-\mu t}dt \int_{0}^{T}e^{-\mu t'}dt' \\
+ & = \frac{2}{(\mu T)^{2}}(\mu T+e^{-\mu T}-1)
+\end{split}
+\end{equation}
+
+b) decaimiento exponencial 
+
+\begin{equation}\label{eq:G3_1}
+\begin{split}
+ &=  \frac{dD(t)}{dt} =  Re^{-\lambda t} \quad 0 \le t \le T \\
+ & = 0 
+\end{split}
+\end{equation}
+
+la tasa de dosis absorbida total es 
+\begin{equation}\label{eq:G4_1}
+\begin{split}
+D & = \int_{0}^{\infty} \frac{dD(t)}{dt}dt \\
+ & = R\int_{0}^{T}e^{-\lambda t}dt  \\
+ &=\frac{R}{\lambda}(1-e^{-\lambda T})
+\end{split}
+\end{equation}
+
+
+\begin{equation}\label{eq:G5_1}
+\begin{split}
+G(T) &= \frac{2}{D^{2}}\int_{0}^{\infty} \frac{dD(t)}{dt}dt \int_{0}^{t}\frac{dD(t')}{dt'}dt'\\
+ & = 2\left( \frac{R}{D} \right)^{2}\int_{0}^{T}e^{-\lambda t}dt \int_{0}^{t}e^{-\lambda t'}e^{-\mu (t-t')}dt'\\
+ & = 2\left( \frac{\lambda}{1-e^{-\lambda t}} \right)^2 \int_{0}^{T}e^{-(\lambda + \mu)t}dt \int_{0}^{t} e^{-(\lambda - \mu)t'}dt' \\
+& =\frac{2}{\lambda - \mu}  \left( \frac{\lambda}{1-e^{-\lambda t}} \right)^2 \int_{0}^{T} e^{-(\lambda+\mu)t} \left( 1-e^{-(\lambda - \mu)t } \right) \\
+&=\frac{2 \lambda^{2}} {\mu -\lambda}\left(  \frac{e^{-(\lambda + \mu)T}-1}{\lambda+\mu} - \frac{e^{-2 \lambda T}-1}{2 \lambda} \right) \\
+\end{split}
+\end{equation}
+
+%\begin{equation} 
+%\label{eq:G10}
+%\begin{split}
+%G(T) = \frac{2}{D^2} \cdot \int_0^T \dot{D}(t) \, dt \int_0^t \dot{D}(w) \cdot e^{-\mu(t - w)} \, dw
+%\end{split}
+%\end{equation}
+
+
+\begin{equation}\label{eq:G_2_1}
+G = \frac{2}{D^{2}} \int_0^T \dot{D}(t) \, dt \int_0^t \dot{D}(w) \, e^{-\mu (t - w)} \, dw
+\end{equation}
+
+
+
+\begin{equation}\label{eq:G_inf_1}
+G(\infty)=\frac{\lambda}{\lambda + \mu}
+\end{equation}
+
+\begin{equation}\label{eq:S1_1}
+S=e^{-\alpha D - \beta D^{2}}
+\end{equation}
+
+
+\begin{equation}\label{eq:EUD1_1}
+\begin{split}
+S &=e^{-\alpha \text{EUD}  - \beta \text{EUD}^{2}} \\
+  &=\frac{\sum_{i=1}^{N} e^{-\alpha D_{i}- \beta D_{i}^{2}}}{N}  
+\end{split}
+\end{equation}
+
+\begin{equation}\label{eq:EUD2_1}
+\text{EUD}=\frac{1}{2\beta}\left( -\alpha + \sqrt{\alpha^2-4\beta ln\left( \frac{\sum_{i=1}^{N} e^{-\alpha D_{i}-\beta D_{i}^2}} {N}  \right)} \right)
+\end{equation}
+
+\begin{equation}\label{eq:EUBED_1}
+\begin{split}
+\text{EUBED}&=-\frac{1}{\alpha}ln(S)\\
+     &=-\frac{1}{\alpha}\left( \int_{0}^{\infty} p(BED).e^{-\alpha.BED}.dBED \right)\\
+     &=-\frac{1}{\alpha}\left( ln\sum_{i}^{N}\frac{e^{-\alpha.BED_{i}}}{N} \right)
+\end{split}
+\end{equation}
+
+\begin{equation}\label{eq:ODogenue_1}
+S=\int_{0}^{\infty }p(BED).e^{-\alpha.BED}dBED
+\end{equation}
+
+
+\begin{equation}\label{eq:V_eff_1}
+V_{\text{eff}} = \left( \sum_{i} \left( \frac{v_i}{V_{\text{total}}} \right) \left( \frac{D_i}{D_{\text{max}}} \right)^{\frac{1}{n}} \right)^n
+\end{equation}
+
+\begin{equation}\label{eq:ecuacion_mcnp_1}
+E_{\text{dep}} = \sum_i \left( w_i \cdot l_i \cdot \left( \frac{dE}{dx} \right)_i \right)
+\end{equation}
+
+
+\begin{equation}\label{eq:G6_solo_integral_1}
+G(\tau) = \frac{2}{D^{2}}\int_{0}^{\infty} \frac{dD(t)}{dt}dt \int_{0}^{t}\frac{dD(t')}{dt'}t'
+\end{equation}
+
+\begin{equation}\label{eq:S_G_1}
+S(D)=exp(-\alpha D-\beta G(\tau)D^2)
+\end{equation}
+
+\begin{equation}\label{eq:S_1}
+S(D)=exp(-\alpha D-\beta D^2)
+\end{equation}
+
+\begin{equation}\label{eq:BED_1}
+BED\left ( Gy \right )=\frac{-ln(S)}{\alpha}
+\end{equation}
+
+\begin{equation}\label{eq:BED_D_1}
+BED=D\left(1+\frac{G(\tau)D}{\alpha/\beta} \right)
+\end{equation}
+
+\begin{equation}\label{eq:EQD2_1}
+\text{EQD2}=\frac{\text{BED}.\alpha/\beta}{2 Gy+\alpha/\beta}
+\end{equation}
+
+\begin{equation}\label{eq:EUD_5_1}
+\text{EUD}=\left( \sum_{i}^{}v_{i}D_{i}^{\frac{1}{n}} \right)^{n}
+\end{equation}
+
+\begin{equation}\label{eq:vi_1}
+v_i = \frac{V_i}{V_{\text{total}}}
+\end{equation}
+
+\begin{equation}\label{eq:veff_1}
+v_{\text{eff}} = \sum_i v_i \left( \frac{D_{\text{ref}}}{D_i} \right)^n
+\end{equation}
+

@@ -1,0 +1,341 @@
+% !TeX root = ../../main.tex
+% !TeX program = xelatex
+% ChkTeX: rayas técnicas y espaciado de siglas son deliberados.
+% chktex-file 8 chktex-file 13
+
+\begingroup
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\section{Aplicación de la herramienta en un caso clínico real}
+
+En este capítulo se aplica la herramienta desarrollada al análisis dosimétrico de un tratamiento hepático con microesferas de resina cargadas con \(^{90}\mathrm{Y}\). El objetivo no es discutir la indicación clínica del procedimiento, sino mostrar cómo los datos de planificación, segmentación, actividad administrada, distribución de dosis y métricas radiobiológicas se integran en un informe específico del paciente. El análisis combina resultados visuales y cuantitativos de 3Dosim —mapas de actividad, reconstrucciones de regiones de interés, histogramas dosis--volumen, curvas de isodosis y métricas por región— junto con tablas que resumen los resultados dosimétricos y radiobiológicos obtenidos.
+
+El caso se presenta de forma anonimizada y se utiliza como ejemplo práctico del procedimiento computacional. La terapia con microesferas de resina cargadas con \(^{90}\mathrm{Y}\) requiere integrar información clínica, angiográfica, funcional y anatómica; por ello, las guías actuales recomiendan documentar la distribución de actividad, la derivación pulmonar, la ausencia de captaciones extrahepáticas relevantes y la dosimetría de pretratamiento y postratamiento cuando las imágenes disponibles lo permiten~\cite{Dezarn2011,EANM,GULEC_ultimo}. En particular, la dosimetría específica del paciente permite pasar de una actividad prescrita en \(\mathrm{GBq}\) a una estimación de dosis en tumor, hígado no tumoral y pulmón~\cite{Cremonesi_2014,mird_21}.
+
+\subsection{Descripción clínica del caso}
+
+El caso corresponde a un varón de 52~años con diagnóstico de \gls{HCC} voluminoso en el lóbulo hepático derecho, de aproximadamente 17~cm, clasificado clínicamente como \gls{bclc} C. Esta categoría se asocia a enfermedad avanzada dentro de la estrategia \gls{bclc} y suele requerir una evaluación multidisciplinaria para seleccionar terapias locorregionales o sistémicas según la función hepática, la extensión tumoral y el estado general~\cite{Clinic_Barcelona_Reig2022,EANM}.
+
+Como antecedentes relevantes, presentaba cirrosis de probable etiología enólica, con serologías negativas para virus de hepatitis B y C, función hepática Child--Pugh B y estado funcional 0 según la escala del \gls{ecog}. También registraba diabetes mellitus tipo~II insulinorrequirente e hipertensión arterial. Al ingreso se describió malnutrición; posteriormente recibió \gls{tace} y soporte nutricional enteral, con mejoría del estado general antes de la evaluación para terapia con radiomicroesferas.
+
+La Tabla~\ref{tab:ejemplo_datos_clinicos} resume los datos clínicos y de laboratorio disponibles.
+
+\begin{table}[H]
+\centering
+\caption{Datos clínicos y de laboratorio del paciente analizado.}\label{tab:ejemplo_datos_clinicos}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Variable} & \textbf{Registro disponible} \\
+\midrule
+Edad y sexo & 52~años, masculino \\
+Diagnóstico principal & \gls{HCC} de lóbulo derecho, aproximadamente 17~cm \\
+Estadio clínico & \gls{bclc} C \\
+Enfermedad hepática de base & Cirrosis de probable etiología enólica; \gls{hbv} y \gls{hcv} negativos \\
+Función hepática y estado general & Child--Pugh B; \gls{ecog}~0 \\
+Antecedentes & Diabetes mellitus tipo II insulinorrequirente; hipertensión arterial \\
+Bilirrubina total & 0.9~mg/dL \\
+Albúmina & 3.8~g/dL \\
+Tiempo de protrombina & 62 \% \\
+\gls{afp} & 136~ng/mL \\
+Creatinina & 0.82~mg/dL \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Datos de planificación y actividad administrada}
+
+Los datos clínicos registrados durante la evaluación pretratamiento indicaron un peso de 77~kg y una altura de 172~cm, lo que corresponde a una superficie corporal aproximada de 1.90~m\(^2\) según la fórmula de Du Bois. El informe de planificación del hospital registró una \gls{lsf} de 12~\% y ausencia de captaciones extrahepáticas relevantes. Estos dos puntos son centrales en la terapia con radiomicroesferas, porque la derivación pulmonar limita la actividad administrable y las captaciones extrahepáticas pueden asociarse a toxicidad gastrointestinal si no se corrigen antes del tratamiento~\cite{Dezarn2011,EANM}.
+
+A partir de los datos de planificación hospitalaria se consignó un volumen tumoral total de 1961~cm\(^3\), obtenido como suma de dos componentes de 1185~cm\(^3\) y 776~cm\(^3\), y un volumen hepático total de 3637~cm\(^3\). Con estos valores, la fracción volumétrica tumoral aproximada fue de 0.54. El registro hospitalario informó una actividad administrada de 73~mCi (2.70~GBq) de microesferas de resina marcadas con \(^{90}\mathrm{Y}\); en esta tesis ese valor se conserva como dato clínico recibido y no como un cálculo independiente de la actividad por el método \gls{bsa}.
+
+En la terapia con radiomicroesferas, la actividad administrada es el único parámetro físico directamente medible; la dosis absorbida es una magnitud derivada que requiere cuantificar la actividad en función del tiempo y del espacio~\cite{sgouros2021icru}.
+
+Posteriormente, 3Dosim procesó el caso con sus propias segmentaciones y estimó volúmenes diferentes para tumor, región peritumoral e hígado no tumoral. En este ejemplo, los volúmenes de hígado y tumor utilizados por 3Dosim provinieron de segmentaciones delineadas manualmente en \gls{mitk}, sin validación médica independiente. Por este motivo, pueden diferir del marcado clínico inicial tanto en volumen como en localización espacial; en la interpretación final se conservaron ambos grupos de datos: los clínicos iniciales como referencia de planificación y los volúmenes segmentados como entrada efectiva de la herramienta.
+
+La Tabla~\ref{tab:ejemplo_datos_operativos} resume los parámetros de planificación y la actividad administrada.
+
+\begin{table}[H]
+\centering
+\caption{Datos de planificación del caso y actividad administrada.}\label{tab:ejemplo_datos_operativos}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\
+\midrule
+Peso & 77~kg \\
+Altura & 172~cm \\
+Superficie corporal estimada & 1.90~m\(^2\) \\
+\gls{lsf} & 12~\% \\
+Captación extrahepática & No evidenciada en el registro disponible \\
+Volumen tumoral de planificación & 1185 + 776 = 1961~cm\(^3\) \\
+Volumen hepático total de planificación & 3637~cm\(^3\) \\
+Actividad administrada & 73~mCi (2.70~GBq) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Como apoyo a la planificación, se utilizó la herramienta proporcionada por Sirtex para determinar la actividad a administrar mediante el método \gls{bsa}. Adicionalmente, se empleó \glsfirst{davyr} para relacionar la actividad administrada con la dosis compartimental esperada. La Figura~\ref{fig:ejemplo_bsa} muestra el cálculo de actividad basado en el método \gls{bsa} proporcionado por Sirtex y la Figura~\ref{fig:ejemplo_davyr} presenta la interfaz de \gls{davyr} comparando estimaciones por los métodos \gls{mird}, \gls{bsa} y modelo particional.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=7,width=1\linewidth]{imagenes/Imagenes.pdf}
+    \caption{Determinación de la actividad a administrar mediante el método basado en \gls{bsa} proporcionado por Sirtex. Esta etapa resume el cálculo inicial usado durante la planificación del tratamiento.}\label{fig:ejemplo_bsa}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=9,width=1\linewidth]{imagenes/Imagenes.pdf}
+    \caption{Visualización de la relación entre actividad administrada y dosis compartimental en \gls{davyr}. La interfaz compara estimaciones por método \gls{mird}, \gls{bsa} y modelo particional.}\label{fig:ejemplo_davyr}
+\end{figure}
+
+\subsection{Flujo de trabajo aplicado al paciente}
+
+El procesamiento del caso en 3Dosim siguió el flujo de trabajo descrito en el Capítulo~\ref{herramienta}~\cite{mird_21,sgouros2021icru}. A continuación se describen las etapas iniciales, desde el registro y el remuestreo de las imágenes hasta la definición de las regiones segmentadas.
+
+El flujo de 3Dosim comienza con el registro de las imágenes \gls{pet} y \gls{ct}, que alinea la información funcional con la anatomía. Luego se remuestrea la imagen \gls{pet} para representar ambas modalidades en una misma grilla espacial y se segmentan las regiones de interés. La Figura~\ref{fig:ejemplo_fusion_petct} muestra la fusión \gls{pet}/\gls{ct} obtenida tras estas operaciones.
+
+\begin{figure}[htbp]
+    \centering
+    \textbf{Fusión CT--PET \#46}\par\smallskip
+    \includegraphics[width=1\linewidth,trim=0 0 0 22,clip]{imagenes/fusion_petct_es.png}
+    \caption{Fusión \gls{ct}/\gls{pet} utilizada para verificar la correspondencia entre la distribución de actividad y la anatomía del paciente.}\label{fig:ejemplo_fusion_petct}
+\end{figure}
+
+Luego se revisaron las regiones de interés utilizadas por 3Dosim. La definición de estas regiones es crítica, ya que todos los indicadores posteriores dependen de la máscara asignada a cada vóxel. En este caso, las segmentaciones de hígado y tumor fueron delineadas manualmente en \gls{mitk} y no contaron con validación médica independiente; por lo tanto, deben considerarse máscaras operativas para demostrar el flujo de cálculo, no contornos clínicos definitivos. En particular, la región denominada ``Peritumoral'' debe interpretarse como un volumen auxiliar de análisis, no como un tejido con propiedades físicas diferentes.
+
+La discrepancia entre el volumen tumoral de planificación y el informado por 3Dosim es un punto crítico del caso. La segmentación de 3Dosim produjo un volumen tumoral de 170~cm\(^3\), equivalente a aproximadamente el 8.6~\% de los 1961~cm\(^3\) consignados inicialmente. Las máscaras se delinearon manualmente en \gls{mitk} sin validación médica, de modo que el volumen y la ubicación del tumor pueden no coincidir con el marcado clínico original. La diferencia no invalida el caso como ejemplo metodológico, pero impide extraer conclusiones clínicas definitivas sin revisar las máscaras originales, la etapa del estudio a la que corresponde cada volumen y la definición exacta de la región ``Peritumoral''.
+
+Las segmentaciones principales utilizadas para el análisis dosimétrico del caso corresponden a las máscaras de entrada del cálculo, delineadas manualmente en \gls{mitk} como se describió anteriormente.
+
+Las subsecciones siguientes muestran los resultados de cada etapa, organizados desde la distribución de actividad hasta la interpretación integrada del caso.
+
+\subsection{Distribución de actividad y microesferas}
+
+A partir del estudio \gls{pet}, 3Dosim calculó la concentración de actividad por vóxel y, con base en ella, estimó la distribución de microesferas en cada región segmentada. Para que esa conversión sea cuantitativa, la actividad \gls{pet} y la actividad nominal por microesfera deben referirse al mismo instante. El registro retrospectivo disponible no conserva en el manuscrito el tiempo de referencia, la actividad total antes y después del remuestreo ni una medida documentada de la diferencia relativa entre ambas actividades; por eso, la distribución de microesferas se presenta aquí como un resultado metodológico del flujo y no como una validación independiente de su número absoluto.
+
+Además de visualizar la actividad sobre la anatomía, 3Dosim representa la distribución acumulada de microesferas por región de interés. Esta representación permite comparar si la actividad se concentra preferentemente en el tumor, si existe captación relevante en hígado no tumoral o si la región peritumoral muestra un patrón intermedio. La Figura~\ref{fig:ejemplo_histograma_microesferas} muestra la distribución acumulada a nivel macroscópico (región de interés), no a nivel de vóxel individual ni de microesfera, por lo que no sustituye el análisis microdosimétrico, sino que complementa la lectura del mapa de actividad y de la dosis absorbida.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/histograma_microesferas_es.png}
+    \caption{Histograma acumulado de microesferas para las regiones de interés generado por 3Dosim. El histograma permite comparar la distribución relativa de microesferas y actividad entre hígado no tumoral, tumor y región peritumoral.}\label{fig:ejemplo_histograma_microesferas}
+\end{figure}
+
+\subsection{Mapa de dosis y curvas de isodosis}
+
+La superposición del mapa de dosis sobre la imagen \gls{ct}, como se muestra en la Figura~\ref{fig:ejemplo_distribucion_dosis}, permite visualizar la distribución espacial de la dosis absorbida y facilita identificar qué estructuras anatómicas reciben las dosis más elevadas. Esta representación espacial complementa la lectura de la dosis media, porque permite localizar regiones frías dentro del tumor y zonas calientes en el hígado no tumoral, así como interpretar la relación entre la distribución de dosis y la anatomía del paciente.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/fusion_dosis_es.png}
+    \caption{Distribución de dosis absorbida en \(\mathrm{Gy}\) superpuesta a la geometría voxelizada del paciente. Esta representación corresponde al mapa de dosis generado por 3Dosim y permite localizar espacialmente regiones de dosis elevada y regiones de baja cobertura.}\label{fig:ejemplo_distribucion_dosis}
+\end{figure}
+
+Las curvas de isodosis complementan el mapa de dosis, ya que permiten observar contornos de igual dosis sobre la imagen anatómica. En terapia con radiomicroesferas, donde la distribución de actividad depende de la perfusión arterial y de la posición de las microesferas, estas curvas ayudan a interpretar si las dosis elevadas se concentran dentro de la lesión o si se extienden hacia tejido hepático no tumoral.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/isodosis_es.png}
+    \caption{Curvas de isodosis superpuestas a la imagen \gls{ct}, generadas con 3Dosim. La imagen permite relacionar los niveles de dosis con la localización anatómica.}\label{fig:ejemplo_isodosis}
+\end{figure}
+
+\subsection{Resultados dosimétricos}
+
+La actividad utilizada en los cálculos se obtuvo a partir del estudio \gls{pet}, que proporciona la concentración de \(^{90}\mathrm{Y}\) por unidad de volumen en cada vóxel. A partir de esta distribución de actividad y de las regiones segmentadas, 3Dosim determinó dosis mínima, máxima, media, \gls{de} y dosis \gls{mird} por región. La dosis \gls{mird} representa una estimación macroscópica promedio, mientras que las estadísticas voxelizadas describen la heterogeneidad espacial dentro de cada volumen~\cite{mird_21,Dezarn2011,Cremonesi_2014}. La Tabla~\ref{tab:ejemplo_resultados_fisicos} presenta estos resultados para el hígado no tumoral, el tumor y la región peritumoral. En las tablas de esta sección, \gls{de} corresponde a la desviación estándar de la distribución voxelizada de dosis.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Estadísticas dosimétricas reportadas por 3Dosim.}\label{tab:ejemplo_resultados_fisicos}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Región} & \textbf{Vol.} & \textbf{Media} & \textbf{Mín.} & \textbf{Máx.} & \textbf{\gls{de}} & \textbf{\gls{mird}} \\
+ & \textbf{(cm\(^3\))} & \textbf{(Gy)} & \textbf{(Gy)} & \textbf{(Gy)} & \textbf{(Gy)} & \textbf{(Gy)} \\
+\midrule
+Hígado no tumoral & 3200 & 27 & 0.00 & 760 & 48 & 33 \\
+Tumor & 170 & 61 & 0.00 & 500 & 80 & 76 \\
+Peritumoral & 120 & 33 & 0.00 & 370 & 56 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los archivos conservados para este caso no incluyen el número de historias de
+\gls{mcnp}, el error relativo por vóxel ni los criterios de aceptación de \gls{vov} y
+\gls{fom}. En consecuencia, los máximos de la Tabla~\ref{tab:ejemplo_resultados_fisicos}
+se presentan como valores descriptivos de los resultados disponibles y no como
+estimadores robustos de dosis absorbida local. Para interpretar las colas de
+alta dosis se priorizan métricas volumétricas como \(D_2\), acompañadas por el
+mapa anatómico y el \gls{dvh}; una evaluación cuantitativa definitiva requeriría
+recuperar las incertidumbres Monte Carlo de cada región.
+
+La dosimetría \gls{mird} calculada por 3Dosim para los compartimentos principales se resume en la Tabla~\ref{tab:ejemplo_mird_volumenes}. Estos valores corresponden a una estimación compartimental promedio basada en la actividad asignada a cada región y su volumen, por lo que deben interpretarse como complemento de las estadísticas voxelizadas. 3Dosim no calcula una dosis \gls{mird} para la región peritumoral.
+
+\begin{table}[H]
+\centering
+\caption{Dosimetría \gls{mird} calculada y volúmenes segmentados reportados por 3Dosim.}\label{tab:ejemplo_mird_volumenes}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Región} & \textbf{Volumen} & \textbf{Dosis \gls{mird}} & \textbf{Dosis media voxelizada} \\
+ & \textbf{(cm\(^3\))} & \textbf{(Gy)} & \textbf{(Gy)} \\
+\midrule
+Hígado no tumoral & 3200 & 33 & 27 \\
+Tumor & 170 & 76 & 61 \\
+Peritumoral & 120 & -- & 33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los resultados muestran una distribución marcadamente heterogénea. En el tumor, la dosis media fue 61~Gy, pero la desviación estándar fue 80~Gy y la dosis mínima fue 0~Gy. Esto sugiere la presencia de regiones frías dentro del volumen segmentado, o incertidumbres asociadas al registro, a la segmentación o al umbral de actividad. En terapia con radiomicroesferas, esta heterogeneidad es esperable porque las microesferas se distribuyen de forma no uniforme dentro del árbol arterial hepático y generan gradientes espaciales pronunciados~\cite{Cremonesi_2014,GULEC_ultimo,Manu_Gulec}.
+
+En el hígado no tumoral, la dosis \gls{mird} fue 33~Gy y la dosis media voxelizada fue 27~Gy. Aunque ambas son magnitudes promedio, se obtienen de manera diferente. La estimación \gls{mird} parte de la actividad total asignada a la región y de su masa, y supone absorción local y distribución uniforme de la energía en ese compartimento. En cambio, la media voxelizada se calcula después de obtener un mapa tridimensional de dosis mediante transporte de la radiación; por lo tanto, antes de promediar, el cálculo representa la distribución espacial de la actividad y el intercambio de energía entre vóxeles y regiones~\cite{mird_21,Dezarn2011,Cremonesi_2014,sgouros2021icru}.
+
+La diferencia de 6~Gy entre ambos valores, equivalente aproximadamente al 18~\% de la estimación \gls{mird}, no cuantifica por sí sola la heterogeneidad de la dosis. Ambas magnitudes son medias y pueden diferir por la normalización de la actividad, la masa o densidad asignada, los límites de las máscaras y la energía transportada fuera de la región. La heterogeneidad se evalúa mediante la distribución voxelizada, su desviación estándar, el \gls{dvh} y las métricas \(D_x\) y \(V_y\). Por ello, hasta disponer de un balance que compare la actividad integrada y la energía depositada dentro y fuera de cada máscara, la diferencia entre 33 y 27~Gy debe interpretarse como una discrepancia entre métodos que requiere verificación, no como evidencia directa de heterogeneidad. Para evaluar la seguridad del parénquima hepático no tumoral deben revisarse además la fracción de hígado expuesta a dosis altas y la correspondencia entre las regiones segmentadas y la anatomía del paciente~\cite{Quantec,EANM}.
+
+Para sintetizar la heterogeneidad de cada región se calcularon indicadores derivados de la Tabla~\ref{tab:ejemplo_resultados_fisicos}. Estos indicadores no sustituyen el \gls{dvh}, pero ayudan a interpretar rápidamente si la dosis está concentrada en pocos vóxeles o distribuida de manera más homogénea.
+
+\begin{table}[H]
+\centering
+\caption{Indicadores derivados de heterogeneidad dosimétrica.}\label{tab:ejemplo_indices_heterogeneidad}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Región} & \textbf{\gls{de}/media} & \textbf{Máx./media} & \textbf{\gls{eud}/media} & \textbf{\gls{bed}/media} \\
+\midrule
+Hígado no tumoral & 1.8 & 28 & 0.67 & 2.6 \\
+Tumor & 1.3 & 8.2 & 0.61 & 1.6 \\
+Peritumoral & 1.7 & 11 & 0.64 & 2.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La relación entre la dosis media tumoral y la dosis media en hígado no tumoral fue 2.3, mientras que la relación entre las dosis \gls{mird} de tumor e hígado no tumoral fue 2.3. Estos valores indican una captación preferencial en el volumen tumoral segmentado, aunque la presencia de una dosis mínima tumoral igual a 0~Gy y una \gls{eud} tumoral claramente menor que la dosis media muestran que la cobertura no fue uniforme. En la región peritumoral, la dosis media fue 1.2 veces la dosis media del hígado no tumoral, lo que justifica mantenerla como una región de análisis independiente, sin agruparla directamente con el parénquima hepático no tumoral sin antes verificar su perfil dosimétrico.
+
+\subsection{Métricas radiobiológicas}
+
+Además de la dosis absorbida, 3Dosim calculó métricas radiobiológicas: \gls{bed}, \gls{eud}, \gls{eubed} y \gls{eqdii}. Todas estas métricas fueron definidas en el Capítulo~\ref{herramienta} y permiten condensar distribuciones no uniformes en indicadores comparables, aunque su interpretación depende de los parámetros radiobiológicos asumidos y del modelo utilizado. La \gls{eud} resume una distribución heterogénea en una dosis uniforme equivalente. En tratamientos prolongados o de baja tasa de dosis, como ocurre con \(^{90}\mathrm{Y}\), la formulación de \gls{bed} debe considerar el decaimiento físico y la reparación subletal~\cite{Dale1985,Dale1986,Cremonesi_2014}. La Tabla~\ref{tab:ejemplo_resultados_biologicos} resume estas métricas para cada región analizada.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Métricas radiobiológicas del caso analizado. La \gls{eqdii} se recalculó a partir de la \gls{bed} media con \(\alpha/\beta=10~\mathrm{Gy}\), mediante la ecuación~\ref{eq:EQD2}.}\label{tab:ejemplo_resultados_biologicos}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Región} & \textbf{\gls{bed} media} & \textbf{\gls{eud}} & \textbf{\gls{eubed}} & \textbf{\gls{eqdii}} \\
+ & \textbf{(Gy~\gls{bed})} & \textbf{(Gy)} & \textbf{(Gy~\gls{bed})} & \textbf{(Gy)} \\
+\midrule
+Hígado no tumoral & 71 & 18 & 26 & 59 \\
+Tumor & 98 & 37 & 43 & 82 \\
+Peritumoral & 96 & 21 & 30 & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La diferencia entre la dosis media tumoral y la \gls{eud} tumoral es relevante: aunque la dosis media fue 61~Gy, la \gls{eud} fue 37~Gy. Esta reducción es consistente con una cobertura no uniforme, donde las regiones de baja dosis tienen un peso radiobiológico importante. En el hígado no tumoral ocurre algo similar: una dosis media moderada puede coexistir con máximos locales elevados, por lo que la revisión espacial de la distribución de dosis sigue siendo necesaria.
+
+La \gls{bed} media del tumor fue 98~Gy~\gls{bed}, mientras que la \gls{eubed} fue 43~Gy~\gls{bed}\@. La diferencia indica que una distribución heterogénea no puede leerse solo mediante la dosis media. Con \(\alpha/\beta=10~\mathrm{Gy}\), las \gls{eqdii} recalculadas a partir de los valores medios de \gls{bed} fueron 59, 82 y 80~Gy para hígado no tumoral, tumor y región peritumoral, respectivamente. Estos valores verifican la identidad \(\mathrm{EQD2}=(5/6)\cdot\mathrm{BED}\) y deben interpretarse junto con la definición de cada máscara y los parámetros radiobiológicos utilizados.
+
+\subsection{\texorpdfstring{\gls{dvh}}{DVH}}
+
+La interpretación del caso se apoya en el \gls{dvh} (definido en el Capítulo~\ref{herramienta}), presentado en la Figura~\ref{fig:ejemplo_dvh_general}, junto con las estadísticas de la Tabla~\ref{tab:ejemplo_resultados_fisicos}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{imagenes/dvh_lineal_es.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{imagenes/dvh_log_es.png}
+    \end{subfigure}
+    \caption{Histogramas acumulados dosis--volumen generados con 3Dosim. El panel izquierdo muestra la escala lineal y el panel derecho la escala logarítmica, útil para visualizar colas de dosis alta en volúmenes pequeños.}\label{fig:ejemplo_dvh_general}
+\end{figure}
+
+Siguiendo la notación de la \gls{icru} para reportar distribuciones de dosis no uniformes, se extrajeron del \gls{dvh} acumulado los indicadores \(D_x\) y \(V_y\) (definidos en el capítulo~\ref{herramienta})~\cite{ICRU83,sgouros2021icru}.
+
+\begin{table}[H]
+\centering
+\caption{Métricas dosis--volumen extraídas del \gls{dvh} acumulado generado por 3Dosim. Los valores \(D_x\) se expresan en \(\mathrm{Gy}\) y los valores \(V_y\), en porcentaje del volumen regional.}\label{tab:ejemplo_metricas_dvh}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Región} & \textbf{\(D_{\min}\) (Gy)} & \textbf{\(D_{98}\) (Gy)} & \textbf{\(D_{95}\) (Gy)} & \textbf{\(D_{70}\) (Gy)} & \textbf{\(D_{50}\) (Gy)} & \textbf{\(D_2\) (Gy)} & \textbf{\(D_{\max}\) (Gy)} & \textbf{\(V_{30}\) (\%)} & \textbf{\(V_{70}\) (\%)} \\
+\midrule
+Hígado no tumoral & 0.00 & 0.029 & 0.073 & 0.44 & 0.73 & 180 & 760 & 27 & 14 \\
+Tumor & 0.00 & 0.029 & 0.073 & 0.44 & 16 & 270 & 500 & 44 & 33 \\
+Peritumoral & 0.00 & 0.015 & 0.038 & 0.23 & 0.90 & 210 & 370 & 29 & 19 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+En la escala lineal, el \gls{dvh} permite evaluar la cobertura global de la región tumoral y comparar la caída de las curvas entre tumor, hígado no tumoral y región peritumoral. En la escala logarítmica se vuelve más evidente la contribución de pequeños volúmenes que reciben dosis elevadas, aspecto especialmente relevante para interpretar máximos locales como los reportados en hígado no tumoral y región peritumoral. Esta doble visualización es importante porque una cola pequeña puede tener poco impacto sobre la dosis media, pero puede ser relevante para revisar la localización anatómica de las zonas calientes.
+
+Los valores de la Tabla~\ref{tab:ejemplo_metricas_dvh} confirman que la distribución no es uniforme. En el tumor, \(D_{50}=16~\mathrm{Gy}\) y \(V_{30}=44~\%\), lo que indica que una fracción relevante del volumen tumoral recibe dosis moderadas o altas; sin embargo, los valores bajos de \(D_{95}\) y \(D_{98}\) muestran que persisten subvolúmenes con baja cobertura. En hígado no tumoral y región peritumoral, los valores elevados de \(D_2\), junto con \(V_{30}\) y \(V_{70}\), evidencian colas de dosis alta en fracciones limitadas del volumen, por lo que la localización anatómica de esas zonas debe revisarse en el mapa de dosis y en las curvas de isodosis.
+
+\subsection{Dosimetría de las microestructuras}
+
+La dosimetría macroscópica presentada en las secciones anteriores promedia la dosis en volúmenes del orden del tamaño de los vóxeles clínicos, los cuales resultan varios órdenes de magnitud mayores que la escala funcional del lobulillo hepático. Como se describió en el Capítulo~\ref{herramienta}, la limitada resolución espacial de las imágenes \gls{pet}/\gls{ct} impide visualizar la distribución microscópica de las microesferas, y la dosis media macroscópica no refleja adecuadamente la dosis absorbida a nivel de las tríadas portales del lobulillo hepático~\cite{Manu_Gulec,walrand2014low}.
+
+Para estimar la dosis a escala microanatómica, 3Dosim emplea los factores de dosis relativa \(R\) de Sztejnberg y Gulec~\cite{manuel_aatn}, descritos en el Capítulo~\ref{herramienta}. La dosis en cada microestructura se obtiene como \(D_{\text{estructura}} = R \cdot D_{\text{lobulillo}}\), donde los escenarios de ocupación arteriolar corresponden a los definidos en la Tabla~\ref{tabla:escenarios_modelos}.
+
+Para el caso analizado, 3Dosim estimó el número de microesferas por tríada portal a partir de la actividad volumétrica derivada del estudio \gls{pet}, considerando una actividad de 50~Bq por microesfera de resina. La Figura~\ref{fig:ejemplo_distribucion_us} muestra la distribución tridimensional de las microesferas en el hígado para los distintos escenarios definidos en la herramienta. Del total de vóxeles hepáticos clasificados, el \(74{,}5~\%\) correspondió al escenario \(1/12\), el \(5{,}5~\%\) al escenario \(6/16\), el \(3{,}5~\%\) al escenario \(3/6\) y el \(16{,}5~\%\) al escenario \(6/6\).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/uS-distribucion_es.png}
+    \caption{Distribución de microesferas en el hígado para el caso analizado, obtenida mediante el módulo de dosimetría microanatómica de 3Dosim.}\label{fig:ejemplo_distribucion_us}
+\end{figure}
+
+La interfaz del módulo de dosimetría microanatómica permite seleccionar de forma interactiva el escenario de ocupación arteriolar y la microestructura de interés. Las Figuras~\ref{fig:ejemplo_micro_1} y~\ref{fig:ejemplo_micro_2} muestran la selección de los escenarios de alta ocupación (\(22\,\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\)) y de baja ocupación (modelo 1/12), respectivamente, aplicados al caso del paciente.
+
+\begin{landscape}
+\pagestyle{empty}
+\thispagestyle{empty}
+\begin{figure}[p]
+    \centering
+    \vspace*{\fill}
+    \makebox[\linewidth][c]{%
+        \includegraphics[
+            width=0.95\paperheight,
+            height=0.68\paperwidth,
+            keepaspectratio
+        ]{imagenes/micro-1.png}%
+    }
+    \caption{Selección del escenario de alta ocupación arteriolar para el caso analizado.}\label{fig:ejemplo_micro_1}
+    \vspace*{\fill}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\pagestyle{empty}
+\thispagestyle{empty}
+\begin{figure}[p]
+    \centering
+    \vspace*{\fill}
+    \makebox[\linewidth][c]{%
+        \includegraphics[
+            width=0.95\paperheight,
+            height=0.68\paperwidth,
+            keepaspectratio
+        ]{imagenes/micro-2.png}%
+    }
+    \caption{Selección del modelo 1/12 para el caso analizado.}\label{fig:ejemplo_micro_2}
+    \vspace*{\fill}
+\end{figure}
+\end{landscape}
+
+La aplicación de los factores \(R\) a la dosis macroscópica media del hígado (27~Gy, según la Tabla~\ref{tab:ejemplo_resultados_fisicos}) produce una estimación regional exploratoria de la dosis absorbida en las microestructuras. Por ejemplo, en el modelo \(22\,\mu\mathrm{S}\cdot\mathrm{ah}^{-1}\) la arteria hepática recibe una dosis 3.1 veces la dosis media del lobulillo, mientras que en el modelo 1/12 este factor se eleva a 26.9 cuando la estructura contiene microesferas~\cite{manuel_aatn}. Sin embargo, multiplicar todos los elementos por 27~Gy elimina la heterogeneidad espacial del mapa macroscópico. Para construir una distribución específica del paciente debe aplicarse la relación de la ecuación~\ref{eq:R_dosis_estructura} a la dosis local de cada vóxel o lobulillo; por lo tanto, los valores basados en 27~Gy no se interpretan como un \gls{dvh} estructural espacialmente resuelto.
+
+Los resultados microanatómicos complementan la dosimetría macroscópica al evidenciar que, aun cuando la dosis media en el hígado no tumoral sea moderada, las microestructuras que contienen microesferas pueden recibir dosis locales muy superiores al promedio del parénquima. Esta heterogeneidad tiene implicaciones para la interpretación de la tolerancia hepática, ya que la preservación de al menos una tríada portal con baja carga de microesferas dentro de cada lobulillo puede ser determinante para mantener la viabilidad del tejido~\cite{walrand2014low}.
+
+\subsection{Interpretación integrada y conclusión del caso}
+
+El caso ilustra cómo 3Dosim organiza en un mismo análisis los datos clínicos, anatómicos y de actividad administrada; compara resultados compartimentales clásicos, como la dosis \gls{mird}, con estadísticas voxelizadas; y genera mapas de dosis e isodosis para ubicar espacialmente los máximos y mínimos reportados. Además, produce histogramas dosis--volumen comparables entre regiones e incorpora métricas radiobiológicas para interpretar zonas frías tumorales y zonas calientes en hígado no tumoral. La verificación de la consistencia entre segmentación, volumen, actividad, mapa de dosis, \gls{dvh} y métricas biológicas constituye la lectura integrada del caso, más allá de un único valor de dosis.
+
+Los resultados muestran una distribución espacial marcadamente heterogénea. En el tumor, la dosis media fue mayor que la \gls{eud}, lo que indica que la cobertura no fue uniforme y que existen subvolúmenes con baja contribución radiobiológica. En el hígado no tumoral y en la región peritumoral, los valores máximos y las colas de los \gls{dvh} evidencian que pequeñas fracciones de volumen pueden recibir dosis elevadas, aun cuando las dosis medias sean moderadas. Por lo tanto, la interpretación dosimétrica se beneficia de integrar mapas de dosis, curvas de isodosis e histogramas junto con los promedios compartimentales.
+
+La principal limitación del caso es la trazabilidad clínica de las segmentaciones utilizadas. La discrepancia entre el volumen tumoral de planificación (1961~cm\(^3\)) y el volumen tumoral procesado por 3Dosim (170~cm\(^3\)), junto con la definición operativa de la región peritumoral, impide utilizar estos resultados como validación clínica o como base para decisiones terapéuticas definitivas. Sin embargo, esta misma limitación refuerza la utilidad de la herramienta como plataforma de revisión: 3Dosim permite detectar discrepancias, hacer explícitos los supuestos de segmentación y relacionar cada métrica con la región anatómica que la originó.
+
+En conclusión, el caso muestra que 3Dosim puede organizar información anatómica, funcional, dosimétrica y radiobiológica dentro de una misma cadena de análisis. La trazabilidad cuantitativa todavía está limitada por la ausencia de parámetros archivados de remuestreo, normalización e incertidumbre Monte Carlo. Su valor principal en esta etapa no reside en establecer umbrales clínicos ni en validar la exactitud paciente-específica, sino en demostrar una metodología para describir la heterogeneidad de dosis y generar reportes que puedan refinarse en estudios futuros con segmentaciones validadas, controles de calidad documentados y mayor número de pacientes.
+
+\endgroup

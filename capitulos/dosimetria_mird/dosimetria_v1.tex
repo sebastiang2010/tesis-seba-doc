@@ -1,0 +1,256 @@
+% !TeX root = ../../main.tex
+% !TeX program = xelatex
+% ChkTeX: las rayas técnicas en términos compuestos son deliberadas.
+% chktex-file 8
+
+\begingroup
+
+
+Este capítulo describe la dosimetría utilizada en la práctica clínica de la radioterapia hepática con microesferas de \(^{90}\mathrm{Y}\). En lugar de presentar el formalismo \gls{mird} como una teoría general, ordena los métodos empleados para definir la actividad, corregir por derivación pulmonar, estimar la dosis media en el hígado y el tumor, y reconocer las limitaciones de cada aproximación. La clasificación considera la información que utiliza cada método y la resolución espacial de sus resultados. No establece una jerarquía automática de validez: un modelo más complejo solo mejora la estimación si las imágenes, las segmentaciones y la cuantificación que lo alimentan son suficientemente confiables.
+
+\section[Magnitudes fundamentales de la dosimetría con radiomicroesferas]{\hlgreen{Magnitudes fundamentales de la dosimetría con radiomicroesferas}}
+
+La radioterapia con microesferas es una forma de radioterapia interna selectiva en la que microesferas cargadas con \(^{90}\mathrm{Y}\) se administran por vía arterial hepática. La planificación no comienza con un campo geométrico como en radioterapia externa, sino con una anatomía vascular: territorio perfundido, punto de inyección, volumen hepático tratado, carga tumoral, captación tumoral relativa, fracción de derivación pulmonar y riesgo de depósito extrahepático~\cite{Cremonesi_2014,Handbook,Dezarn2011,EANM}.
+
+En términos prácticos, la dosimetría basada en el formalismo MIRD transforma la distribución de actividad acumulada en estimaciones de dosis absorbida para los compartimentos biológicos de interés. De este modo relaciona la actividad administrada con la dosis impartida al tumor, al hígado no tumoral y a los órganos en riesgo. Las métricas derivadas de la distribución de dosis y los parámetros radiobiológicos complementan la dosis media y ofrecen una descripción más completa de la respuesta esperada.
+
+La magnitud fundamental utilizada en dosimetría interna es la dosis absorbida \(D\), definida como la energía media impartida por la radiación ionizante a un medio por unidad de masa~\cite{sgouros2021icru,Handbook}:
+
+\begin{equation}
+D=\frac{d\bar{\varepsilon}}{dm},\label{eq:definicion_dosis_absorbida}
+\end{equation}
+
+donde \(d\bar{\varepsilon}\) representa la energía media impartida al volumen de interés y \(dm\) su masa. La unidad en el Sistema Internacional es el gray (\(\mathrm{Gy}\)), equivalente a \(1\,\mathrm{J\,kg^{-1}}\).
+
+La energía media del espectro beta por transformación nuclear se obtiene de la función de densidad espectral \(\phi(E)\)~\cite{Handbook}:
+
+\begin{equation}
+\bar E_\beta = \int_0^{E_{\max}} E\,\phi(E)\,dE = 0.935\,\mathrm{MeV}=1.498\times10^{-13}\,\mathrm{J}.\label{eq:handbook_ebar}
+\end{equation}
+
+Bajo la hipótesis de absorción local completa, la energía total impartida al tejido se calcula integrando la actividad remanente a lo largo del tiempo~\cite{Handbook}:
+
+\begin{equation}
+E_{\mathrm{tot}} = A_0 \cdot \bar E_\beta \cdot \int_0^\infty e^{-\lambda t}\,dt
+= A_0 \cdot \frac{\bar E_\beta}{\lambda},\label{eq:handbook_etot}
+\end{equation}
+
+\noindent donde \(A_0\) es la actividad inicial retenida en el volumen considerado y \(\lambda\) la constante de decaimiento. Si se expresa \(A_0\) en \(\mathrm{GBq}\) (\(10^9\) transformaciones nucleares por segundo), \hlcyan{se obtiene:}
+
+\begin{equation}
+E_{\mathrm{tot}}\,(\mathrm{J}) = A_0\,(\mathrm{GBq}) \cdot 10^9 \cdot \frac{\bar E_\beta}{\lambda}
+= A_0\,(\mathrm{GBq}) \cdot 49.98\ (\mathrm{J\cdot GBq^{-1}}),\label{eq:handbook_etot_numerico}
+\end{equation}
+
+\noindent donde \(\lambda = \ln 2 / T_{1/2}\) y \(k_{^{90}\mathrm{Y}} = 10^9 \cdot \bar E_\beta / \lambda\). Evaluando numéricamente,
+\[
+k_{^{90}\mathrm{Y}} = \frac{10^9 \cdot 1.498\times10^{-13}}{\ln 2 / (64.24\cdot3600)}
+ = 49.98\ (\mathrm{J\cdot GBq^{-1}})
+ = 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}},
+\]
+que resume la contribución energética del \(^{90}\mathrm{Y}\) por unidad de actividad inicial retenida~\cite{Handbook}.
+
+En unidades clínicas:
+
+\begin{equation}
+D\,(\mathrm{Gy}) = 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\;
+\frac{A\,(\mathrm{GBq})}{M\,(\mathrm{kg})}.\label{eq:y90_conversion_clinica}
+\end{equation}
+
+\noindent La ecuación~\ref{eq:y90_conversion_clinica} corresponde a una expresión simplificada de la dosis media absorbida para \(^{90}\mathrm{Y}\). Se obtiene al asumir que las microesferas permanecen en el volumen considerado durante todo el decaimiento, que la actividad se distribuye uniformemente y que toda la energía beta emitida se absorbe localmente. El factor \(49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\) expresa la energía total impartida por unidad de actividad inicial retenida de \(^{90}\mathrm{Y}\); la acumulación temporal de la actividad ya está incorporada mediante la integración del decaimiento físico.
+
+La ecuación~\ref{eq:y90_conversion_clinica} \hlgreen{conecta la actividad prescripta con la masa del compartimento considerado, obtenida mediante volumetría individual en tomografía computada o resonancia magnética o, cuando no se dispone de esta información, estimada mediante un modelo anatómico estandarizado.} Sin embargo, también resume la principal simplificación de estos métodos: se calcula una dosis media regional. La distribución real de microesferas es discreta, vascular y heterogénea, de modo que una misma dosis media puede corresponder a distribuciones espaciales muy diferentes~\cite{Cremonesi_2014,Handbook,GULEC_ultimo}.
+
+\section{Simulación pretratamiento y derivación pulmonar}
+
+Antes del tratamiento se realiza una angiografía para definir la anatomía arterial, embolizar ramas de riesgo cuando corresponde y establecer condiciones anatómicas y técnicas lo más equivalentes posible a las previstas para el procedimiento terapéutico. \hlcyan{La derivación hepatopulmonar puede deberse a anastomosis arteriovenosas en el parénquima hepático o en el tumor~\cite{Handbook}.} Posteriormente, se administran partículas de macroagregados de albúmina marcadas con \(^{99\mathrm{m}}\mathrm{Tc}\) (\(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa}) como trazador para el estudio de simulación pretratamiento. Este estudio permite evaluar la distribución esperada de las microesferas terapéuticas, identificar posibles depósitos extrahepáticos, estimar la fracción de derivación pulmonar y, cuando se dispone de imágenes cuantitativas, analizar la relación de captación tumor/hígado no tumoral. Su finalidad es predictiva y de planificación; no constituye una administración terapéutica ni una medición de dosis absorbida~\cite{Cremonesi_2014,Handbook,Dezarn2011}.
+
+La fracción de derivación pulmonar, denotada como \(\mathrm{LSF}\) por su sigla en inglés (\textit{lung shunt fraction}), representa la proporción de actividad que alcanza el pulmón respecto de la actividad total detectada en pulmón e hígado durante la simulación pretratamiento. Se define mediante~\cite{Handbook,Dezarn2011}:
+
+\begin{equation}
+\mathrm{LSF}=\frac{A_{\mathrm{pulmon}}}{A_{\mathrm{tot}}},\label{eq:lsf_definicion}
+\end{equation}
+
+\noindent donde \(A_{\mathrm{pulmon}}\) es la actividad detectada en el pulmón y \(A_{\mathrm{tot}}=A_{\mathrm{pulmon}}+A_{\mathrm{higado}}\) es la actividad total detectada durante la evaluación pretratamiento. Esta fracción permite separar la actividad total en una componente hepática y una componente pulmonar:
+
+\begin{align}
+A_{\mathrm{higado}} &= A_{\mathrm{tot}}(1-\mathrm{LSF}), \\
+A_{\mathrm{pulmon}} &= A_{\mathrm{tot}}\cdot\mathrm{LSF}.
+\end{align}
+
+\noindent Usando el mismo coeficiente de dosis de \(49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\), la dosis media pulmonar estimada es:
+
+\begin{equation}
+D_{\mathrm{pulmon}}\,(\mathrm{Gy})\simeq 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\,\frac{A_{\mathrm{tot}}\,(\mathrm{GBq})\,\mathrm{LSF}}{M_{\mathrm{pulmon}}\,(\mathrm{kg})}.\label{eq:dosis_pulmon_lsf}
+\end{equation}
+
+\noindent En la práctica, las recomendaciones históricas reducen la actividad si \(\mathrm{LSF}=10\)--\(15\%\), la reducen más si \(\mathrm{LSF}=15\)--\(20\%\), y evitan el tratamiento si \(\mathrm{LSF}>20\%\). Sin embargo, el parámetro clínicamente relevante no es la fracción por sí sola, sino la dosis absorbida pulmonar, habitualmente limitada a valores del orden de \(30\,\mathrm{Gy}\) por tratamiento o \(50\,\mathrm{Gy}\) acumulados en tratamientos secuenciales~\cite{Handbook,Dezarn2011}.
+
+La principal limitación de esta etapa es que \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} es un sustituto imperfecto de las microesferas de \(^{90}\mathrm{Y}\). Difieren el número de partículas, el tamaño, la densidad y el efecto embólico. A ello se suman posibles cambios entre procedimientos en la posición exacta del catéter, la velocidad de inyección y la dinámica del flujo arterial; por tanto, aun una adquisición y una segmentación correctas no garantizan que la distribución simulada reproduzca la distribución terapéutica. Se han documentado discrepancias entre la captación con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} y la distribución postratamiento de \(^{90}\mathrm{Y}\), particularmente cuando no se reproducen las condiciones de administración~\cite{Cremonesi_2014,Handbook,knesaurek2010quantitative}.
+
+La incertidumbre de la derivación pulmonar debe distinguirse de la incertidumbre de la biodistribución intrahepática. En la estimación planar de \(\mathrm{LSF}\), la superposición de actividad del domo hepático con la base pulmonar puede producir sesgos; \gls{spect}/\gls{ct} reduce parte de este efecto al separar anatómicamente ambos compartimentos. En cambio, la concordancia intrahepática depende además de que la simulación y el tratamiento reproduzcan el mismo territorio vascular y condiciones de flujo. En consecuencia, el estudio pretratamiento aporta una predicción condicionada por estas hipótesis, no una medición de la distribución finalmente implantada.
+
+\section{Métodos empíricos y método de superficie corporal}
+
+Para microesferas de resina se describieron inicialmente métodos basados en actividad fija. El método empírico asigna una actividad según el porcentaje de reemplazo tumoral hepático: \(2.0\,\mathrm{GBq}\) para baja carga tumoral, \(2.5\,\mathrm{GBq}\) para carga intermedia y \(3.0\,\mathrm{GBq}\) para carga alta, con reducciones adicionales por derivación pulmonar. Su atractivo es la simplicidad, pero no es un método personalizado, porque no considera volumen hepático no tumoral irradiado, captación relativa tumor/hígado, masa hepática real ni tolerancia individual~\cite{Cremonesi_2014,Handbook}.
+
+El método de \gls{bsa} reemplazó en gran parte al método empírico para resina.\ \hlgreen{Su fundamento empírico es la correlación observada entre la superficie corporal y el volumen hepático en adultos sanos. Por ello, la superficie corporal se utiliza como una aproximación indirecta del tamaño del hígado, mientras que la fracción tumoral ajusta la actividad según la proporción de hígado reemplazada por tumor}~\cite{EANM,Handbook}. La actividad se calcula mediante:
+
+\begin{equation}
+A_{\mathrm{BSA}}\,(\mathrm{GBq})=\left(\mathrm{BSA}-0.2\right)+\frac{V_T}{V_T+V_{NL}},\label{eq:bsa_actividad}
+\end{equation}
+
+\noindent donde \(V_T\) es el volumen tumoral y \(V_{NL}\) el volumen de hígado no tumoral dentro del territorio tratado. La superficie corporal puede estimarse con una fórmula empírica basada en altura \(h\) y peso \(w\):
+
+\begin{equation}
+\mathrm{BSA}\,(\mathrm{m^2})=0.20247\cdot h^{0.725}\cdot w^{0.425},\label{eq:bsa_definicion}
+\end{equation}
+
+\noindent con \(h\) en metros y \(w\) en kilogramos~\cite{Handbook}.
+
+Aunque el método \gls{bsa} incorpora más información que el empírico, sigue siendo una prescripción basada en actividad y no una optimización dosimétrica.\ \hlgreen{La correlación entre superficie corporal y tamaño hepático puede fallar en pacientes con hepatomegalia tumoral, resecciones previas o hígado cirrótico pequeño.} Como consecuencia, puede subdosificar hígados grandes y sobredosificar hígados pequeños. Aunque la ecuación incluye la fracción tumoral, no cuantifica cuánta actividad se deposita en el tumor ni supone que esa actividad sea preferencial respecto del parénquima. Por ello, no utiliza la relación tumor/hígado no tumoral, no separa la dosis tumoral de la dosis al parénquima hepático no tumoral y puede correlacionar pobremente con la dosis absorbida final~\cite{Cremonesi_2014,Handbook}.
+
+\section{Modelo monocompartimental}
+
+El modelo monocompartimental se usa de forma clásica con microesferas de vidrio, aunque conceptualmente puede aplicarse a cualquier territorio tratado si se acepta una dosis media única. En este caso se prescribe una dosis media objetivo \(D_M\) al volumen perfundido completo, que incluye tumor e hígado no tumoral. Si \(M\) es la masa total del volumen tratado, la actividad necesaria se estima como:
+
+\begin{equation}
+A_M\,(\mathrm{GBq})=\frac{D_M\,(\mathrm{Gy})\cdot M\,(\mathrm{kg})}{49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\cdot(1-\mathrm{LSF})}.\label{eq:monocompartimental_actividad}
+\end{equation}
+
+\noindent De forma equivalente, la dosis media administrada al volumen hepático perfundido puede calcularse con:
+
+\begin{equation}
+D_M\,(\mathrm{Gy})\simeq 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\,\frac{A_{\mathrm{adm}}\,(\mathrm{GBq})(1-\mathrm{LSF})}{M\,(\mathrm{kg})}.\label{eq:monocompartimental_dosis}
+\end{equation}
+
+\noindent Su ventaja es que introduce volumetría real y expresa la prescripción en gray. Sin embargo, no discrimina entre tumor y parénquima no tumoral, no usa la avidez relativa del tumor y tampoco incorpora la carga tumoral como una variable dosimétrica independiente: tumor y tejido funcional quedan incluidos en una única masa perfundida. Además, no informa si una lesión fue subdosificada y asume distribución uniforme dentro del territorio tratado. Por eso, una dosis media de \(80\)--\(150\,\mathrm{Gy}\) al lóbulo o segmento tratado no implica que el tumor haya recibido esa dosis ni que el hígado no tumoral haya recibido una dosis homogénea~\cite{Cremonesi_2014,Handbook}.
+
+\section{Modelo particional}
+
+El modelo particional es el paso clínico hacia una dosimetría más personalizada. Divide la actividad en al menos tres compartimentos: tumor, hígado no tumoral y pulmón. La información clave es la relación tumor--hígado no tumoral, denotada en toda la tesis como \(T{:}N\), y definida a partir de imágenes de \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} como el cociente entre las concentraciones de actividad:
+
+\begin{equation}
+\mathrm{T{:}N}=\frac{A_T/V_T}{A_{NL}/V_{NL}}.\label{eq:tn_ratio}
+\end{equation}
+
+\noindent Si se supone que el tumor y el hígado no tumoral tienen densidades aproximadamente iguales, la relación basada en volumen es equivalente al cociente entre actividades por unidad de masa. Esta hipótesis permite utilizar \(T{:}N\) junto con las masas anatómicas en la ecuación de actividad del modelo particional.
+
+Si la prescripción se limita por una dosis máxima aceptable al hígado no tumoral \(D_{NL}^{\max}\), la actividad puede expresarse como~\cite{Cremonesi_2014,Handbook}:
+
+\begin{equation}
+A_{\mathrm{part}}\,(\mathrm{GBq})=\frac{D_{NL}^{\max}\,(\mathrm{Gy})\left((\mathrm{T{:}N})\cdot M_T+M_{NL}\right)}{49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\cdot(1-\mathrm{LSF})}.\label{eq:particional_actividad}
+\end{equation}
+
+\noindent Bajo las mismas hipótesis, la dosis media tumoral queda relacionada con la dosis media del hígado no tumoral por:
+
+\begin{equation}
+D_T\simeq (\mathrm{T{:}N})\cdot D_{NL}.\label{eq:particional_dosis_tumor}
+\end{equation}
+
+\noindent Este modelo utiliza masas anatómicas, captación relativa y derivación pulmonar, por lo que aporta más información que \gls{bsa} o el modelo monocompartimental. Permite planificar a partir de un límite de dosis en el hígado no tumoral, estimar la dosis tumoral media y comparar escenarios de actividad. Ofrece una base más sólida para definir la actividad, especialmente en pacientes con lesiones discretas y bien segmentables~\cite{Ho1996Partition,Ho1997Clinical,Cremonesi_2014,Handbook}. La planificación personalizada cuenta además con respaldo prospectivo; aun así, no elimina las incertidumbres propias del \gls{maa} ni convierte la dosis media compartimental en una descripción tridimensional~\cite{Garin2021DOSISPHERE,EANM}.
+
+Sus limitaciones también son importantes. Requiere segmentaciones confiables de tumor e hígado no tumoral, cuantificación reproducible de \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa}, una estimación válida de \(T{:}N\) y correspondencia entre la posición del catéter en la simulación y en la terapia. Pierde precisión en enfermedad difusa, infiltrativa, multifocal o hipovascular, donde separar tumor y parénquima en regiones discretas puede ser arbitrario. Su hipótesis espacial central es que la actividad se distribuye uniformemente dentro de cada compartimento y que un único valor de \(T{:}N\) representa toda la diferencia de captación entre tumor y parénquima. Por ello, aunque se denomina personalizado, sigue entregando dosis medias y no representa la heterogeneidad intratumoral, los subvolúmenes fríos, los agrupamientos de microesferas ni el efecto de \textit{crossfire} entre regiones vecinas~\cite{Cremonesi_2014,Handbook}.
+
+\section{Verificación postratamiento y dosimetría \mbox{tridimensional}}
+
+Después de la administración se debe verificar la distribución realmente implantada mediante
+\(^{90}\mathrm{Y}\)-\gls{pet}/\gls{ct} o \gls{spect}/\gls{ct} de bremsstrahlung.
+La imagen por \(^{90}\mathrm{Y}\)-\gls{pet} ofrece mejor resolución espacial y precisión cuantitativa que la
+\gls{spect} de bremsstrahlung, por lo que se prefiere cuando el equipo está disponible~\cite{Handbook,EANM}.
+La guía de la \glsfirst{eanm} indica que los médicos tratantes deben confirmar captación tumoral suficiente,
+dosis pulmonar aceptable y ausencia de concentración visceral de \(^{90}\mathrm{Y}\), en concordancia con
+la distribución esperada a partir de \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa}~\cite{EANM}.
+Este control es crítico para detectar depósito extrahepático no deseado de microesferas en el territorio
+gastroduodenal, pancreático u otros órganos viscerales, que podría producir toxicidad grave si no se reconoce.
+La imagen postratamiento no se convierte directamente en dosis
+con una constante local única; primero debe cuantificarse la actividad, corregirse al tiempo de referencia,
+registrarse con la anatomía y segmentarse en regiones o vóxeles de interés~\cite{Handbook,sgouros2021icru,EANM}.
+
+La forma general de la dosimetría tridimensional es la formulación \gls{mird} por vóxeles.
+Si \(A_i(t)\) es la actividad del vóxel fuente \(i\) y \(D_j\) la dosis absorbida
+en el vóxel blanco \(j\), entonces:
+
+\begin{equation}
+\begin{aligned}
+D_j &= \sum_i \widetilde A_i\cdot S_{j\leftarrow i}, \\
+\widetilde A_i &= \int_0^\infty A_i(t)\,dt, \\
+\widetilde A_i &\simeq \frac{A_i(t_0)}{\lambda}.
+\end{aligned}\label{eq:dosimetria_post_mird_voxel}
+\end{equation}
+
+La aproximación \(\widetilde A_i\simeq A_i(t_0)/\lambda\) supone que las microesferas
+permanecen atrapadas en el vóxel y que la actividad solo cambia por decaimiento físico.
+
+El término \(S_{j\leftarrow i}\) contiene la física de transporte desde el vóxel fuente hasta el vóxel blanco:
+energía emitida, fracción absorbida, geometría de vóxeles, densidad tisular y contribución por \textit{crossfire}.
+\hlgreen{En la práctica clínica, la dosimetría voxelizada basada en imágenes suele realizarse mediante el método de depósito local o mediante valores} \(S\) \hlgreen{voxelizados y convolución con kernels de dosis. Estos métodos se aplican tanto a la planificación pretratamiento basada en} \(^{99\mathrm{m}}\mathrm{Tc}\)\hlgreen{-MAA como a la verificación postratamiento con imágenes de} \(^{90}\mathrm{Y}\)\hlgreen{. El transporte Monte Carlo completo, más exigente en recursos computacionales y validación, está menos extendido en la rutina y se utiliza principalmente en investigación, validación dosimétrica, centros especializados y situaciones donde resulta importante representar heterogeneidades tisulares o interfaces. Los modelos MIRD compartimentales continúan siendo la base habitual para prescribir la actividad, mientras que la dosimetría tridimensional los complementa mediante la caracterización de la distribución espacial de dosis}~\cite{AAPM2024Y90,EANM,sgouros2021icru}.
+
+\hlgreen{Un kernel voxelizado de dosis es una matriz tridimensional que describe la dosis depositada en los vóxeles vecinos por una unidad de actividad acumulada situada en el vóxel fuente. Puede calcularse previamente mediante simulación Monte Carlo y luego convolucionarse con el mapa de actividad. Este procedimiento reduce el costo computacional, aunque el uso de un único kernel calculado en un medio homogéneo limita la representación de cambios de densidad e interfaces. En el enfoque Monte Carlo completo, las emisiones se muestrean directamente desde la distribución de actividad y las partículas se transportan a través de la geometría voxelizada del paciente, considerando los materiales y densidades asignados a cada región. Esta mayor personalización requiere más tiempo de cálculo y control de la incertidumbre estadística}~\cite{Handbook,sgouros2021icru,AAPM2024Y90}.
+
+La aproximación de depósito local corresponde al caso diagonal \(S_{j\leftarrow i}=0\) para \(j\ne i\),
+y solo es aceptable como simplificación de dosis media regional cuando el tamaño de la región es grande frente al alcance beta.
+No debe presentarse como la ecuación rectora de la dosimetría tridimensional postratamiento~\cite{Handbook,sgouros2021icru,Cremonesi_2014,GULEC_ultimo}.
+
+El resultado de este proceso no es un único número, sino un conjunto formado por el mapa de dosis, las curvas de isodosis, las dosis medias por región,
+histogramas dosis--volumen y métricas de subvolúmenes. Estas representaciones permiten localizar regiones tumorales frías que una dosis media puede ocultar y regiones de dosis elevada en el hígado no tumoral o en otros órganos. El hallazgo no determina por sí solo una conducta, pero puede fundamentar la vigilancia de toxicidad y, cuando el contexto clínico lo admite, la evaluación de tratamientos complementarios o de una nueva administración selectiva. Su utilidad es principalmente retrospectiva para la administración ya realizada y prospectiva para decisiones posteriores:
+permite verificar qué se entregó realmente, comparar la distribución implantada con la simulación con
+\(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} y aprender para tratamientos posteriores. Sus incertidumbres dependen
+de la calibración cuantitativa, correcciones de atenuación y dispersión, resolución espacial, volumen parcial,
+ruido de \(^{90}\mathrm{Y}\)-\gls{pet}, limitaciones de \gls{spect} de bremsstrahlung, registro con \gls{ct},
+conservación de actividad al remuestrear y calidad de las segmentaciones~\cite{Handbook,EANM,walrand2014low,knesaurek2010quantitative}.
+
+\section{Ventajas y limitaciones comparadas de los métodos \mbox{clínicos}}
+
+Cada método dosimétrico representa un equilibrio entre simplicidad operacional y precisión. La Tabla~\ref{tab:comparacion_metodos} resume las principales diferencias entre estas aproximaciones~\cite{Cremonesi_2014}.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación de los métodos dosimétricos en radioembolización con \(^{90}\mathrm{Y}\)~\cite{Cremonesi_2014,Handbook}.}\label{tab:comparacion_metodos}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{4cm}}
+\toprule
+\textbf{Método} & \textbf{Base y parámetros} & \textbf{Ventajas} & \textbf{Limitaciones} \\
+\midrule
+Empírico &
+Actividad fija por carga tumoral; ajuste por \gls{lsf} &
+Simplicidad máxima; no requiere imágenes cuantitativas ni segmentación &
+No personaliza por masa, captación ni función hepática; márgenes de seguridad insuficientes \\
+\addlinespace
+\gls{bsa} &
+\gls{bsa} (Ec.~\ref{eq:bsa_definicion}) + fracción tumoral (Ec.~\ref{eq:bsa_actividad}); \gls{lsf} &
+Incorpora carga tumoral y tamaño corporal; ampliamente usado para resina &
+\gls{bsa} no siempre representa masa hepática; ignora \(T{:}N\); puede sub o sobredosificar \\
+\addlinespace
+Mono\-compar\-timental &
+Dosis media al volumen perfundido (Ec.~\ref{eq:monocompartimental_actividad},~\ref{eq:monocompartimental_dosis}) &
+Prescripción en Gy con volumetría real; aplicable a vidrio y resina &
+No discrimina tumor de sano; asume distribución uniforme; no evalúa avidez tumoral \\
+\addlinespace
+Parti\-cional &
+\(T{:}N\) (Ec.~\ref{eq:tn_ratio}) y actividad por límite de dosis al hígado no tumoral (Ec.~\ref{eq:particional_actividad}) &
+Personaliza por compartimento; protege hígado no tumoral; base más sólida para lesiones discretas &
+Requiere segmentación confiable y buena simulación con \gls{maa}; falla en enfermedad difusa; no modela heterogeneidad intratumoral \\
+\addlinespace
+\gls{d3} postratamiento &
+Imágenes \gls{pet}/\gls{spect} cuantitativas; formalismo \gls{mird} voxelizado \hlgreen{mediante aproximación de depósito local (LDA), valores S voxelizados, kernels de dosis o Monte Carlo} (Ec.~\ref{eq:dosimetria_post_mird_voxel})\glsadd{lda} &
+Mapas de dosis, isodosis, \gls{dvh}, \(D_{70}/D_{90}\); localiza regiones tumorales frías y dosis elevadas fuera del blanco; verifica la distribución real &
+No modifica la administración ya realizada; depende de calibración, resolución, registro y segmentación; no sustituye la planificación \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+La progresión desde el método empírico hasta la dosimetría tridimensional aumenta el nivel de personalización, pero también la carga operativa y el número de fuentes de incertidumbre que deben controlarse. Los métodos más simples siguen siendo útiles como referencia clínica cuando no se dispone de imágenes cuantitativas, mientras que los más complejos requieren infraestructura, protocolos de calibración, controles de calidad y personal entrenado. Por consiguiente, una mayor resolución espacial no garantiza por sí sola una estimación más exacta: el informe dosimétrico debe identificar el origen de la imagen, el método de cuantificación, las segmentaciones, el modelo de transporte y las principales incertidumbres. Ningún método elimina por completo la diferencia entre la distribución simulada con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} y la distribución implantada real~\cite{Cremonesi_2014,Handbook,EANM}.
+
+La dosis media por compartimento, aunque sigue siendo el estándar clínico más extendido, no captura la heterogeneidad intratumoral. Métricas derivadas del histograma dosis--volumen, como \(\mathrm{D}_{70}\) o \(\mathrm{D}_{90}\) (dosis mínima recibida por el 70\,\% o 90\,\% del volumen tumoral), correlacionan mejor con la respuesta en algunos estudios clínicos y deberían considerarse cuando se dispone de dosimetría tridimensional~\cite{Handbook}.
+
+\section{Implicancias para la herramienta computacional}
+
+Para la herramienta desarrollada en esta tesis, la dosimetría clínica de la radioterapia con microesferas se interpreta como una cadena de modelos. El nivel mínimo reproduce cálculos de actividad y dosis media: \gls{bsa}, monocompartimental y particional. El siguiente nivel incorpora imágenes cuantitativas pretratamiento y postratamiento para estimar captación, derivación pulmonar, dosis por región y \gls{dvh}. Finalmente, cuando se dispone de información espacial suficiente, el análisis voxelizado y microanatómico permite estudiar la heterogeneidad que los modelos clínicos promedian~\cite{Cremonesi_2014,Handbook,Manu_Gulec,GULEC_ultimo}. En la escala macrodosimétrica se adopta la hipótesis de que las microesferas no forman cúmulos: la actividad se representa por compartimentos o vóxeles sin incorporar un modelo subvoxel adicional de \textit{clustering}.
+
+Esta estructura evita confundir actividad administrada con dosis absorbida. El método \gls{bsa} puede ser suficiente como regla operacional simple, el modelo monocompartimental traduce actividad en una dosis media del territorio perfundido, el modelo particional introduce captación diferencial y protección del hígado no tumoral, y la verificación tridimensional permite evaluar qué se entregó realmente. En todos los casos, las limitaciones deben acompañar el resultado, porque el valor calculado depende tanto de la fórmula como de la calidad de la imagen, la segmentación, el punto de inyección y la distribución vascular de las microesferas~\cite{Cremonesi_2014,Handbook,EANM}.
+
+\endgroup

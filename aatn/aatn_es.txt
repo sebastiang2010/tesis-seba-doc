@@ -1,0 +1,22 @@
+RESUMEN PARA EL CONGRESO AATN 2026
+
+TÍTULO
+3Dosim: integración de imágenes y modelos microanatómicos para dosimetría hepática con ⁹⁰Y.
+
+AUTORES
+Gossio, Sebastián. [Confirmar nómina definitiva, orden y afiliaciones de los autores del congreso.]
+
+INSTITUCIÓN
+Instituto de Tecnología Nuclear Dan Beninson, Universidad Nacional de San Martín / Comisión Nacional de Energía Atómica, Argentina. [Institución consignada en la portada de la tesis; confirmar afiliación para esta presentación.]
+
+RESUMEN
+La terapia con radiomicroesferas con ⁹⁰Y requiere estimar dosis en tumor e hígado no tumoral. Los métodos convencionales prescriben actividad o estiman dosis medias suponiendo distribuciones homogéneas; por ello, no caracterizan la heterogeneidad macroscópica. Por esto, se desarrolló 3Dosim, que integra imágenes PET/CT, segmentaciones anatómicas y transporte Monte Carlo con MCNP para obtener mapas voxelizados de dosis e histogramas dosis–volumen. Sin embargo, la dosis en las estructuras del lobulillo hepático depende de la distribución microscópica de las microesferas, que no puede resolverse mediante imágenes clínicas. Esta limitación motivó la incorporación de un módulo microanatómico que vincula la dosis macroscópica local con modelos lobulillares. El módulo estima el número medio de microesferas por lobulillo y la carga arteriolar a partir de la actividad voxelizada, la actividad por microesfera y la geometría lobulillar. Con esa estimación selecciona uno de cuatro escenarios representativos de ocupación arteriolar. Para cada escenario aplica factores de dosis relativa, definidos como el cociente entre la dosis de cada estructura y la dosis media lobulillar, calculados por Gulec et al. [1] para la arteriola hepática, vénula portal, ductillo biliar, parénquima y vénula central. En este trabajo se presenta el flujo de trabajo y su aplicación a un paciente tratado con microesferas de resina. Los resultados muestran que, para una misma dosis macroscópica, las dosis estimadas en las estructuras del lobulillo hepático difieren entre los escenarios de ocupación. Esta vinculación multiescala permite explorar heterogeneidad dosimétrica no descrita por la dosis media, con potencial para dosimetría personalizada.
+
+PALABRAS CLAVE
+⁹⁰Y; terapia con radiomicroesferas; dosimetría tridimensional; microesferas de resina; microestructuras hepáticas; 3Dosim.
+
+TEMA
+08 Aplicaciones médicas — propuesta pendiente de confirmación con el listado oficial completo de la convocatoria 2026.
+
+REFERENCIA
+[1] Gulec, S. A.; Sztejnberg, M. L.; Siegel, J. A.; Jevremovic, T.; Stabin, M. “Hepatic structural dosimetry in (90)Y microsphere treatment: a Monte Carlo modeling approach based on lobular microanatomy”. Journal of Nuclear Medicine, 51(2), 301–310, 2010. DOI: 10.2967/jnumed.109.069278.

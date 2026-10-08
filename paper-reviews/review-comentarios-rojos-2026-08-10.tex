@@ -1,0 +1,121 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\geometry{margin=2.4cm}
+\hypersetup{
+  hidelinks,
+  pdftitle={Comentarios rojos consolidados del manuscrito},
+  pdfauthor={Revisión del manuscrito},
+  pdflang={es-ES}
+}
+\setlist[enumerate]{leftmargin=*,topsep=5pt,itemsep=12pt}
+
+\newcommand{\ubicacion}[1]{\par\noindent\textbf{Ubicación:} #1\par}
+\newcommand{\fuente}[1]{\noindent\textbf{Fuente:} \texttt{#1}\par}
+\newcommand{\comentario}[1]{\noindent\textbf{Comentario original:} #1\par}
+
+\title{Comentarios rojos consolidados del manuscrito}
+\author{}
+\date{10 de agosto de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Criterio de paginación}
+
+La \textbf{página PDF} corresponde a la posición mostrada por el visor en
+\texttt{main.pdf}. Cuando el capítulo reinicia la numeración, también se indica
+la \textbf{página impresa}, es decir, el número visible en el encabezado o pie de
+página del manuscrito. Se consolidaron los comentarios escritos explícitamente
+con \verb|\textcolor{red}{...}| que aparecen en la compilación principal.
+
+\section*{Comentarios}
+
+\begin{enumerate}
+
+\item
+\ubicacion{Página PDF 5 (sección ``Resumen'', página impresa 5).}
+\fuente{resumen.tex:4}
+\comentario{OBSERVACIÓN GENERAL: no queda claro que se desarrolló la herramienta
+3Dosim y en general faltan resultados tanto de índole general como de los estudios
+realizados. LO DEJARÍA PARA EL FINAL FINAL}
+
+\item
+\ubicacion{Página PDF 17 (``Índice de cuadros'', página impresa 17).}
+\fuente{main.tex:27}
+\comentario{Cambiar en el título la palabra CUADROS por TABLAS}
+
+\item
+\ubicacion{Página PDF 21 (Capítulo 1, página impresa 3).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:50}
+\comentario{OBS: quizás estaría bueno introducir la figura antes de empezar a
+listar en el texto las clasificaciones a modo de apoyo justamente de lo que vas a
+explicar luego.}
+
+\item
+\ubicacion{Página PDF 24 (Capítulo 1, página impresa 6).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:89}
+\comentario{LINKS CON IMÁGENES QUE SE PODRIAN USAR:
+\begin{itemize}[leftmargin=*,topsep=3pt,itemsep=2pt]
+  \item \url{https://ntp.niehs.nih.gov/atlas/us/hepatobiliary-system/liver}
+  \item \url{https://bioart.niaid.nih.gov/bioart/565}
+\end{itemize}}
+
+\item
+\ubicacion{Páginas PDF 15 y 32: aparece primero en el ``Índice de figuras''
+(página impresa 15) y luego en la leyenda de la Figura 1.8 (Capítulo 1, página
+impresa 14).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:239}
+\comentario{COMPLETAR mostrando bla bla bla}
+
+\item
+\ubicacion{Página PDF 34 (Capítulo 1, página impresa 16).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:284}
+\comentario{ACÁ HARÍA UN STOP Y PONDRÍA UN TÍTULO TIPO MOTIVACIÓN DEL TRABAJO
+PORQUE JUSTAMENTE ACÁ ESTÁ EL PUNTO ESENCIAL DE QUÉ TE LLEVÓ A HACER LO QUE
+HICISTE Y SE PIERDE BAJO EL TÍTULO ACTIVIDAD ADMINISTRADA}
+
+\item
+\ubicacion{Página PDF 35 (Capítulo 1, página impresa 17).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:293}
+\comentario{ESTA TABLA PARA MI TENDRÍA QUE APARECER ANTES, DONDE SE HABLA
+JUSTAMENTE DE LOS DISTINTOS TIPOS DE MICROESFERAS}
+
+\item
+\ubicacion{Página PDF 36 (Capítulo 1, página impresa 18).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:349}
+\comentario{OBSERVACIÓN GENERAL: si la introducción queda así como está ahora,
+no empezaría la sección Organización como está propuesta, porque es raro que
+describa de que va el cap 1 cuando uno ya pasó por ahí. Entonces, yo empezaría con
+una frase como esta:}
+
+\item
+\ubicacion{Páginas PDF 36--37 (Capítulo 1, páginas impresas 18--19).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:355}
+\comentario{\textbf{COMENTARIO SOBRE LA INTRO:} Hay pasajes con mucho detalle que
+me parecen muy buenos y que considero que vale la pena conservar, pero quizás no
+dentro de la introducción. Mi sensación es que, para plantear la motivación y el
+problema central del trabajo, no es necesario desarrollar tanto nivel de detalle.
+De hecho, en algunos pasajes, la cantidad de información puede dificultar la
+comprensión del planteo general del problema. A mi criterio, sería conveniente
+trasladar parte de estos bloques y descripciones a un capítulo de marco general,
+donde puedan desarrollarse con mayor profundidad. Si se avanza en esta dirección,
+en esta sección de Organización de la tesis simplemente se indicaría que el
+trabajo comienza con este marco general.}
+
+\item
+\ubicacion{Página PDF 37 (Capítulo 1, página impresa 19).}
+\fuente{capitulos/introduccion/introduccion\_v2.tex:367}
+\comentario{NO HABLARÍA DE LIMITACIONES SINO MÁS BIEN DE ALCANCES. POR LA TANTO,
+CAMBIÉ EN EL CAP 6 EL SUBTÍTULO DEL PUNTO 6.2 Y REESCRIBÍ UN POCO LOS PÁRRAFOS
+CON ESA FILOSOFÍA PARA NO MARCAR LA LIMITACIÓN SINO MÁS BIEN EL ALCANCE.}
+
+\end{enumerate}
+
+\end{document}

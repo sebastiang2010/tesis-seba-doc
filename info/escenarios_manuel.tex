@@ -1,0 +1,760 @@
+% !TeX program = xelatex
+% ChkTeX: la notación microS/ah reproduce la empleada en las fuentes auditadas.
+% chktex-file 1 chktex-file 8 chktex-file 13
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{leftmargin=*,itemsep=3pt}
+\setlength{\emergencystretch}{5em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\microah}{\ensuremath{\mu\mathrm{S}\!\cdot\!\mathrm{ah}^{-1}}}
+\newcommand{\veredicto}[1]{\textcolor{blue!45!black}{\textbf{#1}}}
+\newcommand{\origen}[1]{\textcolor{teal!55!black}{\textbf{Procedencia:} #1}}
+
+\hypersetup{
+  pdftitle={Verificación bibliográfica de los escenarios microanatómicos de 3Dosim},
+  pdfauthor={Informe técnico del proyecto de tesis}
+}
+
+\title{Verificación bibliográfica de los escenarios\\
+microanatómicos empleados por 3Dosim}
+\author{Informe técnico para el proyecto de tesis}
+\date{31 de agosto de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Se verificó la advertencia incluida antes de las tablas de factores de dosis
+relativa de 3Dosim mediante el cotejo del artículo de Gulec \textit{et al.}
+publicado en 2010 y la comunicación completa de Sztejnberg y Gulec presentada
+en 2014. El resultado es \textbf{confirmatorio, con una precisión}: los cuatro
+casos de 2010 no son cuatro modelos independientes de ocupación, sino cuatro
+escenarios clínico-dosimétricos formados al combinar dos volúmenes tumorales
+con dos poblaciones de microesferas; en ellos aparecen solamente tres patrones
+de ocupación distintos: 24, 22 y una microesfera cada dos tractos portales. En
+cambio, las cuatro tablas de 3Dosim seleccionan los modelos 1/12, 6/16, 1/2 y
+22 de la ampliación de 2014. Por tanto, no existe una correspondencia uno a uno.
+Los valores principales están respaldados por la comunicación de 2014, pero su
+presentación en 3Dosim es una reducción orientada a la implementación y no debe
+atribuirse íntegramente al artículo de 2010. Se desarrolla además la cadena de
+cálculo desde la actividad voxelizada hasta la carga media por arteriola y se
+distingue esta magnitud de la fracción porcentual de arteriolas realmente
+ocupadas. Esta cadena se identifica expresamente como un desarrollo matemático
+propuesto en este informe: combina definiciones físicas estándar, deducciones
+algebraicas e hipótesis de distribución que no forman parte de los modelos
+publicados por Gulec o Sztejnberg.
+\end{abstract}
+
+\section{Afirmación evaluada}
+
+La frase auditada se encuentra en
+\path{capitulos/Herramienta/herramienta_v1.tex} y sostiene, en esencia, que las
+tablas deben cotejarse con la comunicación original porque los escenarios
+discretos implementados no coinciden uno a uno con los cuatro escenarios del
+artículo de Gulec \textit{et al.} de 2010.
+
+\begin{quote}
+\veredicto{Dictamen: afirmación correcta, pero susceptible de una formulación
+más precisa.}
+\end{quote}
+
+La falta de correspondencia no es un detalle editorial: los dos documentos
+clasifican los cálculos con variables diferentes. El artículo de 2010 organiza
+sus tablas principales por volumen tumoral, actividad total y población de
+esferas. La comunicación de 2014 organiza la ampliación por ocupación
+arteriolar, geometría de las capas y composición de la microesfera. Las tablas
+de 3Dosim proceden del segundo esquema, aunque su motivación física se apoya en
+el primero.
+
+\section{Fuentes y procedimiento de verificación}
+
+Se contrastaron las siguientes fuentes primarias:
+
+\begin{enumerate}
+  \item el artículo de Gulec \textit{et al.}, publicado en
+  \textit{Journal of Nuclear Medicine} en febrero de 2010, DOI
+  \href{https://doi.org/10.2967/jnumed.109.069278}{\nolinkurl{10.2967/jnumed.109.069278}},
+  PMID 20080888;
+  \item la versión completa de la comunicación de Sztejnberg y Gulec,
+  \textit{Terapia por radiomicroesferas con itrio-90: algunos desafíos
+  dosimétricos}, presentada en la XLI Reunión Anual de la Asociación Argentina
+  de Tecnología Nuclear en diciembre de 2014.
+\end{enumerate}
+
+También se verificó la identidad bibliográfica del artículo en el sitio de la
+revista y en PubMed. Para el contenido técnico se utilizaron las copias
+disponibles en
+\path{base_conocimiento/manuel-gulec/301.full.md} y
+\path{base_conocimiento/micro/Sztejnberg_Gulec_Terapia_Completo_AATN2014_v.Final.md}.
+Se compararon: definición del escenario, ocupación, actividad por esfera,
+composición, condición de contorno, magnitud normalizada y valores tabulados.
+
+\section{Qué representan los cuatro escenarios de 2010}
+
+El artículo de 2010 estudia una administración nominal de 3~GBq, un hígado de
+2000~cm\(^3\), una relación tumor--hígado de 3 y ausencia de derivación
+pulmonar. Combina dos volúmenes tumorales (150 y 300~cm\(^3\)) con dos
+poblaciones de microesferas: 60 millones de esferas de 50~Bq o 1,2 millones de
+esferas de 2500~Bq. Las Tablas 2--5 del artículo resultan de ese diseño
+factorial.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Escenarios clínico-dosimétricos de las Tablas 2--5 de Gulec
+\textit{et al.} (2010). La dosis hepática es la informada por el modelo
+estructural.}
+\begin{tabularx}{\textwidth}{@{}c c c c c Y@{}}
+\toprule
+Caso & Tumor & Esferas administradas & Actividad/esfera & Captación hepática &
+Patrón microanatómico y dosis hepática \\
+ & (cm\(^3\)) & & (Bq) & & \\
+\midrule
+A & 150 & 60 millones & 50 & 0,80 & 24 por tracto portal; 64~Gy \\
+B & 300 & 60 millones & 50 & 0,65 & 22 por tracto portal; 56~Gy \\
+C & 150 & 1,2 millones & 2500 & 0,80 & 1 en cada segundo tracto; 64~Gy \\
+D & 300 & 1,2 millones & 2500 & 0,65 & 1 en cada segundo tracto; 57~Gy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+De aquí se desprende la primera precisión importante: existen cuatro filas
+clínico-dosimétricas, pero solo \textbf{tres patrones de ocupación} diferentes.
+Los casos C y D comparten la ocupación 1/2; se distinguen por el volumen
+tumoral, la fracción de actividad en el hígado y la normalización de dosis. Por
+ello, denominar a las cuatro filas ``cuatro escenarios de ocupación'' sería
+incorrecto.
+
+Además, la Tabla 7 del artículo calcula promedios normalizados para 1, 2, 4, 22,
+24 y 64 microesferas por tracto portal. Esa exploración confirma que el trabajo
+de 2010 consideró otros números de esferas, pero no convierte sus Tablas 2--5
+en los modelos 1/12 y 6/16 empleados después.
+
+\section{Qué añade la comunicación completa de 2014}
+
+La comunicación de 2014 parte del modelo lobulillar de 2010, modifica detalles
+del transporte y amplía de forma explícita el espacio de configuraciones. El
+texto enumera los modelos 1/12, 6/16, 1/2, 1, 22, 24, 43 y 64~\microah.
+
+Los modelos no son intercambiables:
+
+\begin{itemize}
+  \item \textbf{1/12 y 6/16}: baja densidad de ocupación; la comunicación los
+  evalúa con microesferas macizas de itrio. El modelo 6/16 alterna estratos con
+  microesferas y estratos sin ellas.
+  \item \textbf{1/2 y 22--24}: se introducen para representar, respectivamente,
+  órdenes de ocupación asociados con microesferas de vidrio y de resina.
+  \item \textbf{1}: caso intermedio, evaluado para vidrio, resina e itrio.
+  \item \textbf{43}: configuración hipotética con arteriolas ocupadas por una
+  línea de microesferas.
+  \item \textbf{64}: caso extremo de itrio que ocupa también los espacios entre
+  las 43 esferas del modelo anterior.
+\end{itemize}
+
+Las Tablas 1 y 2 de la comunicación presentan resultados por posición o capa
+para 1/12 y 6/16. Su Tabla 3 compara los modelos desde 1/2 hasta 64 e incluye
+variantes de composición. Esta estructura es más rica que las cuatro tablas
+resumidas en la tesis.
+
+\subsection{Escenarios con superficies reflectantes}
+
+La condición reflectante es una propiedad de la frontera del dominio de
+transporte y no una categoría de ocupación. En el modelo de 2010, cuando una
+partícula alcanza la frontera reflectante, su trayectoria se refleja hacia el
+interior. Este recurso representa una estructura periódica y aproxima la
+contribución de las fuentes situadas en lobulillos vecinos. La condición no
+reflectante permite que la partícula abandone el volumen simulado y, por tanto,
+reduce o elimina esa representación del fuego cruzado externo.
+
+\paragraph{Artículo de Gulec \textit{et al.} (2010).}
+
+El artículo declara que se implementaron condiciones reflectantes y no
+reflectantes para \textbf{cada uno de sus cuatro escenarios clínico-dosimétricos}.
+Por consiguiente, los casos con 24 esferas por tracto, 22 esferas por tracto y
+una esfera cada dos tractos fueron estudiados con ambas condiciones de
+contorno. Los casos de baja ocupación aparecen dos veces porque se evaluaron
+para los dos volúmenes tumorales.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Condición de contorno aplicada a los cuatro casos de Gulec
+\textit{et al.} (2010).}
+\begin{tabularx}{\textwidth}{@{}c Y c c@{}}
+\toprule
+Caso & Patrón y condición clínica & Reflectante & No reflectante \\
+\midrule
+A & 24 microesferas de 50~Bq por tracto; tumor de 150~cm\(^3\) & Sí & Sí \\
+B & 22 microesferas de 50~Bq por tracto; tumor de 300~cm\(^3\) & Sí & Sí \\
+C & Una microesfera de 2500~Bq cada dos tractos; tumor de 150~cm\(^3\) & Sí & Sí \\
+D & Una microesfera de 2500~Bq cada dos tractos; tumor de 300~cm\(^3\) & Sí & Sí \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La Tabla 6 del artículo publica la comparación numérica detallada para el caso
+A, con 24 microesferas por tracto. En esa tabla, las dosis reflectante y no
+reflectante fueron, respectivamente, 59 y 12~Gy en vena central, 109 y 59~Gy en
+vena porta, 188 y 137~Gy en arteria hepática, 112 y 62~Gy en conducto biliar, y
+63 y 15~Gy en parénquima. La diferencia entre ambas columnas cuantifica dentro
+del modelo el aporte atribuido a los lobulillos circundantes.
+
+\paragraph{Comunicación de Sztejnberg y Gulec (2014).}
+
+La comunicación no etiqueta sus Tablas 1--3 mediante columnas ``reflectante''
+y ``no reflectante''. Sin embargo, indica expresamente que, para esos
+resultados, el modelo lobulillar se repite periódicamente en el espacio
+tridimensional. En consecuencia, los modelos 1/12, 6/16, 1/2, 1, 22, 24, 43 y
+64~\microah{} representan un lobulillo rodeado por otros lobulillos con el mismo
+patrón hasta distancias comparables con el alcance de las partículas.
+
+Esta repetición periódica cumple la misma finalidad física que la frontera
+reflectante de 2010: incorporar el fuego cruzado de un entorno repetido. No
+obstante, el informe conserva la terminología exacta de cada fuente: en 2010 se
+habla explícitamente de condiciones de contorno reflectantes; en 2014 se declara
+una repetición periódica tridimensional. Por ello, los factores \(R\) tomados de
+las Tablas 1--3 de 2014 no describen un lobulillo aislado sin contribución de su
+entorno.
+
+\paragraph{Escenarios PHITS de la tesis.}
+
+Los cuatro escenarios PHITS constituyen un diseño diferente del conjunto de
+ocupaciones de 2014. Combinan dos números de fuentes con dos condiciones de
+frontera. Las superficies reflectantes se utilizan únicamente en los escenarios
+\textbf{a} y \textbf{b}:
+
+\begin{table}[H]
+\centering
+\caption{Uso de superficies reflectantes en los escenarios PHITS de la tesis.}
+\begin{tabularx}{\textwidth}{@{}c Y c@{}}
+\toprule
+Escenario & Distribución de fuentes & Superficies reflectantes \\
+\midrule
+a & Una fuente en cada una de las seis tríadas portales & Sí \\
+b & Una fuente en una única tríada portal & Sí \\
+c & Una fuente en cada una de las seis tríadas portales & No \\
+d & Una fuente en una única tríada portal & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Así, las comparaciones \(a\) frente a \(c\) y \(b\) frente a \(d\) aíslan el
+efecto de activar o desactivar la reflexión manteniendo constante el número de
+fuentes. En cambio, las comparaciones \(a\) frente a \(b\) y \(c\) frente a
+\(d\) modifican el número de fuentes manteniendo constante la condición de
+contorno. Estos cuatro escenarios PHITS no deben identificarse con los modelos
+1/12, 6/16, 1/2 y 22 de las tablas de factores \(R\): representan diseños y
+variables diferentes.
+
+\section{Desarrollo matemático propuesto para la ocupación}
+
+\begin{quote}
+\origen{Esta sección no es una transcripción de Gulec \textit{et al.} (2010) ni
+de Sztejnberg y Gulec (2014). Su finalidad es mostrar qué información adicional
+sería necesaria para convertir una carga media de microesferas por arteriola en
+un porcentaje de arteriolas ocupadas. Solo las geometrías discretas y los
+factores \(R\) indicados como bibliográficos proceden de esas publicaciones.}
+\end{quote}
+
+La procedencia de cada bloque se resume antes de desarrollar las ecuaciones:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Procedencia y alcance de las fórmulas de esta sección.}
+\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth} p{0.30\textwidth} Y@{}}
+\toprule
+Apartado & Tipo de contenido & Procedencia \\
+\midrule
+5.1 & Definiciones y ley física & Relación entre concentración, actividad y
+volumen; cociente actividad/actividad por esfera; ley exponencial de
+decaimiento. No son fórmulas específicas de Gulec. \\
+5.2 & Aproximación geométrica & Cociente de volúmenes propuesto en este
+informe. El valor \(\gamma=2\) se infiere de los seis tractos compartidos por
+tres lobulillos descritos en el modelo de 2010. \\
+5.3 & Deducción algebraica & Resultado de combinar 5.1 y 5.2. El ejemplo
+numérico con \(\eta=0{,}8\) es ilustrativo y no pertenece a los artículos. \\
+5.4 & Definiciones de conteo & Definición de fracción ocupada e identidad
+\(\eta=q\overline{k}_{\mathrm{ocup}}\), derivadas del recuento de arteriolas y
+microesferas. \\
+5.5 & Modelo probabilístico hipotético & Problema clásico de asignación de
+partículas entre sitios y aproximación de Poisson. Fue introducido en este
+informe para mostrar la no unicidad; no fue utilizado por Gulec o Sztejnberg. \\
+5.6 & Aritmética y convención informática & Los porcentajes se calculan a partir
+de las etiquetas 1/12, 6/16 y 3/6. Los umbrales 0,2, 0,4 y 0,7 pertenecen a
+3Dosim, no a las publicaciones. \\
+5.7 & Deducción de dosis media & \(D=RD_{\mathrm{lob}}\) parte de la definición
+del factor relativo; la ponderación por \(q\) es una media propuesta para
+combinar las poblaciones. Los valores de \(R\) sí son bibliográficos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para interpretar expresiones como ``80\,\% de ocupación'' es necesario separar
+tres variables:
+
+\begin{itemize}
+  \item el número de microesferas contenido en el vóxel;
+  \item el número de arteriolas hepáticas terminales representadas;
+  \item la forma en que las microesferas se distribuyen entre esas arteriolas.
+\end{itemize}
+
+La actividad y el volumen permiten estimar las dos primeras cantidades, pero
+no determinan por sí solos la tercera.
+
+\subsection{De la actividad del vóxel al número de microesferas}
+
+\origen{Definiciones físicas generales y contabilidad de actividad; no procede
+de una ecuación específica de los artículos de 2010 o 2014.}
+
+Si la imagen proporciona una concentración de actividad
+\(c_{A,v}(t)\), la actividad del vóxel en el instante \(t\) es
+
+\begin{equation}
+A_v(t)=c_{A,v}(t)V_v,
+\label{eq:actividad_voxel}
+\end{equation}
+
+donde \(V_v\) es el volumen del vóxel. Si cada microesfera tiene una actividad
+\(a_{\mu\mathrm{S}}(t)\) referida al mismo instante, el número esperado de
+microesferas es
+
+\begin{equation}
+\nu_{\mu\mathrm{S},v}
+=\frac{A_v(t)}{a_{\mu\mathrm{S}}(t)}
+=\frac{c_{A,v}(t)V_v}{a_{\mu\mathrm{S}}(t)}.
+\label{eq:numero_microesferas_voxel}
+\end{equation}
+
+El símbolo \(\nu\) indica que el cociente puede no ser entero. En una realización
+física debe asignarse un conteo entero \(N_{\mu\mathrm{S},v}\), pero para la
+clasificación determinista puede trabajarse con el valor esperado.
+
+Cuando la actividad por esfera está referida a un instante \(t_0\) diferente,
+se armoniza mediante
+
+\begin{equation}
+a_{\mu\mathrm{S}}(t)
+=a_{\mu\mathrm{S}}(t_0)e^{-\lambda(t-t_0)},
+\qquad
+\lambda=\frac{\ln 2}{T_{1/2}}.
+\label{eq:decaimiento_esfera}
+\end{equation}
+
+Si la actividad del vóxel y la actividad por esfera ya están corregidas al
+mismo instante, el decaimiento común se cancela en el cociente de la
+ecuación~\eqref{eq:numero_microesferas_voxel}.
+
+\subsection{Número de arteriolas representadas}
+
+\origen{Aproximación volumétrica propuesta en este informe. La compartición de
+los seis tractos portales entre tres lobulillos sí procede de la geometría
+descrita por Gulec \textit{et al.}; la conversión a \(\gamma\) es una deducción.}
+
+Una aproximación volumétrica para el número de lobulillos contenidos en el
+vóxel es
+
+\begin{equation}
+N_{\mathrm{lob},v}=\frac{V_v}{V_{\mathrm{lob}}},
+\label{eq:numero_lobulillos_voxel}
+\end{equation}
+
+donde \(V_{\mathrm{lob}}\) es el volumen lobulillar adoptado. Si \(\gamma\)
+representa el número efectivo de arteriolas terminales independientes por
+lobulillo, entonces
+
+\begin{equation}
+N_{\mathrm{AH},v}=\gamma N_{\mathrm{lob},v}
+=\gamma\frac{V_v}{V_{\mathrm{lob}}}.
+\label{eq:numero_arteriolas_voxel}
+\end{equation}
+
+La convención utilizada para \(\gamma\) debe declararse. El lobulillo hexagonal
+tiene seis tractos portales en sus vértices, pero cada tracto es compartido por
+tres lobulillos; al contar tractos únicos se obtiene \(\gamma=6/3=2\). Si un
+programa cuenta los seis vértices de cada lobulillo sin corregir el uso
+compartido, emplea \(\gamma=6\) y produce una carga media tres veces menor. Este
+factor geométrico debe ser consistente con el modelo del que proceden los
+factores \(R\).
+
+\subsection{Carga media por arteriola}
+
+\origen{Deducción algebraica de las ecuaciones anteriores. No es una fórmula
+tabulada por Gulec o Sztejnberg.}
+
+La magnitud que puede calcularse directamente con las entradas anteriores es
+
+\begin{equation}
+\eta_v
+=\frac{\nu_{\mu\mathrm{S},v}}{N_{\mathrm{AH},v}}
+=\frac{A_v(t)V_{\mathrm{lob}}}
+{a_{\mu\mathrm{S}}(t)\,\gamma V_v}
+=\frac{c_{A,v}(t)V_{\mathrm{lob}}}
+{a_{\mu\mathrm{S}}(t)\,\gamma}.
+\label{eq:carga_media_arteriolar}
+\end{equation}
+
+Por tanto, \(\eta_v\) es el \textbf{número medio de microesferas por
+arteriola}. No es un porcentaje y no está limitado a uno. El valor
+\(\eta_v=22\) significa que existen, en promedio, 22 microesferas por arteriola;
+no significa 22\,\% de ocupación.
+
+La ecuación inversa permite calcular la concentración de actividad necesaria
+para alcanzar una carga media elegida:
+
+\begin{equation}
+c_{A,v}(t)
+=\eta_v\frac{a_{\mu\mathrm{S}}(t)\gamma}{V_{\mathrm{lob}}}.
+\label{eq:actividad_para_carga}
+\end{equation}
+
+Como ejemplo puramente algebraico, construido para este informe y no tomado de
+un caso publicado, si
+\(V_{\mathrm{lob}}=1{,}87~\mathrm{mm}^3\), \(\gamma=2\) y
+\(a_{\mu\mathrm{S}}=50~\mathrm{Bq}\), una carga media
+\(\eta_v=0{,}8\) requiere
+
+\begin{equation}
+c_{A,v}
+=0{,}8\frac{50\times2}{1{,}87}
+=42{,}8~\mathrm{Bq}\,\mathrm{mm}^{-3}
+=42{,}8~\mathrm{kBq}\,\mathrm{mL}^{-1}.
+\label{eq:ejemplo_eta_08}
+\end{equation}
+
+Este resultado sigue siendo una carga media de 0,8 microesferas por arteriola;
+todavía no demuestra que el 80\,\% de las arteriolas esté ocupado.
+
+\subsection{Fracción y porcentaje de arteriolas ocupadas}
+
+\origen{Definiciones de conteo y una identidad algebraica. La relación no
+constituye un modelo de distribución publicado por los autores auditados.}
+
+Sea \(N_{\mathrm{AH,ocup},v}\) el número de arteriolas que contienen al menos
+una microesfera. La fracción ocupada y su expresión porcentual son
+
+\begin{equation}
+q_v=\frac{N_{\mathrm{AH,ocup},v}}{N_{\mathrm{AH},v}},
+\qquad
+P_{\mathrm{ocup},v}=100q_v.
+\label{eq:porcentaje_ocupacion}
+\end{equation}
+
+Si \(\overline{k}_{\mathrm{ocup},v}\) es el número medio de microesferas entre
+las arteriolas que sí están ocupadas, se cumple la identidad
+
+\begin{equation}
+\eta_v=q_v\overline{k}_{\mathrm{ocup},v},
+\qquad
+q_v=\frac{\eta_v}{\overline{k}_{\mathrm{ocup},v}}.
+\label{eq:relacion_carga_fraccion}
+\end{equation}
+
+Esta ecuación muestra por qué \(\eta_v\) no determina por sí sola el porcentaje:
+falta conocer cómo se reparte la carga. Para obtener 80\,\% de ocupación debe
+cumplirse \(q_v=0{,}8\), pero la carga media puede adoptar distintos valores.
+Por ejemplo, si cada arteriola ocupada contiene una sola esfera,
+\(\overline{k}_{\mathrm{ocup}}=1\) y \(\eta=0{,}8\). Si contiene en promedio
+dos, \(\eta=1{,}6\); si contiene 22, \(\eta=17{,}6\).
+
+\subsection{Tres distribuciones posibles para una misma carga de 0,8}
+
+\origen{Ejemplos hipotéticos construidos en este informe. No representan
+resultados de Gulec \textit{et al.} ni de la comunicación de 2014.}
+
+Considérese un vóxel con 1000 arteriolas y 800 microesferas, de modo que
+\(\eta=800/1000=0{,}8\).
+
+\begin{enumerate}
+  \item \textbf{Asignación sin reemplazo y como máximo una esfera por
+  arteriola.} Las 800 esferas ocupan 800 arteriolas diferentes:
+  \[
+  q=\frac{800}{1000}=0{,}8,
+  \qquad P_{\mathrm{ocup}}=80\text{\,\%}.
+  \]
+
+  \item \textbf{Asignación independiente y uniforme, permitiendo varias
+  esferas por arteriola.} La probabilidad de que una arteriola permanezca vacía
+  después de distribuir \(N_{\mu\mathrm{S}}\) esferas es
+  \((1-1/N_{\mathrm{AH}})^{N_{\mu\mathrm{S}}}\). Por tanto, la fracción
+  esperada de arteriolas ocupadas es
+  \begin{equation}
+  E[q]
+  =1-\left(1-\frac{1}{N_{\mathrm{AH}}}\right)^{N_{\mu\mathrm{S}}}
+  \simeq 1-e^{-\eta}.
+  \label{eq:ocupacion_aleatoria}
+  \end{equation}
+  Esta ecuación corresponde al problema matemático de distribuir partículas de
+  manera independiente entre sitios equivalentes. Es una hipótesis demostrativa
+  añadida aquí y no una descripción vascular validada para radioembolización.
+  Para \(N_{\mathrm{AH}}=1000\) y \(N_{\mu\mathrm{S}}=800\),
+  \(E[q]\simeq0{,}551\), es decir, aproximadamente 55,1\,\%, no 80\,\%.
+
+  \item \textbf{Concentración en un subconjunto vascular.} Si las 800 esferas
+  se reparten entre 400 arteriolas con dos esferas en cada una,
+  \(q=400/1000=0{,}4\) y la ocupación es 40\,\%, aunque la carga media global
+  continúa siendo \(\eta=0{,}8\).
+\end{enumerate}
+
+En el modelo aleatorio de la ecuación~\eqref{eq:ocupacion_aleatoria}, para
+alcanzar un valor esperado de 80\,\% se necesita
+
+\begin{equation}
+\eta\simeq-\ln(1-q)=-\ln(0{,}2)=1{,}609.
+\label{eq:eta_para_80_poisson}
+\end{equation}
+
+Por tanto, incluso bajo una distribución aleatoria uniforme, 80\,\% de
+arteriolas ocupadas corresponde aproximadamente a 1,61 microesferas por
+arteriola y no a 0,8.
+
+\subsection{Porcentajes de los modelos discretos}
+
+\origen{Las etiquetas discretas proceden de la comunicación de 2014; su
+conversión a porcentaje es aritmética. La regla de selección por umbrales
+pertenece exclusivamente a la implementación actual de 3Dosim.}
+
+En los tres modelos fraccionarios de la comunicación, el porcentaje se obtiene
+directamente de \(q=m/n\):
+
+\begin{table}[H]
+\centering
+\caption{Fracción numérica ocupada en los escenarios discretos.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Modelo & \(m/n\) & \(q\) & Porcentaje ocupado \\
+\midrule
+1/12 & \(1/12\) & 0,0833 & 8,33\,\% \\
+6/16 & \(6/16=3/8\) & 0,375 & 37,5\,\% \\
+3/6 & \(3/6=1/2\) & 0,5 & 50\,\% \\
+22 & todas ocupadas, 22 por arteriola & 1 & 100\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El 80\,\% no es uno de los porcentajes publicados en esos cuatro modelos. En la
+regla actual de 3Dosim, \(\eta=0{,}8\) satisface \(\eta>0{,}7\) y selecciona el
+modelo representativo de 22~\microah. Algebraicamente, esta operación significa
+
+\begin{equation}
+M(0{,}8)=M_{22},
+\qquad
+q_{\mathrm{implementado}}=1,
+\label{eq:clasificacion_eta_08}
+\end{equation}
+
+pero no significa que \(0{,}8=22\), ni demuestra que la ocupación anatómica sea
+100\,\%. Es una clasificación discreta propia del programa. Si se desea modelar
+explícitamente 80\,\% de arteriolas ocupadas, debe añadirse un modelo con
+\(q=0{,}8\) y especificar también
+\(\overline{k}_{\mathrm{ocup}}=\eta/q\); no basta con cambiar la etiqueta del
+escenario.
+
+\subsection{Aplicación de la fracción ocupada a la dosis}
+
+\origen{El uso de los factores \(R\) se apoya en la comunicación de 2014. La
+media ponderada por una fracción \(q\) es una deducción propuesta para combinar
+las poblaciones ocupada y no ocupada bajo la hipótesis de igual masa por
+arteriola.}
+
+Para una estructura \(s\), las dosis de las poblaciones ocupada y no ocupada son
+
+\begin{equation}
+D_{s,1}=R_{s,1}D_{\mathrm{lob}},
+\qquad
+D_{s,0}=R_{s,0}D_{\mathrm{lob}}.
+\label{eq:dosis_estados_ocupacion}
+\end{equation}
+
+Si cada arteriola representa la misma masa de la estructura, la dosis media es
+
+\begin{equation}
+\overline{D}_s
+=qD_{s,1}+(1-q)D_{s,0}
+=D_{\mathrm{lob}}\left[qR_{s,1}+(1-q)R_{s,0}\right].
+\label{eq:dosis_media_por_ocupacion}
+\end{equation}
+
+Por ejemplo, para la arteriola hepática del modelo 1/12,
+
+\begin{equation}
+R_{\mathrm{ef}}
+=\frac{1}{12}(26{,}9)+\frac{11}{12}(0{,}7)
+=2{,}88.
+\label{eq:factor_efectivo_1_12}
+\end{equation}
+
+El valor 26,9 describe la arteriola que contiene la fuente; no debe asignarse a
+las doce arteriolas. La ponderación produce un factor medio mucho menor. El
+mismo cálculo da \(R_{\mathrm{ef}}=3{,}09\) para 6/16,
+\(R_{\mathrm{ef}}=3{,}20\) para 3/6 y \(R_{\mathrm{ef}}=3{,}10\) para el
+modelo 22, usando los factores de arteriola de las tablas de 3Dosim.
+
+\clearpage
+\section{Correspondencia real con las tablas de 3Dosim}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Correspondencia entre los modelos seleccionados por 3Dosim y las dos
+fuentes primarias.}
+\begin{tabularx}{\textwidth}{@{}p{0.14\textwidth} p{0.23\textwidth} Y Y@{}}
+\toprule
+Modelo en 3Dosim & Comunicación de 2014 & Artículo de 2010 & Resultado \\
+\midrule
+1/12 & Sí; Tabla 1, itrio & No aparece como caso de las Tablas 2--5 & Añadido en
+la ampliación de 2014 \\
+6/16 & Sí; Tabla 2, itrio y capas alternadas & No aparece como caso de las
+Tablas 2--5 & Añadido en la ampliación de 2014 \\
+3/6 = 1/2 & Sí; Tabla 3 & Casos C y D: una esfera cada dos tractos & Un modelo
+de ocupación corresponde a dos escenarios clínicos \\
+22 & Sí; Tabla 3, con variantes de material & Caso B: 22 esferas por tracto &
+Correspondencia aproximada, no identidad completa de cálculo \\
+\addlinespace
+No implementado: 24 & Sí; Tabla 3 & Caso A: 24 esferas por tracto & Un escenario
+de 2010 queda fuera de las cuatro tablas de 3Dosim \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La tabla demuestra formalmente que no hay una biyección. Dos modelos de 3Dosim
+no pertenecen a los cuatro casos principales de 2010; el modelo 1/2 representa
+dos de esos casos; y el caso de 24 esferas de 2010 no fue seleccionado como una
+tabla independiente en 3Dosim.
+
+\section{Comprobación numérica}
+
+Los factores del caso 22 de 3Dosim son coherentes con la comunicación de 2014.
+Al normalizar directamente las dosis absolutas del caso B de 2010 por la dosis
+hepática estructural de 56~Gy se obtiene la comparación siguiente:
+
+\begin{table}[ht]
+\centering
+\caption{Comparación de factores para alta ocupación.}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Estructura & 3Dosim/2014, modelo 22 & 2010, caso B \\
+\midrule
+Arteriola hepática & 3,1 & \(167/56=2,98\) \\
+Conducto biliar & 1,7 & \(100/56=1,79\) \\
+Vena porta & 1,7 & \(97/56=1,73\) \\
+Parénquima & 1,0 & \(56/56=1,00\) \\
+Vena central & 0,9 & \(52/56=0,93\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La proximidad de los cocientes confirma continuidad física entre ambos
+trabajos, pero las pequeñas diferencias muestran que los números de 3Dosim no
+deben presentarse como una transcripción aritmética de la Tabla 3 de 2010.
+
+Para ocupación 1/2 ocurre algo similar. En el caso C de 2010, la normalización
+por 64~Gy produce intervalos aproximados de 0,91--5,30 para arteria,
+0,91--2,67 para conducto biliar y 0,91--2,61 para vena porta. En el caso D, al
+normalizar por 57~Gy, se obtienen 0,91--5,26, 0,89--2,65 y 0,89--2,60. La tabla
+de 3Dosim adopta, respectivamente, 0,9--5,5, 0,9--2,7 y 0,9--2,6, valores que
+concuerdan con la Tabla 3 de la comunicación de 2014 y con el orden de magnitud
+de 2010, pero no son idénticos a ninguna de sus dos filas clínicas.
+
+\section{Limitaciones de la reducción implementada}
+
+La revisión de la comunicación completa permite identificar cuatro cautelas
+adicionales:
+
+\begin{enumerate}
+  \item \textbf{RSAND y dosis local.} La comunicación define la dosis
+  normalizada relativa (RSAND) respecto de la dosis de referencia asociada a
+  absorción completa de la energía. Interpretarla como
+  \(D_{\mathrm{estructura}}/D_{\mathrm{lobulillo}}\) es razonable dentro de la
+  normalización adoptada, pero aplicarla a cada vóxel de un paciente es una
+  extensión de 3Dosim, no una validación publicada.
+  \item \textbf{Pérdida de posición.} Los modelos 1/12 y 6/16 contienen valores
+  distintos según el tracto, lobulillo o capa. Reducirlos a columnas ``sin
+  microesfera'' y ``con microesfera'' selecciona valores representativos, pero
+  no conserva toda la tabla original.
+  \item \textbf{Pérdida de composición.} La comunicación distingue resina,
+  vidrio e itrio en varios modelos. El factor 3,1 del modelo 22 debe identificarse
+  como la selección concreta usada por la implementación, no como un factor
+  universal para cualquier esfera o material.
+  \item \textbf{Umbrales propios.} Los límites 0,2, 0,4 y 0,7~\microah{} que
+  asignan una ocupación continua a uno de los cuatro modelos son decisiones de
+  3Dosim. No fueron propuestos ni validados en las fuentes de 2010 o 2014.
+\end{enumerate}
+
+\section{Conclusión y recomendación editorial}
+
+\veredicto{La advertencia queda verificada.} Los factores principales de las
+cuatro tablas tienen respaldo en la comunicación completa de 2014, pero los
+escenarios elegidos por 3Dosim no equivalen a los cuatro casos clínico-dosimétricos
+de 2010. La formulación actual acierta al impedir una extrapolación directa,
+aunque puede mejorar porque la verificación ya fue realizada y porque los
+cuatro casos de 2010 representan solo tres ocupaciones distintas.
+
+El desarrollo de la Sección 5 no debe citarse como resultado de Gulec o
+Sztejnberg. Las ecuaciones de conversión y ponderación son una propuesta
+metodológica de este informe. En particular, el modelo
+\(E[q]\simeq1-e^{-\eta}\) es solo un ejemplo probabilístico para demostrar que
+una carga media \(\eta=0{,}8\) no determina unívocamente 80\,\% de ocupación.
+Su uso en 3Dosim requeriría una justificación vascular y una validación
+independiente.
+
+Se recomienda sustituir el aviso provisional por el siguiente texto:
+
+\begin{quote}
+La verificación de la comunicación completa de Sztejnberg y Gulec confirmó que
+los factores aquí utilizados corresponden a los modelos de ocupación 1/12,
+6/16, 1/2 y 22 estudiados en la ampliación de 2014. Estos cuatro modelos no
+coinciden uno a uno con las Tablas 2--5 de Gulec \textit{et al.} (2010): aquel
+artículo combinó dos volúmenes tumorales con dos poblaciones de microesferas y
+produjo cuatro escenarios clínico-dosimétricos, pero solo tres patrones de
+ocupación (24, 22 y 1/2). Las tablas de 3Dosim constituyen, por tanto, una
+selección y reducción orientada a la implementación. Su reutilización requiere
+conservar la composición de la esfera, la geometría, la normalización y la
+condición de contorno de la fuente original; los umbrales de asignación entre
+modelos son convenciones propias de 3Dosim.
+\end{quote}
+
+Para una reutilización externa se aconseja además transcribir las tablas desde
+el PDF original, conservar todos los identificadores de posición y capas,
+documentar la variante de material y separar claramente los valores publicados
+de los umbrales definidos por el software.
+
+\clearpage
+\small
+\begin{thebibliography}{9}
+
+\bibitem{gulec2010}
+Gulec SA, Sztejnberg ML, Siegel JA, Jevremovic T, Stabin MG.
+\textit{Hepatic structural dosimetry in \(^{90}\mathrm{Y}\) microsphere
+treatment: a Monte Carlo modeling approach based on lobular microanatomy}.
+Journal of Nuclear Medicine. 2010;51(2):301--310.
+DOI: \href{https://doi.org/10.2967/jnumed.109.069278}{\nolinkurl{10.2967/jnumed.109.069278}}.
+PMID: 20080888.
+
+\bibitem{sztejnberg2014}
+Sztejnberg Gonçalves-Carralves ML, Gulec SA.
+\textit{Terapia por radiomicroesferas con itrio-90: algunos desafíos
+dosimétricos}. Comunicación presentada en la XLI Reunión Anual de la
+Asociación Argentina de Tecnología Nuclear; Buenos Aires, Argentina;
+diciembre de 2014.
+
+\end{thebibliography}
+
+\end{document}

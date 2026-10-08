@@ -1,0 +1,1510 @@
+% !TeX program = xelatex
+% El cuerpo es una exportación preconvertida que cita sintaxis LaTeX literal;
+% estos diagnósticos de ChkTeX serían falsos positivos sobre el texto citado.
+% chktex-file 4 chktex-file 6 chktex-file 9 chktex-file 10 chktex-file 12 chktex-file 15 chktex-file 17 chktex-file 18 chktex-file 26 chktex-file 37
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,pdftitle={Overleaf comments — ThesisPhD-Sebas},pdfauthor={Prism}}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.6em}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Comentarios de Overleaf — ThesisPhD-Sebas}
+\rhead{11 de agosto de 2026}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\usepackage{newunicodechar}
+\newfontfamily\emojifont{Noto Emoji}[ItalicFont={Noto Emoji}]
+\newunicodechar{✅}{{\emojifont ✅}}
+\newunicodechar{❌}{{\emojifont ❌}}
+\newunicodechar{🔎}{{\emojifont 🔎}}
+\newunicodechar{⏳}{{\emojifont ⏳}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{▸}{\ensuremath{\blacktriangleright}}
+\newunicodechar{◂}{\ensuremath{\blacktriangleleft}}
+\usepackage[jekyllData,pipeTables,smartEllipses,texMathDollars,texMathSingleBackslash]{markdown}
+\markdownSetup{rendererPrototypes={link={#1}}}
+% Los comentarios contienen comandos LaTeX literales muy largos. Estos puntos
+% de corte evitan que las secuencias de control se salgan del margen.
+\def\markdownRendererLeftBrace{\char`\{\allowbreak}
+\def\markdownRendererRightBrace{\char`\}\allowbreak}
+\def\markdownRendererUnderscore{\char`\_\allowbreak}
+\def\markdownRendererBackslash{\char`\\\allowbreak}
+\def\markdownRendererBlockQuoteBegin{\begingroup\itshape\raggedright}
+\def\markdownRendererBlockQuoteEnd{\par\endgroup}
+\pdfstringdefDisableCommands{%
+  \def\markdownRendererEmphasis#1{#1}%
+  \def\markdownRendererStrongEmphasis#1{#1}%
+}
+\ExplSyntaxOn
+\NewDocumentCommand{\prismbreakablecode}{m}
+  {
+    \group_begin:
+    \small\ttfamily
+    \cs_set:Npn \markdownRendererUnderscore { \char_generate:nn { 95 } { 12 } \allowbreak }
+    \seq_set_split:Nnn \l_tmpa_seq { / } { #1 }
+    \seq_use:Nn \l_tmpa_seq { /\allowbreak }
+    \group_end:
+  }
+\ExplSyntaxOff
+\markdownSetup{rendererPrototypes={codeSpan={\prismbreakablecode{#1}}}}
+\makeatletter
+\def\markdownLaTeXReadAlignments#1{%
+  \advance\markdownLaTeXColumnCounter by 1\relax
+  \ifnum\markdownLaTeXColumnTotal=3\relax
+    \ifcase\markdownLaTeXColumnCounter
+    \or\addto@hook\markdownLaTeXTableAlignment{>{\small\raggedright\arraybackslash}p{0.17\linewidth}}%
+    \or\addto@hook\markdownLaTeXTableAlignment{>{\small\raggedright\arraybackslash}p{0.30\linewidth}}%
+    \or\addto@hook\markdownLaTeXTableAlignment{>{\small\raggedright\arraybackslash}p{0.39\linewidth}}%
+    \fi
+  \else
+    \addto@hook\markdownLaTeXTableAlignment{>{\small\raggedright\arraybackslash}p{0.8\linewidth}}%
+  \fi
+  \ifnum\markdownLaTeXColumnCounter<\markdownLaTeXColumnTotal\relax\else
+    \expandafter\@gobble
+  \fi\markdownLaTeXReadAlignments}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\emergencystretch=10em
+\sloppy
+% Los fragmentos monoespaciados son transcripciones literales y se componen en
+% bandera; por ello, una caja poco llena no constituye un defecto tipográfico.
+\hbadness=10000
+% La tabla de estado es una exportación no divisible que rebasa una página.
+% Se conserva íntegra y se admite ese exceso vertical conocido.
+\vfuzz=120pt
+\begin{document}
+% El contenido Markdown se preconvirtió a TeX para que este documento pueda
+% compilar con la configuración restringida de Prism, sin -shell-escape.
+\markdownRendererDocumentBegin
+\markdownRendererJekyllDataBegin\markdownRendererJekyllDataMappingBegin{null}{13}\markdownRendererJekyllDataProgrammaticString{companion_agents}{agents.md}\markdownRendererJekyllDataTypographicString{companion_agents}{agents.md}\markdownRendererJekyllDataProgrammaticString{companion_json}{comments.json}\markdownRendererJekyllDataTypographicString{companion_json}{comments.json}\markdownRendererJekyllDataNumber{file_count}{5}\markdownRendererJekyllDataNumber{open_count}{56}\markdownRendererJekyllDataProgrammaticString{project_id}{684ed640a539b0f5bb3931ae}\markdownRendererJekyllDataTypographicString{project_id}{684ed640a539b0f5bb3931ae}\markdownRendererJekyllDataProgrammaticString{project_title}{ThesisPhD-Sebas}\markdownRendererJekyllDataTypographicString{project_title}{ThesisPhD-Sebas}\markdownRendererJekyllDataProgrammaticString{pulled_at}{2026-08-11T11:55:31+00:00}\markdownRendererJekyllDataTypographicString{pulled_at}{2026-08-11T11:55:31+00:00}\markdownRendererJekyllDataNumber{resolved_count}{47}\markdownRendererJekyllDataNumber{reviewer_count}{1}\markdownRendererJekyllDataNumber{schema_version}{1.3}\markdownRendererJekyllDataNumber{stale_anchor_count}{0}\markdownRendererJekyllDataNumber{thread_count}{103}\markdownRendererJekyllDataNumber{tracked_change_count}{130}\markdownRendererJekyllDataMappingEnd\markdownRendererJekyllDataEnd\markdownRendererParagraphSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingOne{Overleaf comments — ThesisPhD-Sebas}\markdownRendererInterblockSeparator
+{}Stable IDs \markdownRendererCodeSpan{C001}--\markdownRendererCodeSpan{C034} are assigned in file → line order. Operational IDs \markdownRendererCodeSpan{C035}--\markdownRendererCodeSpan{C053} identify threads without a live source anchor. Cite these C0xx codes when asking an AI to address specific comments. The original structured data is in \markdownRendererCodeSpan{comments.json} and the operational mapping is in \markdownRendererCodeSpan{agents.md}.\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Summary}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Threads:} 103 (56 open, 47 resolved)\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Tracked changes:} 130\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Most active reviewers:} srgonzal (103)\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Estado de revisión de esta sesión}\markdownRendererInterblockSeparator
+{}Esta sección registra las decisiones tomadas durante la revisión sin modificar el estado original exportado desde Overleaf.\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem ✅ \markdownRendererStrongEmphasis{HECHO:} el comentario fue atendido en el texto o ya no requiere cambios porque una reescritura posterior resolvió la observación.\markdownRendererUlItemEnd 
+\markdownRendererUlItem ❌ \markdownRendererStrongEmphasis{NO ACEPTADO:} la sugerencia fue evaluada y se decidió no incorporarla.\markdownRendererUlItemEnd 
+\markdownRendererUlItem 🔎 \markdownRendererStrongEmphasis{BUSCAR INFORMACIÓN:} el texto queda pendiente de una verificación científica o bibliográfica antes de resolverlo.\markdownRendererUlItemEnd 
+\markdownRendererUlItem ⏳ \markdownRendererStrongEmphasis{PENDIENTE:} todavía no fue evaluado o no se tomó una decisión definitiva.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererTable{}{24}{3}{ddd}{{Estado}{Comentarios}{Observación}}{{✅ HECHO}{C001--C021}{Correcciones incorporadas y verificadas mediante compilación.}}{{❌ NO ACEPTADO}{C022}{\markdownRendererCodeSpan{3Dosim} se considera el nombre propio de la herramienta, no una sigla que deba desarrollarse.}}{{✅ HECHO}{C023--C031}{Correcciones incorporadas; C029 quedó resuelto por la nueva separación entre la introducción general y el capítulo de marco general.}}{{🔎 BUSCAR INFORMACIÓN}{C032}{Verificar el uso de «rango» o «alcance» para los electrones. Se añadió un comentario amarillo en el PDF hasta resolverlo.}}{{✅ HECHO}{C033--C034}{Notación de \markdownRendererInlineMath{\mathrm{D}_{70}} verificada y cierre del resumen reformulado en términos positivos.}}{{✅ HECHO}{C036}{El título actual utiliza correctamente mayúscula inicial y minúsculas en las palabras comunes; no requiere cambios adicionales.}}{{✅ HECHO}{C037}{El título actual ya presenta una sintaxis natural y coincide con la reformulación solicitada; no requiere cambios adicionales.}}{{✅ HECHO}{C038}{Se eliminó la oración redundante sobre el hígado como sitio de metástasis del cáncer colorrectal.}}{{✅ HECHO}{C039}{El texto actual informa el control local a dos años mediante el valor cuantitativo de 87 \markdownRendererPercentSign{}, sin clasificarlo subjetivamente como alto o bajo.}}{{✅ HECHO}{C040}{Se unificó en tres meses el límite superior del intervalo temporal de aparición de la RILD.}}{{✅ HECHO}{C041}{Se amplió la definición de braquiterapia y se cambió el subtítulo a «Radioterapia interna con radiomicroesferas».}}{{⏳ PENDIENTE}{C042}{Se añadió un comentario amarillo en el PDF para recordar el rediseño de la figura; la corrección se postergó.}}{{✅ HECHO}{C043}{La sigla ya estaba desarrollada correctamente como «Monte Carlo N-Particle» en el glosario.}}{{✅ HECHO}{C044}{Se recortó el título incrustado y se añadió «Fusión CT--PET \markdownRendererHash{}46» como texto LaTeX.}}{{✅ HECHO}{C045}{El texto actual ya explica la integración vóxel a vóxel de las máscaras mediante operaciones lógicas dentro de 3Dosim.}}{{✅ HECHO}{C046}{Se unificó el término «región peritumoral» y se aclaró que se genera posteriormente como volumen auxiliar, con remisión a la figura correspondiente.}}{{✅ HECHO}{C047}{La versión actual ya no atribuye la imagen a Moritz y la identifica como generada con 3Dosim.}}{{✅ HECHO}{C048}{Se añadió una leyenda LaTeX legible con «Hígado no tumoral», «Región peritumoral» y «Tumor».}}{{✅ HECHO}{C049}{Se añadió debajo de la imagen la indicación «Barra de color: dosis absorbida (Gy)».}}{{✅ HECHO}{C050}{Se eliminaron las equivalencias directas entre las lesiones del MKM y las DSB/SSB; se describieron como categorías efectivas letales y subletales.}}{{🔎 BUSCAR INFORMACIÓN}{C051}{Verificar la derivación de la EUD mediante la igualdad de las TCP y la hipótesis de independencia entre subvolúmenes. Se añadió un comentario amarillo en el PDF hasta resolverlo.}}{{✅ HECHO}{C052}{La versión actual ya describe las entradas, la selección interactiva, el cálculo y los resultados del módulo de microestructuras; no requiere cambios adicionales.}}{{✅ HECHO}{C053}{Se añadió una referencia explícita al esquema general de 3Dosim mediante la etiqueta de la figura.}}\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingThree{Pendientes explícitos para resolver (4)}\markdownRendererInterblockSeparator
+{}Este es el inventario operativo completo de las observaciones que todavía requieren una acción. El estado original de Overleaf conserva comentarios abiertos que ya fueron atendidos durante esta sesión; por eso, esta lista excluye los marcados como ✅ HECHO o ❌ NO ACEPTADO. A los hilos sin anclaje se les asignaron los identificadores operativos C035--C053 para que todas las tareas puedan solicitarse y resolverse mediante códigos C0xx.\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingFour{Verificación científica o bibliográfica (3)}\markdownRendererInterblockSeparator
+{}\markdownRendererOlBeginTight
+\markdownRendererOlItemWithNumber{1}🔎 \markdownRendererStrongEmphasis{C032} — Verificar si corresponde usar «rango» o «alcance» para describir la distancia recorrida por los electrones y respaldar la elección terminológica.\markdownRendererOlItemEnd
+\markdownRendererOlItemWithNumber{2}🔎 \markdownRendererStrongEmphasis{C035} — Verificar el valor de \markdownRendererInlineMath{\alpha/\beta} y el modelo empleados para convertir las dosis a una fracción única.\markdownRendererOlItemEnd
+\markdownRendererOlItemWithNumber{3}🔎 \markdownRendererStrongEmphasis{C051} — Verificar la derivación de la EUD mediante la igualdad entre la TCP uniforme y la TCP de la distribución no uniforme, incluida la hipótesis de independencia entre subvolúmenes. Se añadió un comentario amarillo en el PDF hasta resolverlo.\markdownRendererOlItemEnd
+\markdownRendererOlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingFour{Redacción, estructura, figuras y fundamentos técnicos (1)}\markdownRendererInterblockSeparator
+{}\markdownRendererOlBeginTight
+\markdownRendererOlItemWithNumber{1}⏳ \markdownRendererStrongEmphasis{C042} — Mejorar la legibilidad y la calidad de la figura principal de 3Dosim, especialmente el tamaño de los resultados mostrados. Se añadió un comentario amarillo en el PDF hasta resolverlo.\markdownRendererOlItemEnd
+\markdownRendererOlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{Hilos sin identificador C ya resueltos durante esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererTable{}{4}{3}{ddd}{{Estado}{Hilo}{Observación}}{{✅ HECHO}{\markdownRendererCodeSpan{68a60232…}}{La SIRT se integró como caso particular de radioterapia interna.}}{{✅ HECHO}{\markdownRendererCodeSpan{68a606d2…}}{Se eliminó la expresión indefinida «\markdownRendererInlineMath{V_{\mathrm{eff}}} es bajo» y se describió la relación como continua.}}{{✅ HECHO}{\markdownRendererCodeSpan{68a606ec…}}{La oración señalada ya estaba completa después de una reescritura; no requirió cambios adicionales.}}\markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{Estado de los cambios controlados}\markdownRendererInterblockSeparator
+{}✅ \markdownRendererStrongEmphasis{ACEPTADOS: T001--T130.} Los cambios fueron reconciliados con la versión actual de la tesis. Cuando una inserción correspondía a una nota editorial en rojo, se incorporó su intención en la estructura o en la redacción final sin conservar la instrucción dentro del manuscrito.\markdownRendererInterblockSeparator
+{}\markdownRendererTable{}{6}{3}{ddd}{{Cambios}{Documento actual}{Resultado}}{{T001--T006}{\markdownRendererCodeSpan{capitulos/conclusiones/conclusiones.tex}}{Se adoptó el enfoque de alcances, se reformularon los párrafos y se conservaron las observaciones anteriores como texto comentado.}}{{T007--T096}{\markdownRendererCodeSpan{capitulos/introduccion/introduccion\markdownRendererUnderscore{}v2.tex} y \markdownRendererCodeSpan{capitulos/introduccion/introduccion\markdownRendererUnderscore{}breve.tex}}{Se aceptaron las correcciones editoriales y se implementaron las observaciones estructurales mediante la separación entre introducción, motivación, objetivos y marco general.}}{{T097--T128}{\markdownRendererCodeSpan{capitulos/micro/micro\markdownRendererUnderscore{}v1.tex}}{Se aceptaron las correcciones de redacción y se incorporaron los párrafos de transición y alcance microdosimétrico.}}{{T129}{\markdownRendererCodeSpan{main.tex} y \markdownRendererCodeSpan{preamble.tex}}{El encabezado utiliza «Índice de tablas», no «cuadros».}}{{T130}{\markdownRendererCodeSpan{resumen.tex} y \markdownRendererCodeSpan{abstract.tex}}{Se explicitó el desarrollo de 3Dosim y se añadieron resultados generales del caso clínico y del estudio microdosimétrico.}}\markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Table of contents}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererLink{Unmapped doc (filename not available)}{\markdownRendererHash{}f-unknown-6a74f5ccc036b201015c19e9}{#f-unknown-6a74f5ccc036b201015c19e9}{} — 6 tracked changes\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererLink{Unmapped doc (filename not available)}{\markdownRendererHash{}f-unknown-6a74f5ce59d29683ccbb4a31}{#f-unknown-6a74f5ce59d29683ccbb4a31}{} — 30 comments, 90 tracked changes\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererLink{Unmapped doc (filename not available)}{\markdownRendererHash{}f-unknown-6a74f5ce6c840469c92a3e38}{#f-unknown-6a74f5ce6c840469c92a3e38}{} — 3 comments, 32 tracked changes\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererLink{Unmapped doc (filename not available)}{\markdownRendererHash{}f-unknown-6a74f5f501c7c9a250d143b0}{#f-unknown-6a74f5f501c7c9a250d143b0}{} — 1 tracked change\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererLink{Unmapped doc (filename not available)}{\markdownRendererHash{}f-unknown-6a74f5fa8784f21dd0e2cea9}{#f-unknown-6a74f5fa8784f21dd0e2cea9}{} — 1 comment, 1 tracked change\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Unmapped doc (filename not available)}\markdownRendererInterblockSeparator
+{}\markdownRendererInlineHtmlTag{<a id="f-unknown-6a74f5ccc036b201015c19e9">}\markdownRendererInlineHtmlTag{</a>}\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Tracked changes}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T001} \markdownRendererEmphasis{insertion} — line 18 — srgonzal · 2026-08-09 21:08 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ Alcances}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ctividad, distribución de dosis y efecto biológico modelado. \markdownRendererBackslash{}section\markdownRendererLeftBrace{} \markdownRendererStrongEmphasis{▸here◂} del trabajo\markdownRendererRightBrace{} \markdownRendererPercentSign{}La primera limitación es el alcance clínico del caso est…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T002} \markdownRendererEmphasis{deletion} — line 18 — srgonzal · 2026-08-09 21:08 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- Limitaciones}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…, distribución de dosis y efecto biológico modelado. \markdownRendererBackslash{}section\markdownRendererLeftBrace{}Alcances \markdownRendererStrongEmphasis{▸here◂} el alcance clínico del caso estudiado. El análisis paciente-específico…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T003} \markdownRendererEmphasis{insertion} — line 20 — srgonzal · 2026-08-09 21:11 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererPercentSign{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…n de dosis y efecto biológico modelado. \markdownRendererBackslash{}section\markdownRendererLeftBrace{}Alcances del trabajo\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} La primera limitación es el alcance clínico del caso estudiado. El aná…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T004} \markdownRendererEmphasis{insertion} — line 20 — srgonzal · 2026-08-09 21:12 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ El análisis paciente-específico realizado en este trabajo permitió probar y evaluar la cadena de cálculo e interpreta…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…del modelo aplicado a ese caso y no como umbrales clínicos generales. \markdownRendererStrongEmphasis{▸here◂} \markdownRendererPercentSign{}La segunda limitación proviene de la trazabilidad de los datos de ent…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T005} \markdownRendererEmphasis{insertion} — line 24 — srgonzal · 2026-08-09 21:13 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererPercentSign{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…parámetros clínicos requieren estudios sobre una población más amplia. \markdownRendererStrongEmphasis{▸here◂} La segunda limitación proviene de la trazabilidad de los datos de entr…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T006} \markdownRendererEmphasis{insertion} — line 24 — srgonzal · 2026-08-09 21:10 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ La interpretación de las métricas dosimétricas depende asimismo de la calidad y trazabilidad de los datos de entrada.…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…más precisa para que sus métricas puedan interpretarse con seguridad. \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}section\markdownRendererLeftBrace{}Trabajo futuro\markdownRendererRightBrace{} Como continuidad inmediata de esta tesis, el…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Unmapped doc (filename not available)}\markdownRendererInterblockSeparator
+{}\markdownRendererInlineHtmlTag{<a id="f-unknown-6a74f5ce59d29683ccbb4a31">}\markdownRendererInlineHtmlTag{</a>}\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Cáncer de hígado}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 11} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…CC\markdownRendererRightBrace{} es multifactorial, con la infección por el virus de la hepatitis B \markdownRendererStrongEmphasis{▸(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}hbv\markdownRendererRightBrace{} )◂} como un factor significativo, especialmente en áreas de alta incidenci…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C001} \markdownRendererEmphasis{open} — “(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}hbv\markdownRendererRightBrace{} )”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 21:44 UTC: ver que se repite virus de la hepatitis adentro de los paréntesis.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 16} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…orienta el pronóstico y la elección del tratamiento. La clasificación \markdownRendererStrongEmphasis{▸\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bclc\markdownRendererRightBrace{}◂} combina factores tumorales, función hepática y estado funcional del pa…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C002} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bclc\markdownRendererRightBrace{}”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 21:46 UTC: como es la primara vez que aparece debería escribirse completa la sigla\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 18} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…res tumores, siendo el más grande menor a 3 cm y sin invasión vascular \markdownRendererStrongEmphasis{▸\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Europen\markdownRendererUnderscore{}EASL2018\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Schuppan2008\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Omata2017\markdownRendererRightBrace{}.◂} En las últimas dos décadas cambió el tratamiento del \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{}. El tra…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C003} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Europen\markdownRendererUnderscore{}EASL2018\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Schuppan2008\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Omata2017\markdownRendererRightBrace{}.”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 21:50 UTC: En general, cuando hay un conjunto de referencias continuas, se prefiere utilzar el formato de la primera guión la última: [13]-[15].\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 20} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…las terapias locorregionales como la quimioembolización transarterial \markdownRendererStrongEmphasis{▸(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tace\markdownRendererRightBrace{})◂} y la terapia con radiomicroesferas ocupan un lugar central \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Clini…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C004} \markdownRendererEmphasis{open} — “(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tace\markdownRendererRightBrace{})”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 21:51 UTC: idem que antes, se repite la definición completa de la sigla\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 22} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…do por el grado de deterioro de la función hepática y la concentración \markdownRendererStrongEmphasis{▸de (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}afp\markdownRendererRightBrace{}).◂} La clasificación \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bclc\markdownRendererRightBrace{} distingue las siguientes etapas y opciones…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C005} \markdownRendererEmphasis{open} — “de (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}afp\markdownRendererRightBrace{}).”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 21:52 UTC: revisar formato\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 28} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…lar, diseminación extrahepática ni síntomas relacionados con el cáncer \markdownRendererStrongEmphasis{▸(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}ps\markdownRendererRightBrace{}\markdownRendererTilde{}0)◂} . La función hepática debe estar preservada. La resección y la ablació…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C006} \markdownRendererEmphasis{open} — “(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}ps\markdownRendererRightBrace{}\markdownRendererTilde{}0)”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 21:55 UTC: no sé si entiendo: estás definiendo que este escenario de la enfermedad se llama estado funcional (PS) 0?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 39} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…tt\markdownRendererRightBrace{} son: \markdownRendererBackslash{}begin\markdownRendererLeftBrace{}enumerate\markdownRendererRightBrace{} \markdownRendererBackslash{}item Hepatectomía: la resección hepática ( \markdownRendererStrongEmphasis{▸hepatectomía◂} ) se considera para pacientes con \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pvtt\markdownRendererRightBrace{} menos severo y funciones…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C007} \markdownRendererEmphasis{open} — “hepatectomía”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:09 UTC: hace falta si ya empieza diciendo hepatectomía?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 42} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…dicos), se consideran otras opciones: \markdownRendererBackslash{}begin\markdownRendererLeftBrace{}itemize\markdownRendererRightBrace{} \markdownRendererBackslash{}item \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tace\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸(quimioembolización transarterial)◂} para \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pvtt\markdownRendererRightBrace{} de hasta la segunda rama de la vena porta. \markdownRendererBackslash{}item \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C008} \markdownRendererEmphasis{open} — “(quimioembolización transarterial)”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:10 UTC: no estaba definida ya?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 43} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nsarterial) para \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pvtt\markdownRendererRightBrace{} de hasta la segunda rama de la vena porta. \markdownRendererStrongEmphasis{▸\markdownRendererBackslash{}item \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}haic\markdownRendererRightBrace{} (quimioterapia de infusión arterial hepática)◂} o terapia sistémica (como sorafenib) para \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pvtt\markdownRendererRightBrace{} de primera rama o…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C009} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}item 	\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}haic\markdownRendererRightBrace{}  (quimioterapia de infusión arterial hepática)”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:11 UTC: ver repeticiones en la misma oración\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Anatomía funcional del hígado}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 83} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…dato que refleja la capacidad de regeneración y adaptación del órgano \markdownRendererStrongEmphasis{▸\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Handbook, Quantec, GULEC\markdownRendererUnderscore{}ultimo\markdownRendererRightBrace{}.◂} Las figuras \markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:lobullillo\markdownRendererUnderscore{}hist\markdownRendererRightBrace{} y \markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:lobullillo\markdownRendererUnderscore{}esq\markdownRendererRightBrace{} muest…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C010} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Handbook, Quantec, GULEC\markdownRendererUnderscore{}ultimo\markdownRendererRightBrace{}.”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:21 UTC: armonizar notación de referencias, si van varias entre corchetes o cada una con su corchete.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Radioterapia}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 118} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…el objetivo principal es aliviar síntomas. El carcinoma hepatocelular \markdownRendererStrongEmphasis{▸(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{})◂} se clasifica como moderadamente receptivo a la radiación, en contraste…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C011} \markdownRendererEmphasis{open} — “(\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{})”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:37 UTC: es necesario repetir tanto la sigla?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 127} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…umerate\markdownRendererRightBrace{} La \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}ebrt\markdownRendererRightBrace{} y la terapia con radiomicroesferas (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}rmt\markdownRendererRightBrace{}), \markdownRendererStrongEmphasis{▸también denominada radioembolización transarterial (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tare\markdownRendererRightBrace{}),◂} radioembolización (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}re\markdownRendererRightBrace{}) o radioterapia interna selectiva (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}si…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C012} \markdownRendererEmphasis{open} — “también denominada radioembolización transarterial (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tare\markdownRendererRightBrace{}),”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:39 UTC: ver repeticiones\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Radioterapia > Radioterapia de haz externo}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 131} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ento delicado para el cáncer de hígado debido al riesgo de \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}rild\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸Aun así, como se mencionó anteriormente, el hígado es un órgano paralelo;◂} esto hace posible irradiar parcialmente a dosis altas y preservar sufi…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C013} \markdownRendererEmphasis{open} — “Aun así, como se mencionó anteriormente, el hígado es un órgano paralelo;”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:41 UTC: no recuerdo que se haya mencionado que era un órgano paralelo, pero sí la descripción de que por su estructura pueden dañarase algunas unidades e igual seguir funcionando.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Radioterapia > Terapia con radiomicroesferas}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 160} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ulatura hepática y en los tractos portales luego de la administración. \markdownRendererStrongEmphasis{▸En la Figura\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:micro\markdownRendererUnderscore{}esferas\markdownRendererUnderscore{}bilbao\markdownRendererRightBrace{} se ve una imagen histológica de microesferas en tractos portales \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}EANM,Manu\markdownRendererUnderscore{}Gulec\markdownRendererRightBrace{}.◂} \markdownRendererBackslash{}begin\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{}[htbp] \markdownRendererBackslash{}centering \markdownRendererBackslash{}includegraphics[page=12,width=1\markdownRendererBackslash{}linew…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C014} \markdownRendererEmphasis{open} — “En la Figura\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:micro\markdownRendererUnderscore{}esferas\markdownRendererUnderscore{}bilbao\markdownRendererRightBrace{} se ve una imagen histológica de m…”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 22:59 UTC: quizás es obvio, pero no habría que decir en el epígrafe de la figura que las microesferas son los pelotitos negros? o quizás poner una flecha con cartelito?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 173} — 2 comments\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…r\markdownRendererRightBrace{}), lo cual fue confirmado experimentalmente poco tiempo después por \markdownRendererStrongEmphasis{▸Johnson \markdownRendererBackslash{}textit\markdownRendererLeftBrace{}et al.\markdownRendererRightBrace{}◂} mediante el uso de una fuente de \markdownRendererInlineMath{^{90}\mathrm{Y}}, que decae por em…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C015} \markdownRendererEmphasis{open} — “Johnson \markdownRendererBackslash{}textit\markdownRendererLeftBrace{}et al.\markdownRendererRightBrace{}”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 23:01 UTC: falta referencia a esto\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C016} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}textit\markdownRendererLeftBrace{}et al.\markdownRendererRightBrace{}”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 23:10 UTC: vi que después hablás de colaboradores, así que unificar el formato, o et al. o y colaboradores\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 188} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…mbolización o la embolización simple. El efecto radiobiológico se debe \markdownRendererStrongEmphasis{▸a la irradiación de partículas beta◂} , lo que provoca la muerte retardada de las células tumorales que rode…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C017} \markdownRendererEmphasis{open} — “a la irradiación de partículas beta”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 23:15 UTC: capaz acá se podría conectar el texto con todo lo que explicaste antes en referencia al esquema de decaimiento\markdownRendererEllipsis{}.Si no, lo anterior no se sabe muy bien por qué uno entra en tanto detalle.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 196} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…a dosis media entre ambos tipos de microesferas, como se analiza en el \markdownRendererStrongEmphasis{▸capítulo◂} de dosimetría. Otra diferencia es la vida útil, siendo de un día para…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C018} \markdownRendererEmphasis{open} — “capítulo”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 23:27 UTC: si le ponés un label al capítulo acá lo podés linkear y queda mejor.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 198} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…es la vida útil, siendo de un día para las microesferas de resina y de \markdownRendererStrongEmphasis{▸15 días◂} para las de vidrio. Esto implica que siempre se inyecta la misma canti…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C019} \markdownRendererEmphasis{open} — “15 días”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 23:42 UTC: verificar si no son 12 días en el articulo de Cremonesi.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 222} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ferencia a la enfermedad hepática inducida por radiación (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}rild\markdownRendererRightBrace{} ) \markdownRendererStrongEmphasis{▸de la enfermedad hepática inducida por terapia con radiomicroesferas (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}reild\markdownRendererRightBrace{})◂} \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}GULEC\markdownRendererUnderscore{}ultimo\markdownRendererRightBrace{}. La enfermedad hepática inducida por radiación se…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C020} \markdownRendererEmphasis{open} — “de la enfermedad hepática inducida por terapia con radiomicroesferas (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}re…”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-08 23:55 UTC: ver repetición\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Radioterapia > Actividad administrada}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 232} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…aluaciones dosimétricas \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}chiesa2014pretreatment\markdownRendererRightBrace{}. Aun así, existe \markdownRendererStrongEmphasis{▸evidencia de nivel 1◂} del impacto clínico de la planificación con (\markdownRendererCircumflex{}\markdownRendererLeftBrace{}99\markdownRendererBackslash{}mathrm\markdownRendererLeftBrace{}m\markdownRendererRightBrace{}\markdownRendererRightBrace{}\markdownRendererBackslash{}mathrm\markdownRendererLeftBrace{}T…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C021} \markdownRendererEmphasis{open} — “evidencia de nivel 1”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 00:06 UTC: habría que definir qué significa esto.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 285} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…aplicable a cada paciente. Esta herramienta, denominada en lo sucesivo \markdownRendererStrongEmphasis{▸3Dosim◂} , permite determinar la distribución de dosis en el tumor y en el teji…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C022} \markdownRendererEmphasis{open} — “3Dosim”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 15:24 UTC: agregué acá esto porque después en los objetivos te referís a la herramienta así pero no estaba dicho en ningún lugar. No habría que decir qué significa la sigla?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 291} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…microdosimétricos y se calculó la dosis biológica efectiva mediante el \markdownRendererStrongEmphasis{▸modelo cinético microdosimétrico◂} para distintas estructuras del parénquima hepático. \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}ES…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C023} \markdownRendererEmphasis{open} — “modelo cinético microdosimétrico”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 00:29 UTC: cuál? referencia?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Objetivos > Objetivos específicos}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 332} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ación de archivos de entrada para el código de transporte de radiación \markdownRendererStrongEmphasis{▸\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mcnp\markdownRendererRightBrace{}◂} y el cálculo de la distribución tridimensional de dosis absorbida. \markdownRendererBackslash{}it…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C024} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mcnp\markdownRendererRightBrace{}”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 15:33 UTC: Duda: acá es MCNP o PHITS? si usaste ambos códigos, entonces me parece que en algún lugar hay que mencionar la razón de por qué lo hiciste.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 336} — 2 comments\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…métricas radiobiológicas derivadas del modelo lineal--cuadrático, como \markdownRendererStrongEmphasis{▸\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bed\markdownRendererRightBrace{}◂} , \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}eud\markdownRendererRightBrace{}, \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}eubed\markdownRendererRightBrace{} y \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}eqdii\markdownRendererRightBrace{}, para analizar el efecto de la…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C025} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bed\markdownRendererRightBrace{}”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 15:34 UTC: hay que definirla porque no aparece antes.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C026} \markdownRendererEmphasis{open} — “\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}eqdii\markdownRendererRightBrace{}”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 15:31 UTC: Falta definirla porque no está antes mencionada\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 340} — 2 comments\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…gía lineal específica, \markdownRendererInlineMath{z_{1D}}, la \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bed\markdownRendererRightBrace{} y la sobrevida celular \markdownRendererStrongEmphasis{▸mediante el modelo cinético microdosimétrico◂} , y verificar la respuesta del estimador \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tsed\markdownRendererRightBrace{} frente a una simul…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C027} \markdownRendererEmphasis{open} — “mediante el modelo cinético microdosimétrico”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 15:35 UTC: cuál es este modelo?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C028} \markdownRendererEmphasis{open} — “verificar la respuesta del estimador \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tsed\markdownRendererRightBrace{} frente a una simulación de es…”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 15:38 UTC \markdownRendererEmphasis{(edited)}: esto acá es muy específico y como antes no hay nada de PHITS ni de sus estimadores, cosa que no iría tampoco en una intro, quizás lo podemos poner más general diciendo algo del tipo "y evaluar la concordancia de este estimador microdosimétrico basado en una parametrización de la estructura de trazas (T-SED) con los resultados obtenidos mediante la  simulación detallada de la estructura de trazas".\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Organización}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 357} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…la implementación computacional y su aplicación en un caso de estudio. \markdownRendererStrongEmphasis{▸El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}intro\markdownRendererRightBrace{} introduce primero el cáncer de hígado y su abordaje terapéutico, luego revisa la anatomía funcional hepática, las alternativas terapéuticas basadas en radiación, la terapia con radiomicroesferas de \markdownRendererInlineMath{^{90}\mathrm{Y}}, las limitaciones dosimétricas actuales y los objetivos del trabajo.◂} El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}dosimetria\markdownRendererRightBrace{} presenta el formalismo dosimétrico y las…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C029} \markdownRendererEmphasis{open} — “El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}intro\markdownRendererRightBrace{} introduce primero el cáncer de hígado y su abordaje t…”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 20:28 UTC: Me parece raro que aparezca esto acá porque uno ya pasó por la lectura de la introducción para llegar a este punto, no?\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Estado de trabajo:} ✅ \markdownRendererStrongEmphasis{HECHO} — la nueva organización separa la introducción general del capítulo de marco general, por lo que la observación ya no requiere cambios adicionales.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 359} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…o base clínica y metodológica de la herramienta computacional. Allí se \markdownRendererStrongEmphasis{▸ordenan◂} los métodos empíricos, el modelo monocompartimental, el modelo partici…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C030} \markdownRendererEmphasis{open} — “ordenan”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 20:45 UTC: presentan?\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Estado de trabajo:} ✅ \markdownRendererStrongEmphasis{HECHO} — se reemplazó «ordenan» por «presentan».\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Tracked changes}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T007} \markdownRendererEmphasis{insertion} — line 7 — srgonzal · 2026-08-08 21:36 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{})}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…de su manejo terapéutico. En este contexto, el carcinoma hepatocelular \markdownRendererStrongEmphasis{▸here◂} y las metástasis hepáticas representan indicaciones de especial interé…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T008} \markdownRendererEmphasis{deletion} — line 18 — srgonzal · 2026-08-08 21:47 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{})}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…cedimiento recomendado para el tratamiento del carcinoma hepatocelular \markdownRendererStrongEmphasis{▸here◂} e aquellos con clase A de Child-Pugh y sin hipertensión portal clínica…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T009} \markdownRendererEmphasis{insertion} — line 20 — srgonzal · 2026-08-08 21:51 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ (}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…las terapias locorregionales como la quimioembolización transarterial \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tace\markdownRendererRightBrace{}) y la terapia con radiomicroesferas ocupan un lugar central…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T010} \markdownRendererEmphasis{insertion} — line 20 — srgonzal · 2026-08-08 21:51 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ )}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…s locorregionales como la quimioembolización transarterial (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}tace\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} y la terapia con radiomicroesferas ocupan un lugar central \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Clini…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T011} \markdownRendererEmphasis{insertion} — line 31 — srgonzal · 2026-08-08 22:03 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ ,}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…onados con el cáncer (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}ps\markdownRendererRightBrace{} \markdownRendererInlineMath{>} 2) y/o función hepática deteriorada \markdownRendererStrongEmphasis{▸here◂} sin opción de trasplante de hígado debido a la carga tumoral o a facto…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T012} \markdownRendererEmphasis{deletion} — line 31 — srgonzal · 2026-08-08 22:04 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- la}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…s con el cáncer (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}ps\markdownRendererRightBrace{} \markdownRendererInlineMath{>} 2) y/o función hepática deteriorada, sin \markdownRendererStrongEmphasis{▸here◂} la carga tumoral o a factores no relacionados con el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{}, se cla…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T013} \markdownRendererEmphasis{insertion} — line 31 — srgonzal · 2026-08-08 22:03 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ a}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…iorada, sin opción de trasplante de hígado debido a la carga tumoral o \markdownRendererStrongEmphasis{▸here◂} factores no relacionados con el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{}, se clasifican en el estadio…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T014} \markdownRendererEmphasis{insertion} — line 31 — srgonzal · 2026-08-08 22:04 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ , se clasifican en el}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ebido a la carga tumoral o a factores no relacionados con el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} estadio \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bclc\markdownRendererRightBrace{} D y presentan una supervivencia a corto plazo desfa…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T015} \markdownRendererEmphasis{deletion} — line 31 — srgonzal · 2026-08-08 22:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- presentan una supervivencia a corto plazo pobre y pertenecen al}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ral o a factores no relacionados con el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{}, se clasifican en el \markdownRendererStrongEmphasis{▸here◂} pervivencia a corto plazo desfavorable. Los pacientes con síntomas sig…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T016} \markdownRendererEmphasis{insertion} — line 31 — srgonzal · 2026-08-08 22:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ y presentan una supervivencia a corto plazo desfavorable}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…elacionados con el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{}, se clasifican en el estadio \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}bclc\markdownRendererRightBrace{} D \markdownRendererStrongEmphasis{▸here◂} . Los pacientes con síntomas significativos relacionados con el cáncer…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T017} \markdownRendererEmphasis{insertion} — line 31 — srgonzal · 2026-08-08 22:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ significativos}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…a supervivencia a corto plazo desfavorable. Los pacientes con síntomas \markdownRendererStrongEmphasis{▸here◂} relacionados con el cáncer o con función hepática deteriorada no se be…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T018} \markdownRendererEmphasis{deletion} — line 31 — srgonzal · 2026-08-08 22:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- significativos}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…. Los pacientes con síntomas significativos relacionados con el cáncer \markdownRendererStrongEmphasis{▸here◂} benefician de intervenciones activas, y se recomienda el manejo sintom…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T019} \markdownRendererEmphasis{insertion} — line 31 — srgonzal · 2026-08-08 22:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ con}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…Los pacientes con síntomas significativos relacionados con el cáncer o \markdownRendererStrongEmphasis{▸here◂} función hepática deteriorada no se benefician de intervenciones activa…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T020} \markdownRendererEmphasis{insertion} — line 31 — srgonzal · 2026-08-08 22:08 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ activas,}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…o con función hepática deteriorada no se benefician de intervenciones \markdownRendererStrongEmphasis{▸here◂} y se recomienda el manejo sintomático y la atención paliativa. \markdownRendererBackslash{}end\markdownRendererLeftBrace{}en…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T021} \markdownRendererEmphasis{deletion} — line 31 — srgonzal · 2026-08-08 22:08 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- activas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nción hepática deteriorada no se benefician de intervenciones activas, \markdownRendererStrongEmphasis{▸here◂} la atención paliativa. \markdownRendererBackslash{}end\markdownRendererLeftBrace{}enumerate\markdownRendererRightBrace{} El \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pvtt\markdownRendererRightBrace{} es una complicaci…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T022} \markdownRendererEmphasis{deletion} — line 34 — srgonzal · 2026-08-08 22:08 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…licación frecuente en pacientes con carcinoma hepatocelular (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}HCC\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} ón de un coágulo en la vena porta, puede complicar el tratamiento y af…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T023} \markdownRendererEmphasis{insertion} — line 50 — srgonzal · 2026-08-08 22:13 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}OBS: quizás estaría bueno introducir la figura antes de empezar a listar en el texto las clasificacio…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…terapia con \markdownRendererBackslash{}glspl\markdownRendererLeftBrace{}daa\markdownRendererRightBrace{} para el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}hcv\markdownRendererRightBrace{} es posible. \markdownRendererBackslash{}end\markdownRendererLeftBrace{}enumerate\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} En la figura \markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:BCLC\markdownRendererRightBrace{} se muestra el esquema de clasificación de…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T024} \markdownRendererEmphasis{insertion} — line 87 — srgonzal · 2026-08-08 22:30 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}LINKS CON IMÁGENES QUE SE PODRIAN USAR ⏎ https://ntp.niehs.nih.gov/atlas/us/hepatobiliary-system/live…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…an la histología y un esquema del lobulillo hepático, respectivamente. \markdownRendererStrongEmphasis{▸here◂} \markdownRendererPercentSign{}\markdownRendererBackslash{}begin\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{}[htbp] \markdownRendererPercentSign{} \markdownRendererBackslash{}centering \markdownRendererPercentSign{} \markdownRendererBackslash{}includegraphics[page=1,width=0.5…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T025} \markdownRendererEmphasis{insertion} — line 105 — srgonzal · 2026-08-08 22:35 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ogía del lobulillo hepático.\markdownRendererRightBrace{} \markdownRendererBackslash{}label\markdownRendererLeftBrace{}fig:lobullillo\markdownRendererUnderscore{}hist\markdownRendererRightBrace{} \markdownRendererBackslash{}end\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}begin\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{}[htbp] \markdownRendererBackslash{}centering \markdownRendererBackslash{}includegraphics[page=22,width=1\markdownRendererBackslash{}linew…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T026} \markdownRendererEmphasis{insertion} — line 171 — srgonzal · 2026-08-08 23:08 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ de \markdownRendererBackslash{}(\markdownRendererCircumflex{}\markdownRendererLeftBrace{}90\markdownRendererRightBrace{}\markdownRendererBackslash{}mathrm\markdownRendererLeftBrace{}Zr\markdownRendererRightBrace{}\markdownRendererBackslash{})}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…as y decae hacia el isótopo estable \markdownRendererInlineMath{^{90}\mathrm{Zr}}. En el núcleo \markdownRendererStrongEmphasis{▸here◂} , las transiciones monopolares eléctricas (E0) se caracterizan por la…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T027} \markdownRendererEmphasis{insertion} — line 173 — srgonzal · 2026-08-08 23:01 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textit\markdownRendererLeftBrace{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…cual fue confirmado experimentalmente poco tiempo después por Johnson \markdownRendererStrongEmphasis{▸here◂} et al.\markdownRendererRightBrace{} mediante el uso de una fuente de \markdownRendererInlineMath{^{90}\mathrm{Y}}, que deca…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T028} \markdownRendererEmphasis{insertion} — line 173 — srgonzal · 2026-08-08 23:01 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererRightBrace{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…rmado experimentalmente poco tiempo después por Johnson \markdownRendererBackslash{}textit\markdownRendererLeftBrace{}et al. \markdownRendererStrongEmphasis{▸here◂} mediante el uso de una fuente de \markdownRendererInlineMath{^{90}\mathrm{Y}}, que decae por em…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T029} \markdownRendererEmphasis{deletion} — line 178 — srgonzal · 2026-08-08 23:11 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Handbook\markdownRendererRightBrace{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…\markdownRendererInlineMath{(3,2 \pm 0,05) \times 10^{-5}}. La imagen \markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:decaimiento-y90\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} \markdownRendererCircumflex{}\markdownRendererLeftBrace{}90\markdownRendererRightBrace{}\markdownRendererBackslash{}mathrm\markdownRendererLeftBrace{}Y\markdownRendererRightBrace{}) \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Handbook\markdownRendererRightBrace{}. \markdownRendererBackslash{}begin\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{}[htbp] \markdownRendererBackslash{}centering \markdownRendererBackslash{}in…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T030} \markdownRendererEmphasis{insertion} — line 178 — srgonzal · 2026-08-08 23:11 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Handbook\markdownRendererRightBrace{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…aimiento-y90\markdownRendererRightBrace{}muestra el esquema de decaimiento del \markdownRendererInlineMath{^{90}\mathrm{Y}} \markdownRendererStrongEmphasis{▸here◂} . \markdownRendererBackslash{}begin\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{}[htbp] \markdownRendererBackslash{}centering \markdownRendererBackslash{}includegraphics[page=49,width=1\markdownRendererBackslash{}lin…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T031} \markdownRendererEmphasis{insertion} — line 188 — srgonzal · 2026-08-08 23:13 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ ,}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ta concentración de microesferas radiactivas \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}stubbs2001selective \markdownRendererStrongEmphasis{▸here◂} dancey2000treatment\markdownRendererRightBrace{}. Existen dos tipos de microesferas disponibles co…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T032} \markdownRendererEmphasis{deletion} — line 188 — srgonzal · 2026-08-08 23:14 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- \markdownRendererRightBrace{} \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…a concentración de microesferas radiactivas \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}stubbs2001selective, \markdownRendererStrongEmphasis{▸here◂} de microesferas disponibles comercialmente: las microesferas de vidrio…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T033} \markdownRendererEmphasis{insertion} — line 196 — srgonzal · 2026-08-08 23:21 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ , ambas referidas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…microesfera: 50 Bq por esfera de resina y 2500 Bq por esfera de vidrio \markdownRendererStrongEmphasis{▸here◂} al momento de referencia. La misma relación de 50 se obtiene en el núm…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T034} \markdownRendererEmphasis{insertion} — line 196 — srgonzal · 2026-08-08 23:21 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ a}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…q por esfera de resina y 2500 Bq por esfera de vidrio, ambas referidas \markdownRendererStrongEmphasis{▸here◂} l momento de referencia. La misma relación de 50 se obtiene en el núme…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T035} \markdownRendererEmphasis{deletion} — line 196 — srgonzal · 2026-08-08 23:21 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- en e}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…por esfera de resina y 2500 Bq por esfera de vidrio, ambas referidas a \markdownRendererStrongEmphasis{▸here◂} ón de 50 se obtiene en el número de partículas inyectadas por unidad d…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T036} \markdownRendererEmphasis{insertion} — line 196 — srgonzal · 2026-08-08 23:25 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ obtiene}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…, ambas referidas al momento de referencia. La misma relación de 50 se \markdownRendererStrongEmphasis{▸here◂} en el número de partículas inyectadas por unidad de actividad: 1 GBq/5…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T037} \markdownRendererEmphasis{deletion} — line 196 — srgonzal · 2026-08-08 23:25 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- encuentra obviamente}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…referidas al momento de referencia. La misma relación de 50 se obtiene \markdownRendererStrongEmphasis{▸here◂} or unidad de actividad: 1 GBq/50 Bq = 20 millones de microesferas de r…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T038} \markdownRendererEmphasis{insertion} — line 196 — srgonzal · 2026-08-08 23:22 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ , también referido al}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…imo de 1 GBq/2500 Bq = 400000 microesferas de vidrio por gigabecquerel \markdownRendererStrongEmphasis{▸here◂} momento de referencia. Esta gran diferencia numérica tiene implicacion…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T039} \markdownRendererEmphasis{deletion} — line 196 — srgonzal · 2026-08-08 23:22 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- en el}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…= 400000 microesferas de vidrio por gigabecquerel, también referido al \markdownRendererStrongEmphasis{▸here◂} ncia numérica tiene implicaciones importantes. El número extremadament…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T040} \markdownRendererEmphasis{insertion} — line 198 — srgonzal · 2026-08-08 23:38 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ras de resina y vidrio puede variar de 50 a 2.2 \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Cremonesi\markdownRendererUnderscore{}2014\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} Debido a la metodología de administración de las microesferas y a las…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T041} \markdownRendererEmphasis{insertion} — line 202 — srgonzal · 2026-08-08 23:44 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ figura}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…se refleja en la dosis absorbida por el hígado sano y por el tumor. La \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:fusion\markdownRendererUnderscore{}liver\markdownRendererRightBrace{} corresponde a una imagen \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pet\markdownRendererRightBrace{} de la distri…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T042} \markdownRendererEmphasis{deletion} — line 202 — srgonzal · 2026-08-08 23:44 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- imagen}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…eja en la dosis absorbida por el hígado sano y por el tumor. La figura \markdownRendererStrongEmphasis{▸here◂} a imagen \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pet\markdownRendererRightBrace{} de la distribución de actividad de (\markdownRendererCircumflex{}\markdownRendererLeftBrace{}90\markdownRendererRightBrace{}\markdownRendererBackslash{}mathrm\markdownRendererLeftBrace{}Y…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T043} \markdownRendererEmphasis{insertion} — line 212 — srgonzal · 2026-08-08 23:46 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ (Figura \markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:lobullillo\markdownRendererUnderscore{}esq\markdownRendererRightBrace{})}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…to por lobulillos que funcionan como unidades estructurales del órgano \markdownRendererStrongEmphasis{▸here◂} . En este contexto, las microesferas se localizan principalmente en lo…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T044} \markdownRendererEmphasis{insertion} — line 212 — srgonzal · 2026-08-08 23:48 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ gra}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…las inmediaciones de una microesfera puede alcanzar varios cientos de \markdownRendererStrongEmphasis{▸here◂} ys, por lo que una tríada portal que atrape una o más microesferas pod…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T045} \markdownRendererEmphasis{deletion} — line 212 — srgonzal · 2026-08-08 23:48 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- G}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…inmediaciones de una microesfera puede alcanzar varios cientos de gra \markdownRendererStrongEmphasis{▸here◂} ape una o más microesferas podría sufrir necrosis por radiación a esca…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T046} \markdownRendererEmphasis{insertion} — line 212 — srgonzal · 2026-08-08 23:48 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ s}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…inmediaciones de una microesfera puede alcanzar varios cientos de gray \markdownRendererStrongEmphasis{▸here◂} , por lo que una tríada portal que atrape una o más microesferas podrí…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T047} \markdownRendererEmphasis{deletion} — line 222 — srgonzal · 2026-08-09 00:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…medad hepática inducida por terapia con radiomicroesferas (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}reild\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} pática inducida por radiación se manifiesta típicamente dentro de los…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T048} \markdownRendererEmphasis{insertion} — line 239 — srgonzal · 2026-08-09 00:09 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}COMPLETAR mostrando bla bla bla\markdownRendererRightBrace{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…36,width=1\markdownRendererBackslash{}linewidth] \markdownRendererLeftBrace{}imagenes/Imagenes.pdf\markdownRendererRightBrace{} \markdownRendererBackslash{}caption\markdownRendererLeftBrace{}Autoradiografía \markdownRendererStrongEmphasis{▸here◂} .\markdownRendererRightBrace{} \markdownRendererBackslash{}label\markdownRendererLeftBrace{}fig:autoradiografia\markdownRendererRightBrace{} \markdownRendererBackslash{}end\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{} En este contexto, la \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T049} \markdownRendererEmphasis{insertion} — line 249 — srgonzal · 2026-08-09 00:10 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ macroagregados de albúminas (}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…,width=1\markdownRendererBackslash{}linewidth] \markdownRendererLeftBrace{}imagenes/Imagenes.pdf\markdownRendererRightBrace{} \markdownRendererBackslash{}caption\markdownRendererLeftBrace{}Comparación entre \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}maa\markdownRendererRightBrace{}) y microesferas.\markdownRendererRightBrace{} \markdownRendererBackslash{}label\markdownRendererLeftBrace{}fig:maa-us\markdownRendererRightBrace{} \markdownRendererBackslash{}end\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{} El número…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T050} \markdownRendererEmphasis{insertion} — line 249 — srgonzal · 2026-08-09 00:10 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ )}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…pdf\markdownRendererRightBrace{} \markdownRendererBackslash{}caption\markdownRendererLeftBrace{}Comparación entre macroagregados de albúminas (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}maa\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} y microesferas.\markdownRendererRightBrace{} \markdownRendererBackslash{}label\markdownRendererLeftBrace{}fig:maa-us\markdownRendererRightBrace{} \markdownRendererBackslash{}end\markdownRendererLeftBrace{}figure\markdownRendererRightBrace{} El número de esferas…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T051} \markdownRendererEmphasis{deletion} — line 282 — srgonzal · 2026-08-09 00:14 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ucibles y estandarizados \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Pacilio2022,Salem2023,sgouros2021icru\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} NDRÍA UN TÍTULO TIPO MOTIVACIÓN DEL TRABAJO PORQUE JUSTAMENTE ACÁ ESTÁ…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T052} \markdownRendererEmphasis{insertion} — line 282 — srgonzal · 2026-08-09 00:13 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}ACÁ HARÍA UN STOP Y PONDRÍA UN TÍTULO TIPO MOTIVACIÓN DEL TRABAJO PORQUE JUSTAMENTE ACÁ ESTÁ EL PUNTO…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ucibles y estandarizados \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Pacilio2022,Salem2023,sgouros2021icru\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} Dada la complejidad y los desafíos asociados con el cálculo de la dosi…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T053} \markdownRendererEmphasis{insertion} — line 285 — srgonzal · 2026-08-09 00:17 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ escalas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ados con el cálculo de la dosis en tumores y tejidos normales, tanto a \markdownRendererStrongEmphasis{▸here◂} macroscópicas como microscópicas, en este trabajo se desarrolla una he…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T054} \markdownRendererEmphasis{deletion} — line 285 — srgonzal · 2026-08-09 00:17 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- nivel}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…el cálculo de la dosis en tumores y tejidos normales, tanto a escalas \markdownRendererStrongEmphasis{▸here◂} te trabajo se desarrolla una herramienta de dosimetría \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}d3\markdownRendererRightBrace{} aplica…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T055} \markdownRendererEmphasis{insertion} — line 285 — srgonzal · 2026-08-09 00:17 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ scópicas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…lculo de la dosis en tumores y tejidos normales, tanto a escalas macro \markdownRendererStrongEmphasis{▸here◂} como microscópicas, en este trabajo se desarrolla una herramienta de d…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T056} \markdownRendererEmphasis{insertion} — line 285 — srgonzal · 2026-08-09 00:17 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ scópicas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…n tumores y tejidos normales, tanto a escalas macroscópicas como micro \markdownRendererStrongEmphasis{▸here◂} , en este trabajo se desarrolla una herramienta de dosimetría \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}d3\markdownRendererRightBrace{}…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T057} \markdownRendererEmphasis{insertion} — line 285 — srgonzal · 2026-08-09 15:20 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ , denominada en lo sucesivo 3Dosim,}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nta de dosimetría \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}d3\markdownRendererRightBrace{} aplicable a cada paciente. Esta herramienta \markdownRendererStrongEmphasis{▸here◂} permite determinar la distribución de dosis en el tumor y en el tejido…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T058} \markdownRendererEmphasis{insertion} — line 289 — srgonzal · 2026-08-09 00:21 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ reside en}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…indicadores de respuesta biológica. El aporte original de este trabajo \markdownRendererStrongEmphasis{▸here◂} integrar el análisis macroscópico de la distribución de actividad con…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T059} \markdownRendererEmphasis{deletion} — line 289 — srgonzal · 2026-08-09 00:21 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- es}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…s de respuesta biológica. El aporte original de este trabajo reside en \markdownRendererStrongEmphasis{▸here◂} distribución de actividad con una descripción microanatómica de las es…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T060} \markdownRendererEmphasis{insertion} — line 289 — srgonzal · 2026-08-09 00:25 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ la}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…eposición estocástica de energía. Así, la herramienta permite estudiar \markdownRendererStrongEmphasis{▸here◂} heterogeneidad de la dosis a diferentes escalas, desde la distribución…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T061} \markdownRendererEmphasis{deletion} — line 289 — srgonzal · 2026-08-09 00:25 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- distintos niveles de}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…sición estocástica de energía. Así, la herramienta permite estudiar la \markdownRendererStrongEmphasis{▸here◂} escalas, desde la distribución \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}d3\markdownRendererRightBrace{} observada a escala de órgano y…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T062} \markdownRendererEmphasis{insertion} — line 289 — srgonzal · 2026-08-09 00:25 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ de la dosis a diferentes escalas,}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ica de energía. Así, la herramienta permite estudiar la heterogeneidad \markdownRendererStrongEmphasis{▸here◂} desde la distribución \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}d3\markdownRendererRightBrace{} observada a escala de órgano y lesión,…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T063} \markdownRendererEmphasis{deletion} — line 289 — srgonzal · 2026-08-09 00:25 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- :}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…a permite estudiar la heterogeneidad de la dosis a diferentes escalas, \markdownRendererStrongEmphasis{▸here◂} a a escala de órgano y lesión, hasta la deposición local de energía al…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T064} \markdownRendererEmphasis{insertion} — line 289 — srgonzal · 2026-08-09 00:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ microesferas pueden}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…microscópica, la ocupación vascular y la distribución espacial de las \markdownRendererStrongEmphasis{▸here◂} modificar la dosis absorbida local y, en consecuencia, el efecto bioló…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T065} \markdownRendererEmphasis{deletion} — line 289 — srgonzal · 2026-08-09 00:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- partículas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…upación vascular y la distribución espacial de las microesferas pueden \markdownRendererStrongEmphasis{▸here◂} n consecuencia, el efecto biológico modelado. En particular, como la d…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T066} \markdownRendererEmphasis{insertion} — line 289 — srgonzal · 2026-08-09 00:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ r}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ascular y la distribución espacial de las microesferas pueden modifica \markdownRendererStrongEmphasis{▸here◂} la dosis absorbida local y, en consecuencia, el efecto biológico model…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T067} \markdownRendererEmphasis{deletion} — line 289 — srgonzal · 2026-08-09 00:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- n}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…scular y la distribución espacial de las microesferas pueden modificar \markdownRendererStrongEmphasis{▸here◂} ncia, el efecto biológico modelado. En particular, como la distribució…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T068} \markdownRendererEmphasis{insertion} — line 289 — srgonzal · 2026-08-09 00:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ , en consecuencia,}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…pacial de las microesferas pueden modificar la dosis absorbida local y \markdownRendererStrongEmphasis{▸here◂} el efecto biológico modelado. En particular, como la distribución de d…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T069} \markdownRendererEmphasis{insertion} — line 289 — srgonzal · 2026-08-09 00:26 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…osis absorbida local y, en consecuencia, el efecto biológico modelado. \markdownRendererStrongEmphasis{▸here◂} En particular, como la distribución de dosis es muy heterogénea a esca…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T070} \markdownRendererEmphasis{deletion} — line 290 — srgonzal · 2026-08-09 00:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…osis absorbida local y, en consecuencia, el efecto biológico modelado. \markdownRendererStrongEmphasis{▸here◂} dosis es muy heterogénea a escala microestructural, se analizaron espe…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T071} \markdownRendererEmphasis{insertion} — line 291 — srgonzal · 2026-08-09 00:28 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ En particular, c}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…osis absorbida local y, en consecuencia, el efecto biológico modelado. \markdownRendererStrongEmphasis{▸here◂} omo la distribución de dosis es muy heterogénea a escala microestructu…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T072} \markdownRendererEmphasis{deletion} — line 291 — srgonzal · 2026-08-09 00:28 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- C}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…cal y, en consecuencia, el efecto biológico modelado. En particular, c \markdownRendererStrongEmphasis{▸here◂} rogénea a escala microestructural, se analizaron espectros microdosimé…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T073} \markdownRendererEmphasis{insertion} — line 291 — srgonzal · 2026-08-09 00:30 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}ESTA TABLA PARA MI TENDRÍA QUE APARECER ANTES, DONDE SE HABLA JUSTAMENTE DE LOS DISTINTOS TIPOS DE MI…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…o microdosimétrico para distintas estructuras del parénquima hepático. \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}begin\markdownRendererLeftBrace{}table\markdownRendererRightBrace{}[h!] \markdownRendererBackslash{}centering \markdownRendererBackslash{}small \markdownRendererBackslash{}setlength\markdownRendererLeftBrace{}\markdownRendererBackslash{}tabcolsep\markdownRendererRightBrace{}\markdownRendererLeftBrace{}5pt\markdownRendererRightBrace{} \markdownRendererBackslash{}begin…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T074} \markdownRendererEmphasis{insertion} — line 325 — srgonzal · 2026-08-09 15:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ puede ser}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…racterizar la heterogeneidad espacial de la deposición de dosis que no \markdownRendererStrongEmphasis{▸here◂} representada mediante la dosis media y analizar sus diferencias entre…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T075} \markdownRendererEmphasis{deletion} — line 325 — srgonzal · 2026-08-09 15:27 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- queda}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…la heterogeneidad espacial de la deposición de dosis que no puede ser \markdownRendererStrongEmphasis{▸here◂} analizar sus diferencias entre el tumor y el parénquima hepático no tu…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T076} \markdownRendererEmphasis{insertion} — line 325 — srgonzal · 2026-08-09 15:28 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ mediante}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…eidad espacial de la deposición de dosis que no puede ser representada \markdownRendererStrongEmphasis{▸here◂} la dosis media y analizar sus diferencias entre el tumor y el parénqui…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T077} \markdownRendererEmphasis{deletion} — line 325 — srgonzal · 2026-08-09 15:28 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- por}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…acial de la deposición de dosis que no puede ser representada mediante \markdownRendererStrongEmphasis{▸here◂} as entre el tumor y el parénquima hepático no tumoral. \markdownRendererBackslash{}subsection*\markdownRendererLeftBrace{}Ob…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T078} \markdownRendererEmphasis{insertion} — line 332 — srgonzal · 2026-08-09 15:29 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ el código de transporte de radiación}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…, la segmentación anatómica, la generación de archivos de entrada para \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mcnp\markdownRendererRightBrace{} y el cálculo de la distribución tridimensional de dosis abs…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T079} \markdownRendererEmphasis{insertion} — line 347 — srgonzal · 2026-08-09 20:31 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}OBSERVACIÓN GENERAL: si la introducción queda así como está ahora, no empezaría la sección Organizaci…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…a y no como validación clínica. \markdownRendererBackslash{}end\markdownRendererLeftBrace{}enumerate\markdownRendererRightBrace{} \markdownRendererBackslash{}section\markdownRendererLeftBrace{}Organización\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} La tesis avanza desde el marco clínico y dosimétrico de la terapia con…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T080} \markdownRendererEmphasis{deletion} — line 356 — srgonzal · 2026-08-09 21:20 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…plemente se indicaría que el trabajo comienza con este marco general.\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} y dosimétrico de la terapia con radiomicroesferas en hígado hasta la i…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T081} \markdownRendererEmphasis{insertion} — line 361 — srgonzal · 2026-08-09 20:48 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ y el estudio}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…e interpreta 3Dosim. En el Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}micro\markdownRendererRightBrace{} se desarrolla el marco \markdownRendererStrongEmphasis{▸here◂} microdosimétrico de la deposición de energía a escala microscópica. Al…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T082} \markdownRendererEmphasis{insertion} — line 361 — srgonzal · 2026-08-09 20:48 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ de}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}micro\markdownRendererRightBrace{} se desarrolla el marco y el estudio microdosimétrico \markdownRendererStrongEmphasis{▸here◂} la deposición de energía a escala microscópica. Allí se introducen el…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T083} \markdownRendererEmphasis{deletion} — line 361 — srgonzal · 2026-08-09 20:48 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- utilizado para describir}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…lo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}micro\markdownRendererRightBrace{} se desarrolla el marco y el estudio microdosimétrico de \markdownRendererStrongEmphasis{▸here◂} scópica. Allí se introducen el modelo cinético microdosimétrico, las s…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T084} \markdownRendererEmphasis{insertion} — line 361 — srgonzal · 2026-08-09 20:49 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ los resultados obtenidos, su discusión y}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…las distribuciones de dosis y de energía lineal específica, junto con \markdownRendererStrongEmphasis{▸here◂} las verificaciones realizadas para evaluar la consistencia de los resu…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T085} \markdownRendererEmphasis{insertion} — line 361 — srgonzal · 2026-08-09 20:50 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ realizadas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…junto con los resultados obtenidos, su discusión y las verificaciones \markdownRendererStrongEmphasis{▸here◂} para evaluar la consistencia de los resultados. El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}herra…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T086} \markdownRendererEmphasis{deletion} — line 361 — srgonzal · 2026-08-09 20:50 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- necesarias}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…los resultados obtenidos, su discusión y las verificaciones realizadas \markdownRendererStrongEmphasis{▸here◂} ultados. El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}herramienta\markdownRendererRightBrace{} presenta el desarrollo de la he…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T087} \markdownRendererEmphasis{insertion} — line 363 — srgonzal · 2026-08-09 20:57 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ presenta el}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…aluar la consistencia de los resultados. El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}herramienta\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} desarrollo de la herramienta computacional 3Dosim, que integra los asp…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T088} \markdownRendererEmphasis{insertion} — line 363 — srgonzal · 2026-08-09 20:58 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ arrollo de}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…encia de los resultados. El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}herramienta\markdownRendererRightBrace{} presenta el des \markdownRendererStrongEmphasis{▸here◂} la herramienta computacional 3Dosim, que integra los aspectos dosimétr…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T089} \markdownRendererEmphasis{deletion} — line 363 — srgonzal · 2026-08-09 20:58 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- cribe}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…os resultados. El Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}herramienta\markdownRendererRightBrace{} presenta el desarrollo de \markdownRendererStrongEmphasis{▸here◂} e integra los aspectos dosimétricos y microdosimétricos abordados en l…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T090} \markdownRendererEmphasis{insertion} — line 363 — srgonzal · 2026-08-09 20:53 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ , que integra los aspectos dosimétricos y microdosimétricos abordados  en los capítulos anteriores}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…amienta\markdownRendererRightBrace{} presenta el desarrollo de la herramienta computacional 3Dosim \markdownRendererStrongEmphasis{▸here◂} . Se detallan sus módulos principales: procesamiento y adecuación de i…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T091} \markdownRendererEmphasis{insertion} — line 363 — srgonzal · 2026-08-09 20:57 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ regiones de}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…páticas relevantes para la terapia con radiomicroesferas y análisis de \markdownRendererStrongEmphasis{▸here◂} altas dosis, incluyendo la simulación \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}phits\markdownRendererRightBrace{} de la tríada portal.…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T092} \markdownRendererEmphasis{insertion} — line 365 — srgonzal · 2026-08-09 21:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ alcances}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…el Capítulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}conclusiones\markdownRendererRightBrace{} sintetiza los aportes del trabajo, sus \markdownRendererStrongEmphasis{▸here◂} y perspectivas de desarrollo futuro. El apéndice de Fórmulas recopila…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T093} \markdownRendererEmphasis{deletion} — line 365 — srgonzal · 2026-08-09 21:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- limitaciones}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ulo\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}conclusiones\markdownRendererRightBrace{} sintetiza los aportes del trabajo, sus alcances \markdownRendererStrongEmphasis{▸here◂} apéndice de Fórmulas recopila expresiones matemáticas y relaciones uti…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T094} \markdownRendererEmphasis{insertion} — line 365 — srgonzal · 2026-08-09 21:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ perspectivas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…o\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}conclusiones\markdownRendererRightBrace{} sintetiza los aportes del trabajo, sus alcances y \markdownRendererStrongEmphasis{▸here◂} de desarrollo futuro. El apéndice de Fórmulas recopila expresiones mat…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T095} \markdownRendererEmphasis{deletion} — line 365 — srgonzal · 2026-08-09 21:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- las líneas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…siones\markdownRendererRightBrace{} sintetiza los aportes del trabajo, sus alcances y perspectivas \markdownRendererStrongEmphasis{▸here◂} mulas recopila expresiones matemáticas y relaciones utilizadas como ap…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T096} \markdownRendererEmphasis{insertion} — line 365 — srgonzal · 2026-08-09 21:26 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}NO HABLARÍA DE LIMITACIONES SINO MÁS BIEN DE ALCANCES. POR LA TANTO, CAMBIÉ EN EL CAP 6 EL SUBTÍTULO…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…lizadas como apoyo para la lectura y la implementación de los modelos. \markdownRendererStrongEmphasis{▸here◂}\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Unmapped doc (filename not available)}\markdownRendererInterblockSeparator
+{}\markdownRendererInlineHtmlTag{<a id="f-unknown-6a74f5ce6c840469c92a3e38">}\markdownRendererInlineHtmlTag{</a>}\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Introducción}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 5} — 2 comments\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ad muy heterogénea a escala microscópica, porque las partículas quedan \markdownRendererStrongEmphasis{▸retenidas principalmente en la vasculatura terminal y en los espacios periportales del lobulillo hepático◂} . En estas condiciones, una misma dosis absorbida macroscópica puede c…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C031} \markdownRendererEmphasis{open} — “retenidas principalmente en la vasculatura terminal y en los espacios peripor…”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 21:38 UTC: agregaría (ver figura XX)  y elegiría las del cap 1 que muestren esas estructuras que mencionás.\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Estado de trabajo:} ✅ \markdownRendererStrongEmphasis{HECHO} — se precisó que las partículas quedan retenidas en las arteriolas terminales de los tractos portales y se añadieron referencias a las Figuras\markdownRendererTilde{}\markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:lobullillo\markdownRendererUnderscore{}esq\markdownRendererRightBrace{} y \markdownRendererBackslash{}ref\markdownRendererLeftBrace{}fig:micro\markdownRendererUnderscore{}esferas\markdownRendererUnderscore{}bilbao\markdownRendererRightBrace{}.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C032} \markdownRendererEmphasis{open} — “rango”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 21:46 UTC: Rango o alcance de los electrones? Porque para la trayectoria tortuosa, rango es mucho mayor que alcance (que sería la distancia proyectada o profundidad de penetración)\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 13} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…de aumentar la inhomogeneidad de dosis tumoral y reducir métricas como \markdownRendererStrongEmphasis{▸\markdownRendererInlineMath{D_{70}}◂} . De manera consistente, los modelos microanatómicos hepáticos de Gule…\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C033} \markdownRendererEmphasis{open} — “\markdownRendererInlineMath{D_{70}}”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 22:03 UTC: Ver si hay que definir esta métrica o ya se presentó antes.\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Estado de trabajo:} ✅ \markdownRendererStrongEmphasis{HECHO} — la métrica se define previamente en el capítulo de dosimetría como la dosis mínima recibida por el 70,\markdownRendererPercentSign{} del volumen tumoral y su notación se normalizó como \markdownRendererInlineMath{\mathrm{D}_{70}} en el capítulo microdosimétrico.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Tracked changes}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T097} \markdownRendererEmphasis{insertion} — line 7 — srgonzal · 2026-08-09 21:50 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ (}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…en volúmenes micrométricos mediante magnitudes como la energía lineal \markdownRendererStrongEmphasis{▸here◂} \markdownRendererInlineMath{y}) y la energía específica (\markdownRendererInlineMath{z}), complementando la dosimetría a…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T098} \markdownRendererEmphasis{deletion} — line 7 — srgonzal · 2026-08-09 21:53 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…n volúmenes micrométricos mediante magnitudes como la energía lineal ( \markdownRendererStrongEmphasis{▸here◂} complementando la dosimetría absorbida convencional y permitiendo esti…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T099} \markdownRendererEmphasis{insertion} — line 7 — srgonzal · 2026-08-09 21:50 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ )}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…úmenes micrométricos mediante magnitudes como la energía lineal (\markdownRendererInlineMath{y} \markdownRendererStrongEmphasis{▸here◂} y la energía específica (\markdownRendererInlineMath{z}), complementando la dosimetría absorbid…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T100} \markdownRendererEmphasis{insertion} — line 7 — srgonzal · 2026-08-09 21:50 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ (}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ante magnitudes como la energía lineal (\markdownRendererInlineMath{y}) y la energía específica \markdownRendererStrongEmphasis{▸here◂} \markdownRendererInlineMath{z}), complementando la dosimetría absorbida convencional y permitie…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T101} \markdownRendererEmphasis{insertion} — line 7 — srgonzal · 2026-08-09 21:50 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ )}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…gnitudes como la energía lineal (\markdownRendererInlineMath{y}) y la energía específica (\markdownRendererInlineMath{z} \markdownRendererStrongEmphasis{▸here◂} , complementando la dosimetría absorbida convencional y permitiendo es…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T102} \markdownRendererEmphasis{insertion} — line 7 — srgonzal · 2026-08-09 21:51 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ complementando la dosimetría absorbida convencional y permitiendo}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…itudes como la energía lineal (\markdownRendererInlineMath{y}) y la energía específica (\markdownRendererInlineMath{z}), \markdownRendererStrongEmphasis{▸here◂} estimar la respuesta biológica mediante el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mkm\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Rossi\markdownRendererUnderscore{}1996,l…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T103} \markdownRendererEmphasis{deletion} — line 7 — srgonzal · 2026-08-09 21:52 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- y permite}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…)), complementando la dosimetría absorbida convencional y permitiendo \markdownRendererStrongEmphasis{▸here◂} el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mkm\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Rossi\markdownRendererUnderscore{}1996,libro\markdownRendererUnderscore{}micro\markdownRendererUnderscore{}expermiental,Manu\markdownRendererUnderscore{}Gulec\markdownRendererRightBrace{}. \markdownRendererPercentSign{}Pa…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T104} \markdownRendererEmphasis{deletion} — line 7 — srgonzal · 2026-08-09 21:53 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Rossi\markdownRendererUnderscore{}1996,libro\markdownRendererUnderscore{}micro\markdownRendererUnderscore{}expermiental\markdownRendererRightBrace{}. La microdosimetría complementa entonces la dosimetría absorbida convencio…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nal y permitiendo estimar la respuesta biológica mediante el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mkm\markdownRendererRightBrace{} \markdownRendererStrongEmphasis{▸here◂} l,Manu\markdownRendererUnderscore{}Gulec\markdownRendererRightBrace{}. \markdownRendererPercentSign{}Para analizar el impacto del espectro microdosimétrico…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T105} \markdownRendererEmphasis{insertion} — line 7 — srgonzal · 2026-08-09 21:59 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nte el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mkm\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Rossi\markdownRendererUnderscore{}1996,libro\markdownRendererUnderscore{}micro\markdownRendererUnderscore{}expermiental,Manu\markdownRendererUnderscore{}Gulec\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} \markdownRendererPercentSign{}Para analizar el impacto del espectro microdosimétrico sobre la respu…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T106} \markdownRendererEmphasis{deletion} — line 9 — srgonzal · 2026-08-09 22:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- }\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nte el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mkm\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Rossi\markdownRendererUnderscore{}1996,libro\markdownRendererUnderscore{}micro\markdownRendererUnderscore{}expermiental,Manu\markdownRendererUnderscore{}Gulec\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} icrodosimétrico sobre la respuesta biológica, en este capítulo utiliza…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T107} \markdownRendererEmphasis{insertion} — line 9 — srgonzal · 2026-08-09 22:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererPercentSign{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nte el \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mkm\markdownRendererRightBrace{}\markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Rossi\markdownRendererUnderscore{}1996,libro\markdownRendererUnderscore{}micro\markdownRendererUnderscore{}expermiental,Manu\markdownRendererUnderscore{}Gulec\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} Para analizar el impacto del espectro microdosimétrico sobre la respue…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T108} \markdownRendererEmphasis{insertion} — line 11 — srgonzal · 2026-08-09 22:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererPercentSign{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…stintas regiones del lobulillo hepático \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Hawkins\markdownRendererUnderscore{}2003,Sato\markdownRendererUnderscore{}2006\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} Este capítulo no reemplaza la dosimetría macroscópica basada en imágen…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T109} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:01 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ Esta descripción a escala microscópica resulta especialmente relevante e}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…bcelulares \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}sgouros2021icru,Rossi\markdownRendererUnderscore{}1996,libro\markdownRendererUnderscore{}micro\markdownRendererUnderscore{}expermiental\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} n radioembolización, donde la dosis no depende solo de la actividad to…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T110} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:01 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- E}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ta descripción a escala microscópica resulta especialmente relevante e \markdownRendererStrongEmphasis{▸here◂} epende solo de la actividad total administrada, sino también del númer…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T111} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:01 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ donde}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ala microscópica resulta especialmente relevante en radioembolización, \markdownRendererStrongEmphasis{▸here◂} la dosis no depende solo de la actividad total administrada, sino tamb…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T112} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:01 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- esta escala es especialmente relevante porque}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…croscópica resulta especialmente relevante en radioembolización, donde \markdownRendererStrongEmphasis{▸here◂} d total administrada, sino también del número de microesferas por unid…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T113} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:02 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ su}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…ada, sino también del número de microesferas por unidad de volumen, de \markdownRendererStrongEmphasis{▸here◂} agrupamiento local y de su posición respecto de los vasos y las célula…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T114} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:02 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- l}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…, sino también del número de microesferas por unidad de volumen, de su \markdownRendererStrongEmphasis{▸here◂} pecto de los vasos y las células. Pasciak y colaboradores mostraron, c…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T115} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:02 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ su}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…o de microesferas por unidad de volumen, de su agrupamiento local y de \markdownRendererStrongEmphasis{▸here◂} posición respecto de los vasos y las células. Pasciak y colaboradores…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T116} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:02 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- la}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…e microesferas por unidad de volumen, de su agrupamiento local y de su \markdownRendererStrongEmphasis{▸here◂} lulas. Pasciak y colaboradores mostraron, combinando (\markdownRendererCircumflex{}\markdownRendererLeftBrace{}90\markdownRendererRightBrace{}\markdownRendererBackslash{}mathrm\markdownRendererLeftBrace{}Y\markdownRendererRightBrace{}…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T117} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:02 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- de las partículas}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…feras por unidad de volumen, de su agrupamiento local y de su posición \markdownRendererStrongEmphasis{▸here◂} ciak y colaboradores mostraron, combinando \markdownRendererInlineMath{^{90}\mathrm{Y}}-\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}pe…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T118} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:02 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ los}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…idad de volumen, de su agrupamiento local y de su posición respecto de \markdownRendererStrongEmphasis{▸here◂} vasos y las células. Pasciak y colaboradores mostraron, combinando (\markdownRendererCircumflex{}…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T119} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:02 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ las}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…men, de su agrupamiento local y de su posición respecto de los vasos y \markdownRendererStrongEmphasis{▸here◂} células. Pasciak y colaboradores mostraron, combinando (\markdownRendererCircumflex{}\markdownRendererLeftBrace{}90\markdownRendererRightBrace{}\markdownRendererBackslash{}mathrm\markdownRendererLeftBrace{}…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T120} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:04 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ De manera consistente,}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…la inhomogeneidad de dosis tumoral y reducir métricas como \markdownRendererInlineMath{D_{70}}. \markdownRendererStrongEmphasis{▸here◂} los modelos microanatómicos hepáticos de Gulec y Sztejnberg muestran q…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T121} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:04 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- Ese resultado es coherente con}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…sis tumoral y reducir métricas como \markdownRendererInlineMath{D_{70}}. De manera consistente, \markdownRendererStrongEmphasis{▸here◂} Gulec y Sztejnberg muestran que la localización periportal de las micr…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T122} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:04 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ muestran que}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…nsistente, los modelos microanatómicos hepáticos de Gulec y Sztejnberg \markdownRendererStrongEmphasis{▸here◂} la localización periportal de las microesferas puede generar diferenci…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T123} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:04 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- , donde}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…s modelos microanatómicos hepáticos de Gulec y Sztejnberg muestran que \markdownRendererStrongEmphasis{▸here◂} esferas puede generar diferencias importantes entre la dosis promedio…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T124} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ puede generar}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…Sztejnberg muestran que la localización periportal de las microesferas \markdownRendererStrongEmphasis{▸here◂} diferencias importantes entre la dosis promedio lobulillar y la dosis…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T125} \markdownRendererEmphasis{deletion} — line 13 — srgonzal · 2026-08-09 22:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{- produce}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…stran que la localización periportal de las microesferas puede generar \markdownRendererStrongEmphasis{▸here◂} promedio lobulillar y la dosis en subestructuras vasculares \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Pasc…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T126} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ la}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…portal de las microesferas puede generar diferencias importantes entre \markdownRendererStrongEmphasis{▸here◂} dosis promedio lobulillar y la dosis en subestructuras vasculares \markdownRendererBackslash{}cit…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T127} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:05 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ la}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…e generar diferencias importantes entre la dosis promedio lobulillar y \markdownRendererStrongEmphasis{▸here◂} dosis en subestructuras vasculares \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Pasciak2016Microdosimetry,Man…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T128} \markdownRendererEmphasis{insertion} — line 13 — srgonzal · 2026-08-09 22:06 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ Estos antecedentes muestran que la caracterización de la deposición de energía a escala microscópica puede aportar in…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…as vasculares \markdownRendererBackslash{}cite\markdownRendererLeftBrace{}Pasciak2016Microdosimetry,Manu\markdownRendererUnderscore{}Gulec,manuel\markdownRendererUnderscore{}aatn\markdownRendererRightBrace{}. \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}subsection\markdownRendererLeftBrace{}Modelo cinético microdosimétrico\markdownRendererRightBrace{} El \markdownRendererBackslash{}gls\markdownRendererLeftBrace{}mkm\markdownRendererRightBrace{} desarrollad…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Unmapped doc (filename not available)}\markdownRendererInterblockSeparator
+{}\markdownRendererInlineHtmlTag{<a id="f-unknown-6a74f5f501c7c9a250d143b0">}\markdownRendererInlineHtmlTag{</a>}\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Tracked changes}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T129} \markdownRendererEmphasis{insertion} — line 26 — srgonzal · 2026-08-08 21:32 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}Cambiar en el título la palabra CUADROS por TABLAS\markdownRendererRightBrace{}}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…\markdownRendererBackslash{}glsresetall \markdownRendererBackslash{}tableofcontents \markdownRendererBackslash{}customlistoffigures \markdownRendererBackslash{}customlistoftables \markdownRendererStrongEmphasis{▸here◂} \markdownRendererBackslash{}mainmatter \markdownRendererBackslash{}chapter\markdownRendererLeftBrace{}Introducción\markdownRendererRightBrace{} \markdownRendererBackslash{}label\markdownRendererLeftBrace{}intro\markdownRendererRightBrace{} \markdownRendererBackslash{}input\markdownRendererLeftBrace{}capitulos/intr…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Unmapped doc (filename not available)}\markdownRendererInterblockSeparator
+{}\markdownRendererInlineHtmlTag{<a id="f-unknown-6a74f5fa8784f21dd0e2cea9">}\markdownRendererInlineHtmlTag{</a>}\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ \markdownRendererEmphasis{(no enclosing section)}}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Line 10} — 1 comment\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+…y modelos radiobiológicos en terapia con radiomicroesferas en hígado. \markdownRendererStrongEmphasis{▸El caso se presenta como una demostración del flujo de análisis y no como una validación clínica de exactitud paciente-específica.◂}\markdownRendererBlockQuoteEnd \markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{C034} \markdownRendererEmphasis{open} — “El caso se presenta como una demostración del flujo de análisis y no como una…”\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererStrongEmphasis{srgonzal} · 2026-08-09 21:19 UTC: frases así tienden a tirar para abajo el trabajo. Hay que buscar la vuelta por el positivo para mi gusto.\markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Estado de trabajo:} ✅ \markdownRendererStrongEmphasis{HECHO} — el cierre se reformuló en términos positivos para destacar la integración operativa del flujo paciente-específico y las condiciones necesarias para su futura validación clínica; el cambio se replicó en el resumen y en el abstract.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingThree{§ Tracked changes}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{T130} \markdownRendererEmphasis{insertion} — line 2 — srgonzal · 2026-08-09 21:17 UTC\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem \markdownRendererCodeSpan{+ \markdownRendererBackslash{}textcolor\markdownRendererLeftBrace{}red\markdownRendererRightBrace{}\markdownRendererLeftBrace{}OBSERVACIÓN GENERAL: no queda claro que se desarrolló la herramienta 3Dosim y en general faltan resul…}\markdownRendererInterblockSeparator
+{}\markdownRendererBlockQuoteBegin
+\markdownRendererPercentSign{} !TeX root = main.tex \markdownRendererPercentSign{} !TeX program = xelatex \markdownRendererStrongEmphasis{▸here◂} Esta tesis desarrolla y aplica una metodología computacional para eval…\markdownRendererBlockQuoteEnd \markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Threads without resolvable anchors}\markdownRendererInterblockSeparator
+{}\markdownRendererEmphasis{These threads exist but we couldn't locate them in the live source.}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBegin
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C036} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 19:56 UTC: quedó en mayúscula\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C037} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 20:01 UTC: Hay algo en la sintaxis que me no me resulta natural\markdownRendererEllipsis{}.. Yo diría: 1. Estudio avanzado de la relación dosis-efecto en el tratamiento de tumores de hígado (acá podría ser hepáticos?) con microesferas de 90Y. 2. Estudio avanzado de la relación dosis-efecto en el tratamiento con microesferas de  90 Y para tumores hepáticos"\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893be00…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 20:41 UTC: O bien en una sola frase "El hígado está ubicado en la región más alta de la cavidad abdominal, debajo del diafragma, por encima del duodeno y delante del estómago"\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893bfa4…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 20:48 UTC: lobulillos?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893c061…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 20:51 UTC: lobulillos?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893c2e0…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 21:02 UTC: Si fuera posible, habría que mejorar la calidad de estas figuras, me parece.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893c35b…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 21:04 UTC: No entiendo en el texto porqué aparece dos veces la sigla HCC.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893c3c5…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 21:06 UTC: propuesta para no repetir la palabra cáncer "enfermedades oncológicas"\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893c469…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 21:08 UTC: ver cómo agregar este link, poerque en el texto aparece el texto "Cáncer Argentina" atnes de la oración y confunde.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{6893c55a…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-06 21:12 UTC: SUGERENCIA "En ausencia de tratamiento, la mediana de supervivencia reportada en estudios históricos oscila entre 3 y 12 meses, con un valor central de 7 meses. El hígado es el órgano más comúnmente afectado por metástasis en pacientes con cáncer colorrectal."\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5db93…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 14:28 UTC: Propuesta: "los estudios históricos muestran una supervivencia mediana general de 7 meses, con valores que oscilan entre 3 y 12 meses"\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C038} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 14:31 UTC: hace falta acá?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5df0c…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 14:43 UTC: ver formato de citas cuando son consecutivas.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5df49…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 14:44 UTC: ver tema de los links porque no quedan bien en el texto.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5fd7a…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 16:53 UTC: minúscula después de los dos puntos, en español.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5fd87…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 16:53 UTC: i\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5fe68…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 16:57 UTC: s\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5fe70…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 16:57 UTC: i\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a5fee1…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 16:59 UTC: p\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a600b0…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:06 UTC: uhm\markdownRendererEllipsis{}..no se ve nada.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a60232…}} \markdownRendererEmphasis{open}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:13 UTC: Propuesta: " \markdownRendererBackslash{}item radioterapia interna, en la cual los radioisótopos, mediante inyección o ingestión, son absorbidos preferentemente por tejidos específicos del cuerpo; un caso particular es la radioterapia interna selectiva (\markdownRendererBackslash{}gls\markdownRendererLeftBrace{}sirt\markdownRendererRightBrace{}, por sus siglas en inglés), que consiste en la administración de microesferas radiactivas directamente en la arteria que irriga el tumor, logrando una concentración más localizada de la dosis."\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a60320…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:17 UTC: dónde se mencionó esto antes? No lo encuentro.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C035} \markdownRendererEmphasis{open}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:21 UTC: se sabe qué alfa/beta se usa para hacer la conversión?)\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a605fc…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:29 UTC: o ponés la sigla o la frase entera, pero ambas no es necesario.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a60684…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:31 UTC: acá no va el link de la sigla? además, veo que algunas veces se aclara " por sus siglas en inglés" y en otros casos, no.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a606d2…}} \markdownRendererEmphasis{open}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:33 UTC: queda a criterio del lector entender qué sería bajo\markdownRendererEllipsis{}.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a606ec…}} \markdownRendererEmphasis{open}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:33 UTC: Oración incompleta.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C039} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:35 UTC: esto está bien? Mantuvieron un bajo o un alto control tumoral?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68a607bc…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:36 UTC: ????\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C040} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:38 UTC: chequear porque después dice 3 meses\markdownRendererEllipsis{}.ver coherencia\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C041} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-08-20 17:42 UTC: dado que hablaste de las clasificaciones de radioterapias,  y antes contaste la radioterapia de haz externo,  1. por completitud pondría algo de braquitarapia" 2. acá pondría como título  radioterpia interna.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C042} \markdownRendererEmphasis{open en Overleaf — ⏳ PENDIENTE con comentario amarillo en el PDF}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 21:43 UTC: Si hubiera tiempo y ganas, creo que valdría la pena mejorar esta imagen. Creo que es la carta de presentación de 3Dosim y, si bien  no es la idea que se entienda todo, los resultados por ejemplo quedan muy pequeños y la calidad no permite ver qué son.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C043} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 22:21 UTC: Revisar la sigla de MCNP porque hasta donde yo recuerdo, ya hace rato que la N no es más Neutron y pasó a ser N- (en el sentido de N como cualquiera). Tipo N-particle.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C044} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 22:25 UTC: En el título de la imagen dice Fusion sin tilde. Si se puede corregir, mejor.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68e98867…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 22:27 UTC: Quizás habría que agregarle a la imagen la legend e indicar aire para azul, amarillo tejido blando, etc.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68e9893d…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 22:31 UTC: creería que sí\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C045} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 22:35 UTC: Creo que habría que explicar cómo se logra la integración.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68e98ac0…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 22:37 UTC: Idem que antes: gregar a la imagen la legend e indicar color y tejido correspondiente.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C046} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 22:57 UTC: Es verdad. Quizás para darle continuidad y coherencia podrías agregar en la imagen de sergmentación esa región "pretumoral". Observación: no creo que sea correcto como llamás a esta región. Creo que las correctas serían "Peritumoral" o "Margen tumoral".\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68e98ffd…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 23:00 UTC: Peritumoral o Margen tumoral.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68e99147…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 23:05 UTC: El tema es que los vóxeles no son cúbicos, porque no tienen la misma dim en z. Podrías poner "Se modelan fuentes con la forma y tamaño de cada vóxel, asumiendo que la actividad está uniformemente distribuida en su interior."\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68e9946a…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-10 23:19 UTC: Agrandé la figura para ver si se veía mejor pero no. La definición no es buena, motivo por el cual la vas a tener que cambiar o rehacer.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68ea6d1c…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 14:43 UTC: las unidades no van en itálica en el texto me parece.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68ea6d31…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 14:44 UTC: idem\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eab074…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:31 UTC: qué es una estadística confiable? una estadística que permita confiar en la convergencia de las estimaciones?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C047} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:33 UTC: Por qué con el Moritz? Suena raro que está hablando del módulo de dosimetría de ·Dosim pero la imagen la generás con un código aparte.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eab25c…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:39 UTC: peritumoral? margen tumoral?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eab267…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:39 UTC: revisar?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eab27d…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:39 UTC: revisar\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C048} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:41 UTC: revisar en la legend la palabra pretumor-\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eab443…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:47 UTC: este histograma describe cómo las microesferas están distribuidas dentro del volumen?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eab4d6…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:49 UTC: Esto no entiendo\markdownRendererEllipsis{}así escrito como está pareciera que es algo que hay que hacer sí o sí para el análisis. Pero además, no se marcaba como parte de  la segmentación? Por qué se genera ahora?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eab513…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 19:50 UTC: no entiendo lo de la actividad en qué juega en el histograma que vemos\markdownRendererEllipsis{}..\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C049} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 20:37 UTC: Quizás en la imagen falta agregar la unidad Gy para que se entienda la barra lateral.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eac02d…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 20:38 UTC: ver tema de abreviaturas que acá se repite histograma\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eac066…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 20:39 UTC: ver\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eac1b8…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 20:44 UTC: No entiendo lo de las isosuperficies\markdownRendererEllipsis{}Lo que veo en la imagen son isocurvas de dosis, o curvas de isodosis, pero no isosuperficies-\markdownRendererEllipsis{}.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eac44e…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 20:55 UTC: Esta imagen se hace con la herramienta 3Dosim.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eac837…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 21:12 UTC: aplican?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68eace08…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-11 21:37 UTC: @book\markdownRendererLeftBrace{}Lea1942,   author    = \markdownRendererLeftBrace{}Lea, D. E. and Catcheside, D. G.\markdownRendererRightBrace{},   title     = \markdownRendererLeftBrace{}The mechanism of the induction by radiation of chromosome aberrations in Tradescantia\markdownRendererRightBrace{},   journal   = \markdownRendererLeftBrace{}Journal of Genetics\markdownRendererRightBrace{},   volume    = \markdownRendererLeftBrace{}44\markdownRendererRightBrace{},   number    = \markdownRendererLeftBrace{}2\markdownRendererRightBrace{},   pages     = \markdownRendererLeftBrace{}216--245\markdownRendererRightBrace{},   year      = \markdownRendererLeftBrace{}1942\markdownRendererRightBrace{},   doi       = \markdownRendererLeftBrace{}10.1007/BF02983075\markdownRendererRightBrace{},   note      = \markdownRendererLeftBrace{}Foundational work underlying the linear-quadratic model\markdownRendererRightBrace{} \markdownRendererRightBrace{}  @article\markdownRendererLeftBrace{}Douglas1976,   author    = \markdownRendererLeftBrace{}Douglas, B. G. and Fowler, J. F.\markdownRendererRightBrace{},   title     = \markdownRendererLeftBrace{}The effect of multiple small doses of X rays on skin reactions in the mouse and a basic interpretation\markdownRendererRightBrace{},   journal   = \markdownRendererLeftBrace{}Radiation Research\markdownRendererRightBrace{},   volume    = \markdownRendererLeftBrace{}66\markdownRendererRightBrace{},   number    = \markdownRendererLeftBrace{}2\markdownRendererRightBrace{},   pages     = \markdownRendererLeftBrace{}401--426\markdownRendererRightBrace{},   year      = \markdownRendererLeftBrace{}1976\markdownRendererRightBrace{},   doi       = \markdownRendererLeftBrace{}10.2307/3574393\markdownRendererRightBrace{} \markdownRendererRightBrace{}\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C050} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-12 13:35 UTC: si a esto te referís con SSB esto no estaría bien.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68ebb655…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-12 14:08 UTC: poner referencia a la ecuación 3.6 mencionada antes\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68ebb692…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-12 14:09 UTC: SUGERENCIA: mirar lo que te puse abajo para esta parte. En esta descripción hay algo conceptual que no es correcto para mí.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68ec1ab4…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-12 21:16 UTC: pondría  global\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C051} \markdownRendererEmphasis{open en Overleaf — 🔎 BUSCAR INFORMACIÓN en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-12 21:36 UTC: Esto así como está no es obvio y en realidad sale de igualar las TCP del tumor para la dosis uniforme EUD y la no uniforme. Para esta última es necesario asumir que la TCP\markdownRendererUnderscore{}tumor= Producto de las TCP\markdownRendererUnderscore{}i, lo que significa asumir independencia en la respuesta de los subvolumenes dentro del tumor.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68ec3818…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-12 23:22 UTC: margen tumoral?\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C052} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-12 23:48 UTC: esto se describe en algùn lugar? Si no habrìa que describirlo brevemente, me parece.\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{C053} \markdownRendererEmphasis{open en Overleaf — ✅ HECHO en esta sesión}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-13 00:01 UTC: ESTO ESTÀ REPRESENTADO EN EL ESQUEMA DE LA HERRAMIENTA, FIG 3.1\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlItem \markdownRendererStrongEmphasis{Thread \markdownRendererCodeSpan{68ec42e0…}} \markdownRendererEmphasis{resolved}\markdownRendererInterblockSeparator
+{}\markdownRendererUlBeginTight
+\markdownRendererUlItem srgonzal · 2025-10-13 00:08 UTC: què significa?????\markdownRendererUlItemEnd 
+\markdownRendererUlEndTight \markdownRendererUlItemEnd 
+\markdownRendererUlEnd 
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererDocumentEnd
+\end{document}

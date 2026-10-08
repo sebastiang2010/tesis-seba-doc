@@ -1,0 +1,2354 @@
+% !TeX program = pdflatex
+% ChkTeX: la notación microS/ah reproduce la empleada por la fuente de 2014.
+% chktex-file 1 chktex-file 8 chktex-file 13 chktex-file 35
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{leftmargin=*,itemsep=3pt}
+\setlength{\emergencystretch}{5em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\microesfera}{\ensuremath{\mu\mathrm{S}}}
+\newcommand{\microah}{\ensuremath{\mu\mathrm{S}\!\cdot\!\mathrm{ah}^{-1}}}
+\newcommand{\veredicto}[1]{\textcolor{blue!45!black}{\textbf{#1}}}
+\newcommand{\origen}[1]{\textcolor{teal!55!black}{\textbf{Procedencia:} #1}}
+
+\hypersetup{
+  pdftitle={Escenarios microanatómicos empleados por 3Dosim: verificación de la fuente de 2014},
+  pdfauthor={Informe técnico del proyecto de tesis}
+}
+
+\title{Escenarios microanatómicos empleados por 3Dosim\\
+Verificación y explicación de la fuente de 2014\\[2mm]
+\large Versión 2}
+\author{Informe técnico para el proyecto de tesis}
+\date{17 de septiembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este informe verifica y explica los escenarios microanatómicos que utiliza
+3Dosim a partir de la comunicación de Sztejnberg y Gulec de 2014. La revisión
+utiliza esa comunicación como fuente de los escenarios y factores incorporados
+a la herramienta, y examina el trabajo de Walrand \textit{et al.} de 2014 como
+modelo complementario de transporte y atrapamiento no uniforme. Se aclara la
+notación \(m/n\), su relación con el número
+medio de microesferas por arteriola hepática y la diferencia entre carga media y
+fracción de arteriolas ocupadas. También se desarrolla la cadena de cálculo
+desde un vóxel de \(1{,}5\times1{,}5\times1{,}5~\mathrm{mm}^3\) hasta la
+selección del modelo discreto. Finalmente, se define con detalle cada subíndice
+de la ecuación de dosis y se establece que 3Dosim calcula por separado las
+estructuras con y sin microesferas: no se introduce una mezcla de ambas
+poblaciones en el cálculo de dosis.
+Se distingue, además, la estimación estructural a partir de una dosis media
+voxelizada del cálculo explícito de dosis en las microestructuras. Esta
+distinción permite precisar por qué el procedimiento actual no implica, por
+sí mismo, una doble contabilización del fuego cruzado.
+\end{abstract}
+
+\section{Alcance de esta versión}
+
+La presente versión reemplaza el enfoque comparativo del informe anterior por
+una verificación directa de la fuente utilizada por 3Dosim. El archivo anterior,
+\path{info/escenarios_manuel.tex}, se conserva sin modificaciones.
+
+El alcance queda delimitado de la siguiente manera:
+
+\begin{itemize}
+  \item la fuente científica de los escenarios y de los factores de dosis es la
+  comunicación completa de Sztejnberg y Gulec de 2014;
+  \item el trabajo de Walrand \textit{et al.} de 2014 se utiliza únicamente
+  para analizar una posible extensión estocástica de la distribución entre
+  tractos portales y su compatibilidad con 3Dosim; su desarrollo se reúne en
+  la sección independiente~\ref{sec:aplicacion_walrand};
+  \item no se interpreta ninguna carga media como «porcentaje de ocupación»
+  sin definir previamente la distribución de las microesferas;
+  \item si se necesita un tamaño de vóxel, se adopta
+  \(1{,}5\times1{,}5\times1{,}5~\mathrm{mm}^3\).
+\end{itemize}
+
+\section{Fuente y procedimiento de verificación}
+
+La fuente científica consultada es:
+
+\begin{quote}
+Sztejnberg Gonçalves-Carralves, Manuel L.; Gulec, Seza A. (2014).
+\textit{Terapia por radiomicroesferas con itrio-90: algunos desafíos
+dosimétricos}. XLI Reunión Anual de la Asociación Argentina de Tecnología
+Nuclear, Buenos Aires, Argentina, diciembre de 2014. Comunicación a congreso.
+El archivo consultado no consigna DOI. Copia verificada en
+\path{base_conocimiento/micro/Sztejnberg_Gulec_Terapia_Completo_AATN2014_v.Final.md}.
+\end{quote}
+
+Se revisaron de forma específica la descripción del modelo microanatómico, la
+Figura~1, las Tablas~1--3 de la comunicación, la definición de SAND/RSAND y la
+discusión sobre distribución arteriolar. La implementación descrita en
+\path{capitulos/Herramienta/herramienta_v1.tex} se cotejó con esos resultados.
+
+\section{Construcción de los escenarios de 2014}
+
+En este informe, el símbolo \(\microesfera\) significa \emph{microesfera}; no
+representa la unidad eléctrica microsiemens. Asimismo, \(\mathrm{ah}\) significa
+arteriola hepática. Por tanto, \(\microah\) se lee «microesferas por arteriola
+hepática».
+
+Para un modelo discreto \(M\), la carga media de referencia se define como
+
+\begin{equation}
+\eta_M=\frac{N_{\microesfera,M}}{N_{\mathrm{ah},M}},
+\label{eq:eta_modelo}
+\end{equation}
+
+donde \(N_{\microesfera,M}\) es el número de microesferas representadas por la
+unidad periódica del modelo \(M\), \(N_{\mathrm{ah},M}\) es el número de
+arteriolas hepáticas contabilizadas en esa misma unidad y \(\eta_M\) es el
+número medio de microesferas por arteriola hepática del modelo.
+
+Cuando la etiqueta tiene la forma \(m/n\), se aplica
+
+\begin{equation}
+N_{\microesfera,M}=m,
+\qquad
+N_{\mathrm{ah},M}=n,
+\qquad
+\eta_M=\frac{m}{n}~\microah,
+\label{eq:modelo_m_n}
+\end{equation}
+
+donde \(m\) es el número total de microesferas y \(n\) el número total de
+arteriolas hepáticas considerados en el recuento que define el modelo. En los
+modelos de carga entera, como 22, la etiqueta ya expresa directamente la carga
+media: equivale aritméticamente a \(22/1\), sin implicar que el dominio Monte
+Carlo contenga una sola arteriola.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Construcción aritmética de las etiquetas publicadas en 2014. La
+última columna se obtiene dividiendo el número de microesferas \(m\) por el
+número de arteriolas hepáticas \(n\).}\label{tab:construccion_modelos_2014}
+\begin{tabularx}{\textwidth}{@{}l c c c Y@{}}
+\toprule
+Modelo \(M\) & \(m\) & \(n\) & Cálculo \(m/n\) &
+Carga media de referencia \(\eta_M\) \\
+\midrule
+\(1/12\) & 1 & 12 & \(1\div12=0{,}0833\) &
+\(0{,}0833~\microah\) \\
+\(6/16\) & 6 & 16 & \(6\div16=0{,}375\) &
+\(0{,}375~\microah\) \\
+\(1/2\) & 1 & 2 & \(1\div2=0{,}5\) &
+\(0{,}5~\microah\) \\
+\(1\) & 1 & 1 & \(1\div1=1\) &
+\(1~\microah\) \\
+\(22\) & 22 & 1 & \(22\div1=22\) &
+\(22~\microah\) \\
+\(24\) & 24 & 1 & \(24\div1=24\) &
+\(24~\microah\) \\
+\(43\) & 43 & 1 & \(43\div1=43\) &
+\(43~\microah\) \\
+\(64\) & 64 & 1 & \(64\div1=64\) &
+\(64~\microah\), equivalente a una arteriola completa de itrio en el caso
+hipotético de la fuente \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La última columna de la Tabla~\ref{tab:construccion_modelos_2014} no procede
+de una dosis ni de un porcentaje. Es exclusivamente el cociente de conteos de
+la ecuación~\eqref{eq:modelo_m_n}. En particular,
+\(6/16=3/8=0{,}375~\microah\). En la geometría de 2014, este escenario
+incluye estratos con microesferas intercalados con estratos sin ellas; por eso el
+recuento \(6/16\) corresponde a la unidad periódica completa y no debe deducirse
+contando solamente las arteriolas visibles en una sección aislada.
+
+La comunicación también informa valores expresados en microesferas por
+miligramo de tejido, \(\mu\mathrm{S}\!\cdot\!\mathrm{mg}^{-1}\). Esa es una
+normalización diferente de \(\microah\) y no se utiliza para calcular la última
+columna de la Tabla~\ref{tab:construccion_modelos_2014}.
+
+Los escenarios \(1/12\) y \(6/16\) representan bajas cargas medias y fueron
+evaluados en la fuente con microesferas macizas de itrio. Los modelos \(1/2\) y
+\(22\)--\(24~\microah\) representan distribuciones promedio asociadas,
+respectivamente, con microesferas de vidrio y de resina. El modelo \(1\) es un
+caso intermedio; el modelo 43 representa una arteriola llena con una hilera de
+microesferas, y el modelo 64 completa hipotéticamente con itrio los espacios
+entre esas microesferas.
+
+\subsection{Cálculo de Gulec de 2010: reparto tumor--hígado y origen de los
+modelos de resina y vidrio}\label{sec:gulec_reparto_tn}
+
+\subsubsection{Identificación del trabajo y de las tablas}
+
+El trabajo que desarrolla este ejemplo es el de Gulec, Sztejnberg, Siegel,
+Jevremovic y Stabin, \textit{Hepatic structural dosimetry in 90Y microsphere
+treatment: a Monte Carlo modeling approach based on lobular microanatomy},
+publicado en \textit{Journal of Nuclear Medicine} en 2010, volumen 51,
+páginas 301--310, DOI \nolinkurl{10.2967/jnumed.109.069278}~\cite{gulec2010}.
+No se trata del trabajo de Walrand. La comunicación de Sztejnberg y Gulec de
+2014 retoma los escenarios de vidrio y resina del artículo de
+2010~\cite{sztejnberg2014}.
+
+En el artículo de 2010, el modelo clínico aparece en \textit{Clinical Liver
+Tumor Model}; el reparto por captación, en \textit{Compartmental MIRD
+Macrodosimetry}, ecuaciones 2--5; y la conversión a fuentes por tracto portal,
+en \textit{Monte Carlo Lobular Microanatomy Modeling}. Sus Tablas~2--5
+corresponden a los cuatro casos siguientes. Estos números de tabla pertenecen
+al artículo original, no a la numeración de este informe.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Casos clínicos de las Tablas~2--5 de Gulec \textit{et al.} (2010).
+Todos utilizan \(3~\mathrm{GBq}\), \(\mathrm{TLR}=3\) y derivación pulmonar
+nula.}\label{tab:gulec_identificacion_casos}
+\begin{tabularx}{\textwidth}{@{}c l c Y@{}}
+\toprule
+Tabla original & Microesferas & Volumen tumoral & Escenario estructural \\
+\midrule
+2 & Resina, \(50~\mathrm{Bq}/\microesfera\) & \(150~\mathrm{cm}^3\) &
+24 microesferas por tracto portal \\
+3 & Resina, \(50~\mathrm{Bq}/\microesfera\) & \(300~\mathrm{cm}^3\) &
+22 microesferas por tracto portal \\
+4 & Vidrio, \(2500~\mathrm{Bq}/\microesfera\) & \(150~\mathrm{cm}^3\) &
+Una microesfera cada dos tractos portales \\
+5 & Vidrio, \(2500~\mathrm{Bq}/\microesfera\) & \(300~\mathrm{cm}^3\) &
+Una microesfera cada dos tractos portales \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Conviene distinguir dos clasificaciones: \emph{resina y vidrio} son tipos de
+microesfera; \emph{tumor e hígado no tumoral} son los compartimentos que las
+reciben. Para cada tipo se calcula cuántas microesferas llegan a cada
+compartimento. Las tablas originales presentan el número en hígado no
+tumoral; aquí se explicita también el número complementario en tumor.
+
+\subsubsection{Datos de entrada y significado del cociente T/N}
+
+El modelo considera un hígado total de \(2~\mathrm{kg}\), representado por
+\(2000~\mathrm{cm}^3\), que \emph{incluye} el tumor. Los dos volúmenes tumorales
+son 150 y \(300~\mathrm{cm}^3\), correspondientes a tres y seis lesiones de
+aproximadamente \(50~\mathrm{cm}^3\). Para reconstruir numéricamente las
+cuentas se utiliza la equivalencia \(1~\mathrm{g}/\mathrm{cm}^3\) para ambos
+compartimentos. Esta elección se declara explícitamente porque las ecuaciones
+de captación del artículo están escritas en términos de masas.
+
+Se definen \(m_{\mathrm{h}}\), \(m_{\mathrm{t}}\), \(V_{\mathrm{h}}\) y
+\(V_{\mathrm{t}}\) como las masas y los volúmenes de hígado no tumoral y tumor,
+respectivamente. Por tanto,
+
+\begin{equation}
+\begin{aligned}
+V_{\mathrm{t}}=150~\mathrm{cm}^3 &: \quad
+ V_{\mathrm{h}}=2000-150=1850~\mathrm{cm}^3,\quad
+ (m_{\mathrm{h}},m_{\mathrm{t}})=(1{,}85;0{,}15)~\mathrm{kg},\\
+V_{\mathrm{t}}=300~\mathrm{cm}^3 &: \quad
+ V_{\mathrm{h}}=2000-300=1700~\mathrm{cm}^3,\quad
+ (m_{\mathrm{h}},m_{\mathrm{t}})=(1{,}70;0{,}30)~\mathrm{kg}.
+\end{aligned}
+\end{equation}
+
+El cociente tumor/no tumoral, \(T/N\), corresponde a la relación de
+concentraciones de actividad que Gulec denomina \(\mathrm{TLR}\). Se escribe
+\(r\) para no confundirlo con el factor de dosis microestructural \(R\):
+
+\begin{equation}
+r\equiv T/N\equiv\mathrm{TLR}
+=\frac{A_{\mathrm{t}}/m_{\mathrm{t}}}{A_{\mathrm{h}}/m_{\mathrm{h}}}=3.
+\label{eq:gulec_definicion_tn}
+\end{equation}
+
+El cociente \(r\), la fracción pulmonar \(\mathrm{LSF}\) y las fracciones de
+captación \(f_{\mathrm{h}}\) y \(f_{\mathrm{t}}\) son magnitudes
+adimensionales.
+
+\textbf{El valor 3 no significa que el tumor reciba tres veces la actividad
+total del hígado no tumoral, ni que capte el 75\% de las microesferas.}
+Significa que, por unidad de masa, su concentración de actividad es tres veces
+mayor. La fracción total depende además del tamaño de ambos compartimentos.
+La definición por unidad de volumen es equivalente bajo la hipótesis de
+igual densidad; si las densidades difieren, deben conservarse las masas en
+las ecuaciones.
+
+\subsubsection{Derivación del reparto de actividad y de microesferas}
+
+Sea \(A_{\mathrm{adm}}=3~\mathrm{GBq}\) la actividad administrada y
+\(\mathrm{LSF}\) la fracción de derivación pulmonar. Del cociente de
+concentraciones y de la conservación de actividad se obtiene
+
+\begin{equation}
+A_{\mathrm{t}}=r\cdot\frac{m_{\mathrm{t}}}{m_{\mathrm{h}}}\cdot A_{\mathrm{h}},
+\qquad
+A_{\mathrm{h}}+A_{\mathrm{t}}=(1-\mathrm{LSF})\cdot A_{\mathrm{adm}}.
+\end{equation}
+
+Al sustituir la primera expresión en la segunda,
+
+\begin{equation}
+A_{\mathrm{h}}\cdot\left(1+r\cdot\frac{m_{\mathrm{t}}}{m_{\mathrm{h}}}\right)
+=(1-\mathrm{LSF})\cdot A_{\mathrm{adm}}.
+\end{equation}
+
+Así se reconstruyen las fracciones de captación de las ecuaciones 2 y 4 del
+artículo:
+
+\begin{equation}
+\begin{aligned}
+f_{\mathrm{h}}\equiv\frac{A_{\mathrm{h}}}{A_{\mathrm{adm}}}
+ &=(1-\mathrm{LSF})\cdot\frac{m_{\mathrm{h}}}{m_{\mathrm{h}}+r\cdot m_{\mathrm{t}}},\\
+f_{\mathrm{t}}\equiv\frac{A_{\mathrm{t}}}{A_{\mathrm{adm}}}
+ &=(1-\mathrm{LSF})\cdot\frac{r\cdot m_{\mathrm{t}}}{m_{\mathrm{h}}+r\cdot m_{\mathrm{t}}}.
+\end{aligned}
+\label{eq:gulec_fracciones_masa}
+\end{equation}
+
+En estos cuatro casos, \(\mathrm{LSF}=0\) y las densidades se toman iguales,
+de modo que las fracciones pueden calcularse con volúmenes:
+
+\begin{equation}
+f_{\mathrm{h}}=\frac{V_{\mathrm{h}}}{V_{\mathrm{h}}+r\cdot V_{\mathrm{t}}},
+\qquad
+f_{\mathrm{t}}=\frac{r\cdot V_{\mathrm{t}}}{V_{\mathrm{h}}+r\cdot V_{\mathrm{t}}},
+\qquad f_{\mathrm{h}}+f_{\mathrm{t}}=1.
+\label{eq:fraccion_actividad_higado_2010}
+\end{equation}
+
+Si \(a_{\microesfera}\) es la actividad por microesfera, el número total es
+
+\begin{equation}
+N_{\microesfera,\mathrm{total}}
+=\frac{A_{\mathrm{adm}}}{a_{\microesfera}}.
+\label{eq:numero_total_esferas_3gbq}
+\end{equation}
+
+Con las actividades por microesfera adoptadas en el trabajo, y expresando
+numerador y denominador en Bq,
+
+\begin{equation}
+N_{\microesfera,\mathrm{total}}^{\mathrm{resina}}
+=\frac{3\times10^9~\mathrm{Bq}}{50~\mathrm{Bq}/\microesfera}
+=60\times10^6~\microesfera,
+\label{eq:esferas_resina_3gbq}
+\end{equation}
+
+\begin{equation}
+N_{\microesfera,\mathrm{total}}^{\mathrm{vidrio}}
+=\frac{3\times10^9~\mathrm{Bq}}{2500~\mathrm{Bq}/\microesfera}
+=1{,}2\times10^6~\microesfera.
+\label{eq:esferas_vidrio_3gbq}
+\end{equation}
+
+La actividad administrada y la actividad por microesfera deben referirse al
+mismo instante. Estos son los valores del ejemplo de 2010, no constantes
+universales para cualquier preparación o fecha de administración.
+
+Para cada tipo se supone una misma actividad por microesfera en ambos
+compartimentos. Por ello, la fracción de actividad coincide con la fracción
+del número de microesferas:
+
+\begin{equation}
+\begin{aligned}
+N_{\microesfera,\mathrm{h}}
+ &=\frac{A_{\mathrm{h}}}{a_{\microesfera}}
+ =f_{\mathrm{h}}\cdot N_{\microesfera,\mathrm{total}},\\
+N_{\microesfera,\mathrm{t}}
+ &=\frac{A_{\mathrm{t}}}{a_{\microesfera}}
+ =f_{\mathrm{t}}\cdot N_{\microesfera,\mathrm{total}}.
+\end{aligned}
+\label{eq:gulec_numero_por_compartimento}
+\end{equation}
+
+\subsubsection{Caso de 150 centímetros cúbicos de tumor: Tablas 2 y 4}
+
+El denominador ponderado por captación es
+\(1850+3\cdot150=2300~\mathrm{cm}^3\). En consecuencia,
+
+\begin{equation}
+\begin{aligned}
+f_{\mathrm{h}}&=\frac{1850}{2300}=0{,}804347826\ldots, &
+f_{\mathrm{t}}&=\frac{450}{2300}=0{,}195652173\ldots,\\
+A_{\mathrm{h}}&=3\cdot\frac{1850}{2300}=2{,}413043478\ldots~\mathrm{GBq}, &
+A_{\mathrm{t}}&=3\cdot\frac{450}{2300}=0{,}586956521\ldots~\mathrm{GBq}.
+\end{aligned}
+\end{equation}
+
+Para \textbf{resina}, las dos cuentas son
+
+\begin{equation}
+\begin{aligned}
+N_{\microesfera,\mathrm{h}}^{\mathrm{resina}}
+ &=\frac{2{,}413043478\ldots\times10^9~\mathrm{Bq}}
+ {50~\mathrm{Bq}/\microesfera}
+ =48{,}260869565\ldots\times10^6~\microesfera,\\
+N_{\microesfera,\mathrm{t}}^{\mathrm{resina}}
+ &=\frac{0{,}586956521\ldots\times10^9~\mathrm{Bq}}
+ {50~\mathrm{Bq}/\microesfera}
+ =11{,}739130434\ldots\times10^6~\microesfera.
+\end{aligned}
+\end{equation}
+
+Para \textbf{vidrio}, se divide la misma actividad por 2500 en vez de 50:
+
+\begin{equation}
+\begin{aligned}
+N_{\microesfera,\mathrm{h}}^{\mathrm{vidrio}}
+ &=\frac{2{,}413043478\ldots\times10^9~\mathrm{Bq}}
+ {2500~\mathrm{Bq}/\microesfera}
+ =0{,}965217391\ldots\times10^6~\microesfera,\\
+N_{\microesfera,\mathrm{t}}^{\mathrm{vidrio}}
+ &=\frac{0{,}586956521\ldots\times10^9~\mathrm{Bq}}
+ {2500~\mathrm{Bq}/\microesfera}
+ =0{,}234782608\ldots\times10^6~\microesfera.
+\end{aligned}
+\end{equation}
+
+Las Tablas~2 y 4 de 2010 muestran la fracción hepática como \(0{,}8\). Si se
+utiliza \emph{esa cifra tabulada}, se reproducen sus actividades y los
+recuentos hepáticos correspondientes:
+
+\begin{equation}
+\begin{aligned}
+A_{\mathrm{h}}&=3\cdot0{,}8=2{,}4~\mathrm{GBq}, &
+A_{\mathrm{t}}&=3\cdot0{,}2=0{,}6~\mathrm{GBq},\\
+N_{\microesfera,\mathrm{h}}^{\mathrm{resina}}
+ &=0{,}8\cdot\left(60\times10^6~\microesfera\right)
+ =48\times10^6~\microesfera, &
+N_{\microesfera,\mathrm{t}}^{\mathrm{resina}}
+ &=0{,}2\cdot\left(60\times10^6~\microesfera\right)
+ =12\times10^6~\microesfera,\\
+N_{\microesfera,\mathrm{h}}^{\mathrm{vidrio}}
+ &=0{,}8\cdot\left(1{,}2\times10^6~\microesfera\right)
+ =0{,}96\times10^6~\microesfera, &
+N_{\microesfera,\mathrm{t}}^{\mathrm{vidrio}}
+ &=0{,}2\cdot\left(1{,}2\times10^6~\microesfera\right)
+ =0{,}24\times10^6~\microesfera.
+\end{aligned}
+\end{equation}
+
+Los recuentos de las dos últimas filas están expresados en microesferas. Los
+valores tumorales son aquí calculados por complemento; no son una fila de
+recuentos tumorales publicada en aquellas tablas.
+
+\subsubsection{Caso de 300 centímetros cúbicos de tumor: Tablas 3 y 5}
+
+Ahora el denominador es \(1700+3\cdot300=2600~\mathrm{cm}^3\). Se obtiene
+
+\begin{equation}
+\begin{aligned}
+f_{\mathrm{h}}&=\frac{1700}{2600}=0{,}653846153\ldots, &
+f_{\mathrm{t}}&=\frac{900}{2600}=0{,}346153846\ldots,\\
+A_{\mathrm{h}}&=3\cdot\frac{1700}{2600}=1{,}961538461\ldots~\mathrm{GBq}, &
+A_{\mathrm{t}}&=3\cdot\frac{900}{2600}=1{,}038461538\ldots~\mathrm{GBq}.
+\end{aligned}
+\end{equation}
+
+Para \textbf{resina},
+
+\begin{equation}
+\begin{aligned}
+N_{\microesfera,\mathrm{h}}^{\mathrm{resina}}
+ &=\frac{1{,}961538461\ldots\times10^9~\mathrm{Bq}}
+ {50~\mathrm{Bq}/\microesfera}
+ =39{,}230769230\ldots\times10^6~\microesfera,\\
+N_{\microesfera,\mathrm{t}}^{\mathrm{resina}}
+ &=\frac{1{,}038461538\ldots\times10^9~\mathrm{Bq}}
+ {50~\mathrm{Bq}/\microesfera}
+ =20{,}769230769\ldots\times10^6~\microesfera.
+\end{aligned}
+\end{equation}
+
+Para \textbf{vidrio},
+
+\begin{equation}
+\begin{aligned}
+N_{\microesfera,\mathrm{h}}^{\mathrm{vidrio}}
+ &=\frac{1{,}961538461\ldots\times10^9~\mathrm{Bq}}
+ {2500~\mathrm{Bq}/\microesfera}
+ =0{,}784615384\ldots\times10^6~\microesfera,\\
+N_{\microesfera,\mathrm{t}}^{\mathrm{vidrio}}
+ &=\frac{1{,}038461538\ldots\times10^9~\mathrm{Bq}}
+ {2500~\mathrm{Bq}/\microesfera}
+ =0{,}415384615\ldots\times10^6~\microesfera.
+\end{aligned}
+\end{equation}
+
+Las Tablas~3 y 5 muestran \(f_{\mathrm{h}}=0{,}65\). Trabajando con esa cifra,
+
+\begin{equation}
+\begin{aligned}
+A_{\mathrm{h}}&=3\cdot0{,}65=1{,}95~\mathrm{GBq}, &
+A_{\mathrm{t}}&=3\cdot0{,}35=1{,}05~\mathrm{GBq},\\
+N_{\microesfera,\mathrm{h}}^{\mathrm{resina}}
+ &=0{,}65\cdot\left(60\times10^6~\microesfera\right)
+ =39\times10^6~\microesfera, &
+N_{\microesfera,\mathrm{t}}^{\mathrm{resina}}
+ &=0{,}35\cdot\left(60\times10^6~\microesfera\right)
+ =21\times10^6~\microesfera,\\
+N_{\microesfera,\mathrm{h}}^{\mathrm{vidrio}}
+ &=0{,}65\cdot\left(1{,}2\times10^6~\microesfera\right)
+ =0{,}78\times10^6~\microesfera, &
+N_{\microesfera,\mathrm{t}}^{\mathrm{vidrio}}
+ &=0{,}35\cdot\left(1{,}2\times10^6~\microesfera\right)
+ =0{,}42\times10^6~\microesfera.
+\end{aligned}
+\end{equation}
+
+Nuevamente, los recuentos están expresados en microesferas y los valores
+tumorales se reconstruyen por complemento.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Reparto de microesferas calculado sin redondear previamente las
+fracciones de captación. Los recuentos se muestran en millones de
+microesferas; los valores tumorales son una reconstrucción de este
+informe.}\label{tab:gulec_reparto_exacto}
+\begin{tabular}{@{}c l r r r@{}}
+\toprule
+\(V_{\mathrm{t}}~(\mathrm{cm}^3)\) & Tipo & Hígado no tumoral & Tumor & Total \\
+\midrule
+150 & Resina & 48,260870 & 11,739130 & 60 \\
+300 & Resina & 39,230769 & 20,769231 & 60 \\
+150 & Vidrio & 0,965217 & 0,234783 & 1,2 \\
+300 & Vidrio & 0,784615 & 0,415385 & 1,2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Comprobaciones del reparto y efecto del T/N}
+
+Antes de convertir los recuentos a microesferas por arteriola, deben
+comprobarse tres propiedades:
+
+\begin{enumerate}
+  \item \textbf{Conservación.} En cada caso,
+  \(N_{\microesfera,\mathrm{h}}+N_{\microesfera,\mathrm{t}}
+  =N_{\microesfera,\mathrm{total}}\), porque \(\mathrm{LSF}=0\).
+  Por ejemplo, con las cifras tabuladas, \(48+12=60\) millones para resina
+  y \(0{,}96+0{,}24=1{,}2\) millones para vidrio.
+  \item \textbf{Concentración, no número total.} Con los resultados sin
+  redondeo intermedio,
+  \[
+  \frac{N_{\microesfera,\mathrm{t}}/V_{\mathrm{t}}}
+       {N_{\microesfera,\mathrm{h}}/V_{\mathrm{h}}}=3.
+  \]
+  Por ejemplo, para resina y \(150~\mathrm{cm}^3\), las concentraciones son
+  \(78{,}260870\) y \(26{,}086957~\microesfera/\mathrm{mm}^3\)
+  en tumor e hígado no tumoral. El cociente de los números totales es, en
+  cambio, \(3\cdot150/1850=0{,}243243\ldots\): el tumor capta menos
+  microesferas en total porque su volumen es mucho menor.
+  \item \textbf{Diferencia entre materiales.} Para la misma actividad y
+  el mismo reparto, la resina requiere \(2500/50=50\) veces más
+  microesferas que el vidrio. La fracción captada es la misma en este ejemplo;
+  lo que cambia es el número de partículas necesario para transportar esa
+  actividad. Es un supuesto comparativo del modelo, no una demostración de
+  que ambos materiales deban tener idéntica biodistribución real.
+\end{enumerate}
+
+Las cifras redondeadas de las tablas no conservan exactamente el cociente 3:
+por ejemplo, \((12/150)/(48/1850)=3{,}08333\ldots\). Por ello, para cálculos
+nuevos conviene conservar las fracciones completas y redondear solo al
+presentar los resultados. A volumen total fijo, aumentar el volumen tumoral
+o el T/N aumenta la fracción captada por el tumor y reduce la del hígado no
+tumoral; esto explica el paso de 48 a 39 millones de microesferas de resina
+en las cifras tabuladas.
+
+\subsubsection{Del número en hígado no tumoral a la carga por arteriola}
+
+El siguiente paso utiliza \emph{solo} el compartimento hepático no tumoral.
+El modelo Monte Carlo de 2010 emplea un volumen lobulillar
+\(V_{\mathrm{lob}}=1{,}87~\mathrm{mm}^3\). Cada lobulillo tiene seis tractos
+portales, pero cada tracto se comparte entre tres lobulillos. Como el modelo
+representa una arteriola hepática por tracto, el número efectivo es
+\(6/3=2\) arteriolas por lobulillo. No debe multiplicarse por seis sin
+corregir esa compartición.
+
+Al convertir primero \(1~\mathrm{cm}^3=1000~\mathrm{mm}^3\), se obtiene
+
+\begin{equation}
+N_{\mathrm{lob},\mathrm{h}}=\frac{V_{\mathrm{h}}}{V_{\mathrm{lob}}},
+\qquad
+N_{\mathrm{ah}}=\frac{6}{3}\cdot N_{\mathrm{lob},\mathrm{h}}
+=2\cdot\frac{V_{\mathrm{h}}}{V_{\mathrm{lob}}},
+\label{eq:arteriolas_modelo_clinico_2010}
+\end{equation}
+
+donde ambos volúmenes deben expresarse en la misma unidad. Las sustituciones
+numéricas completas son
+
+\begin{equation}
+\begin{aligned}
+V_{\mathrm{t}}=150~\mathrm{cm}^3:\qquad
+N_{\mathrm{lob},\mathrm{h}}
+ &=\frac{1850~\mathrm{cm}^3\cdot
+ \left(1000~\mathrm{mm}^3/\mathrm{cm}^3\right)}
+ {1{,}87~\mathrm{mm}^3/\text{lobulillo}}
+ =989\,304{,}812\ldots~\text{lobulillos},\\
+N_{\mathrm{ah}}&=\left(2~\mathrm{ah}/\text{lobulillo}\right)
+ \cdot\left(989\,304{,}812\ldots~\text{lobulillos}\right)
+ =1\,978\,609{,}625\ldots~\mathrm{ah},\\[1mm]
+V_{\mathrm{t}}=300~\mathrm{cm}^3:\qquad
+N_{\mathrm{lob},\mathrm{h}}
+ &=\frac{1700~\mathrm{cm}^3\cdot
+ \left(1000~\mathrm{mm}^3/\mathrm{cm}^3\right)}
+ {1{,}87~\mathrm{mm}^3/\text{lobulillo}}
+ =909\,090{,}909\ldots~\text{lobulillos},\\
+N_{\mathrm{ah}}&=\left(2~\mathrm{ah}/\text{lobulillo}\right)
+ \cdot\left(909\,090{,}909\ldots~\text{lobulillos}\right)
+ =1\,818\,181{,}818\ldots~\mathrm{ah}.
+\end{aligned}
+\end{equation}
+
+Son recuentos efectivos de una geometría promedio, no un censo anatómico
+entero del paciente. La carga media resulta de dividir el número de
+microesferas \emph{en hígado no tumoral}, no el total administrado, por esas
+arteriolas:
+
+\begin{equation}
+\eta=\frac{N_{\microesfera,\mathrm{h}}}{N_{\mathrm{ah}}}
+=\frac{f_{\mathrm{h}}\cdot N_{\microesfera,\mathrm{total}}}{N_{\mathrm{ah}}}.
+\label{eq:carga_modelos_clinicos_2010}
+\end{equation}
+
+Usando las fracciones sin redondeo intermedio, las cuatro divisiones son
+
+\begin{equation}
+\begin{aligned}
+\eta_{150}^{\mathrm{resina}}
+ &=\frac{48{,}260869565\ldots\times10^6}{1{,}978609625\ldots\times10^6}
+ =24{,}391304\ldots~\microah,\\
+\eta_{300}^{\mathrm{resina}}
+ &=\frac{39{,}230769230\ldots\times10^6}{1{,}818181818\ldots\times10^6}
+ =21{,}576923\ldots~\microah,\\
+\eta_{150}^{\mathrm{vidrio}}
+ &=\frac{0{,}965217391\ldots\times10^6}{1{,}978609625\ldots\times10^6}
+ =0{,}487826\ldots~\microah,\\
+\eta_{300}^{\mathrm{vidrio}}
+ &=\frac{0{,}784615384\ldots\times10^6}{1{,}818181818\ldots\times10^6}
+ =0{,}431538\ldots~\microah.
+\end{aligned}
+\end{equation}
+
+Como comprobación independiente, al sustituir
+\(f_{\mathrm{h}}=V_{\mathrm{h}}/(V_{\mathrm{h}}+r\cdot V_{\mathrm{t}})\), el
+volumen hepático no tumoral se cancela y queda
+
+\begin{equation}
+\eta=\frac{N_{\microesfera,\mathrm{total}}\cdot V_{\mathrm{lob}}}
+{2\cdot\left(V_{\mathrm{h}}+r\cdot V_{\mathrm{t}}\right)}.
+\label{eq:gulec_eta_directa}
+\end{equation}
+
+Por ejemplo, para resina, los denominadores expresados en
+\(\mathrm{mm}^3\) dan
+\[
+\frac{\left(60\times10^6~\microesfera\right)\cdot
+\left(1{,}87~\mathrm{mm}^3/\text{lobulillo}\right)}
+{\left(2~\mathrm{ah}/\text{lobulillo}\right)\cdot
+\left(2300~\mathrm{cm}^3\right)\cdot
+\left(1000~\mathrm{mm}^3/\mathrm{cm}^3\right)}
+=24{,}391304\ldots~\microah
+\]
+y
+\[
+\frac{\left(60\times10^6~\microesfera\right)\cdot
+\left(1{,}87~\mathrm{mm}^3/\text{lobulillo}\right)}
+{\left(2~\mathrm{ah}/\text{lobulillo}\right)\cdot
+\left(2600~\mathrm{cm}^3\right)\cdot
+\left(1000~\mathrm{mm}^3/\mathrm{cm}^3\right)}
+=21{,}576923\ldots~\microah.
+\]
+Para vidrio se divide cada resultado por 50.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Trazabilidad de las cargas para \(3~\mathrm{GBq}\). Las dos columnas
+centrales de carga distinguen el cálculo con fracciones completas del
+cálculo que usa primero \(f_{\mathrm{h}}=0{,}80\) o \(0{,}65\). Ambas cargas
+se expresan en \(\microah\). La última columna identifica el escenario
+publicado, no una igualdad exacta con el cociente
+calculado.}\label{tab:origen_modelos_3gbq}
+\begin{tabularx}{\textwidth}{@{}c l c Y Y c@{}}
+\toprule
+\(V_{\mathrm{t}}~(\mathrm{cm}^3)\) & Tipo & \(f_{\mathrm{h}}\) tabulado
+(adimensional) & \(\eta~(\microah)\), fracción completa &
+\(\eta~(\microah)\), fracción tabulada & Modelo \\
+\midrule
+150 & Resina & 0,80 & 24,391304 & \(48/1{,}978610\simeq24{,}259459\) & 24 \\
+300 & Resina & 0,65 & 21,576923 & \(39/1{,}818182\simeq21{,}450000\) & 22 \\
+150 & Vidrio & 0,80 & 0,487826 & \(0{,}96/1{,}978610\simeq0{,}485189\) & \(1/2\) \\
+300 & Vidrio & 0,65 & 0,431538 & \(0{,}78/1{,}818182\simeq0{,}429000\) & \(1/2\) \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\footnotesize Los volúmenes tumorales se expresan en \(\mathrm{cm}^3\). En las
+divisiones de la quinta columna, numeradores y denominadores están en
+millones; se han conservado los denominadores completos para obtener los
+resultados mostrados.
+\end{table}
+
+\textbf{El paso al escenario discreto debe distinguirse del cálculo de la
+media.} Las cargas de resina calculadas sin redondeos intermedios son
+compatibles con representar 24 y 22 microesferas por tracto. Sin embargo,
+\(21{,}450000\), obtenido al usar primero el recuento tabulado de 39 millones,
+no se redondea al entero más próximo como 22. El artículo especifica el
+escenario 22, pero no documenta una secuencia completa de redondeos que
+permita identificarla de manera unívoca a partir de cada cifra impresa.
+Por eso no se presenta aquí la antigua expresión
+\(21{,}4\simeq22\) como una cuenta exacta o un redondeo aritmético ordinario.
+
+Para vidrio, tanto \(0{,}487826\ldots\) como \(0{,}431538\ldots\) se
+representan en el trabajo mediante una microesfera cada dos tractos:
+\(\eta_M=1/2\). Es una configuración geométrica idealizada; no significa que
+cada arteriola contenga media microesfera ni que la segunda media calculada
+sea exactamente 0,5. La carga media continua estimada a partir de la actividad
+y la carga de referencia del escenario discreto son magnitudes relacionadas,
+pero distintas.
+
+\textbf{No se calcula aquí una carga por arteriola tumoral.} El reparto T/N
+proporciona el número de microesferas en tumor, pero no su número de
+arteriolas ni su arquitectura vascular. No corresponde dividir el recuento
+tumoral por las arteriolas del hígado no tumoral, ni aplicar sin justificación
+la geometría lobulillar sana al tumor.
+
+\subsubsection{Reconstrucción de la dosis: magnitudes, unidades y alcance}
+
+\textbf{En esta sección, ``reconstruir la dosis'' no significa reconstruir un
+mapa tridimensional de dosis a partir de imágenes.} Significa repetir, con las
+ecuaciones y los datos numéricos impresos en el artículo, el cálculo de sus
+dosis medias macroscópicas. Las dosis microestructurales constituyen un segundo
+problema: requieren las salidas y la normalización del transporte Monte Carlo.
+
+La reconstrucción debe leerse de izquierda a derecha y sin mezclar magnitudes.
+Primero se reparte una \emph{actividad} en \(\mathrm{GBq}\); después esa
+actividad se divide por una \emph{masa} en \(\mathrm{kg}\) para calcular una
+dosis media en \(\mathrm{Gy}\). El número de microesferas y el escenario
+geométrico se obtienen en una rama posterior del cálculo, pero no sustituyen
+la división por masa.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Magnitudes y unidades empleadas en la reconstrucción de dosis de
+Gulec \textit{et al.} (2010).}\label{tab:unidades_reconstruccion_gulec}
+\begin{tabularx}{\textwidth}{@{}l c c Y@{}}
+\toprule
+Magnitud & Símbolo & Unidad & Significado \\
+\midrule
+Actividad administrada & \(A_{\mathrm{adm}}\) & \(\mathrm{GBq}\) &
+Actividad total de \(^{90}\mathrm{Y}\) antes del reparto. \\
+Actividad compartimental & \(A_{\mathrm{h}},A_{\mathrm{t}}\) & \(\mathrm{GBq}\) &
+Actividad asignada al hígado no tumoral o al tumor. \\
+Masa compartimental & \(m_{\mathrm{h}},m_{\mathrm{t}}\) & \(\mathrm{kg}\) &
+Masa en la que se promedia la energía absorbida. \\
+Fracción de captación & \(f_{\mathrm{h}},f_{\mathrm{t}}\) & 1 &
+Fracción adimensional de la actividad administrada. \\
+Coeficiente dosimétrico & \(K_{90}\) &
+\(\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\) &
+Coeficiente que convierte actividad por masa en dosis absorbida. \\
+Dosis absorbida media & \(D\) &
+\(\mathrm{Gy}=\mathrm{J}\cdot\mathrm{kg}^{-1}\) &
+Energía absorbida por unidad de masa. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En el ejemplo se utiliza
+
+\begin{equation}
+K_{90}=50~\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}.
+\label{eq:coeficiente_dosis_gulec}
+\end{equation}
+
+Este coeficiente ya reúne, para el cálculo macroscópico del artículo, la
+energía emitida por el radionucleido y su integración durante el decaimiento
+físico. Por eso, en las ecuaciones compartimentales no debe multiplicarse otra
+vez por la vida media ni por el número total de desintegraciones. Su función es
+convertir directamente una concentración de actividad en dosis:
+
+\begin{equation}
+K_{90}\cdot\frac{A}{m}
+=\left(50~\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\right)
+\cdot\frac{A~(\mathrm{GBq})}{m~(\mathrm{kg})}.
+\label{eq:uso_coeficiente_dosis_gulec}
+\end{equation}
+
+La cancelación dimensional que debe verificarse en toda dosis media es
+
+\begin{equation}
+[D]
+=\frac{[K_{90}]\cdot[A]}{[m]}
+=\frac{\left(\mathrm{Gy}\cdot\mathrm{kg}\cdot
+\mathrm{GBq}^{-1}\right)\cdot\mathrm{GBq}}{\mathrm{kg}}
+=\mathrm{Gy}.
+\label{eq:unidad_dosis_gulec}
+\end{equation}
+
+La cadena reproducible es
+
+\begin{equation}
+\boxed{\ (T/N,m_{\mathrm{h}},m_{\mathrm{t}})
+\longrightarrow(f_{\mathrm{h}},f_{\mathrm{t}})
+\longrightarrow(A_{\mathrm{h}},A_{\mathrm{t}})
+\begin{cases}
+\longrightarrow(D_{\mathrm{h}},D_{\mathrm{t}}),\\
+\longrightarrow(N_{\microesfera,\mathrm{h}},N_{\microesfera,\mathrm{t}})
+\longrightarrow\eta\longrightarrow M.
+\end{cases}\ }.
+\label{eq:cadena_reconstruccion_dosis}
+\end{equation}
+
+La rama superior produce dosis medias compartimentales en \(\mathrm{Gy}\).
+La rama inferior produce recuentos de microesferas y permite elegir una
+configuración microanatómica. Elegir el escenario \(M\) no genera
+automáticamente las dosis de sus estructuras. Para aclarar el
+alcance de la reconstrucción de las Tablas~2--5, deben distinguirse además
+los siguientes cálculos~\cite{gulec2010}:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Niveles de cálculo que no deben confundirse al reconstruir la
+dosis.}\label{tab:niveles_reconstruccion_dosis}
+\begin{tabularx}{\textwidth}{@{}l Y Y c@{}}
+\toprule
+Nivel & Entrada principal & Resultado & Unidad final \\
+\midrule
+No compartimental & Actividad total y masa total & Dosis media global &
+\(\mathrm{Gy}\) \\
+Compartimental & Actividad y masa de cada compartimento & Dosis media del
+hígado no tumoral o del tumor & \(\mathrm{Gy}\) \\
+Microesferas & Actividad y actividad por microesfera & Número de
+microesferas & \(\microesfera\) \\
+Estructural Monte Carlo & Geometría, fuentes, espectro y normalización física &
+Dosis de cada microestructura & \(\mathrm{Gy}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Columna no compartimental.} Su dosis media de referencia
+  se obtiene mediante la ecuación 1 del artículo, con el coeficiente de
+  \(K_{90}=50~\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\):
+  \[
+  D_{\mathrm{global}}
+  =K_{90}\cdot\frac{A_{\mathrm{adm}}\cdot(1-\mathrm{LSF})}
+  {m_{\mathrm{total}}}
+  =\left(50~\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\right)
+  \cdot\frac{\left(3~\mathrm{GBq}\right)\cdot(1-0)}{2~\mathrm{kg}}
+  =75~\mathrm{Gy}.
+  \]
+  Esta referencia trata los \(2~\mathrm{kg}\) como un único compartimento;
+  no es el reparto tumoral selectivo con \(T/N=3\).
+  \item \textbf{Dosis compartimentales.} Las ecuaciones 3 y 5 del artículo
+  utilizan las actividades de cada compartimento:
+  \[
+  D_{\mathrm{h}}=K_{90}\cdot\frac{A_{\mathrm{h}}}{m_{\mathrm{h}}},
+  \qquad
+  D_{\mathrm{t}}=K_{90}\cdot\frac{A_{\mathrm{t}}}{m_{\mathrm{t}}}.
+  \]
+  Aquí \(A_{\mathrm{h}}\) y \(A_{\mathrm{t}}\) se expresan en
+  \(\mathrm{GBq}\), mientras que \(m_{\mathrm{h}}\) y
+  \(m_{\mathrm{t}}\) se expresan en \(\mathrm{kg}\); por la
+  ecuación~\eqref{eq:unidad_dosis_gulec}, los resultados están en
+  \(\mathrm{Gy}\). Con las masas y fracciones completas de esta
+  reconstrucción, las sustituciones son
+  \[
+  \begin{aligned}
+  V_{\mathrm{t}}=150~\mathrm{cm}^3:\quad
+  D_{\mathrm{h}}&=\left(50~\mathrm{Gy}\cdot\mathrm{kg}\cdot
+  \mathrm{GBq}^{-1}\right)\cdot
+  \frac{2{,}413043478\ldots~\mathrm{GBq}}{1{,}85~\mathrm{kg}}
+  =65{,}217391\ldots~\mathrm{Gy},\\
+  D_{\mathrm{t}}&=\left(50~\mathrm{Gy}\cdot\mathrm{kg}\cdot
+  \mathrm{GBq}^{-1}\right)\cdot
+  \frac{0{,}586956521\ldots~\mathrm{GBq}}{0{,}15~\mathrm{kg}}
+  =195{,}652173\ldots~\mathrm{Gy},\\
+  V_{\mathrm{t}}=300~\mathrm{cm}^3:\quad
+  D_{\mathrm{h}}&=\left(50~\mathrm{Gy}\cdot\mathrm{kg}\cdot
+  \mathrm{GBq}^{-1}\right)\cdot
+  \frac{1{,}961538461\ldots~\mathrm{GBq}}{1{,}70~\mathrm{kg}}
+  =57{,}692307\ldots~\mathrm{Gy},\\
+  D_{\mathrm{t}}&=\left(50~\mathrm{Gy}\cdot\mathrm{kg}\cdot
+  \mathrm{GBq}^{-1}\right)\cdot
+  \frac{1{,}038461538\ldots~\mathrm{GBq}}{0{,}30~\mathrm{kg}}
+  =173{,}076923\ldots~\mathrm{Gy}.
+  \end{aligned}
+  \]
+  En ambos casos se verifica
+  \[
+  \frac{D_{\mathrm{t}}}{D_{\mathrm{h}}}
+  =\frac{A_{\mathrm{t}}/m_{\mathrm{t}}}
+  {A_{\mathrm{h}}/m_{\mathrm{h}}}=r=3.
+  \]
+  Esto significa que la energía absorbida por unidad de masa es tres veces
+  mayor en el tumor; no significa que el tumor absorba tres veces la energía
+  total del hígado no tumoral. Las dosis medias son iguales para resina y
+  vidrio si se fijan
+  la misma actividad y el mismo reparto; sus distribuciones microscópicas
+  no tienen por qué ser iguales.
+  \item \textbf{Dosis estructurales.} Las dosis de arteriola, ductillo,
+  vénula portal, parénquima y vénula central se obtienen mediante transporte
+  Monte Carlo para la geometría, las fuentes y las condiciones de contorno
+  elegidas. Para una estructura \(s\), la definición física fundamental es
+  \[
+  D_s=\frac{E_{\mathrm{dep},s}}{m_s},
+  \qquad
+  [D_s]=\frac{\mathrm{J}}{\mathrm{kg}}=\mathrm{Gy},
+  \]
+  donde \(E_{\mathrm{dep},s}\) es la energía depositada en \(\mathrm{J}\) y
+  \(m_s\) es la masa de la estructura en \(\mathrm{kg}\).
+
+  El artículo informa que el tally F6 de MCNPX entrega una energía específica
+  media por historia simulada. Si se representa mediante
+
+  \begin{equation}
+  \overline{\varepsilon}_s
+  \quad\left[\frac{\mathrm{MeV}}{\mathrm{g}\cdot\text{partícula fuente}}\right],
+  \label{eq:salida_f6_mcnpx}
+  \end{equation}
+
+  todavía no se tiene la dosis total del tratamiento: falta escalar la respuesta
+  por partícula al número físico de electrones emitidos. Bajo el supuesto de
+  decaimiento físico completo, sin eliminación biológica, ese número es
+
+  \begin{equation}
+  N_e=\int_0^{\infty}A_0\cdot e^{-\lambda t}\,\mathrm{d}t
+  =\frac{A_0}{\lambda}
+  =\frac{A_0\cdot T_{1/2}}{\ln 2},
+  \label{eq:numero_electrones_decaimiento}
+  \end{equation}
+
+  donde \(A_0\) se expresa en
+  \(\mathrm{Bq}=\mathrm{s}^{-1}\), \(T_{1/2}\) en \(\mathrm{s}\),
+  \(\lambda\) en \(\mathrm{s}^{-1}\) y \(N_e\) es un recuento
+  adimensional de electrones de decaimiento. Para la vida media física usada
+  en el artículo, \(T_{1/2}/\ln 2\simeq3{,}324\times10^5~\mathrm{s}\), por
+  lo que
+
+  \begin{equation}
+  N_e\simeq
+  A_0~(\mathrm{s}^{-1})\cdot
+  3{,}324\times10^5~\mathrm{s}.
+  \label{eq:numero_electrones_numerico}
+  \end{equation}
+
+  Por ejemplo, una actividad inicial de
+  \(1~\mathrm{MBq}=10^6~\mathrm{s}^{-1}\) representa, al integrar todo el
+  decaimiento físico,
+
+  \begin{equation}
+  N_e\simeq
+  10^6~\mathrm{s}^{-1}\cdot3{,}324\times10^5~\mathrm{s}
+  =3{,}324\times10^{11}\ \text{electrones}.
+  \label{eq:ejemplo_electrones_un_mbq}
+  \end{equation}
+
+  La conversión dimensional de la salida Monte Carlo a dosis es entonces
+
+  \begin{equation}
+  D_s
+  =\overline{\varepsilon}_s\cdot N_e\cdot
+  \left(1{,}602176634\times10^{-10}~
+  \frac{\mathrm{Gy}}{\mathrm{MeV}\cdot\mathrm{g}^{-1}}\right),
+  \label{eq:conversion_f6_a_gy}
+  \end{equation}
+
+  porque
+  \(1~\mathrm{MeV}\cdot\mathrm{g}^{-1}
+  =1{,}602176634\times10^{-10}~\mathrm{Gy}\). En forma explícita,
+
+  \begin{equation}
+  \frac{\mathrm{MeV}}{\mathrm{g}\cdot\text{partícula}}
+  \cdot\text{partícula}
+  \cdot\frac{\mathrm{Gy}}{\mathrm{MeV}\cdot\mathrm{g}^{-1}}
+  =\mathrm{Gy}.
+  \label{eq:cancelacion_unidades_f6}
+  \end{equation}
+
+  MCNPX determina \(\overline{\varepsilon}_s\) a partir de la geometría, la
+  posición de las fuentes, el espectro beta de \(^{90}\mathrm{Y}\), el
+  transporte de partículas y el fuego cruzado entre lobulillos. Por tanto, las
+  dosis estructurales publicadas no pueden reconstruirse numéricamente sin los
+  tallies F6 originales, sus incertidumbres estadísticas y la normalización de
+  cada geometría. Dividir \(A/a_{\microesfera}\) produce un recuento en
+  \(\microesfera\), no una dosis en \(\mathrm{Gy}\); multiplicar por \(T/N\)
+  tampoco sustituye el transporte. En vidrio, las tablas distinguen las
+  estructuras portales con y sin microesfera.
+\end{enumerate}
+
+Como referencia concreta, para resina y \(150~\mathrm{cm}^3\) de tumor la
+Tabla~2 informa una dosis hepática estructural de \(64~\mathrm{Gy}\), junto
+con \(188~\mathrm{Gy}\) en la arteria hepática, \(112~\mathrm{Gy}\) en el
+ductillo biliar, \(109~\mathrm{Gy}\) en la vénula portal,
+\(63~\mathrm{Gy}\) en el parénquima y \(59~\mathrm{Gy}\) en la vénula
+central. Para \(300~\mathrm{cm}^3\), la Tabla~3 informa respectivamente
+\(56\), \(167\), \(100\), \(97\), \(56\) y \(52~\mathrm{Gy}\). Estos valores
+son salidas del transporte Monte Carlo, no resultados directos de dividir la
+actividad hepática por su masa.
+
+La normalización posterior mediante SAND y RSAND, explicada en la sección
+siguiente, permite comparar esas respuestas y emplear factores relativos en
+3Dosim. Ese procedimiento constituye otro nivel de descripción: no reconstruye
+retroactivamente la energía depositada de una simulación Monte Carlo de 2010 a
+partir de una única dosis media.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Dosis compartimentales recalculadas con las masas adoptadas, las
+fracciones no redondeadas y \(K_{90}=50~
+\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\).}%
+\label{tab:dosis_recalculadas_gulec}
+\begin{tabular}{@{}c l c c c c@{}}
+\toprule
+\(V_{\mathrm{t}}\) (\(\mathrm{cm}^3\)) & Compartimento &
+\(m\) (\(\mathrm{kg}\)) & \(f\) (1) & \(A\) (\(\mathrm{GBq}\)) &
+\(D\) (\(\mathrm{Gy}\)) \\
+\midrule
+150 & Hígado no tumoral & 1,85 & 0,804348 & 2,413043 & 65,217 \\
+150 & Tumor             & 0,15 & 0,195652 & 0,586957 & 195,652 \\
+300 & Hígado no tumoral & 1,70 & 0,653846 & 1,961538 & 57,692 \\
+300 & Tumor             & 0,30 & 0,346154 & 1,038462 & 173,077 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Comparación con las cifras publicadas.}
+La copia local de las Tablas~2--5 consigna
+\(A_{\mathrm{h}}=2{,}4~\mathrm{GBq}\) y
+\(D_{\mathrm{h}}=63~\mathrm{Gy}\) para \(150~\mathrm{cm}^3\), y
+\(A_{\mathrm{h}}=1{,}95~\mathrm{GBq}\) y
+\(D_{\mathrm{h}}=56~\mathrm{Gy}\) para \(300~\mathrm{cm}^3\). También
+consigna \(D_{\mathrm{t}}=167~\mathrm{Gy}\) en ambos casos. Las actividades
+tumorales impresas no aparecen como una fila independiente; se obtienen aquí
+como los complementos \(3-2{,}4=0{,}6~\mathrm{GBq}\) y
+\(3-1{,}95=1{,}05~\mathrm{GBq}\).
+
+Para cuantificar la diferencia se define
+
+\begin{equation}
+\Delta_{\mathrm{rel}}
+=\frac{D_{\mathrm{recalc}}-D_{\mathrm{pub}}}{D_{\mathrm{pub}}}
+\cdot100\%.
+\label{eq:diferencia_dosis_publicada}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparación entre la reconstrucción y las dosis publicadas.
+\(D_{A\mathrm{tab}}\) usa la actividad hepática tabulada o su complemento
+tumoral, pero conserva las masas adoptadas en este informe.}%
+\label{tab:comparacion_dosis_publicada_gulec}
+\begin{tabular}{@{}c l c c c c@{}}
+\toprule
+\(V_{\mathrm{t}}\) (\(\mathrm{cm}^3\)) & Compartimento &
+\(D_{\mathrm{recalc}}\) (\(\mathrm{Gy}\)) &
+\(D_{A\mathrm{tab}}\) (\(\mathrm{Gy}\)) &
+\(D_{\mathrm{pub}}\) (\(\mathrm{Gy}\)) &
+\(\Delta_{\mathrm{rel}}\) (\(\%\)) \\
+\midrule
+150 & Hígado no tumoral & 65,217  & 64,865 & 63  & +3,52 \\
+150 & Tumor             & 195,652 & 200,000 & 167 & +17,16 \\
+300 & Hígado no tumoral & 57,692  & 57,353 & 56  & +3,02 \\
+300 & Tumor             & 173,077 & 175,000 & 167 & +3,64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La columna \(D_{A\mathrm{tab}}\) muestra que redondear primero la actividad
+tampoco reproduce las dosis impresas. La discrepancia más evidente es
+
+\begin{equation}
+\left(50~\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\right)
+\cdot\frac{0{,}6~\mathrm{GBq}}{0{,}15~\mathrm{kg}}
+=200~\mathrm{Gy}\neq167~\mathrm{Gy}.
+\label{eq:discrepancia_tumor_150}
+\end{equation}
+
+Como control inverso, se puede calcular qué masa o qué coeficiente serían
+necesarios para reproducir cada dosis publicada. Se denotan mediante
+\(m_{\mathrm{imp}}\), \(K_{\mathrm{imp}}\) y \(m_{\mathrm{adop}}\) la masa
+implícita, el coeficiente implícito y la masa adoptada, respectivamente:
+
+\begin{equation}
+m_{\mathrm{imp}}
+=K_{90}\cdot\frac{A_{\mathrm{tab}}}{D_{\mathrm{pub}}},
+\qquad
+K_{\mathrm{imp}}
+=D_{\mathrm{pub}}\cdot\frac{m_{\mathrm{adop}}}{A_{\mathrm{tab}}}.
+\label{eq:diagnostico_inverso_dosis}
+\end{equation}
+
+La primera expresión produce \(\mathrm{kg}\); la segunda produce
+\(\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Diagnóstico inverso de las cifras publicadas. Los valores implícitos
+son controles algebraicos y no se adoptan como nuevos datos físicos.}%
+\label{tab:diagnostico_inverso_dosis}
+\begin{tabular}{@{}c l c c c@{}}
+\toprule
+\(V_{\mathrm{t}}\) (\(\mathrm{cm}^3\)) & Compartimento &
+\(m_{\mathrm{adop}}\) (\(\mathrm{kg}\)) &
+\(m_{\mathrm{imp}}\) (\(\mathrm{kg}\)) &
+\(K_{\mathrm{imp}}\)
+(\(\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\)) \\
+\midrule
+150 & Hígado no tumoral & 1,85 & 1,9048 & 48,5625 \\
+150 & Tumor             & 0,15 & 0,1796 & 41,7500 \\
+300 & Hígado no tumoral & 1,70 & 1,7411 & 48,8205 \\
+300 & Tumor             & 0,30 & 0,3144 & 47,7143 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Si las cuatro filas provinieran exactamente de las masas adoptadas y de un
+único coeficiente de \(50~
+\mathrm{Gy}\cdot\mathrm{kg}\cdot\mathrm{GBq}^{-1}\), las masas implícitas
+coincidirían con las masas adoptadas y los cuatro coeficientes implícitos
+coincidirían entre sí. No ocurre así, especialmente en la dosis tumoral del
+caso de \(150~\mathrm{cm}^3\). Con la información disponible no puede
+determinarse si intervienen redondeos adicionales, datos de entrada no
+impresos o una inconsistencia de transcripción. No se introducen masas ni
+correcciones no documentadas para forzar las igualdades.
+
+Existe además una inconsistencia en la transcripción local de la fila de
+recuentos de las tablas de vidrio: la Tabla~4 muestra 60 y 48 millones en las
+columnas no compartimental y compartimental, mientras que su columna
+estructural muestra 0,96 millones; la Tabla~5 conserva 60 millones en la
+columna no compartimental. Con \(2500~\mathrm{Bq}\) por microesfera, las
+cuentas correspondientes son \(3\times10^9/2500=1{,}2\times10^6\),
+\(2{,}4\times10^9/2500=0{,}96\times10^6\) y
+\(1{,}95\times10^9/2500=0{,}78\times10^6\). Se señalan estas discrepancias
+sin atribuirlas definitivamente al artículo impreso: el archivo consultado,
+\path{base_conocimiento/manuel-gulec/301.full.md}, es una conversión de PDF
+a texto y requiere cotejo visual con el original antes de afirmar una errata.
+
+En síntesis, los recuentos de 48 y 39 millones para resina y de 0,96 y
+0,78 millones para vidrio se reconstruyen con las fracciones hepáticas
+\emph{tabuladas}; sus complementos tumorales son 12 y 21 millones y 0,24 y
+0,42 millones, respectivamente. La geometría del hígado no tumoral permite
+estimar después las cargas medias que motivan los escenarios 24, 22 y
+\(1/2\). Los escenarios \(1/12\) y \(6/16\) no se derivan de esta actividad
+de referencia; fueron incorporados en 2014 como configuraciones hipotéticas
+de baja carga.
+
+\section{Magnitud de dosis publicada y uso por 3Dosim}
+
+La comunicación de 2014 expresa sus resultados mediante la dosis normalizada
+por actividad específica, SAND, y su valor relativo, RSAND. Para una estructura
+\(s\), una clase geométrica \(g\) y un modelo \(M\), el factor relativo puede
+escribirse como
+
+\begin{equation}
+R_{s,g}^{(M)}
+=\frac{\mathrm{SAND}_{s,g}^{(M)}}{\mathrm{SAND}_{\infty}},
+\label{eq:rsand}
+\end{equation}
+
+donde \(R_{s,g}^{(M)}\) es el RSAND publicado, \(s\) identifica la estructura
+microanatómica, \(g\) identifica su posición o clase dentro del modelo,
+\(M\) identifica el escenario de ocupación, \(\mathrm{SAND}_{s,g}^{(M)}\) es
+la dosis por unidad de actividad específica para esa estructura y
+\(\mathrm{SAND}_{\infty}\) es el valor de referencia del radionucleido cuando
+se absorbe toda la energía emitida. La fuente informa
+\(\mathrm{SAND}_{\infty}=49{,}72~
+\mathrm{Gy}\cdot\mathrm{MBq}^{-1}\cdot\mathrm{g}\) para \(^{90}\mathrm{Y}\).
+
+En la fuente de 2014, la dosis se expresa como
+
+\begin{equation}
+D_{s,g}^{(M)}
+=R_{s,g}^{(M)}\cdot\mathrm{SAND}_{\infty}\cdot A_0,
+\label{eq:dosis_fuente_2014}
+\end{equation}
+
+donde \(D_{s,g}^{(M)}\) es la dosis absorbida media de la estructura,
+\(A_0\) es la actividad específica inicial adoptada y los demás símbolos
+mantienen el significado de la ecuación~\eqref{eq:rsand}. En esta expresión,
+\(R_{s,g}^{(M)}\) es adimensional,
+\(\mathrm{SAND}_{\infty}\) se expresa en
+\(\mathrm{Gy}\cdot\mathrm{MBq}^{-1}\cdot\mathrm{g}\),
+\(A_0\) en \(\mathrm{MBq}\cdot\mathrm{g}^{-1}\) y el resultado
+\(D_{s,g}^{(M)}\) en \(\mathrm{Gy}\).
+
+3Dosim reutiliza el factor relativo sobre una dosis media de referencia obtenida
+para el vóxel. Esta operación conserva el carácter relativo de los factores, pero
+es una reducción de las tablas completas de 2014: los modelos originales
+contienen posiciones, capas y, en algunos casos, composiciones de microesfera
+diferentes.
+
+\section{Relación entre el vóxel, la carga media y el modelo}
+
+\subsection{Notación utilizada}
+
+La Tabla~\ref{tab:notacion} reúne los símbolos necesarios para evitar que una
+misma letra represente magnitudes diferentes.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Notación del desarrollo voxelizado.}\label{tab:notacion}
+\begin{tabularx}{\textwidth}{@{}P{0.17\textwidth} P{0.20\textwidth} Y@{}}
+\toprule
+Símbolo & Unidad & Definición \\
+\midrule
+\(v\) & Índice; sin unidad & Índice del vóxel de la imagen. \\
+\(M\) & Etiqueta; sin unidad & Modelo discreto seleccionado: \(1/12\),
+\(6/16\), \(1/2\) o \(22\). \\
+\(s\) & Índice; sin unidad & Estructura: arteriola hepática, vénula portal, ductillo biliar,
+parénquima o vénula central. \\
+\(g\) & Clase; sin unidad & Clase geométrica dentro del modelo, por ejemplo estructura de un
+tracto con microesfera o estructura de un tracto sin microesfera. \\
+\(A_v\) & \(\mathrm{Bq}\) & Actividad total contenida en el vóxel \(v\). \\
+\(c_{A,v}\) & \(\mathrm{Bq}\cdot\mathrm{mm}^{-3}\) & Concentración de actividad
+del vóxel \(v\), después de convertirla al sistema de unidades del cálculo. \\
+\(V_v\) & \(\mathrm{mm}^3\) & Volumen del vóxel \(v\). \\
+\(V_{\mathrm{lob}}\) & \(\mathrm{mm}^3\) & Volumen de un lobulillo hepático. \\
+\(a_{\microesfera}\) & \(\mathrm{Bq}/\microesfera\) & Actividad de una microesfera, referida al mismo instante
+que \(A_v\). \\
+\(\nu_{\microesfera,v}\) & \(\microesfera\) & Número esperado, no necesariamente entero, de
+microesferas en el vóxel \(v\). \\
+\(N_{\mathrm{lob},v}\) & lobulillos & Número equivalente de lobulillos
+representados en el vóxel \(v\). \\
+\(\gamma\) & \(\mathrm{ah}/\text{lobulillo}\) & Número efectivo de arteriolas
+hepáticas independientes por lobulillo. \\
+\(N_{\mathrm{ah},v}\) & \(\mathrm{ah}\) & Número de arteriolas hepáticas representadas en el
+vóxel \(v\), según la convención geométrica de la herramienta. \\
+\(\eta_v\) & \(\microah\) & Número medio estimado de microesferas por arteriola hepática en
+el vóxel \(v\). Es la variable que utiliza 3Dosim para seleccionar un modelo. \\
+\(\eta_M\) & \(\microah\) & Carga media propia del modelo discreto \(M\), publicada en 2014. \\
+\(q_M\) & Adimensional & Fracción de arteriolas ocupadas dentro de la geometría discreta del
+modelo \(M\). No es una variable de la ecuación de dosis. \\
+\(\overline{k}_{\mathrm{ocup},M}\) & \(\microesfera/\mathrm{ah}_{\mathrm{ocup}}\) &
+Número medio de microesferas entre las arteriolas ocupadas. \\
+\(R_{s,g}^{(M)}\) & Adimensional & Factor de dosis relativa o RSAND. \\
+\(D_{\mathrm{ref},v}\), \(D_{s,g,v}^{(M)}\) & \(\mathrm{Gy}\) & Dosis de
+referencia del vóxel y dosis estimada en la microestructura, respectivamente. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{De la actividad del vóxel al número de microesferas}
+
+El tamaño de vóxel adoptado en este informe es
+
+\begin{equation}
+V_v={\bigl(1{,}5~\mathrm{mm}\bigr)}^3=3{,}375~\mathrm{mm}^3.
+\label{eq:volumen_voxel}
+\end{equation}
+
+Si la imagen proporciona una concentración de actividad \(c_{A,v}\), entonces
+
+\begin{equation}
+A_v=c_{A,v}\cdot V_v,
+\label{eq:actividad_voxel_v2}
+\end{equation}
+
+donde \(A_v\) es la actividad total del vóxel, \(c_{A,v}\) es su concentración
+de actividad y \(V_v\) es el volumen definido en la
+ecuación~\eqref{eq:volumen_voxel}. Con la convención de la
+Tabla~\ref{tab:notacion}, la comprobación dimensional es
+\((\mathrm{Bq}\cdot\mathrm{mm}^{-3})\cdot\mathrm{mm}^3=\mathrm{Bq}\).
+
+El número esperado de microesferas se calcula mediante
+
+\begin{equation}
+\nu_{\microesfera,v}=\frac{A_v}{a_{\microesfera}}
+=\frac{c_{A,v}\cdot V_v}{a_{\microesfera}},
+\label{eq:numero_microesferas_v2}
+\end{equation}
+
+donde \(a_{\microesfera}\) es la actividad de una microesfera en el mismo
+instante de referencia que \(A_v\). El símbolo \(\nu\) indica un valor esperado;
+una realización espacial explícita requeriría un número entero de microesferas.
+El cociente \(\mathrm{Bq}/(\mathrm{Bq}/\microesfera)\) entrega el número de
+microesferas del vóxel.
+
+\subsection{Número de arteriolas hepáticas representadas}
+
+Si la herramienta estima primero el número de lobulillos, puede escribirse
+
+\begin{equation}
+N_{\mathrm{lob},v}=\frac{V_v}{V_{\mathrm{lob}}},
+\qquad
+N_{\mathrm{ah},v}=\gamma\cdot N_{\mathrm{lob},v}
+=\gamma\cdot\frac{V_v}{V_{\mathrm{lob}}},
+\label{eq:arteriolas_voxel_v2}
+\end{equation}
+
+donde \(N_{\mathrm{lob},v}\) es el número equivalente de lobulillos en el
+vóxel, \(V_{\mathrm{lob}}\) es el volumen lobulillar adoptado y \(\gamma\) es el
+número efectivo de arteriolas hepáticas independientes por lobulillo. El valor
+de \(\gamma\) debe ser coherente con la forma en que se contabilizan los tractos
+portales compartidos; no debe cambiarse entre la estimación de carga y la
+selección de los factores de 2014.
+
+\subsection{Número medio de microesferas por arteriola}
+
+La carga media estimada en el vóxel es
+
+\begin{equation}
+\eta_v
+=\frac{\nu_{\microesfera,v}}{N_{\mathrm{ah},v}}
+=\frac{A_v\cdot V_{\mathrm{lob}}}
+{a_{\microesfera}\cdot\gamma\cdot V_v}
+=\frac{c_{A,v}\cdot V_{\mathrm{lob}}}
+{a_{\microesfera}\cdot\gamma}.
+\label{eq:eta_voxel_v2}
+\end{equation}
+
+Aquí, \(\eta_v\) es el número medio de microesferas por arteriola hepática
+estimado para el vóxel \(v\); \(\nu_{\microesfera,v}\) es el número esperado de
+microesferas; \(N_{\mathrm{ah},v}\) es el número de arteriolas; y los demás
+símbolos fueron definidos en las ecuaciones anteriores. Por tanto,
+\([\eta_v]=\microesfera/\mathrm{ah}=\microah\).
+
+La cancelación de \(V_v\) en la última expresión ocurre si la concentración de
+actividad y la densidad lobulillar se consideran uniformes dentro del vóxel. El
+tamaño de vóxel sigue siendo necesario para obtener \(A_v\), el número de
+microesferas y el número de arteriolas por separado.
+
+\subsection{Diferencia entre carga media y fracción ocupada}
+
+La fracción de arteriolas ocupadas de un modelo se define como
+
+\begin{equation}
+q_M=\frac{N_{\mathrm{ah,ocup},M}}{N_{\mathrm{ah},M}},
+\label{eq:q_modelo}
+\end{equation}
+
+donde \(N_{\mathrm{ah,ocup},M}\) es el número de arteriolas que contienen al
+menos una microesfera y \(N_{\mathrm{ah},M}\) es el número total de arteriolas
+del recuento del modelo.
+
+Si \(\overline{k}_{\mathrm{ocup},M}\) es el número medio de microesferas entre
+las arteriolas que sí están ocupadas, se cumple la identidad de conteo
+
+\begin{equation}
+\eta_M=q_M\cdot\overline{k}_{\mathrm{ocup},M}.
+\label{eq:eta_q_k}
+\end{equation}
+
+Por tanto, \(\eta_M\) y \(q_M\) solo coinciden cuando cada arteriola ocupada
+contiene exactamente una microesfera, es decir, cuando
+\(\overline{k}_{\mathrm{ocup},M}=1\). Esa condición se cumple en los modelos
+fraccionarios \(1/12\), \(6/16\) y \(1/2\) tal como se interpretan en la
+geometría de 2014. No se cumple en el modelo 22: en el caso homogéneo descrito
+por la fuente, \(q_{22}=1\) y
+\(\overline{k}_{\mathrm{ocup},22}=22\), de modo que
+\(\eta_{22}=1\cdot22=22~\microah\).
+
+La variable \(q_M\) se utiliza aquí para explicar la geometría del escenario;
+no se utiliza para promediar dosis de estructuras con y sin microesferas.
+
+\subsection{Relación completa entre la carga media y el modelo seleccionado}
+
+\origen{Las cargas de referencia y las geometrías proceden de Sztejnberg y
+Gulec (2014). Los intervalos de selección son una convención propia de la
+implementación de 3Dosim y no fueron propuestos en la comunicación.}
+
+La Tabla~\ref{tab:relacion_eta_modelo} es la tabla central de este informe. En
+ella se separan tres conceptos: la carga continua estimada en el vóxel
+\(\eta_v\), el modelo discreto seleccionado \(M\) y la carga de referencia de
+ese modelo \(\eta_M\).
+
+\begin{landscape}
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Relación entre el número medio estimado de microesferas por arteriola
+y el modelo discreto utilizado por 3Dosim.}\label{tab:relacion_eta_modelo}
+\begin{tabularx}{\linewidth}{@{}P{0.13\linewidth} P{0.08\linewidth}
+P{0.18\linewidth} P{0.14\linewidth} P{0.10\linewidth}
+P{0.13\linewidth} Y@{}}
+\toprule
+Carga calculada en el vóxel \(\eta_v~(\microah)\) & Modelo \(M\) & Significado de
+\(m/n\) & Carga del modelo \(\eta_M~(\microah)\) & Fracción ocupada
+\(q_M\) (adimensional) & Microesferas por arteriola ocupada
+\(\overline{k}_{\mathrm{ocup},M}~(\microesfera/\mathrm{ah}_{\mathrm{ocup}})\) &
+Interpretación \\
+\midrule
+\(\eta_v=0\) & Ninguno & No corresponde & 0 & 0 & No corresponde &
+No se selecciona un escenario con fuentes. \\
+\(0<\eta_v\leq0{,}2\) & \(1/12\) & 1 microesfera en 12 arteriolas &
+\(1/12=0{,}0833~\microah\) & \(1/12\) & 1 &
+Modelo de muy baja carga. 3Dosim lo usa como representante del intervalo. \\
+\(0{,}2<\eta_v\leq0{,}4\) & \(6/16\) & 6 microesferas en 16
+arteriolas de la unidad periódica, incluidas las capas alternadas &
+\(6/16=0{,}375~\microah\) & \(6/16=0{,}375\) & 1 &
+Modelo de baja carga con estratos con fuentes y sin fuentes. \\
+\(0{,}4<\eta_v\leq0{,}7\) & \(3/6\equiv1/2\) & 3 microesferas en 6
+arteriolas; es la misma razón que 1 en 2 &
+\(3/6=1/2=0{,}5~\microah\) & \(1/2\) & 1 &
+3Dosim escribe \(3/6\); la fuente de 2014 publica el modelo como \(1/2\). \\
+\(\eta_v>0{,}7\) & \(22\) & 22 microesferas por cada arteriola en el
+modelo homogéneo de referencia & \(22~\microah\) & 1 & 22 &
+Modelo de alta carga adoptado como representante por 3Dosim. La selección no
+significa que la carga calculada \(\eta_v\) se vuelva numéricamente igual a 22. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+La relación operativa se aplica en cuatro pasos:
+
+\begin{enumerate}
+  \item se calcula \(\eta_v\) con la ecuación~\eqref{eq:eta_voxel_v2};
+  \item se localiza \(\eta_v\) en el intervalo de la primera columna de la
+  Tabla~\ref{tab:relacion_eta_modelo};
+  \item se selecciona el modelo discreto \(M\) de la segunda columna;
+  \item se recupera de la tabla correspondiente de 2014 el factor
+  \(R_{s,g}^{(M)}\) de la estructura y clase geométrica solicitadas.
+\end{enumerate}
+
+Es esencial no confundir \(\eta_v\) con \(\eta_M\). La primera magnitud procede
+de los datos del vóxel; la segunda describe la geometría bibliográfica elegida
+como representante. Los umbrales convierten un valor continuo en una de cuatro
+clases, pero no modifican el valor físico estimado para el vóxel.
+
+\subsection{Aplicación del factor de dosis y significado de los subíndices}
+
+Una vez seleccionado el modelo, 3Dosim calcula la dosis de cada clase
+estructural por separado:
+
+\begin{equation}
+D_{s,g,v}^{(M)}=R_{s,g}^{(M)}\cdot D_{\mathrm{lob},v},
+\label{eq:dosis_3dosim_separada}
+\end{equation}
+
+donde:
+
+\begin{itemize}
+  \item \(D_{s,g,v}^{(M)}\) es la dosis de la estructura \(s\), perteneciente a
+  la clase geométrica \(g\), en el vóxel \(v\), para el modelo \(M\);
+  \item \(R_{s,g}^{(M)}\) es el factor RSAND de 2014 seleccionado para esa
+  estructura, clase y modelo;
+  \item \(D_{\mathrm{lob},v}\) es la dosis media lobulillar o dosis de referencia
+  macroscópica asignada al vóxel \(v\);
+  \item \(s\) identifica una estructura microanatómica;
+  \item \(g=\mathrm{con}\) identifica la estructura de un tracto cuya arteriola
+  contiene una microesfera y \(g=\mathrm{sin}\) la estructura de un tracto cuya
+  arteriola no contiene una microesfera;
+  \item \(v\) identifica el vóxel;
+  \item \(M\) identifica el modelo discreto seleccionado.
+\end{itemize}
+
+La comprobación de unidades es directa:
+\([D_{s,g,v}^{(M)}]=[R_{s,g}^{(M)}]\cdot[D_{\mathrm{lob},v}]
+=1\cdot\mathrm{Gy}=\mathrm{Gy}\).
+
+Por ejemplo, para la arteriola hepática del modelo \(1/12\), los dos cálculos
+son
+
+\begin{align}
+D_{\mathrm{ah},\mathrm{con},v}^{(1/12)}
+&=26{,}9\cdot D_{\mathrm{lob},v},
+\label{eq:ejemplo_con_1_12}\\
+D_{\mathrm{ah},\mathrm{sin},v}^{(1/12)}
+&=0{,}7\cdot D_{\mathrm{lob},v}.
+\label{eq:ejemplo_sin_1_12}
+\end{align}
+
+La ecuación~\eqref{eq:ejemplo_con_1_12} describe la arteriola que contiene la
+microesfera y la ecuación~\eqref{eq:ejemplo_sin_1_12} una arteriola sin
+microesfera. Son resultados distintos. \textbf{No se suman ni se combinan
+mediante \(q_M\) para calcular una dosis intermedia.}
+
+El modelo 22 no necesita el subíndice \(g\) en la reducción utilizada por
+3Dosim, porque la configuración de referencia representa todas las arteriolas
+ocupadas. Para la arteriola hepática se escribe
+
+\begin{equation}
+D_{\mathrm{ah},v}^{(22)}=3{,}1\cdot D_{\mathrm{lob},v}.
+\label{eq:ejemplo_modelo_22}
+\end{equation}
+
+La fracción \(q_M\) caracteriza el patrón geométrico del modelo, pero no aparece
+en las ecuaciones~\eqref{eq:dosis_3dosim_separada}--\eqref{eq:ejemplo_modelo_22}.
+Si en el futuro se quisiera obtener un resumen combinado de poblaciones, ese
+resumen debería definirse como una operación de posprocesamiento distinta y no
+como el cálculo de dosis estructural empleado aquí.
+
+\subsection{De la dosis del vóxel a la dosis microestructural: alcance del
+factor relativo}\label{sec:alcance_factor_r}
+
+\origen{La definición de RSAND y las condiciones periódicas proceden de
+Sztejnberg y Gulec (2014). La explicación de su aplicación a una dosis
+voxelizada es una interpretación del procedimiento de 3Dosim, no una
+demostración de su validez para cualquier distribución de actividad.}
+
+\subsubsection{La dosis voxelizada como referencia lobulillar}
+
+El procedimiento parte de la dosis media del vóxel, la adopta como referencia
+lobulillar local y aplica el factor del escenario seleccionado para estimar
+la dosis de cada microestructura:
+
+\begin{equation}
+D_{\mathrm{ref},v}\equiv D_{\mathrm{lob},v}\approx D_{\mathrm{voxel},v},
+\qquad
+D_{s,g,v}^{\mathrm{est},(M)}=R_{s,g}^{(M)}\cdot D_{\mathrm{ref},v}.
+\label{eq:referencia_voxel_estructura}
+\end{equation}
+
+Aquí, \(D_{\mathrm{voxel},v}\) es la dosis media calculada en el vóxel y
+\(D_{s,g,v}^{\mathrm{est},(M)}\) es la estimación estructural; el superíndice
+\(\mathrm{est}\) explicita su carácter aproximado. La igualdad multiplicativa
+define el cálculo implementado, mientras que la identificación de la
+referencia lobulillar con la dosis voxelizada es una hipótesis de
+representación.
+
+El tamaño milimétrico del vóxel motiva esta aproximación, pero no establece
+una identidad anatómica entre vóxel y lobulillo. Con los volúmenes utilizados
+en este informe, \(V_v=3{,}375~\mathrm{mm}^3\) y
+\(V_{\mathrm{lob}}=1{,}87~\mathrm{mm}^3\), el cociente es aproximadamente
+1,80 lobulillos equivalentes por vóxel, no un único lobulillo. Este cociente
+es un recuento volumétrico, no una segmentación anatómica. Adoptar una dosis
+media local como referencia tampoco determina las dosis individuales de las
+arteriolas, los ductillos, las vénulas o el parénquima.
+
+\subsubsection{El factor relativo no es una dosis adicional}
+
+Según las ecuaciones~\eqref{eq:rsand} y~\eqref{eq:dosis_fuente_2014}, para una
+misma actividad específica inicial la definición de la fuente puede escribirse
+como
+
+\begin{equation}
+D_{\infty}=\mathrm{SAND}_{\infty}\cdot A_0,
+\qquad
+R_{s,g}^{(M)}=\frac{D_{s,g}^{(M)}}{D_{\infty}}.
+\label{eq:r_cociente_dosis_referencia}
+\end{equation}
+
+\(D_{\infty}\) es la dosis de referencia definida en la comunicación de
+2014; no es, por definición, cualquier dosis voxelizada de un paciente.
+El factor \(R\) expresa una relación estructural respecto de esa referencia,
+no una contribución aislada de fuego cruzado~\cite{sztejnberg2014}.
+3Dosim traslada esa relación a la referencia local mediante la
+ecuación~\eqref{eq:referencia_voxel_estructura}.
+
+Como ejemplo exclusivamente didáctico, si se adopta
+\(D_{\mathrm{ref},v}=40~\mathrm{Gy}\) y un factor hipotético \(R=3\), la dosis
+estructural estimada es \(120~\mathrm{Gy}\). El resultado significa que la
+estructura recibe tres veces la referencia según el patrón adoptado. No
+significa que se hayan sumado a los 40 Gy dos contribuciones adicionales de
+fuego cruzado. Tampoco implica que todas las estructuras reciban 120 Gy:
+cada una conserva su propio factor y su propia clase geométrica.
+
+\subsubsection{Fuego cruzado y resolución espacial del cálculo}
+
+El fuego cruzado se refiere aquí a la irradiación de una estructura por
+fuentes situadas en otros tractos o lobulillos. Los modelos periódicos
+consideran la contribución de los lobulillos vecinos con el mismo patrón de
+fuentes~\cite{gulec2010,sztejnberg2014,walrand2014}. Que el cálculo
+macroscópico contemple energía procedente de vóxeles vecinos no significa que
+resuelva su distribución entre las microestructuras del vóxel receptor.
+
+\textbf{Aplicar un factor estructural a una dosis media voxelizada no implica,
+por sí mismo, contar dos veces el fuego cruzado.} En el procedimiento reducido,
+la dosis estructural todavía no se ha calculado explícitamente: se estima
+mediante el factor. La distinción relevante es la magnitud obtenida y su
+resolución espacial, no el mero uso de kernels o de Monte Carlo en una etapa
+anterior.
+
+La situación cambia si una simulación representa las microestructuras y las
+fuentes relevantes del entorno y obtiene directamente la dosis media de cada
+estructura. En ese caso, multiplicar nuevamente esa dosis estructural por el
+factor bibliográfico no vuelve a sumar exclusivamente el fuego cruzado, sino
+que modifica el resultado completo. Tal operación requeriría una
+justificación y una calibración específicas; no se deriva de la definición
+de RSAND. Por ello, es más preciso hablar de una \emph{corrección estructural
+adicional no justificada} que de una duplicación literal de energía o dosis.
+
+\subsubsection{Condiciones para trasladar los factores al vóxel}
+
+La principal limitación del procedimiento reducido es la representatividad
+del escenario. La comunicación de 2014 supone la repetición tridimensional
+de la geometría y de la distribución de microesferas hasta distancias del
+orden del alcance de las partículas~\cite{sztejnberg2014}. Al utilizar sus
+factores sobre la dosis local de un paciente se debe examinar:
+
+\begin{itemize}
+  \item la compatibilidad entre la dosis voxelizada adoptada y la
+  normalización de referencia de los factores;
+  \item la correspondencia del tipo de microesfera, la ocupación y la
+  geometría con el escenario seleccionado;
+  \item la representatividad del entorno periódico frente a los gradientes
+  espaciales de actividad y las fuentes vecinas del caso estudiado.
+\end{itemize}
+
+En particular, que cambie la proporción de dosis procedente de fuentes
+locales y vecinas puede modificar la relación entre dosis estructural y
+referencia. Suponer que un único factor conserva esa relación es una
+aproximación que debe evaluarse; no queda demostrada por la similitud del
+tamaño del vóxel con las dimensiones lobulillares. La comparación con un
+cálculo microestructural explícito, bajo condiciones equivalentes, permite
+examinar esta aproximación sin sustituirla por una afirmación de doble
+contabilización.
+
+\clearpage
+\section{Correspondencia de 3Dosim con la comunicación de 2014}
+
+La correspondencia bibliográfica de los cuatro escenarios implementados se
+establece exclusivamente con las Tablas~1--3 de Sztejnberg y Gulec (2014).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Origen en la comunicación de 2014 de los escenarios usados por
+3Dosim.}\label{tab:correspondencia_2014}
+\begin{tabularx}{\textwidth}{@{}P{0.14\textwidth} P{0.20\textwidth}
+P{0.19\textwidth} Y@{}}
+\toprule
+Modelo en 3Dosim & Etiqueta en 2014 & Ubicación en la fuente & Selección
+realizada por la herramienta \\
+\midrule
+\(1/12\) & \(1/12~\microah\) & Tabla 1; microesfera maciza de itrio &
+Se conservan valores representativos para tractos sin microesfera y el tracto
+8, que contiene la microesfera. \\
+\(6/16\) & \(6/16~\microah\) & Tabla 2; microesfera maciza de itrio &
+Se distinguen la capa central con microesferas y la capa intermedia sin
+microesferas. \\
+\(3/6\) & \(1/2~\microah\) & Tabla 3; variantes de resina y vidrio &
+La herramienta escribe una fracción equivalente, \(3/6=1/2\), y conserva los
+valores extremos para estructuras sin y con microesfera. \\
+\(22\) & \(22~\microah\) & Tabla 3; fila de resina para los valores adoptados &
+Se utiliza un único factor por estructura porque el modelo de referencia tiene
+ocupación arteriolar homogénea. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los factores incorporados a 3Dosim se resumen en la
+Tabla~\ref{tab:factores_3dosim_2014}. Los valores de las columnas «sin» y
+«con» se aplican por separado de acuerdo con la clase geométrica \(g\).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Factores adimensionales \(R\) de 2014 seleccionados por
+3Dosim.}\label{tab:factores_3dosim_2014}
+\begin{tabular}{@{}l cc cc cc c@{}}
+\toprule
+& \multicolumn{2}{c}{\(1/12\)} & \multicolumn{2}{c}{\(6/16\)} &
+\multicolumn{2}{c}{\(3/6\equiv1/2\)} & \(22\) \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-8}
+Estructura & Sin & Con & Sin & Con & Sin & Con & Único \\
+\midrule
+Arteriola hepática & 0,7 & 26,9 & 0,8 & 6,9 & 0,9 & 5,5 & 3,1 \\
+Ductillo biliar     & 0,8 & 11,1 & 0,8 & 3,4 & 0,9 & 2,7 & 1,7 \\
+Vénula portal      & 0,8 & 11,5 & 0,8 & 3,3 & 0,9 & 2,6 & 1,7 \\
+Parénquima          & 1,0 & 1,0  & 0,8 & 1,2 & 1,0 & 1,0 & 1,0 \\
+Vénula central     & 0,9 & 0,9  & 0,8 & 1,1 & 0,9 & 0,9 & 0,9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Esta tabla es una reducción orientada a la implementación. La Tabla~1 de 2014
+contiene identificadores individuales de lobulillos y tractos; la Tabla~2
+contiene capas y posiciones; y la Tabla~3 contiene variantes de composición y,
+para algunos casos, intervalos o posiciones medio/extremo. En consecuencia, los
+factores seleccionados deben atribuirse a 2014, pero no deben presentarse como
+si reprodujeran todas las dimensiones de sus tablas originales.
+
+\clearpage
+\section{Modelo de Walrand: fundamentos y aplicación propuesta en 3Dosim}\label{sec:aplicacion_walrand}
+
+Esta sección reúne el análisis del trabajo de Walrand \textit{et al.}, su
+comparación con Gulec--Sztejnberg y las posibilidades de incorporación en
+3Dosim. Se presenta por separado de la verificación de los escenarios de
+2014: la extensión estocástica descrita aquí es una propuesta y no forma
+parte del procedimiento actual de selección discreta de la herramienta.
+El desarrollo comprende el transporte arterial, el atrapamiento de
+microesferas, el cálculo mediante kernels, las clases con y sin microesferas,
+los dos motores de dosis propuestos y sus controles de calidad.
+
+\subsection{Fuente, objetivo y relación con el modelo de Gulec}
+
+Walrand, Hesse, Chiesa, Lhommel y Jamar estudiaron en 2014 cómo el transporte
+de las microesferas a través del árbol arterial puede producir un atrapamiento
+no uniforme y una distribución amplia de dosis entre los lobulillos. El trabajo
+fue publicado en \textit{Journal of Nuclear Medicine}, volumen 55, páginas
+135--140, con DOI \nolinkurl{10.2967/jnumed.113.126839}. El archivo verificado
+se encuentra en
+\path{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md}~\cite{walrand2014}.
+
+El modelo de Walrand no parte de la identificación de microestructuras en una
+imagen clínica. Utiliza la geometría lobulillar desarrollada previamente por
+Gulec \textit{et al.}, pero agrega un árbol arterial sintético y una asignación
+probabilística de las microesferas a los tractos portales~\cite{gulec2010,walrand2014}.
+Por tanto, los dos trabajos describen niveles complementarios:
+
+\begin{itemize}
+  \item Gulec y Sztejnberg caracterizan la dosis de estructuras
+  microanatómicas para configuraciones de fuentes predeterminadas;
+  \item Walrand estudia cómo el transporte arterial puede generar diferentes
+  números de microesferas entre tractos portales y lobulillos.
+\end{itemize}
+
+\subsection{Distribución de las microesferas en el árbol arterial}
+
+El número de microesferas que debe distribuirse se obtiene a partir de la
+actividad y de la actividad por microesfera:
+
+\begin{equation}
+N_{\mu\mathrm{S}}
+=\frac{A_{\mathrm{total}}}{a_{\mu\mathrm{S}}}.
+\label{eq:walrand_numero_microesferas}
+\end{equation}
+
+Walrand analiza un árbol de bifurcaciones en el que cada rama hija recibe una
+probabilidad relativa de transporte. Se consideraron tanto una división
+equiprobable, 50,\%--50,\%, como una división asimétrica, 60,\%--40,\%. Si
+\(\mathcal{C}_{\ell}\) es el camino que conecta el punto de administración con
+el tracto portal terminal \(\ell\), su probabilidad de recibir una microesfera
+puede escribirse como
+
+\begin{equation}
+P_{\ell}
+=\prod_{b\in\mathcal{C}_{\ell}}p_{b,\ell},
+\label{eq:walrand_probabilidad_camino}
+\end{equation}
+
+donde \(p_{b,\ell}\) es la probabilidad asociada con la rama recorrida en la
+bifurcación \(b\). Antes de considerar la embolización, el número
+\(n_{\ell}\) de microesferas que alcanza un tracto determinado sigue la
+distribución binomial empleada por los autores:
+
+\begin{equation}
+\Pr(n_{\ell}=n)
+=\binom{N_{\mu\mathrm{S}}}{n}\cdot
+P_{\ell}^{n}\cdot{(1-P_{\ell})}^{N_{\mu\mathrm{S}}-n}.
+\label{eq:walrand_binomial_tracto}
+\end{equation}
+
+El trabajo utiliza un árbol simplificado con aproximadamente dos millones de
+tractos portales y también un árbol arterial virtual con longitudes de rama
+variables. Para las simulaciones aleatorias se generaron numerosas
+realizaciones de la distribución de microesferas, lo que permitió obtener
+histogramas de dosis entre lobulillos en lugar de un único valor medio
+determinista~\cite{walrand2014}.
+
+El modelo incorpora además una aproximación de la embolización física. La
+probabilidad de que un tracto reciba nuevas microesferas disminuye a medida que
+se llena y se anula aproximadamente al alcanzar 50 microesferas. Las
+probabilidades de los restantes tractos se renormalizan después de cada
+deposición. En el modelo, este mecanismo reduce parcialmente la heterogeneidad
+para las microesferas de resina, cuyo número total es elevado, y tiene un efecto
+menor para las microesferas de vidrio~\cite{walrand2014}.
+
+\subsection{Cálculo de la dosis mediante el kernel de Russell}
+
+Walrand no calcula la dosis mediante los factores \(R\) utilizados por
+3Dosim. Una vez asignadas las posiciones de las microesferas, aplica el kernel
+analítico de Russell. La contribución de una microesfera \(j\), situada en
+\(\mathbf{x}_j\), a un punto \(\mathbf{x}\) se expresa como
+
+\begin{equation}
+D_j(\mathbf{x})
+=\left(0{,}989~\frac{\mathrm{Gy}\cdot\mathrm{mm}^2}{\mathrm{kBq}}\right)\cdot
+\frac{A_j}{{r_j(\mathbf{x})}^{2}},
+\qquad
+r_j(\mathbf{x})=\lVert\mathbf{x}-\mathbf{x}_j\rVert,
+\label{eq:walrand_kernel_russell}
+\end{equation}
+
+donde \(D_j\) se expresa en Gy, \(A_j\) es la actividad de la microesfera en
+kBq, \(r_j\) es la distancia en mm y el coeficiente \(0{,}989\) tiene unidades
+\(\mathrm{Gy}\cdot\mathrm{mm}^2/\mathrm{kBq}\)~\cite{walrand2014}. La dosis total en un
+elemento de cálculo es la suma de las contribuciones de todas las
+microesferas:
+
+\begin{equation}
+D(\mathbf{x})
+=\sum_{j=1}^{N_{\mu\mathrm{S}}}
+\left(0{,}989~\frac{\mathrm{Gy}\cdot\mathrm{mm}^2}{\mathrm{kBq}}\right)\cdot
+\frac{A_j}{\lVert\mathbf{x}-\mathbf{x}_j\rVert^2}.
+\label{eq:walrand_dosis_total}
+\end{equation}
+
+Para una región estructural \(s\), la dosis media puede representarse mediante
+el promedio másico
+
+\begin{equation}
+\overline{D}_s
+=\frac{\displaystyle\sum_{\mathbf{x}\in\Omega_s}
+m(\mathbf{x})\cdot D(\mathbf{x})}
+{\displaystyle\sum_{\mathbf{x}\in\Omega_s}m(\mathbf{x})},
+\label{eq:walrand_dosis_estructura}
+\end{equation}
+
+donde \(\Omega_s\) contiene los elementos pertenecientes a la región
+considerada. La masa \(m(\mathbf{x})\) puede expresarse en cualquier unidad
+coherente, porque se cancela entre numerador y denominador; si
+\(D(\mathbf{x})\) está en Gy, entonces \(\overline{D}_s\) también queda en Gy.
+En las simulaciones estocásticas, las principales salidas se
+presentan para el parénquima, la vénula central y las tríadas portales de los
+lobulillos~\cite{walrand2014}.
+
+\subsection{Alcance de las clases con y sin microesferas}
+
+La distribución de Walrand permite determinar el número de microesferas
+atrapadas en cada tracto. A partir de ese conteo puede establecerse
+
+\begin{equation}
+n_{\ell}=0
+\quad\Longrightarrow\quad
+\text{tracto portal sin microesferas},
+\label{eq:walrand_tracto_sin}
+\end{equation}
+
+\begin{equation}
+n_{\ell}>0
+\quad\Longrightarrow\quad
+\text{tracto portal con microesferas}.
+\label{eq:walrand_tracto_con}
+\end{equation}
+
+Esta clasificación se refiere al tracto portal sintético y no implica que todas
+sus microestructuras contengan microesferas. Las fuentes se localizan en la
+arteriola hepática; la vénula portal y el conducto biliar se consideran
+estructuras vecinas pertenecientes a la misma tríada.
+
+El análisis estocástico publicado por Walrand diferencia principalmente entre
+tractos con y sin microesferas y no proporciona, para cada realización, una
+separación completa de \(D_{\mathrm{ah}}\), \(D_{\mathrm{vp}}\) y
+\(D_{\mathrm{db}}\). Por ello, no puede compararse directamente cada una de las
+columnas «con» y «sin» de 3Dosim con una salida equivalente del trabajo de
+Walrand. La diferenciación interna de la tríada portal debe conservarse a partir
+de las tablas de Sztejnberg y Gulec o calcularse mediante una geometría
+explícita que represente por separado las tres estructuras.
+
+\subsection{Comparación con Gulec--Sztejnberg y 3Dosim}
+
+Para comparar ambos enfoques es necesario utilizar la misma dosis de
+referencia, el mismo tipo de microesfera, una configuración equivalente de
+ocupación y el mismo tratamiento del fuego cruzado. Los resultados de Walrand
+pueden normalizarse mediante
+
+\begin{equation}
+R_s^{(\mathrm{W})}
+=\frac{\overline{D}_s^{(\mathrm{W})}}
+{D_{\mathrm{ref}}^{(\mathrm{W})}},
+\label{eq:walrand_factor_normalizado}
+\end{equation}
+
+y compararse con el factor estructural empleado por 3Dosim:
+
+\begin{equation}
+R_{s,g}^{(\mathrm{SG})}
+=\frac{D_{s,g}^{(\mathrm{SG})}}{D_{\mathrm{ref}}}.
+\label{eq:comparacion_factor_sg}
+\end{equation}
+
+Walrand reprodujo como verificación el caso periódico de una microesfera de
+vidrio en uno de cada dos tractos portales, utilizado previamente por Gulec
+\textit{et al.}, con una dosis hepática de referencia de 64 Gy. Para el modelo
+equivalente \(1/2\), 3Dosim proporciona
+
+\begin{align}
+D_{\mathrm{par},v}^{(1/2)}
+&=1{,}0\cdot64~\mathrm{Gy}=64~\mathrm{Gy},
+\label{eq:comparacion_walrand_parenquima}\\
+D_{\mathrm{vc},v}^{(1/2)}
+&=0{,}9\cdot64~\mathrm{Gy}=57{,}6~\mathrm{Gy}.
+\label{eq:comparacion_walrand_vena_central}
+\end{align}
+
+El cálculo con el kernel de Russell presentado por Walrand produjo
+aproximadamente 64 Gy para el parénquima y 59 Gy para la vénula central. Esta
+concordancia permite utilizar el caso como verificación del parénquima y de la
+vénula central del escenario \(1/2\) de 3Dosim~\cite{gulec2010,walrand2014}.
+
+La comparación de las estructuras portales es solamente parcial. Walrand
+informa la respuesta de la tríada portal, pero sus resultados estocásticos no
+proporcionan todas las dosis individuales con y sin microesferas de la
+arteriola hepática, la vénula portal y el conducto biliar. Para obtener esa
+comparación sería necesario reproducir la simulación con máscaras separadas
+para cada microestructura.
+
+\subsection{Posibilidades de incorporación en 3Dosim}
+
+La integración puede realizarse mediante dos modalidades diferentes.
+
+\paragraph{Modo reducido basado en ocupación.}
+
+Walrand se utiliza únicamente para distribuir las microesferas entre los
+tractos portales. Para cada realización se obtienen \(n_{\ell}\), la fracción
+de tractos vacíos y la distribución de carga entre lobulillos. A continuación,
+el patrón local se asocia con un escenario \(M\) y se aplican los factores de
+Sztejnberg--Gulec:
+
+\begin{equation}
+D_{s,g,v}^{(M,r)}
+=R_{s,g}^{(M)}\cdot D_{\mathrm{ref},v},
+\label{eq:walrand_modo_reducido}
+\end{equation}
+
+donde \(r\) identifica la realización de la distribución. En este modo no se
+utiliza el kernel de Russell para calcular la dosis. Walrand aporta únicamente
+la ocupación; los factores \(R\) aportan la diferenciación interna de las
+microestructuras.
+
+La selección del escenario no debe depender solamente de \(n_{\ell}\). Los
+modelos \(1/12\), \(6/16\) y \(1/2\) describen también la ocupación del entorno
+lobulillar. Por tanto, deben considerarse simultáneamente la carga media, la
+fracción de tractos ocupados y el patrón de los tractos vecinos. Los umbrales
+0,2, 0,4 y 0,7 de 3Dosim no fueron propuestos por Walrand ni por Sztejnberg y
+Gulec; si se adopta la distribución estocástica, resulta preferible seleccionar
+el escenario a partir de la configuración simulada.
+
+\paragraph{Modo completo basado en posiciones y kernels.}
+
+Walrand genera las posiciones de las microesferas y la dosis se obtiene
+directamente mediante el kernel de Russell, otro kernel validado o transporte
+Monte Carlo. Las dosis de las microestructuras se calculan entonces sobre
+geometrías o máscaras explícitas. Si este cálculo ya entrega la dosis de cada
+microestructura incluyendo las contribuciones relevantes del entorno, los
+factores \(R\) de Sztejnberg--Gulec se reservan como referencia de comparación
+bajo condiciones equivalentes, no como multiplicadores adicionales.
+
+La razón no es una duplicación literal del fuego cruzado: el factor relaciona
+una dosis estructural con una referencia, y no representa exclusivamente la
+contribución de fuentes vecinas. Aplicarlo sobre una dosis estructural ya
+resuelta introduciría una corrección adicional no justificada por su
+definición. En cambio, si los kernels o Monte Carlo solo proporcionan dosis
+medias por vóxel, aún puede plantearse una estimación subvoxel mediante
+factores, con las condiciones de la
+Sección~\ref{sec:alcance_factor_r}. Comparar con los factores publicados
+constituye una verificación frente al modelo bibliográfico; no valida por sí
+sola la anatomía microscópica real del paciente.
+
+El modo reducido es compatible con la arquitectura actual de 3Dosim y requiere
+menos cálculo, pero sus resultados continúan siendo estimaciones condicionadas
+por modelos. El modo completo permite obtener mapas microdosimétricos y
+distribuciones de dosis, aunque exige construir geometrías microscópicas y no
+representa automáticamente la anatomía real del paciente.
+
+\subsection{Implementación computacional propuesta}
+
+\origen{El procedimiento de esta subsección es una propuesta de implementación
+para 3Dosim construida a partir del transporte arterial de Walrand y de los
+escenarios estructurales de Sztejnberg--Gulec. No constituye un algoritmo
+publicado ni una reconstrucción vascular específica del paciente.}
+
+La incorporación es técnicamente posible como un módulo opcional posterior al
+cálculo macrodosimétrico. El árbol arterial no debería generarse de forma
+independiente dentro de cada vóxel, porque las bifurcaciones conectan regiones
+espaciales diferentes. La unidad de simulación debe ser el territorio hepático
+perfundido o, en una primera aproximación, una región continua de hígado no
+tumoral. Las hojas terminales del árbol se asocian posteriormente con los
+vóxeles de esa región.
+
+\subsubsection{Entradas necesarias}
+
+La implementación requiere:
+
+\begin{itemize}
+  \item mapa de actividad \(A_v\) o concentración de actividad \(c_{A,v}\),
+  corregido a un tiempo de referencia común;
+  \item actividad por microesfera \(a_{\mu\mathrm{S}}\) para el producto
+  utilizado;
+  \item máscara del territorio hepático que se desea simular;
+  \item volumen de cada vóxel y volumen lobulillar adoptado;
+  \item número efectivo de arteriolas por lobulillo;
+  \item probabilidad de división en cada bifurcación, inicialmente
+  \(p=0{,}5\) o \(p=0{,}6\) para una rama y \(1-p\) para la otra;
+  \item capacidad máxima aproximada de cada tracto portal y número de
+  realizaciones estocásticas.
+\end{itemize}
+
+El número esperado de microesferas del territorio \(\mathcal{T}\) se obtiene
+mediante
+
+\begin{equation}
+N_{\mu\mathrm{S},\mathcal{T}}
+=\sum_{v\in\mathcal{T}}
+\frac{A_v}{a_{\mu\mathrm{S}}}.
+\label{eq:walrand_esferas_territorio}
+\end{equation}
+
+Si \(A_v\) se expresa en Bq y \(a_{\mu\mathrm{S}}\) en
+\(\mathrm{Bq}/\microesfera\), cada término de la suma y el resultado
+\(N_{\mu\mathrm{S},\mathcal{T}}\) se expresan en microesferas.
+
+Cuando el cociente no es entero, puede efectuarse un redondeo probabilístico
+que conserve el valor esperado. La actividad representada después del muestreo
+debe verificarse mediante
+
+\begin{equation}
+A_{\mathcal{T}}^{(r)}
+=a_{\mu\mathrm{S}}\cdot N_{\mu\mathrm{S},\mathcal{T}}^{(r)},
+\label{eq:walrand_conservacion_actividad}
+\end{equation}
+
+donde \(r\) identifica la realización. El producto de
+\(\mathrm{Bq}/\microesfera\) por el número de microesferas recupera la
+actividad representada en Bq.
+
+\subsubsection{Generación eficiente del árbol y del atrapamiento}
+
+No resulta necesario transportar individualmente decenas de millones de
+microesferas. En cada bifurcación \(b\), si llegan \(N_b\) microesferas, el
+número enviado a la primera rama puede obtenerse mediante
+
+\begin{equation}
+N_{b,1}\sim\operatorname{Binomial}(N_b,p_b),
+\qquad
+N_{b,2}=N_b-N_{b,1}.
+\label{eq:walrand_division_binomial}
+\end{equation}
+
+Este muestreo recursivo distribuye grupos completos de partículas y reduce
+considerablemente el costo computacional. Al llegar a las hojas terminales se
+obtiene el número \(n_{\ell}^{(r)}\) de microesferas asignado a cada tracto
+portal \(\ell\).
+
+Si el número anatómico estimado de arteriolas es demasiado grande para una
+representación explícita, cada hoja computacional puede representar
+\(w_{\ell}\) tractos equivalentes. En ese caso debe cumplirse
+
+\begin{equation}
+\sum_{\ell=1}^{L}w_{\ell}
+=N_{\mathrm{ah},\mathcal{T}},
+\label{eq:walrand_peso_hojas}
+\end{equation}
+
+y la capacidad de esa hoja debe escalarse con \(w_{\ell}\). Cuando se alcanza
+la capacidad, el exceso se redistribuye entre las ramas o tractos que aún
+pueden recibir microesferas, siguiendo la aproximación de embolización de
+Walrand.
+
+\subsubsection{Asignación espacial a los vóxeles}
+
+Cada hoja terminal debe asociarse con una posición dentro de la máscara
+hepática y, por tanto, con un vóxel. Para conservar la estimación geométrica de
+arteriolas se requiere
+
+\begin{equation}
+\sum_{\ell\in v}w_{\ell}
+=N_{\mathrm{ah},v}.
+\label{eq:walrand_arteriolas_por_voxel}
+\end{equation}
+
+La primera implementación puede utilizar una distribución espacial sintética
+dentro del territorio perfundido. Una implementación posterior podría emplear
+una segmentación arterial del paciente; sin ella, la geometría generada debe
+identificarse explícitamente como sintética.
+
+Para cada realización se calculan en el vóxel \(v\) la carga media y la
+fracción de tractos ocupados:
+
+\begin{align}
+\eta_v^{(r)}
+&=\frac{\displaystyle\sum_{\ell\in v}n_{\ell}^{(r)}}
+{N_{\mathrm{ah},v}},
+\label{eq:walrand_eta_voxel_realizacion}\\
+q_v^{(r)}
+&=\frac{\displaystyle\sum_{\ell\in v}
+w_{\ell}\cdot\phi_{\ell}^{(r)}}
+{N_{\mathrm{ah},v}}.
+\label{eq:walrand_q_voxel_realizacion}
+\end{align}
+
+Estas dos magnitudes deben conservarse por separado: \(\eta_v^{(r)}\) expresa
+el número medio de microesferas por arteriola, mientras que \(q_v^{(r)}\)
+expresa la fracción de tractos ocupados. La primera se expresa en \(\microah\)
+y la segunda es adimensional. Para hojas explícitas,
+\(w_{\ell}=1\) y
+\(\phi_{\ell}^{(r)}=I(n_{\ell}^{(r)}>0)\). Si una hoja representa varios
+tractos, \(\phi_{\ell}^{(r)}\) debe estimar la fracción ocupada dentro de ese
+grupo; no puede suponerse que todos sus tractos están ocupados porque el conteo
+agregado sea distinto de cero.
+
+\subsubsection{Motor reducido de dosis}
+
+Una primera versión puede mantener las tablas actuales de 3Dosim. Para cada
+vóxel y realización, la distribución simulada se compara con los patrones
+\(1/12\), \(6/16\), \(1/2\) y 22. La selección debe utilizar conjuntamente
+\(\eta_v^{(r)}\), \(q_v^{(r)}\) y la ocupación de los tractos vecinos. Una vez
+seleccionado \(M_v^{(r)}\), las dosis se calculan mediante
+
+\begin{equation}
+D_{s,g,v}^{(r)}
+=R_{s,g}^{(M_v^{(r)})}\cdot D_{\mathrm{ref},v}.
+\label{eq:walrand_implementacion_reducida}
+\end{equation}
+
+El estado \(g\) se determina a partir de la ocupación del tracto asociado:
+\(g=\mathrm{sin}\) si \(n_{\ell}^{(r)}=0\) y
+\(g=\mathrm{con}\) si \(n_{\ell}^{(r)}>0\). La arteriola contiene la fuente;
+el conducto biliar y la vénula portal reciben la misma clasificación porque
+pertenecen al tracto correspondiente.
+
+En esta primera versión pueden conservarse los umbrales actuales como una
+opción de compatibilidad con el programa, pero la salida debe identificarlos
+como una convención de clasificación. Una segunda versión debería comparar el
+patrón simulado completo con las geometrías de referencia, evitando que una
+carga apenas superior a 0,7 se interprete físicamente como 22 microesferas por
+arteriola.
+
+\subsubsection{Motor completo de dosis}
+
+La implementación completa requiere generar dentro de cada lobulillo las
+máscaras de parénquima, vénula central, arteriola hepática, vénula portal y
+conducto biliar. Las microesferas se colocan en las arteriolas seleccionadas
+por el transporte. La dosis se calcula entonces mediante la
+ecuación~\eqref{eq:walrand_dosis_total} o mediante un cálculo Monte Carlo.
+
+Para cada estructura se obtiene directamente
+
+\begin{equation}
+D_{s,v}^{(r)}
+=\frac{\displaystyle\sum_{\mathbf{x}\in\Omega_{s,v}}
+m(\mathbf{x})\cdot D^{(r)}(\mathbf{x})}
+{\displaystyle\sum_{\mathbf{x}\in\Omega_{s,v}}m(\mathbf{x})}.
+\label{eq:walrand_implementacion_completa}
+\end{equation}
+
+En este motor, la ecuación~\eqref{eq:walrand_implementacion_completa} ya
+entrega una dosis estructural, no solamente una media voxelizada. Por tanto,
+no se aplica posteriormente el factor \(R\) como conversión de referencia a
+microestructura. Los factores bibliográficos pueden compararse con cocientes
+obtenidos de las dosis explícitas y una referencia compatible, manteniendo
+equivalentes la geometría y la distribución de fuentes.
+
+\subsubsection{Salidas y control de calidad}
+
+El módulo debería almacenar para cada vóxel y realización:
+
+\begin{itemize}
+  \item número de microesferas y actividad representada;
+  \item carga media \(\eta_v^{(r)}\) y fracción ocupada \(q_v^{(r)}\);
+  \item distribución del número de microesferas por tracto;
+  \item escenario seleccionado, si se utiliza el motor reducido;
+  \item dosis por estructura y por clase con o sin microesferas;
+  \item semilla aleatoria y parámetros del árbol arterial;
+  \item media, mediana e intervalos percentiles entre realizaciones.
+\end{itemize}
+
+La implementación debe superar al menos las siguientes verificaciones:
+
+\begin{enumerate}
+  \item conservación del número total de microesferas y de la actividad;
+  \item reproducción del caso periódico de una microesfera de vidrio cada dos
+  tractos y dosis hepática de 64 Gy;
+  \item recuperación de una distribución casi uniforme cuando
+  \(p=0{,}5\);
+  \item aumento de la heterogeneidad al utilizar divisiones asimétricas;
+  \item estabilidad de medias y percentiles al aumentar el número de
+  realizaciones;
+  \item comparación del motor reducido con el motor completo en geometrías
+  pequeñas donde ambos puedan ejecutarse.
+\end{enumerate}
+
+\subsubsection{Secuencia operativa}
+
+El flujo propuesto para 3Dosim es
+
+\begin{equation}
+\{A_v\}
+\longrightarrow N_{\mu\mathrm{S},\mathcal{T}}
+\longrightarrow \{n_{\ell}^{(r)}\}
+\longrightarrow \{\eta_v^{(r)},q_v^{(r)}\}
+\longrightarrow
+\begin{cases}
+M_v^{(r)}\longrightarrow R_{s,g}^{(M)}\cdot D_{\mathrm{ref},v},
+& \text{motor reducido},\\
+\{\mathbf{x}_j\}\longrightarrow D^{(r)}(\mathbf{x}),
+& \text{motor completo}.
+\end{cases}
+\label{eq:walrand_flujo_3dosim}
+\end{equation}
+
+La implementación inicial recomendada es el motor reducido, porque reutiliza
+la estructura actual del programa y permite evaluar la sensibilidad a la
+ocupación estocástica. El motor completo debe considerarse una segunda etapa
+de investigación y validación.
+
+\subsection{Trabajos complementarios disponibles en la base de conocimiento}
+
+Pasciak, Bourgeois y Bradley combinaron datos PET/CT de \(^{90}\mathrm{Y}\)
+con distribuciones de probabilidad de agrupamiento para estudiar la dosis
+tumoral en función del número de microesferas por unidad de volumen. Sus
+resultados muestran que la reducción del número de microesferas aumenta la
+heterogeneidad microscópica, aunque su geometría se refiere al tumor y no a las
+microestructuras del hígado no tumoral~\cite{pasciak2016}.
+
+Henry, Lopez y Kappadath desarrollaron posteriormente un marco estocástico que
+compara algoritmos de deposición con diferente complejidad, incorporando
+distribuciones de población, diámetro y separación de depósitos. Este enfoque
+puede complementar a Walrand para representar clústeres dentro de los
+territorios seleccionados por el árbol arterial, pero no determina por sí solo
+qué arteriola anatómica está ocupada~\cite{henry2026}.
+
+Una extensión jerárquica de 3Dosim puede, por tanto, utilizar: la actividad para
+estimar el número de microesferas; Walrand para distribuirlas entre tractos y
+lobulillos; un modelo de deposición como el de Henry para representar clústeres
+dentro de los territorios ocupados; y transporte Monte Carlo o kernels para
+calcular finalmente la dosis. En una versión reducida, los factores de
+Sztejnberg--Gulec pueden utilizarse para estimar la dosis microestructural a
+partir de la dosis de referencia. Esto no impide calcular previamente la
+dosis macroscópica mediante kernels; lo que no se propone es aplicar esos
+factores como multiplicadores de dosis microestructurales ya resueltas
+explícitamente.
+
+\subsection{Síntesis y límites de la incorporación de Walrand}
+
+El modelo de Walrand puede incorporarse como una capa estocástica para
+distribuir las microesferas entre tractos portales y lobulillos. En una
+implementación reducida, esa distribución puede utilizarse para seleccionar
+los factores estructurales de 2014. El procedimiento que adopta la dosis media
+del vóxel como referencia lobulillar y la multiplica por \(R\) estima una
+dosis microestructural todavía no resuelta; no implica por sí mismo una doble
+contabilización del fuego cruzado. Su limitación principal es la
+representatividad de los factores y de su normalización para la distribución
+local y el entorno del vóxel.
+
+En una implementación completa, si las posiciones simuladas y las máscaras
+permiten calcular explícitamente las dosis microestructurales mediante
+kernels o Monte Carlo, los factores \(R\) se utilizan como referencia de
+comparación bajo condiciones equivalentes, no como multiplicadores
+adicionales de esas dosis. Esta comparación verifica la concordancia con el
+modelo bibliográfico, sin validar por sí sola la anatomía real del paciente.
+La comparación directa actualmente verificable se limita
+principalmente al parénquima, la vénula central y la respuesta global de las
+tríadas portales.
+
+\clearpage
+\section{Supuestos y límites de interpretación}
+
+\begin{enumerate}
+  \item \textbf{Selección discreta.} Los umbrales 0,2, 0,4 y
+  \(0{,}7~\microah\) son decisiones de 3Dosim. La comunicación de 2014 publica
+  escenarios discretos, pero no propone esos límites de clasificación.
+  \item \textbf{Modelo periódico.} Los resultados de 2014 suponen que el modelo
+  lobulillar se repite periódicamente en tres dimensiones. Los factores incluyen
+  el entorno de lobulillos con el mismo patrón hasta distancias comparables con
+  el alcance de las partículas.
+  \item \textbf{Distribución subvoxel.} La actividad de un vóxel permite estimar
+  una carga media, pero no identifica la distribución real de microesferas entre
+  sus arteriolas. La selección de un modelo es una aproximación estructural.
+  \item \textbf{Reducción de posiciones.} Las columnas «sin» y «con» de
+  3Dosim representan clases tomadas de tablas con mayor detalle espacial. No
+  son promedios universales para cualquier disposición vascular.
+  \item \textbf{Separación de dosis.} Los factores de estructuras con y sin
+  microesferas se aplican en cálculos independientes. La fracción ocupada no se
+  utiliza para mezclarlos en una única dosis.
+  \item \textbf{Referencia local y escala de resolución.} Adoptar la dosis
+  voxelizada como referencia lobulillar es una aproximación, no una identidad
+  anatómica impuesta por el tamaño del vóxel. Multiplicarla por \(R\) no
+  implica por sí mismo duplicar el fuego cruzado; debe evaluarse la
+  compatibilidad de la normalización y del entorno con el modelo periódico.
+  Una dosis ya resuelta en la microestructura no requiere esa misma
+  conversión adicional.
+\end{enumerate}
+
+\section{Conclusión}
+
+\veredicto{Los cuatro escenarios empleados por 3Dosim se sustentan en la
+comunicación de Sztejnberg y Gulec de 2014.} Los modelos \(1/12\), \(6/16\),
+\(1/2\) y 22 proceden de sus Tablas~1--3; la etiqueta \(3/6\) de la herramienta
+es aritméticamente equivalente al modelo \(1/2\) de la fuente.
+
+La relación con el número medio de microesferas por arteriola es directa en la
+definición de cada modelo: \(\eta_M=m/n\). En los escenarios fraccionarios, cada
+arteriola ocupada contiene una microesfera y por eso la carga media coincide
+numéricamente con la fracción ocupada. En el escenario 22, todas las arteriolas
+están ocupadas y cada una contiene 22 microesferas en promedio; por eso
+\(\eta_{22}=22\) mientras que \(q_{22}=1\).
+
+Para cada vóxel de \(1{,}5\times1{,}5\times1{,}5~\mathrm{mm}^3\), 3Dosim estima
+\(\eta_v\), selecciona un modelo discreto mediante sus umbrales de
+implementación y aplica el factor \(R_{s,g}^{(M)}\) de 2014 a la dosis de
+referencia. Las estructuras con microesferas y sin microesferas permanecen
+separadas durante el cálculo de dosis; no se construye una dosis mezclada por
+ocupación.
+
+La extensión propuesta a partir de Walrand, junto con sus fundamentos,
+alternativas de implementación y límites, se desarrolla de forma independiente
+en la sección~\ref{sec:aplicacion_walrand}.
+
+\begin{thebibliography}{9}
+
+\bibitem{gulec2010}
+Gulec SA, Sztejnberg ML, Siegel JA, Jevremovic T, Stabin MG.
+\textit{Hepatic structural dosimetry in 90Y microsphere treatment: a Monte
+Carlo modeling approach based on lobular microanatomy}.
+Journal of Nuclear Medicine. 2010;51:301--310.
+DOI: \nolinkurl{10.2967/jnumed.109.069278}.
+PMID: 20080888.
+Archivo consultado:
+\path{base_conocimiento/manuel-gulec/301.full.md}.
+
+\bibitem{sztejnberg2014}
+Sztejnberg Gonçalves-Carralves ML, Gulec SA.
+\textit{Terapia por radiomicroesferas con itrio-90: algunos desafíos
+dosimétricos}.
+XLI Reunión Anual de la Asociación Argentina de Tecnología Nuclear;
+Buenos Aires, Argentina; diciembre de 2014.
+Comunicación a congreso. El archivo consultado no consigna DOI.
+Archivo consultado:
+\path{base_conocimiento/micro/Sztejnberg_Gulec_Terapia_Completo_AATN2014_v.Final.md}.
+
+\bibitem{walrand2014}
+Walrand S, Hesse M, Chiesa C, Lhommel R, Jamar F.
+\textit{The Low Hepatic Toxicity per Gray of 90Y Glass Microspheres Is Linked
+to Their Transport in the Arterial Tree Favoring a Nonuniform Trapping as
+Observed in Posttherapy PET Imaging}.
+Journal of Nuclear Medicine. 2014;55:135--140.
+DOI: \nolinkurl{10.2967/jnumed.113.126839}.
+PMID: 24296766.
+Archivo consultado:
+\path{base_conocimiento/Mejores/J Nucl Med-2014-Walrand-135-40.md}.
+
+\bibitem{pasciak2016}
+Pasciak AS, Bourgeois AC, Bradley YC.
+\textit{A Microdosimetric Analysis of Absorbed Dose to Tumor as a Function of
+Number of Microspheres per Unit Volume in 90Y Radioembolization}.
+Journal of Nuclear Medicine. 2016;57:1020--1026.
+DOI: \nolinkurl{10.2967/jnumed.115.163444}.
+PMID: 26912424.
+Archivo consultado:
+\path{base_conocimiento/micro/1020.full.md}.
+
+\bibitem{henry2026}
+Henry EC, Lopez BP, Kappadath SC.
+\textit{The impact of microsphere deposition algorithm complexity on
+microdosimetry following Yttrium-90 radioembolization}.
+Biomedical Physics \& Engineering Express. 2026;12:025070.
+DOI: \nolinkurl{10.1088/2057-1976/ae5972}.
+PMID: 41916326.
+Archivo consultado:
+\path{base_conocimiento/bpex_12_2_025070.md}.
+
+\end{thebibliography}
+
+\end{document}

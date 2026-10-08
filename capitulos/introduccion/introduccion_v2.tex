@@ -1,0 +1,356 @@
+% !TeX root = ../../main.tex
+% !TeX program = xelatex
+% ChkTeX: las rayas técnicas en términos compuestos son deliberadas.
+% chktex-file 8
+
+Este capítulo reúne los antecedentes clínicos, anatómicos y físicos necesarios para interpretar la terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) y los desarrollos dosimétricos de los capítulos posteriores. Se presentan el cáncer de hígado y su clasificación terapéutica, la anatomía funcional hepática, las modalidades de radioterapia relevantes y las características de la planificación y administración de radiomicroesferas de \(^{90}\mathrm{Y}\).
+
+
+\section{Tumores hepáticos y contexto terapéutico}
+
+\subsection{Carcinoma hepatocelular y metástasis hepáticas}
+
+El cáncer de hígado presenta una elevada mortalidad y un manejo terapéutico complejo. El carcinoma hepatocelular (\gls{HCC}) y las metástasis hepáticas son indicaciones de especial interés para las terapias locorregionales, que buscan administrar una dosis terapéutica al volumen tumoral y limitar, al mismo tiempo, la exposición del tejido hepático no tumoral~\cite{EANM,GULEC_ultimo,Cremonesi_2014}.
+
+El \gls{HCC} es el tipo más común de cáncer primario de hígado y una de las principales causas de mortalidad por cáncer en el mundo. Además, las metástasis hepáticas originadas por el cáncer colorrectal representan la segunda causa más común de muertes por cáncer en Europa~\cite{EANM}.\ \hlgreen{Para Argentina, GLOBOCAN 2024 estimó 2.529 casos nuevos de cáncer de hígado ---el 1,8~\% del total y el decimoquinto lugar por incidencia--- y 2.159 muertes ---el 3,0~\% y el noveno lugar por mortalidad---}~\cite{Ervik2026GCOArgentina}. El pronóstico del \gls{HCC} no tratado es heterogéneo: en una cohorte multicéntrica de 600 pacientes, la supervivencia mediana global fue de 9 meses y varió entre 38 meses para el estadio 0 del sistema \glsfirst{bclc} y 6 meses para el estadio \gls{bclc} D~\cite{Giannini2015UntreatedHCC}.
+
+La etiología del \gls{HCC} es multifactorial, con la infección por el \glsfirst{hbv} como un factor significativo, especialmente en áreas de alta incidencia como África y Asia.
+Otros agentes etiológicos incluyen aflatoxinas, producidas por Aspergillus flavus en alimentos contaminados, y las nitrosaminas, presentes en carnes procesadas. Estos compuestos han demostrado ser carcinógenos en modelos animales, pero su impacto en humanos no está claramente establecido. Se ha investigado una variedad de otros posibles factores, como hidrocarburos clorados, Salmonella typhi, Schistosoma mansoni, hormonas anticonceptivas esteroides y esteroides anabólicos androgénicos, pero las evidencias de su relación con el \gls{HCC} son limitadas o no concluyentes~\cite{LiverCancer1985}.
+
+El \gls{HCC} está fuertemente vinculado a la cirrosis, causada principalmente por infecciones crónicas con los virus de la hepatitis B y C, el consumo excesivo de alcohol y la enfermedad del hígado graso no alcohólico, que ha aumentado en prevalencia en relación con la obesidad y la diabetes mellitus tipo 2. Otras condiciones menos comunes como la hemocromatosis, el déficit de alfa-1-antitripsina, la hepatitis autoinmune y la enfermedad de Wilson también contribuyen al riesgo. El tabaquismo ha sido sugerido como un factor de riesgo, pero su papel en el desarrollo del \gls{HCC} aún no está confirmado~\cite{Ferrante2020,Diaz2015,EANM,MinisterioSaludArgentina_INC}.
+
+\subsection{Estadificación y alternativas terapéuticas}
+
+\hlgreen{El sistema BCLC que se describe a continuación corresponde específicamente al HCC\@. En las metástasis hepáticas, la elección terapéutica depende del tumor primario, la resecabilidad y distribución de la enfermedad, la carga tumoral intrahepática, la extensión extrahepática, el estado general y la función hepática. Para la radioembolización se seleccionan, en general, pacientes con enfermedad confinada o dominante en el hígado y ausencia de diseminación extrahepática, o con diseminación limitada. Además, la vascularización puede variar desde metástasis menos vascularizadas ---como las colorrectales, pancreáticas o mamarias--- hasta hipervasculares ---como las renales, neuroendocrinas o tiroideas---, lo que influye en la evaluación previa y la planificación}~\cite{EANM}.
+
+\hlgreen{En el HCC, la estadificación orienta el pronóstico y la elección del tratamiento.} La clasificación \gls{bclc} combina factores tumorales, función hepática y estado funcional del paciente. Antes de indicar una terapia se revisan la historia clínica, los valores de laboratorio, la carga tumoral, el volumen comprometido y marcadores séricos como la \glsfirst{afp} y el antígeno carcinoembrionario. También se controlan enzimas hepáticas, bilirrubina, albúmina, colinesterasa, recuento sanguíneo, coagulación y creatinina. Esta selección busca tratar a pacientes con reserva hepática suficiente y reducir el riesgo sobre el parénquima no tumoral. El índice de Child-Pugh, introducido por Derek Child y John Turcotte en 1964, se utiliza para clasificar la gravedad de la enfermedad hepática crónica y estimar supervivencia, en especial en pacientes con cirrosis~\cite{bclc_website}.
+
+\hlgreen{La resección quirúrgica se recomienda para el tratamiento del carcinoma hepatocelular no multifocal en pacientes sin cirrosis o, si existe cirrosis, cuando la función hepática está preservada y no hay hipertensión portal clínicamente significativa. Aunque no existe un límite estricto de tamaño tumoral, las masas grandes pueden resecarse si se conserva un remanente hepático funcional suficiente.} Aun así, para tumores irresecables, pacientes con hipertensión portal significativa o descompensación hepática, el trasplante de hígado se considera el tratamiento de elección, siempre que cumplan con los criterios de Milán. Estos criterios establecen que el paciente debe tener un solo tumor de hasta 5 cm de diámetro o dos o tres tumores, siendo el más grande menor a 3 cm y sin invasión vascular~\cite{Europen_EASL2018,Schuppan2008,Omata2017}.
+
+En las últimas dos décadas cambió el tratamiento del \gls{HCC}. El trasplante hepático y la resección quirúrgica se reservan para pacientes en etapas tempranas; para enfermedad intermedia, en cambio, las terapias locorregionales como la \glsfirst{tace} ocupan un lugar central.\ \hlgreen{En pacientes seleccionados con un nódulo único de hasta 8 cm, para quienes la ablación o la resección no son factibles, la estrategia \gls{bclc} contempla la \gls{tare}}~\cite{Clinic_Barcelona_Reig2022}.
+
+La etapa intermedia se define como \gls{HCC} multifocal (más allá de los criterios \gls{bclc}-A) con función hepática preservada, sin síntomas relacionados con el cáncer y sin invasión vascular ni diseminación extrahepática. En esta etapa, el pronóstico también está influenciado por el grado de deterioro de la función hepática y la concentración de \gls{afp}~\cite{Clinic_Barcelona_Reig2022}.
+
+En la Figura~\ref{fig:BCLC} se presenta el esquema de clasificación y las opciones terapéuticas del \gls{HCC} según el sistema \gls{bclc}, adaptado de~\cite{Clinic_Barcelona_Reig2022}, como apoyo para la descripción de sus etapas que se desarrolla a continuación.
+
+\begin{sidewaysfigure}[p]
+    \centering
+    \includegraphics[
+        width=0.95\textheight,
+        height=0.82\textwidth,
+        keepaspectratio
+    ]{imagenes/BCLC_1.png}
+    \caption[Recomendaciones de tratamiento del carcinoma hepatocelular según el estadio BCLC]{\hlcyan{Recomendaciones de tratamiento del carcinoma hepatocelular según el estadio BCLC, incluyendo terapias adicionales basadas en la evidencia. BCLC, Barcelona Clinic Liver Cancer; ECOG, Grupo de Oncología Cooperativa del Este; LT, trasplante hepático; PS, estado funcional; SBRT, radioterapia estereotáctica corporal; TACE, quimioembolización transarterial; TARE, radioembolización transarterial.} Adaptado de~\cite{Clinic_Barcelona_Reig2022}.}\label{fig:BCLC}
+\end{sidewaysfigure}
+\clearpage
+
+La clasificación \gls{bclc} distingue las siguientes etapas y opciones terapéuticas~\cite{Clinic_Barcelona_Reig2022}.
+
+ \begin{enumerate}
+     \item Etapa muy temprana (\gls{bclc} 0): se define como un \gls{HCC} solitario menor de 2 cm sin invasión vascular ni diseminación extrahepática en un paciente con función hepática preservada y sin síntomas relacionados con el cáncer. Se prefiere la ablación, pero si no es factible, se considera la resección quirúrgica. En pacientes seleccionados con un nódulo único menor de 8 cm para quienes las alternativas de primera elección no son factibles, puede considerarse la \gls{tare}.
+     \item Etapa temprana (\gls{bclc} A): incluye \gls{HCC} solitario sin importar el tamaño o \gls{HCC} multifocal de hasta tres nódulos (ninguno mayor de 3 cm), sin invasión macrovascular ni diseminación extrahepática. En cuanto al estado general, debe presentar un \glsfirst{ps} de 0 según la escala del \glsfirst{ecog}, es decir, estar plenamente activo y realizar sin restricciones las actividades previas a la enfermedad~\cite{Oken1982}. La función hepática debe estar preservada. La resección y la ablación ofrecen el mismo beneficio de supervivencia para \gls{HCC} menores de 2 cm. Para tumores más grandes, la resección es preferida. Si estas opciones no son viables, pueden considerarse otras estrategias locorregionales, incluida la \gls{tare} en pacientes seleccionados con un nódulo único menor de 8 cm.
+     \item Etapa intermedia (\gls{bclc} B): se define como \gls{HCC} multifocal (excediendo los criterios \gls{bclc} A) con función hepática preservada, sin síntomas relacionados con el cáncer (\gls{ps}~0) y sin invasión vascular ni diseminación extrahepática. La \gls{tace} es la opción locorregional de referencia para los pacientes que cumplen los criterios correspondientes; cuando la carga tumoral o su patrón de distribución impiden realizarla, se considera el tratamiento sistémico.
+     \item Etapa avanzada (\gls{bclc} C): incluye pacientes con invasión vascular o diseminación extrahepática que aún están relativamente en forma, reflejado por un \gls{ps} $<$ 2 en la evaluación inicial, y que tienen función hepática preservada. Se recomienda el tratamiento sistémico para pacientes con invasión vascular o diseminación extrahepática. En pacientes con enfermedad limitada al hígado, los ensayos SARAH y SIRveNIB no demostraron superioridad de la \gls{tare} frente a sorafenib en la supervivencia global~\cite{Vilgrain2017SARAH,Chow2018SIRveNIB}. Sin embargo, estos estudios no evaluaron una estrategia de planificación dosimétrica personalizada~\cite{Garin2021DOSISPHERE,Alsultan2021}.
+     \item Etapa terminal (\gls{bclc} D): pacientes con síntomas importantes relacionados con el cáncer (\gls{ps} $>$ 2) y/o función hepática deteriorada, sin opción de trasplante de hígado debido a la carga tumoral o a factores no relacionados con el \gls{HCC}, se clasifican en el estadio \gls{bclc} D y presentan una supervivencia a corto plazo desfavorable. Los pacientes con síntomas significativos relacionados con el cáncer o con función hepática deteriorada no se benefician de intervenciones activas, y se recomienda el manejo sintomático y la atención paliativa.
+ \end{enumerate}
+
+    La \glsfirst{pvtt} es una complicación frecuente en pacientes con \gls{HCC}. Esta condición corresponde a la invasión y obstrucción de la vena porta por tejido tumoral, puede complicar el tratamiento y afectar el pronóstico del paciente~\cite{HCC_trombosis}.
+
+Los principales aspectos del abordaje terapéutico del \gls{HCC} con \gls{pvtt} son:
+
+\begin{enumerate}
+    \item Hepatectomía: la resección hepática se considera para pacientes con \gls{pvtt} menos severo y funciones hepáticas relativamente preservadas. Es especialmente relevante para pacientes jóvenes sin metástasis extrahepáticas.
+    \item Otras opciones: si la hepatectomía no es posible debido a diversas razones (como un hígado remanente demasiado pequeño o problemas médicos), se consideran otras opciones:
+    \begin{itemize}
+        \item \gls{tace} para \gls{pvtt} de hasta la segunda rama de la vena porta.
+        \item \glsfirst{haic} o terapia sistémica (como sorafenib) para \gls{pvtt} de primera rama o superior.
+        \item \glsfirst{sbrt}.
+        \item \gls{tare} después de descartar la hepatectomía.
+    \end{itemize}
+    \item Tratamiento combinado: a veces, una combinación de tratamientos puede reducir el tamaño del tumor principal y hacer que el trasplante de hígado sea una opción.
+    \item Seguimiento: después del tratamiento, se debe considerar la terapia antiviral contra el \gls{hbv} o el \glsfirst{hcv} si el tumor desaparece. Incluso si el paciente tiene una función hepática deficiente, la terapia con \glsfirstplural{daa} para el \gls{hcv} es posible.
+\end{enumerate}
+
+El tratamiento de los tumores hepáticos debe maximizar la dosis absorbida en el compartimiento tumoral y, al mismo tiempo, limitar la irradiación del parénquima no tumoral para preservar la función del órgano. Este parénquima no siempre equivale a tejido sano: una proporción significativa de pacientes con \gls{HCC} presenta cirrosis u otras alteraciones hepáticas preexistentes que reducen su tolerancia a la radiación.\ \hlgreen{En pacientes con metástasis hepáticas, la reserva funcional también puede estar condicionada por tratamientos previos y por el compromiso bilobar que requiera irradiar todo el hígado. Por lo tanto, la evaluación debe considerar conjuntamente la carga tumoral intrahepática, la extensión de la enfermedad extrahepática, los tratamientos previos, la reserva funcional hepática y la distribución espacial de la dosis absorbida}~\cite{EANM}.
+
+\section{Anatomía funcional y vascular del hígado}\label{sec:anatomia_funcional_higado}
+
+Para comprender los mecanismos que determinan la distribución de dosis resulta necesario considerar la anatomía funcional y vascular del hígado. Su organización condiciona la irrigación diferencial entre el tumor y el parénquima no tumoral, la distribución de las terapias administradas por vía arterial, la tolerancia del tejido hepático remanente y la heterogeneidad microscópica de la dosis. Estos aspectos constituyen la base anatómica necesaria para describir posteriormente las modalidades terapéuticas basadas en radiación, particularmente la terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) administradas por vía intraarterial.
+
+\subsection{Irrigación y organización vascular}
+
+La Figura~\ref{fig:higado_cavidad} ubica el hígado en la cavidad abdominal y sirve como referencia anatómica general para las estructuras que se describen en esta sección.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/higado-cavidad-abdominal.png}
+    \caption{Ubicación del hígado en la cavidad abdominal.}\label{fig:higado_cavidad}
+\end{figure}
+
+La red arterial hepática se ramifica en aproximadamente 21 bifurcaciones, hasta llegar a alrededor de dos millones de arteriolas terminales. A diferencia de la mayoría de los tejidos, los lobulillos hepáticos reciben aporte sanguíneo tanto arterial como venoso~\cite{Handbook}. El parénquima hepático no tumoral recibe más del 80~\% de su aporte sanguíneo desde la vena porta, mientras que los tumores hepáticos de más de 2~cm de diámetro reciben más del 80~\% desde la arteria hepática~\cite{EANM}. Esta irrigación diferencial fundamenta la administración selectiva de microesferas por vía arterial.
+
+\Needspace{7\baselineskip}
+\hlgreen{A escala lobulillar, la sangre aportada por las vénulas portales y las arteriolas hepáticas terminales ingresa en los sinusoides desde los tractos portales periféricos y fluye de manera centrípeta hacia la vena central. Esta recorre el eje longitudinal del lobulillo y drena finalmente hacia las venas hepáticas. Las microesferas se alojan preferentemente en las ramas arteriales distales próximas a los tractos portales y no en la vena central; sin embargo, esta última recibe dosis absorbida por irradiación cruzada desde las microesferas depositadas en los lobulillos circundantes}~\cite{Manu_Gulec}.
+
+\subsection{Lobulillo hepático y microestructuras}
+
+El hígado adulto está compuesto por aproximadamente un millón de subunidades funcionales, conocidas como lobulillos hepáticos. En el modelo de dosimetría estructural de Gulec \textit{et al.}, el lobulillo se aproxima mediante un prisma hexagonal \hlcyan{regular} de \(1{,}5~\mathrm{mm}\) de longitud \hlcyan{axial} y \(1{,}2~\mathrm{mm}\) entre caras opuestas. En la sección hexagonal, la distancia del centro a una cara es el \hlcyan{apotema} y mide \(0{,}6~\mathrm{mm}\); la distancia del centro a un vértice es el \hlcyan{radio circunscrito} y mide \(0{,}693~\mathrm{mm}\), igual a la longitud de cada lado. El volumen aproximado del prisma es \(1{,}87~\mathrm{mm^3}\)~\cite{Manu_Gulec}.\ \hlgreen{Estas dimensiones describen una geometría idealizada y simplificada del lobulillo hepático normal empleada en el modelo Monte Carlo. En la terapia con radiomicroesferas, esta representación permite modelar las distancias entre los tractos portales ---donde se alojan preferentemente las microesferas---, el parénquima hepatocelular y la vena central, que determinan los gradientes microanatómicos de dosis absorbida. En el hígado cirrótico, esta aproximación presenta limitaciones adicionales: las microesferas pueden localizarse en los septos fibróticos y en venas portales o hepáticas, formar agrupamientos y distribuirse de manera más heterogénea. Por ello, los resultados del modelo idealizado no deben trasladarse directamente al hígado cirrótico sin considerar su anatomía, distribución microvascular y reserva funcional específicas}~\cite{Manu_Gulec,BilbaoReiser2014}.\ \hlgreen{En cada uno de sus vértices se sitúa un tracto portal o tríada portal, constituido por un conductillo biliar, una vénula portal y una o más arteriolas hepáticas terminales ---2,4 en promedio en el modelo---. Entre los tractos portales periféricos y la vena central se disponen los cordones de hepatocitos, separados por sinusoides.} Dado que cada tríada es compartida por tres lobulillos, el hígado presenta cerca de dos millones de estas estructuras~\cite{Manu_Gulec}.
+
+Las figuras~\ref{fig:lobullillo_hist} y~\ref{fig:lobullillo_esq} muestran la histología y un esquema del lobulillo hepático, respectivamente.
+
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[page=1,width=0.5\linewidth]{Imagenes.pdf}
+%    \caption{Esquema del lobulillo hepático.}
+%    \label{fig:lobullillo_esq}
+%\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=21,width=1\linewidth]{imagenes/Imagenes.pdf}
+    \caption{Histología del lobulillo hepático.}\label{fig:lobullillo_hist}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\linewidth]{imagenes/lobullillo-1.png}
+    \caption{Esquema del lobulillo hepático.}\label{fig:lobullillo_esq}
+\end{figure}
+
+\subsection{Reserva funcional hepática}
+
+El parénquima hepático, compuesto por estas subunidades, presenta una arquitectura paralela que permite al hígado tolerar daños focales extensos sin consecuencias clínicas inmediatas. En pacientes sin cirrosis se observó que pueden tolerarse resecciones quirúrgicas que dejan solo un 20-25 \% del tejido hepático, un dato que refleja la capacidad de regeneración y adaptación del órgano~\cite{Handbook, Quantec, GULEC_ultimo}.
+
+\section{Radioterapia hepática y tolerancia}
+
+La radioterapia utiliza radiación ionizante para dañar células cancerosas, frenar su proliferación o reducir el volumen tumoral. Puede indicarse con intención radical, cuando se busca el control curativo de la enfermedad, o con intención paliativa, cuando el objetivo principal es aliviar síntomas.
+El \gls{HCC} se clasifica como moderadamente receptivo a la radiación, en contraste con tipos más susceptibles como el carcinoma de células pequeñas, el seminoma y el linfoma, y los tipos menos sensibles, como el sarcoma y el melanoma~\cite{Radioterapia_liver}.
+\hlgreen{En las metástasis hepáticas no corresponde asignar una única radiosensibilidad, ya que la respuesta depende, entre otros factores, de la histología y la biología del tumor primario. Por esta razón, las relaciones dosis--respuesta obtenidas para el HCC no pueden extrapolarse directamente a todas las metástasis hepáticas}~\cite{Handbook}.
+La radioterapia se puede clasificar de tres maneras principales:
+\begin{enumerate}
+    \item \glsfirst{ebrt}, en la cual un equipo situado fuera del cuerpo genera un haz de radiación (fotones, electrones, neutrones o partículas cargadas); \hlceleste{el haz llega al tumor tras atravesar la piel y los tejidos situados en su trayectoria};
+    \item braquiterapia, en la cual fuentes radiactivas selladas se colocan dentro o cerca del volumen a tratar;
+    \item radioterapia interna, en la cual \hlgreen{materiales radiactivos administrados mediante inyección o ingestión son absorbidos por tejidos específicos o se distribuyen a través de ellos}; un caso particular es la \glsfirst{sirt}, que consiste en la administración intraarterial de microesferas radiactivas para concentrar la irradiación en el territorio vascular tumoral.
+\end{enumerate}
+
+La \gls{ebrt} y la \gls{sirt} son modalidades de radiación utilizadas en el tratamiento del \gls{HCC} y de metástasis hepáticas seleccionadas~\cite{Radioterapia_liver,EANM}.
+
+\subsection{Radioterapia externa}
+
+La radioterapia externa ha sido históricamente un tratamiento delicado para el cáncer de hígado debido al riesgo de \glsfirst{rild}. Como se describió en la Sección~\ref{sec:anatomia_funcional_higado} (\textit{Anatomía funcional del hígado}), la arquitectura funcional paralela del parénquima hepático permite irradiar parcialmente el órgano a dosis altas y preservar suficiente tejido hepático sano. La presencia de disfunción hepática preexistente, como la causada por hepatitis B/C o cirrosis, puede aumentar la susceptibilidad a la lesión hepática inducida por radioterapia.
+
+\hlgreen{Las estimaciones de Dawson \textit{et al.}, obtenidas mediante un modelo de probabilidad de complicación del tejido normal para irradiación uniforme, asocian un riesgo del 5~\% de lesión hepática inducida por radiación con aproximadamente 90~Gy para un tercio del hígado, 47~Gy para dos tercios y 31~Gy para el hígado completo. Estos valores corresponden a radioterapia externa fraccionada y no se interpretan aquí como equivalentes directos en una única fracción}~\cite{Partial_irradiacion,Quantec}.
+
+
+El desarrollo de técnicas como la radioterapia corporal estereotáctica hipofraccionada (\gls{sbrt}) permitió administrar dosis altas con mayor precisión y limitar la irradiación del tejido hepático sano. Esta modalidad se administra habitualmente en esquemas de entre 3 y 5 sesiones, combinando el uso de dosis por fracción elevadas con una mayor precisión en la conformación de la irradiación. Los estudios recientes sobre \gls{sbrt} en \gls{HCC} y metástasis hepáticas muestran buenos resultados de respuesta tumoral y control local, aunque la dosis óptima y la relación dosis--respuesta para control local y supervivencia todavía no están definidas con claridad.
+
+La relación entre la distribución de dosis y el volumen de tejido hepático irradiado constituye un aspecto fundamental en la planificación de la \gls{sbrt} hepática, debido al riesgo de toxicidad asociado a la irradiación del hígado no tumoral. Desde 1987, la Universidad de Michigan ha investigado la escalada de dosis de radioterapia en pacientes con cánceres hepáticos primarios y metastásicos. A partir de la planificación de \gls{rt} basada en tomografía computada, se introdujo el concepto de volumen efectivo, \(V_{\mathrm{eff}}\), como una forma de caracterizar el efecto de una distribución de dosis no uniforme sobre el tejido hepático normal. Este parámetro representa el volumen equivalente de hígado que, irradiado de manera uniforme con una dosis de referencia, produciría la misma \glsfirst{ntcp} que la distribución de dosis no uniforme administrada. Un análisis de 203 pacientes tratados con \gls{rt} conformal \gls{d3} mostró que, a medida que disminuía \(V_{\mathrm{eff}}\), era posible incrementar la dosis administrada a una porción limitada del hígado, con valores de hasta 90 Gy~\cite{Quantec}.
+
+En un estudio que incluyó 108 pacientes con \gls{HCC} no candidatos a cirugía o ablación local y que presentaban una respuesta incompleta a la quimioembolización, la \gls{sbrt} alcanzó un control local a dos años del 87 \% y una supervivencia global del 63 \%. Las dosis más altas administradas en tres fracciones se asociaron con mejores resultados en términos de control local y supervivencia, aunque en algunos pacientes también se observó toxicidad gastrointestinal y deterioro de la función hepática. Estos resultados respaldan el interés por la escalada de dosis, pero también ponen de manifiesto que la relación dosis--respuesta debe interpretarse considerando tanto la tolerancia del hígado como el volumen de tejido hepático sano expuesto~\cite{sbrt_108_pac}.
+
+\section{Radioterapia interna con radiomicroesferas de \texorpdfstring{\(^{90}\mathrm{Y}\)}{90Y}}
+
+\subsection{Principio terapéutico y terminología}
+
+En la literatura se emplean distintas denominaciones para esta terapia, entre ellas \gls{re}, \gls{tare} y \gls{sirt}. En esta tesis se adopta el término \gls{rmt} para referirse al tratamiento, siguiendo la terminología propuesta por Gulec y McGoron~\cite{GULEC_ultimo}.
+
+La terapia con radiomicroesferas es una alternativa locorregional mínimamente invasiva, guiada por imágenes, o un complemento de la cirugía, la quimioterapia sistémica y la radioterapia externa para pacientes con enfermedad maligna de predominio hepático.
+
+La administración locorregional permite concentrar una dosis absorbida elevada en los tumores y limitar la irradiación de tejidos no diana fuera del territorio perfundido. No obstante, pueden presentarse efectos adversos hepáticos, como deterioro de la función del parénquima tratado, y complicaciones extrahepáticas si ocurre depósito no deseado de microesferas en el tracto gastrointestinal, el pulmón u otros órganos. Estos riesgos deben evaluarse según la reserva hepática, el volumen tratado, la derivación pulmonar y la distribución real de las microesferas~\cite{EANM}.
+
+La administración se realiza mediante acceso arterial percutáneo. Bajo control fluoroscópico y angiográfico, se introduce un catéter en el sistema arterial y se avanza un microcatéter hasta la rama de la arteria hepática que irriga el territorio seleccionado. Las microesferas radiactivas se inyectan lentamente a través del microcatéter y son transportadas por el flujo sanguíneo hasta las arteriolas distales, donde quedan alojadas de manera preferente en la microvasculatura tumoral. El procedimiento aprovecha la irrigación diferencial descrita en la Sección~\ref{sec:anatomia_funcional_higado} y requiere controlar la posición del microcatéter y el flujo para reducir el depósito en tejido hepático no tumoral y en órganos extrahepáticos~\cite{EANM,GULEC_ultimo}.
+
+La Figura~\ref{fig:administracion_intraarterial} representa esquemáticamente esta vía de administración.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/inyeccion.png}
+    \caption{Administración intraarterial de microesferas de \(^{90}\mathrm{Y}\).}\label{fig:administracion_intraarterial}
+\end{figure}
+
+La Figura~\ref{fig:angiografia_hepatica} muestra una angiografía hepática con medio de contraste en la que se observan el árbol arterial y la vascularización de múltiples lesiones hepáticas.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=36,width=0.82\linewidth]{imagenes/Imagenes.pdf}
+    \caption{Angiografía hepática con medio de contraste que muestra el árbol arterial y la vascularización de múltiples lesiones hepáticas.}\label{fig:angiografia_hepatica}
+\end{figure}
+
+
+Las microesferas empleadas en la terapia son biocompatibles, pero no biodegradables; por eso, permanecen alojadas principalmente en la microvasculatura hepática y en los tractos portales luego de la administración. En la Figura~\ref{fig:micro_esferas_bilbao} se ve una imagen histológica de microesferas en tractos portales~\cite{EANM,Manu_Gulec}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=12,width=1\linewidth] {imagenes/Imagenes.pdf}
+    \caption{Corte histológico de tejido hepático con microesferas alojadas en tractos portales. Las microesferas se observan como estructuras circulares negras: (a) vista general y (b) ampliación.}\label{fig:micro_esferas_bilbao}
+\end{figure}
+
+\subsection{Propiedades físicas del \texorpdfstring{\(^{90}\mathrm{Y}\)}{90Y} y \texorpdfstring{\hlceleste{fundamentos de la obtención de imágenes}}{fundamentos de la obtención de imágenes}}
+
+Las microesferas utilizadas en terapia están cargadas con \(^{90}\mathrm{Y}\), un radionúclido que emite predominantemente partículas beta.\ \hlgreen{El espectro beta continuo presenta una energía máxima de 2,28 MeV y una energía media de aproximadamente 0,934 MeV. En tejido blando, los electrones presentan una penetración máxima de aproximadamente 11 mm y una penetración media cercana a 2,5 mm. Esta última magnitud no debe confundirse con la longitud media de trayectoria, estimada en algunas referencias en aproximadamente 4,1 mm}~\cite{EANM,Cremonesi_2014,Manu_Gulec,Handbook}. El \(^{90}\mathrm{Y}\) posee un período de semidesintegración de aproximadamente 64 horas y se transforma nuclearmente en el isótopo estable \(^{90}\mathrm{Zr}\).
+
+En el núcleo de \(^{90}\mathrm{Zr}\), las transiciones monopolares eléctricas (E0) se caracterizan por la ausencia de cambio en el momento angular y la paridad entre los estados inicial y final. En particular, para transiciones de espín cero a espín cero, la emisión de un único fotón gamma está prohibida por selección, por lo que la desexcitación del núcleo debe ocurrir mediante uno de los siguientes mecanismos alternativos: (1) conversión interna, donde la energía de transición se transfiere a un electrón de la nube atómica; (2) producción interna de pares electrón-positrón, siempre que la energía de la transición supere los \(2m_{\mathrm e}c^2\) (1,022 MeV); o (3) emisión simultánea de dos fotones, un proceso poco probable con un rendimiento extremadamente bajo.
+
+En 1955, Ford predijo teóricamente un primer estado excitado \(0^+\) en el \(^{90}\mathrm{Zr}\)~\cite{Ford1955Zr90}. Ese mismo año, Johnson \textit{et al.} presentaron evidencia experimental de ese estado a partir del decaimiento de una fuente de \(^{90}\mathrm{Y}\)~\cite{Johnson1955Zr90}. El decaimiento beta del \(^{90}\mathrm{Y}\) puebla con muy baja probabilidad ese nivel excitado, de aproximadamente \(1{,}76\,\mathrm{MeV}\), cuya desexcitación \mbox{\(0^+\!\rightarrow 0^+\)} puede ocurrir mediante producción interna de pares electrón--positrón.
+
+Más recientemente, Selwyn \textit{et al.}~\cite{Selwyn2007Y90Pair} emplearon un detector de germanio de alta pureza para cuantificar la proporción de producción interna de pares asociada a la transición \mbox{\(0^+\!\rightarrow 0^+\)} en el \(^{90}\mathrm{Zr}\). Determinaron que esta proporción de ramificación era de \((3,2 \pm 0,05) \times 10^{-5}\).
+
+\hlgreen{Aunque el itrio-90 se describe habitualmente como un emisor beta puro, también se detectan radiaciones asociadas: un espectro continuo de fotones de frenado, generado cuando los electrones beta se desaceleran en la materia, y dos fotones de aniquilación de 511 keV producidos tras la emisión extremadamente infrecuente de un par electrón--positrón. El itrio-90 no presenta una emisión gamma primaria de abundancia significativa}~\cite{EANM,Selwyn2007Y90Pair}.
+
+\hlgreen{El efecto terapéutico continúa estando dominado por la deposición de energía de los electrones beta; la principal función de las radiaciones asociadas es permitir la evaluación postratamiento. Los fotones de frenado posibilitan la adquisición de imágenes SPECT/CT, aunque su espectro continuo y la dispersión limitan la resolución espacial y la cuantificación. Los fotones de aniquilación permiten obtener imágenes PET/CT del itrio-90 que, pese a su escasa producción, ofrecen mejor resolución espacial y cuantificación para reconstruir la distribución de actividad y calcular la dosis absorbida}~\cite{EANM,Cremonesi_2014,Handbook}.
+
+
+La imagen~\ref{fig:decaimiento-y90} muestra el esquema de decaimiento del \(^{90}\mathrm{Y}\)~\cite{Handbook}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[page=49,width=1\linewidth]{imagenes/Imagenes.pdf}
+    \caption{Esquema de decaimiento del \(^{90}\mathrm{Y}\).}\label{fig:decaimiento-y90}
+\end{figure}
+
+Como se resume en el esquema de decaimiento de la Figura~\ref{fig:decaimiento-y90}, el \(^{90}\mathrm{Y}\) alojado en las microesferas decae principalmente por emisión beta. Los electrones emitidos depositan su energía en el tejido circundante, producen daño celular y contribuyen al efecto terapéutico sobre el tumor~\cite{stubbs2001selective,dancey2000treatment}.
+
+El espectro continuo de emisión beta del \(^{90}\mathrm{Y}\) se presenta en la Figura~\ref{fig:Espectro-90Y}. La distribución se obtuvo a partir de los datos de decaimiento publicados en la Publicación 107 de la \glsfirst{icrp} y se utiliza posteriormente como fuente en las simulaciones microdosimétricas~\cite{ICRP_107}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/espectro_90y_es.png}
+    \caption{Espectro de emisión beta del \(^{90}\mathrm{Y}\), obtenido a partir de los datos de decaimiento de la Publicación 107 de la \gls{icrp}~\cite{ICRP_107}.}\label{fig:Espectro-90Y}
+\end{figure}
+
+\subsection{Tipos de microesferas terapéuticas}
+
+\hlgreen{Entre las plataformas de uso clínico se encuentran las microesferas de vidrio TheraSphere, las microesferas de resina SIR-Spheres, ambas cargadas con itrio-90, y las microesferas QuiremSpheres, constituidas por ácido poli-L-láctico y cargadas con holmio-166. Su disponibilidad comercial depende de las autorizaciones vigentes en cada país}~\cite{therasphere,sir-spheres,EANM,GULEC_ultimo}.
+
+\hlgreen{Las microesferas de holmio presentan un diámetro medio cercano a 30 micrómetros y contienen holmio-165 incorporado en su matriz, que se activa mediante irradiación neutrónica para producir holmio-166. Este radionúclido posee una semivida de 26,8 horas y emite partículas beta, además de fotones gamma de 81 keV. Estas propiedades permiten visualizar su distribución mediante SPECT y resonancia magnética, y utilizar una dosis exploratoria de las mismas microesferas antes del tratamiento}~\cite{EANM}.
+
+Las microesferas de resina están constituidas por un polímero acrílico, con un diámetro medio de aproximadamente \(30\,\mu\mathrm{m}\). En este tipo de microesferas, el \(^{90}\mathrm{Y}\) se incorpora después de su fabricación, mediante su unión a los grupos carboxílicos presentes en la superficie del polímero. Por su parte, las microesferas de vidrio presentan un diámetro medio de aproximadamente \(25\,\mu\mathrm{m}\) y contienen \(^{89}\mathrm{Y}\) incorporado en la matriz, que se activa mediante irradiación en un reactor nuclear para producir \(^{90}\mathrm{Y}\)~\cite{EANM}.
+
+Además de los diferentes materiales constituyentes y las distribuciones de \(^{90}\mathrm{Y}\), la diferencia que afecta su uso clínico es la actividad por microesfera: 50 Bq por esfera de resina y 2500 Bq por esfera de vidrio. La relación de 50 también se obtiene en el número de microesferas inyectadas por unidad de actividad: 1 GBq/50 Bq = 20 millones de microesferas de resina por gigabecquerel, frente a 1 GBq/2500 Bq = 400000 microesferas de vidrio por gigabecquerel. Esta gran diferencia numérica tiene implicaciones importantes. Una carga elevada de partículas puede aumentar el efecto microembólico y favorecer la estasis durante la infusión, lo que puede impedir que se administre la actividad planificada completa. La frecuencia de este fenómeno depende del producto, de la técnica de administración y de las condiciones hemodinámicas~\cite{Cremonesi_2014,EANM}. Las diferencias en el número de microesferas también condicionan la distribución espacial de la dosis, como se analiza en los capítulos siguientes.
+
+\hlceleste{Otra diferencia es la vida útil desde la calibración: un día para las microesferas de resina y 12 días para las de vidrio.} Esto implica que siempre se inyecta la misma cantidad de esferas de resina por GBq, mientras que la cantidad de esferas de vidrio por GBq aumenta de acuerdo con el decaimiento físico del \(^{90}\mathrm{Y}\). \hlceleste{En el escenario de administración inmediatamente después de la calibración, la relación entre el número de microesferas de resina y de vidrio es de 50:1, porque sus actividades son aproximadamente 50 Bq y 2500 Bq por esfera, respectivamente. A medida que transcurre el tiempo hasta la administración, la actividad de las microesferas de vidrio disminuye por el decaimiento físico del} \(^{90}\mathrm{Y}\) \hlceleste{, por lo que se requiere un número mayor de esferas; al final de su vida útil, la relación puede disminuir hasta aproximadamente 2,2:1}~\cite{Cremonesi_2014}.
+
+\hlgreen{La Tabla~\ref{tab:microesferas_comparacion} resume las propiedades de las dos plataformas con itrio-90 consideradas en esta tesis: las microesferas de vidrio y de resina.}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth}>{\centering\arraybackslash}p{0.30\textwidth}>{\centering\arraybackslash}p{0.30\textwidth}}
+\toprule
+\textbf{Propiedad} & \textbf{TheraSphere} & \textbf{SIR-Spheres} \\
+\midrule
+Composición & Vidrio impregnado permanentemente con \(^{90}\mathrm{Y}\) & Resina con \(^{90}\mathrm{Y}\) unido a la superficie \\
+Tamaño (\(\mu\mathrm{m}\)) & 20--30 & \(32.5\pm5\) \\
+Densidad (\(\mathrm{g\cdot cm^{-3}}\)) & 3.3 & 1.6 \\
+Número de microesferas por vial de 3~GBq & \(1.2\times10^{6}\) & \(40\text{--}80\times10^{6}\) \\
+Actividad por microesfera en la calibración (Bq) & 2500 & 40--70 \\
+Contaminantes de vida larga & Sí & No \\
+Tiempo postinfusión para entregar el 90~\% de la dosis absorbida & Aproximadamente 9 días & Aproximadamente 9 días \\
+Vida útil desde la calibración & 12 días & 24 horas \\
+Actividad por vial en la calibración (GBq) & 3, 5, 7, 10, 15 o 20 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{Propiedades de las microesferas de vidrio TheraSphere y de resina SIR-Spheres~\cite{Handbook}.}\label{tab:microesferas_comparacion}
+\end{table}
+
+\hlceleste{En relación con los contaminantes de vida larga, las microesferas de vidrio pueden contener impurezas radionucleídicas producidas durante la activación neutrónica del $^{89}\mathrm{Y}$. En las microesferas de resina, el $^{90}\mathrm{Y}$ se obtiene de un generador $^{90}\mathrm{Sr}/^{90}\mathrm{Y}$, por lo que el producto puede contener únicamente trazas de $^{90}\mathrm{Sr}$ por arrastre del proceso de extracción. Estas impurezas deben considerarse principalmente en la gestión de los residuos radiactivos}~\cite{Handbook,EANM}.
+
+\subsection{Distribución multiescala y consecuencias biológicas}\label{sec:distribucion_multiescala}
+
+Debido a la metodología de administración de las microesferas y a las diferencias en la vasculatura tumoral, su distribución es muy heterogénea. Esa heterogeneidad se refleja en la dosis absorbida por el hígado no tumoral y por el tumor.
+La figura~\ref{fig:fusion_liver} corresponde a una imagen \gls{pet} de la distribución de actividad de \(^{90}\mathrm{Y}\).
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=56,width=1\linewidth] {imagenes/Imagenes.pdf}
+\caption{Imagen \gls{pet} de la distribución de actividad de \(^{90}\mathrm{Y}\).}\label{fig:fusion_liver}
+\end{figure}
+
+El parénquima hepático está compuesto por lobulillos que actúan como unidades estructurales del órgano (Figura~\ref{fig:lobullillo_esq}). Las microesferas se localizan principalmente en los tractos portales. Aunque las partículas beta pueden alcanzar hasta 11 mm en el hígado ---entre 5 y 10 veces el ancho de un lobulillo---, \hlgreen{las dosis más elevadas se localizan en el entorno de los tractos portales debido a la deposición preferencial de las microesferas en sus ramas arteriales}~\cite{GULEC_ultimo}.\ \hlgreen{En sus inmediaciones, los máximos locales estimados en la pared arteriolar pueden alcanzar aproximadamente 500 Gy para 25 microesferas de resina de 50 Bq y 11.500 Gy para una microesfera de vidrio de 2500 Bq. Estos valores corresponden a pequeños puntos calientes y no representan la dosis media de la tríada portal ni del lobulillo}~\cite{manuel_aatn}.\ \hl{En las simulaciones realizadas en esta tesis, el máximo local fue menor, con un valor aproximado de 4400 Gy.} Una tríada portal que atrape una o más microesferas podría, por tanto, sufrir necrosis por radiación a escala microscópica~\cite{Handbook}.
+
+Las simulaciones Monte Carlo de dosimetría estructural del lobulillo hepático mostraron que la distribución del \(^{90}\mathrm{Y}\) dentro de cada microesfera (volumétrica en vidrio y superficial en resina) y el número de microesferas alojadas por arteriola modifican la dosis absorbida en las subestructuras hepáticas~\cite{Manu_Gulec}. En esos modelos, una ocupación arteriolar elevada, representativa de muchas partículas de menor actividad, expone una proporción mayor de microestructuras. Una ocupación baja, representativa de menos partículas de mayor actividad, concentra la actividad en un número menor de localizaciones y deja otras expuestas principalmente al fuego cruzado. Estas configuraciones representan órdenes de magnitud característicos de las microesferas de resina y de vidrio, respectivamente, pero no demuestran una diferencia de eficacia o seguridad clínica entre ambos productos.
+
+Además de la ocupación vascular, los estudios histológicos han descripto agrupamientos o \textit{clusters} de microesferas dentro de los vasos. Estos cúmulos constituyen una fuente adicional de heterogeneidad espacial, porque concentran la actividad y modifican los gradientes locales de dosis~\cite{numero_uS_hogberg2015increased}. En esta tesis, el \textit{clustering} se considera solamente como un antecedente físico que puede presentarse en la distribución real. Tanto en la representación macrodosimétrica como en los modelos de microestructuras se asume que las microesferas no forman cúmulos; por lo tanto, sus posibles efectos dosimétricos no son evaluados en este trabajo.
+
+\subsection{Lesión hepática inducida por radiación}
+
+La \gls{rild} es un síndrome clínico que se manifiesta por hepatomegalia anictérica, ascitis y elevación de los niveles de enzimas hepáticas, particularmente la fosfatasa alcalina. Esta condición ocurre típicamente entre dos semanas y tres meses después de completar un tratamiento de radioterapia externa.
+La \gls{rild} puede ser clásica o no clásica. La forma clásica aparece entre 2 semanas y 3 meses después de la terapia y se asocia con un aumento marcado de la fosfatasa alcalina. En el plano patológico se observa la \glsfirst{vod}, que puede evolucionar hacia insuficiencia hepática y muerte. La forma no clásica aparece en un periodo similar, se manifiesta mediante un incremento de las transaminasas y puede deteriorar la función hepática, sobre todo en pacientes con enfermedades preexistentes como hepatitis B o cirrosis avanzada~\cite{Quantec}.
+
+La distribución no uniforme de la dosis absorbida en la terapia con radiomicroesferas permite que algunas regiones del parénquima reciban una menor dosis y puedan preservar su función hepática. Esta distribución espacial de la dosis puede constituir uno de los factores relacionados con la tolerancia hepática observada en comparación con la irradiación externa uniforme~\cite{walrand2014low,Manu_Gulec}. Esta diferencia espacial también debe considerarse al distinguir la toxicidad hepática asociada a la radioterapia externa, conocida como \glsentrylong{rild} (\glsentryshort{rild}, sigla en inglés), de la \glsfirst{reild}~\cite{GULEC_ultimo}.
+
+La \gls{reild} se manifiesta típicamente dentro de los dos meses posteriores al tratamiento y puede dañar principalmente los tractos portales. Una triaditis portal subaguda y crónica podría representar el efecto de dosis absorbidas más altas en las tríadas portales. Los efectos clínicos comunes son ascitis, ictericia, aumento de la bilirrubina total, aumento de la fosfatasa alcalina y gamma-glutamil transferasa, y esplenomegalia en varios grados, lo que podría sugerir hipertensión portal subclínica o de bajo grado. La distinción entre \gls{rild} (lesión en la vena central) y \gls{reild} (lesión en los tractos portales) es coherente con la distribución microscópica de dosis derivada del modelado matemático de las microesferas dentro de los vasos~\cite{Manu_Gulec,walrand2014low,chiesa2011need}.
+
+\section{Flujo clínico del tratamiento}
+
+Cuando un paciente es propuesto como candidato a un tratamiento con radiomicroesferas, se ponen en marcha varios procesos: la valoración de la vascularización hepática, una adecuada planificación del tratamiento, la simulación pretratamiento, el cálculo de la actividad a administrar, la propia administración y, finalmente, la evaluación de la distribución obtenida. Para ello es necesaria la colaboración de un equipo multidisciplinar formado por oncólogos, hepatólogos, radiólogos intervencionistas, médicos nucleares, radiofarmacéuticos y radiofísicos, entre otros.
+
+\subsection{Selección y planificación angiográfica}
+
+Se realiza una evaluación de la anatomía vascular del hígado mediante una arteriografía hepática~\cite{sgouros2021icru}, durante la cual se comprueba que es posible acceder al tejido tumoral preservando al máximo el tejido sano y evitando la llegada de microesferas al tracto gastrointestinal o a otros órganos extrahepáticos, embolizando de forma profiláctica aquellos vasos susceptibles de causar fugas. Esto es especialmente importante debido a que la propagación de las microesferas hacia otros órganos puede dar lugar a efectos adversos debidos a la radiación.
+
+\subsection{Simulación pretratamiento con \texorpdfstring{\(^{99\mathrm{m}}\mathrm{Tc}\)-\glsentryshort{maa}}{99mTc-MAA}}
+
+La sesión de terapia se simula mediante la administración intraarterial de \(^{99\mathrm{m}}\mathrm{Tc}\)-\glsfirst{maa}, cuyo propósito es replicar el patrón de distribución vascular de las microesferas de \(^{90}\mathrm{Y}\). Esta simulación es esencial para estimar la \glsfirst{lsf} y detectar posibles derivaciones vasculares hacia el tracto gastrointestinal u otros territorios extrahepáticos. Además, \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} se emplea para analizar la relación entre la captación tumoral y la captación del hígado no tumoral, y para estimar la dosimetría como parte de la planificación del tratamiento. Este enfoque se fundamenta en la premisa de que las microesferas de \(^{90}\mathrm{Y}\) y el \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} comparten una distribución intrahepática similar, dado que presentan tamaños y densidades comparables. Aun así, la validez de esta suposición está en discusión, ya que existen diferencias notables en el número y el tamaño de las microesferas de resina y vidrio y de los macroagregados de albúmina inyectados. \hlceleste{En la Figura~\ref{fig:maa-us} se ilustran las diferencias de forma y tamaño entre los macroagregados de albúmina y las microesferas.}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=51,width=1\linewidth] {imagenes/Imagenes.pdf}
+    \caption{Comparación entre macroagregados de albúmina (\gls{maa}) y microesferas.}\label{fig:maa-us}
+    \par\smallskip
+    \comentariopdf{Referencia bibliográfica pendiente.}{C-FIG-2.11: Falta incorporar y verificar la referencia bibliográfica de procedencia de esta imagen.}
+\end{figure}
+
+\hlgreen{En las condiciones consideradas, el número de partículas administradas sigue el orden: microesferas de resina, microesferas de vidrio y }\(^{99\mathrm{m}}\mathrm{Tc}\)\hlgreen{-}\gls{maa}\hlgreen{. El número de microesferas de resina es aproximadamente 50 veces mayor que el de vidrio y 300 veces mayor que el de partículas de }\(^{99\mathrm{m}}\mathrm{Tc}\)\hlgreen{-}\gls{maa}\hlgreen{; en consecuencia, el número de microesferas de vidrio es alrededor de seis veces mayor que el de }\gls{maa}~\cite{Cremonesi_2014}. Como consecuencia, se anticipa un mayor efecto embólico con las esferas de resina en comparación con las de vidrio, mientras que las partículas de \gls{maa} no suelen generar un efecto embólico significativo en la circulación arterial hepática. Además, las variaciones en la ubicación de la punta del microcatéter y los cambios en el flujo sanguíneo regional entre la simulación y la terapia con radiomicroesferas pueden contribuir a otras diferencias. Estos factores han planteado dudas sobre la capacidad predictiva de la centellografía con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} para la dosimetría en el tejido no lesionado y el tumor.
+
+Los resultados obtenidos con las imágenes de \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} como predictores de la distribución de las microesferas no han sido uniformes. Por ejemplo, Wondergem \textit{et al.} reportaron discrepancias entre las imágenes de \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} utilizadas para simular la terapia con radiomicroesferas y las imágenes de \glsfirst{spect} de \(^{90}\mathrm{Y}\)-Bremsstrahlung obtenidas después del tratamiento, que atribuyeron, entre otros factores, a variaciones en la posición de la punta del catéter durante las administraciones. Este estudio pone de manifiesto la importancia de reproducir, durante la administración terapéutica, las condiciones de cateterización utilizadas en la simulación con \gls{maa}. Por su parte, Knesaurek \textit{et al.}~\cite{knesaurek2010quantitative} observaron una correlación deficiente entre ambas distribuciones en algunos de los pacientes analizados~\cite{Cremonesi_2014}.
+
+Además, tal como describen Gulec y McGoron~\cite{GULEC_ultimo}, las partículas de \gls{maa} tienen propiedades físicas distintas a las microesferas terapéuticas: su forma es irregular, su tamaño presenta mayor dispersión, y su densidad es inferior a la de las esferas de vidrio. Estas diferencias influyen en su comportamiento hemodinámico y distribución intrahepática, limitando su valor como agente predictor del patrón de distribución de las microesferas terapéuticas. A pesar de que se asume una distribución similar entre \gls{maa} y microesferas en los modelos compartimentales (\glsfirst{mird}), el estudio de Gulec y McGoron muestra evidencia clara de la disimilitud en imágenes obtenidas con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} frente a imágenes con esferas exploratorias de \glsfirst{plla} cargadas con \(^{166}\mathrm{Ho}\), incluso cuando se mantiene constante la posición del catéter.
+
+\hlgreen{Como alternativa al tecnecio-99m-MAA, las microesferas poliméricas de ácido poli-L-láctico cargadas con holmio-166 permiten administrar una dosis exploratoria o ``scout'' y obtener imágenes SPECT antes del tratamiento. Al emplear en la exploración y en la terapia microesferas con la misma composición y propiedades físicas, se reducen las diferencias geométricas y estructurales entre el agente de simulación y el terapéutico. Sin embargo, la concordancia puede continuar afectada por cambios en la posición del catéter, el flujo sanguíneo y el efecto embólico asociado al número de partículas}~\cite{EANM,GULEC_ultimo}.
+
+Debido principalmente a las diferencias físicas entre \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} y las microesferas de \(^{90}\mathrm{Y}\), el \gls{maa} es un sustituto imperfecto para la terapia con radiomicroesferas y la precisión con la que cumple las funciones predictivas mencionadas es limitada.
+
+\subsection{Prescripción de actividad y administración}
+
+\hlceleste{Una vez completada la evaluación pretratamiento, se define la actividad a administrar y se planifica la infusión intraarterial de las microesferas.}
+
+Solo la actividad administrada puede conocerse con un alto grado de certeza~\cite{sgouros2021icru}. Para definirla se consideran el volumen de hígado no tumoral expuesto, la captación tumoral, el riesgo de irradiar tejidos no diana, la condición basal del paciente y la dosis absorbida prevista. Algunos esquemas clínicos establecen la actividad mediante evaluaciones dosimétricas pretratamiento~\cite{chiesa2014pretreatment}. En el ensayo aleatorizado DOSISPHERE-01, la planificación personalizada basada en \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} mejoró significativamente la respuesta tumoral frente a la dosimetría estándar, sin aumentar la toxicidad~\cite{Garin2021DOSISPHERE,EANM}.
+
+Una vez definida la actividad, la administración se realiza en una sala de radiología intervencionista. A través de un acceso arterial se introduce un microcatéter y, bajo guía fluoroscópica, se avanza hasta la rama de la arteria hepática que irriga el territorio tumoral. La posición de la punta debe reproducir, en la medida de lo posible, la utilizada durante la simulación con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa}, porque un cambio en el punto de inyección puede modificar el territorio perfundido y, por lo tanto, la distribución final de las microesferas. Antes de la administración se verifica además que el flujo sea anterógrado y que no existan ramas con riesgo de conducir actividad hacia órganos extrahepáticos~\cite{EANM,Handbook}.
+
+La Figura~\ref{fig:equipamiento_tare} muestra el equipamiento empleado durante esta etapa y el vial que contiene las microesferas radiactivas.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.72\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{imagenes/equipo_TARE.jpg}
+        \par\smallskip
+        \hlgreen{(a)}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.22\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{imagenes/vial.jpg}
+        \par\smallskip
+        \hlgreen{(b)}
+    \end{minipage}
+    \caption[Equipamiento empleado durante la administración de la terapia con radiomicroesferas.]{\hlgreen{Equipamiento empleado durante la administración de la terapia con radiomicroesferas: (a) sistema de administración en la sala de radiología intervencionista; (b) vial SIR-Y001 de microesferas de resina cargadas con }\(^{90}\mathrm{Y}\)\hlgreen{. Imagen (b), cortesía de Sirtex Medical}~\cite{SirtexMediaVial2026}.}\label{fig:equipamiento_tare}
+\end{figure}
+
+Las microesferas cargadas con \(^{90}\mathrm{Y}\) se infunden de forma controlada a través del microcatéter. Su transporte sigue el flujo arterial y depende de la vascularización del tumor; debido a su tamaño, quedan retenidas principalmente en las arteriolas terminales del territorio tratado, donde emiten la radiación beta. Durante la infusión deben vigilarse el reflujo y la estasis vascular: el primero puede producir una deposición no deseada fuera del hígado y la segunda puede impedir que se administre la actividad planificada completa. Por esta razón, el punto de inyección y las condiciones hemodinámicas forman parte de la definición física del tratamiento y condicionan tanto la distribución de actividad como la dosis absorbida~\cite{Cremonesi_2014,EANM}.
+
+\subsection{Verificación postratamiento}
+
+La verificación posterior a la terapia con radiomicroesferas es necesaria para contrastar las predicciones de la simulación con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa}. Se pueden utilizar imágenes \gls{spect} de Bremsstrahlung o \gls{pet}/\gls{ct} para evaluar la biodistribución real de las microesferas de \(^{90}\mathrm{Y}\). Estas técnicas no aportan el mismo nivel de resolución espacial ni la misma incertidumbre cuantitativa: en términos generales, el \gls{pet}/\gls{ct} de \(^{90}\mathrm{Y}\) ofrece mejor resolución y cuantificación que el \gls{spect} de Bremsstrahlung, mientras que el \gls{spect} suele presentar mayor dispersión y limitaciones por el espectro continuo de Bremsstrahlung. Por eso, la elección de la técnica debe interpretarse considerando tanto la resolución de imagen como la precisión dosimétrica alcanzable en cada sistema. Aun con estas limitaciones, la imagen post-terapéutica permite identificar la heterogeneidad espacial de la actividad y mejorar las correlaciones dosis-efecto y la selección de modelos radiobiológicos adecuados~\cite{Cremonesi_2014}.
+
+\section{Síntesis del problema dosimétrico}
+
+El flujo clínico muestra que la actividad prescrita, la distribución prevista con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} y la distribución implantada de las microesferas representan etapas relacionadas, pero no equivalentes. La heterogeneidad vascular, las diferencias entre los macroagregados de albúmina y las microesferas terapéuticas, la posición del catéter y las limitaciones de las imágenes condicionan la correspondencia entre planificación y tratamiento. Por ello, la interpretación dosimétrica requiere distinguir actividad administrada, dosis media por compartimento y distribución tridimensional de dosis absorbida.
+
+En el Capítulo~\ref{dosimetria} se desarrollan los cálculos para determinar la actividad a inyectar, los modelos clínicos de dosis media y la dosimetría tridimensional posterior al tratamiento con radiomicroesferas cargadas con \(^{90}\mathrm{Y}\).
