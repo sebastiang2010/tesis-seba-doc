@@ -86,6 +86,17 @@ Cuando la tarea se relacione con la revisión exportada desde Overleaf/PRISM:
 Nunca aceptar, rechazar, resolver o aplicar automáticamente todos los comentarios
 o cambios controlados.
 
+Las páginas indicadas al presentar o discutir un comentario deben corresponder
+siempre al PDF de comentarios original, no a la paginación del `main.pdf` actual.
+Conservar también la página impresa de ese PDF cuando esté disponible.
+
+El registro editable de la revisión actual es
+`comentarios/ThesisPhD_Sebas_ms20260929-comentarios.md`. Después de actualizar
+una ficha, mantener sus totales y regenerar la copia LaTeX mediante
+`comentarios/generar_lista_revision.mjs`; compilar el `.tex` del mismo nombre
+con XeLaTeX para actualizar el PDF imprimible. Conservar los identificadores,
+las páginas originales y los estados, sin mezclarlos con la revisión de agosto.
+
 ## 6. Formato matemático y contenido visible en Markdown
 
 - En ecuaciones destinadas a Markdown/PRISM, mantener `\[` y `\]` en líneas

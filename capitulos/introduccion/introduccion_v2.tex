@@ -3,7 +3,14 @@
 % ChkTeX: las rayas técnicas en términos compuestos son deliberadas.
 % chktex-file 8
 
-Este capítulo reúne los antecedentes clínicos, anatómicos y físicos necesarios para interpretar la terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) y los desarrollos dosimétricos de los capítulos posteriores. Se presentan el cáncer de hígado y su clasificación terapéutica, la anatomía funcional hepática, las modalidades de radioterapia relevantes y las características de la planificación y administración de radiomicroesferas de \(^{90}\mathrm{Y}\).
+% R001: evitar cortes de palabras solo en este párrafo, conservando la justificación.
+\begingroup
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\emergencystretch}{3em}
+\hlceleste{Este capítulo reúne los antecedentes clínicos, anatómicos y físicos necesarios para interpretar la terapia con radiomicroesferas de }\(^{90}\mathrm{Y}\)\hlceleste{ y los desarrollos dosimétricos de los capítulos posteriores. Se presentan el cáncer de hígado y su clasificación terapéutica, la anatomía funcional hepática, las modalidades de radioterapia relevantes y las características de la planificación y administración de radiomicroesferas de }\(^{90}\mathrm{Y}\)\hlceleste{.}
+\par
+\endgroup
 
 
 \section{Tumores hepáticos y contexto terapéutico}
@@ -300,9 +307,7 @@ La sesión de terapia se simula mediante la administración intraarterial de \(^
 \begin{figure}[htbp]
     \centering
     \includegraphics[page=51,width=1\linewidth] {imagenes/Imagenes.pdf}
-    \caption{Comparación entre macroagregados de albúmina (\gls{maa}) y microesferas.}\label{fig:maa-us}
-    \par\smallskip
-    \comentariopdf{Referencia bibliográfica pendiente.}{C-FIG-2.11: Falta incorporar y verificar la referencia bibliográfica de procedencia de esta imagen.}
+    \caption[Comparación entre macroagregados de albúmina y microesferas.]{Comparación entre macroagregados de albúmina (\gls{maa}) y microesferas. \hlceleste{Imagen reproducida de la tesis doctoral de Amor-Coarasa (2013)}~\cite{AmorCoarasa2013Microspheres}.}\label{fig:maa-us}
 \end{figure}
 
 \hlgreen{En las condiciones consideradas, el número de partículas administradas sigue el orden: microesferas de resina, microesferas de vidrio y }\(^{99\mathrm{m}}\mathrm{Tc}\)\hlgreen{-}\gls{maa}\hlgreen{. El número de microesferas de resina es aproximadamente 50 veces mayor que el de vidrio y 300 veces mayor que el de partículas de }\(^{99\mathrm{m}}\mathrm{Tc}\)\hlgreen{-}\gls{maa}\hlgreen{; en consecuencia, el número de microesferas de vidrio es alrededor de seis veces mayor que el de }\gls{maa}~\cite{Cremonesi_2014}. Como consecuencia, se anticipa un mayor efecto embólico con las esferas de resina en comparación con las de vidrio, mientras que las partículas de \gls{maa} no suelen generar un efecto embólico significativo en la circulación arterial hepática. Además, las variaciones en la ubicación de la punta del microcatéter y los cambios en el flujo sanguíneo regional entre la simulación y la terapia con radiomicroesferas pueden contribuir a otras diferencias. Estos factores han planteado dudas sobre la capacidad predictiva de la centellografía con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} para la dosimetría en el tejido no lesionado y el tumor.
@@ -349,8 +354,10 @@ Las microesferas cargadas con \(^{90}\mathrm{Y}\) se infunden de forma controlad
 
 La verificación posterior a la terapia con radiomicroesferas es necesaria para contrastar las predicciones de la simulación con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa}. Se pueden utilizar imágenes \gls{spect} de Bremsstrahlung o \gls{pet}/\gls{ct} para evaluar la biodistribución real de las microesferas de \(^{90}\mathrm{Y}\). Estas técnicas no aportan el mismo nivel de resolución espacial ni la misma incertidumbre cuantitativa: en términos generales, el \gls{pet}/\gls{ct} de \(^{90}\mathrm{Y}\) ofrece mejor resolución y cuantificación que el \gls{spect} de Bremsstrahlung, mientras que el \gls{spect} suele presentar mayor dispersión y limitaciones por el espectro continuo de Bremsstrahlung. Por eso, la elección de la técnica debe interpretarse considerando tanto la resolución de imagen como la precisión dosimétrica alcanzable en cada sistema. Aun con estas limitaciones, la imagen post-terapéutica permite identificar la heterogeneidad espacial de la actividad y mejorar las correlaciones dosis-efecto y la selección de modelos radiobiológicos adecuados~\cite{Cremonesi_2014}.
 
-\section{Síntesis del problema dosimétrico}
+\hlceleste{En \gls{pet}/\gls{ct}, el positrón recorre una distancia finita en el tejido antes de aniquilarse. Por ello, el punto de emisión de los fotones de aniquilación no coincide necesariamente con el lugar del decaimiento del }\(^{90}\mathrm{Y}\)\hlceleste{. Este desplazamiento contribuye a limitar la resolución espacial y debe considerarse al interpretar la distribución de actividad reconstruida}~\cite{sgouros2021icru}.
 
-El flujo clínico muestra que la actividad prescrita, la distribución prevista con \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} y la distribución implantada de las microesferas representan etapas relacionadas, pero no equivalentes. La heterogeneidad vascular, las diferencias entre los macroagregados de albúmina y las microesferas terapéuticas, la posición del catéter y las limitaciones de las imágenes condicionan la correspondencia entre planificación y tratamiento. Por ello, la interpretación dosimétrica requiere distinguir actividad administrada, dosis media por compartimento y distribución tridimensional de dosis absorbida.
+\subsection[Implicancias dosimétricas del flujo clínico]{\texorpdfstring{\hlceleste{Implicancias dosimétricas del flujo clínico}}{Implicancias dosimétricas del flujo clínico}}
+
+\hlceleste{El flujo clínico vincula la actividad prescrita con la distribución prevista mediante }\(^{99\mathrm{m}}\mathrm{Tc}\)\hlceleste{-}\gls{maa}\hlceleste{ y la distribución de las microesferas de }\(^{90}\mathrm{Y}\)\hlceleste{ tras su administración. Estas dos distribuciones están relacionadas, pero no son necesariamente idénticas.} La heterogeneidad vascular, las diferencias entre los macroagregados de albúmina y las microesferas terapéuticas, la posición del catéter y las limitaciones de las imágenes condicionan la correspondencia entre planificación y tratamiento. Por ello, la interpretación dosimétrica requiere distinguir actividad administrada, dosis media por compartimento y distribución tridimensional de dosis absorbida.
 
 En el Capítulo~\ref{dosimetria} se desarrollan los cálculos para determinar la actividad a inyectar, los modelos clínicos de dosis media y la dosimetría tridimensional posterior al tratamiento con radiomicroesferas cargadas con \(^{90}\mathrm{Y}\).

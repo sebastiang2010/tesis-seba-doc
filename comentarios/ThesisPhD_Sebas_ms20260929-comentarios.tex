@@ -1,0 +1,772 @@
+% !TeX program = xelatex
+% Lista imprimible de la revisión de septiembre.
+% Generada desde el Markdown del mismo nombre con generar_lista_revision.mjs.
+% Editar las fichas en el Markdown y regenerar este archivo.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=14pt,headsep=7mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}
+\usepackage[spanish]{babel}
+\usepackage{amssymb}
+\usepackage{array,longtable,booktabs}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Lista de revisión de la tesis},pdfauthor={Sebastián Gossio}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Lista de revisión de la tesis}
+\fancyhead[R]{\small PDF de comentarios: septiembre de 2026}
+\fancyfoot[C]{\small Página \thepage\ de \pageref{ultimapagina}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\casilla}[1]{\ifstrequal{#1}{Hecho}{\(\boxtimes\)}{\(\square\)}}
+\newif\ifnotas
+\newcommand{\ficha}[9]{%
+  \par\addvspace{8pt}\noindent
+  \begin{minipage}{\linewidth}
+  \raggedright
+  \rule{\linewidth}{0.35pt}\par
+  {\large\bfseries \casilla{#2}\ #1}\quad\textbf{#2}%
+  \hfill{\small PDF de comentarios: \textbf{#3}; impresa: \textbf{#4}}\par
+  \textbf{#5}\par
+  {\small\textbf{Lugar:} #6}\par
+  \textbf{Qué revisar:} #7\par
+  {\small\textbf{Registro conservado:} #8}\par
+  \ifstrempty{#9}{}{{\small\textbf{Relacionado con:} #9}\par}
+  \ifnotas
+    \vspace{2mm}
+    \textbf{Decisión / notas:}\ \hrulefill\par
+    \vspace{2mm}
+    \textbf{Fecha / responsable:}\ \hrulefill\par
+  \fi
+  \end{minipage}\par
+}
+\begin{document}
+\fontsize{10.2}{12.7}\selectfont
+\pdfbookmark[0]{Control rápido}{control}
+{\LARGE\bfseries Lista de revisión de la tesis}\par
+\textbf{PDF revisado:} \texttt{ThesisPhD\_Sebas\_ms20260929.pdf}\par
+\textbf{Preparación de esta lista:} 8 de octubre de 2026.\quad\textbf{Tesis:} versión 11.6.\par
+\textbf{Estado:} 94 entradas; 81 hechas; 11 pendientes; 1 parcial; 1 por verificar.\par
+
+\textbf{Páginas:} “PDF” siempre indica la página del PDF de comentarios.
+“Imp.” es el número impreso en esa página. Las páginas al pie de esta lista
+son solamente para organizar la impresión.\par
+\textbf{Uso:} buscar el código, revisar la ficha y anotar la decisión.
+Tildar la casilla cuando el asunto quede atendido con la aprobación del autor.
+Las casillas ya marcadas conservan el estado del registro anterior.\par
+\textbf{Para trabajar solo los asuntos abiertos:} imprimir las páginas
+1 a \pageref{finabiertos}. El historial de lo atendido viene después.\par
+{\large\bfseries Control rápido: 13 asuntos abiertos}\par
+{\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{4mm}p{10mm}>{\centering\arraybackslash}p{8mm}>{\centering\arraybackslash}p{8mm}p{20mm}p{\dimexpr\linewidth-50mm-10\tabcolsep\relax}@{}}
+\toprule
+ & Código & PDF & Imp. & Estado & Tema\\
+\midrule
+\endfirsthead
+\toprule
+ & Código & PDF & Imp. & Estado & Tema\\
+\midrule
+\endhead
+\(\square\) & H003 & 5 & s/n & Pendiente & Escala del análisis dosis-efecto\\
+\(\square\) & H004 & 5 & s/n & Pendiente & Escala de la comparación entre dosis media y EUD\\
+\(\square\) & R002 & 23 & 5 & Pendiente & Actualizar la supervivencia por estadio BCLC\\
+\(\square\) & R003 & 25 & 7 & Pendiente & Etiqueta TACE del diagrama BCLC\\
+\(\square\) & C027 & 35 & 17 & Pendiente & Perfil radial de dosis de una microesfera\\
+\(\square\) & R017 & 42 & 24 & Parcial & Desplazamiento del positrón y distribución de Bethe\\
+\(\square\) & C031 & 44 & 26 & Pendiente & Otras radiaciones en el cálculo de dosis\\
+\(\square\) & C033 & 44 & 26 & Pendiente & Hipótesis de absorción local completa\\
+\(\square\) & C035 & 46 & 28 & Pendiente & Alcance de partículas y método BSA\\
+\(\square\) & C036 & 46 & 28 & Pendiente & Alcance de partículas y modelo monocompartimental\\
+\(\square\) & C038 & 49 & 31 & Pendiente & Heterogeneidad y herramienta computacional\\
+\(\square\) & H020 & 68 & 50 & Pendiente & Legibilidad de la Figura 5.2\\
+\(\square\) & H021 & 81 & 63 & Por verificar & Fundamento de la definición de EUD\\
+\bottomrule
+\end{longtable}
+}
+{\small\textbf{C}: comentario de texto; \textbf{H}: resaltado; \textbf{R}: marca roja.
+Los 94 códigos corresponden exclusivamente a este PDF de comentarios.}\par
+\clearpage
+\pdfbookmark[0]{Asuntos abiertos}{abiertos}
+\section*{1. Fichas de asuntos abiertos}
+Ordenadas por la página del PDF de comentarios. Una casilla vacía
+puede corresponder a un asunto pendiente, parcial o por verificar.\par
+\notastrue
+\ficha{H003}{Pendiente}{5}{s/n}
+  {Escala del análisis dosis-efecto}
+  {Resumen.}
+  {Precisar hasta qué escala se analiza la relación entre dosis física, heterogeneidad y efecto biológico.}
+  {Sobre la relación entre dosis física, heterogeneidad y efecto biológico: “¿hasta qué nivel?”.}
+  {}
+
+\ficha{H004}{Pendiente}{5}{s/n}
+  {Escala de la comparación entre dosis media y EUD}
+  {Resumen.}
+  {Precisar a qué nivel se compara la dosis media tumoral con la EUD.}
+  {Sobre la diferencia entre dosis media tumoral y EUD: “de vuelta... falta nivel...”.}
+  {}
+
+\ficha{R002}{Pendiente}{23}{5}
+  {Actualizar la supervivencia por estadio BCLC}
+  {supervivencia por estadio BCLC.}
+  {Revisar la vigencia de los datos de 2015 y buscar respaldo actualizado en la base de conocimiento.}
+  {“ojo: del 2015... habría que actualizar”.}
+  {}
+
+\ficha{R003}{Pendiente}{25}{7}
+  {Etiqueta TACE del diagrama BCLC}
+  {Figura 2.1.}
+  {Revisar la etiqueta TACE en la Figura 2.1 y su correspondencia con el texto.}
+  {Círculo rojo alrededor de “TACE” en el diagrama BCLC; revisar esa etiqueta o su correspondencia con el texto.}
+  {}
+
+\ficha{C027}{Pendiente}{35}{17}
+  {Perfil radial de dosis de una microesfera}
+  {después del esquema de decaimiento.}
+  {Incorporar y justificar un perfil radial de dosis que muestre el alcance finito de las emisiones.}
+  {“incluir acá el perfil radial de dosis producida por una fuente puntual.... una microesfera.... las emisiones tienen alcance finito!!!”.}
+  {}
+
+\ficha{R017}{Parcial}{42}{24}
+  {Desplazamiento del positrón y distribución de Bethe}
+  {imágenes postratamiento.}
+  {La aclaración sobre el positrón ya está aplicada. Falta verificar la distribución de Bethe con una fuente específica.}
+  {Parcialmente atendido. Se aprobó y agregó en celeste la aclaración sobre el desplazamiento del positrón antes de aniquilarse y su contribución a la limitación de la resolución espacial de PET/CT, usando la notación \(^{90}\mathrm{Y}\) con el número másico en superíndice y la cita del informe ICRU 96 (versión 11.2). Pendiente: verificar la distribución de Bethe con una fuente específica. Trazabilidad: analysis/R017-propuesta.md.}
+  {}
+
+\ficha{C031}{Pendiente}{44}{26}
+  {Otras radiaciones en el cálculo de dosis}
+  {ecuación 3.5.}
+  {Verificar si la ecuación 3.5 y su explicación necesitan una corrección por otras componentes radiantes.}
+  {“corrección por otras componentes radiantes”.}
+  {}
+
+\ficha{C033}{Pendiente}{44}{26}
+  {Hipótesis de absorción local completa}
+  {simplificación de los métodos.}
+  {Explicitar qué simplificaciones suponen que toda la energía se absorbe localmente.}
+  {“asumiendo que se absorbe todo localmente”.}
+  {}
+
+\ficha{C035}{Pendiente}{46}{28}
+  {Alcance de partículas y método BSA}
+  {limitaciones del método BSA.}
+  {Explicar cómo se considera, o se omite, el alcance de las partículas en las limitaciones del método BSA.}
+  {“NO TIENE EN CUENTA ALCANCE DE PARTICULAS !!!”.}
+  {}
+
+\ficha{C036}{Pendiente}{46}{28}
+  {Alcance de partículas y modelo monocompartimental}
+  {limitaciones del modelo monocompartimental.}
+  {Explicar cómo se considera, o se omite, el alcance de las partículas en este modelo.}
+  {“NO TIENE EN CUENTA ALCANCE DE PARTICULAS !!!”.}
+  {}
+
+\ficha{C038}{Pendiente}{49}{31}
+  {Heterogeneidad y herramienta computacional}
+  {implicancias para la herramienta.}
+  {Relacionar la herramienta con la heterogeneidad energética, microanatómica y entre vóxeles.}
+  {“RECORDAR/RESALTAR LOS DIFERENTES NIVELES DE HETEROGENEIDAD: DISTRIBUCION DE ENERGIA DE LAS PARTICULAS / ACUMULACION DE MICROS A ESCALA MICROANATOMICA / HETEROGENEIDAD VXL A VXL”.}
+  {}
+
+\ficha{H020}{Pendiente}{68}{50}
+  {Legibilidad de la Figura 5.2}
+  {Figura 5.2.}
+  {Mejorar la resolución y ampliar los resultados finales; identificar la distribución tridimensional de dosis y el DVH.}
+  {Redibujar la figura con mayor resolución y ampliar los resultados finales, identificando claramente la distribución tridimensional de dosis y el histograma dosis-volumen (DVH). El comentario abarca dos resaltados contiguos.}
+  {}
+
+\ficha{H021}{Por verificar}{81}{63}
+  {Fundamento de la definición de EUD}
+  {definición de EUD.}
+  {Verificar la igualdad de TCP utilizada para definir EUD y la hipótesis de independencia entre subvolúmenes.}
+  {Justificar la definición mediante la igualdad entre la TCP de una distribución uniforme y la TCP de la distribución no uniforme, y verificar la hipótesis de independencia estadística entre subvolúmenes tumorales. El comentario abarca dos resaltados contiguos. Estado: A VERIFICAR.}
+  {}
+
+\phantomsection\label{finabiertos}
+\clearpage
+\pdfbookmark[0]{Historial de asuntos atendidos}{historial}
+\section*{2. Historial de asuntos atendidos}
+Se conservan las decisiones del registro anterior. Esta reorganización
+no resuelve comentarios nuevos. La revisión completa contiene 45 comentarios
+de texto, 21 resaltados y 28 marcas rojas. Los dos comentarios con resaltados
+contiguos (PDF 68 y 81) se mantienen íntegros.\par
+\notasfalse
+\ficha{C001}{Hecho}{5}{s/n}
+  {Dosimetría microanatómica en el resumen}
+  {Resumen.}
+  {Precisar que el trabajo incluye dosimetría a escala microanatómica.}
+  {“Falta especificación de dosimetría microanatómica”.}
+  {}
+
+\ficha{H001}{Hecho}{5}{s/n}
+  {Origen de 3Dosim}
+  {Resumen.}
+  {Indicar el origen de la herramienta en el resumen.}
+  {Sobre “La herramienta 3Dosim...”: “mencionar origen”.}
+  {}
+
+\ficha{H002}{Hecho}{5}{s/n}
+  {Organización del análisis por paciente}
+  {Resumen.}
+  {Reformular la frase para expresar que la herramienta organiza el análisis de cada paciente.}
+  {Sobre “flujo de análisis específico para cada paciente”: reformular como “organiza para cada paciente”.}
+  {}
+
+\ficha{C002}{Hecho}{9}{s/n}
+  {Procedencia de ESTAR}
+  {glosario: ESTAR.}
+  {Completar la institución responsable y la procedencia de ESTAR en el glosario.}
+  {“Procedencia completa”.}
+  {}
+
+\ficha{C003}{Hecho}{10}{s/n}
+  {Procedencia de MATLAB}
+  {glosario: MATLAB.}
+  {Completar la identificación de MathWorks en la entrada de MATLAB.}
+  {“Mathworks ...etc”.}
+  {}
+
+\ficha{C004}{Hecho}{10}{s/n}
+  {Procedencia de MCNP}
+  {glosario: MCNP.}
+  {Completar la procedencia de MCNP y la identificación de LANL.}
+  {“LANL ... procedencia”.}
+  {}
+
+\ficha{C005}{Hecho}{10}{s/n}
+  {Procedencia de PHITS}
+  {glosario: PHITS.}
+  {Completar la procedencia de PHITS en el glosario.}
+  {“procedencia”.}
+  {}
+
+\ficha{C006}{Hecho}{11}{s/n}
+  {Definición de TMESH}
+  {glosario: TMESH.}
+  {Aclarar la relación de TMESH con MCNP y completar su descripción.}
+  {“MCNP etc”.}
+  {}
+
+\ficha{C007}{Hecho}{11}{s/n}
+  {Definición de T-SED}
+  {glosario: T-SED.}
+  {Aclarar la relación de T-SED con PHITS y completar su descripción.}
+  {“PHITS etc”.}
+  {}
+
+\ficha{C008}{Hecho}{19}{1}
+  {Contexto epidemiológico}
+  {introducción/contexto epidemiológico.}
+  {Desarrollar el contexto epidemiológico e incorporar los datos GLOBOCAN.}
+  {“DESARROLLAR... contexto epidemiológico.... datos GLOBOCAN....”.}
+  {}
+
+\ficha{C009}{Hecho}{19}{1}
+  {Niveles de heterogeneidad}
+  {heterogeneidad.}
+  {Explicitar los distintos niveles de heterogeneidad estudiados.}
+  {“MENCIONAR LOS DIFERENTES NIVELES D EHETEROG”.}
+  {}
+
+\ficha{C010}{Hecho}{19}{1}
+  {Abordaje microanatómico}
+  {cierre de la introducción.}
+  {Mencionar el abordaje microanatómico al cerrar la introducción.}
+  {“Y... ABORDAJE MICROANATOMICO”.}
+  {}
+
+\ficha{H005}{Hecho}{19}{1}
+  {Limitaciones de la dosis media}
+  {heterogeneidad.}
+  {Aclarar qué información espacial no queda descrita por la dosis media de una región.}
+  {Reformular o completar: “la dosis absorbida media a una región macroscópica no describe necesariamente...”.}
+  {}
+
+\ficha{H006}{Hecho}{19}{1}
+  {Denominaciones de la terapia}
+  {inicio de la terapia con radiomicroesferas.}
+  {Incluir las distintas denominaciones de la terapia con radiomicroesferas.}
+  {“quizás convenga incluir en esta parte, las diferentes denominaciones”.}
+  {}
+
+\ficha{C011}{Hecho}{20}{2}
+  {Justificación de la dosimetría}
+  {necesidad de dosimetría.}
+  {Relacionar la dosimetría con el control tumoral, el downstaging, la supervivencia y la protección del tejido sano.}
+  {“NECESIDAD DE DOSIMETRIA - downstaging / aumento de sobrevida / tejidos sanos!!!!”.}
+  {}
+
+\ficha{C012}{Hecho}{20}{2}
+  {Métodos determinísticos}
+  {metodología computacional.}
+  {Incluir los métodos determinísticos en la descripción de la metodología.}
+  {“y DETERMINISTICO”.}
+  {}
+
+\ficha{C013}{Hecho}{21}{3}
+  {Contribución a la clínica}
+  {objetivos.}
+  {Explicitar el objetivo de ofrecer una herramienta útil para la clínica.}
+  {“ofrecer una Herramienta a la clínica”.}
+  {}
+
+\ficha{C014}{Hecho}{21}{3}
+  {Cálculo con y sin MCNP}
+  {transporte/cálculo de dosis.}
+  {Aclarar que el flujo contempla cálculos con y sin MCNP.}
+  {“Con y sin MCNP”.}
+  {}
+
+\ficha{H007}{Hecho}{21}{3}
+  {Escala del objetivo radiobiológico}
+  {objetivo radiobiológico.}
+  {Precisar hasta qué nivel se estudian la heterogeneidad y la irradiación prolongada.}
+  {Sobre el análisis del efecto de la heterogeneidad y la irradiación prolongada: “¿hasta qué nivel?”.}
+  {}
+
+\ficha{C015}{Hecho}{22}{4}
+  {Escala microanatómica}
+  {escala microscópica.}
+  {Incluir la escala microanatómica junto con la microscópica.}
+  {“... y microanatómicos”.}
+  {}
+
+\ficha{C016}{Hecho}{23}{5}
+  {Datos epidemiológicos de GLOBOCAN}
+  {epidemiología.}
+  {Revisar la ficha de GLOBOCAN indicada por el revisor.}
+  {Incorporar o consultar: \url{https://gco.iarc.who.int/today/en/fact-sheets-cancers/39/all-cancers}.}
+  {}
+
+\ficha{R001}{Hecho}{23}{5}
+  {Reducir los cortes de palabras con guion}
+  {apertura del capítulo 2.}
+  {Reducir los cortes de palabras con guion en el párrafo introductorio del capítulo 2, según la aclaración del autor.}
+  {Anotación: “se podría usar ‘justificado’”. Aclaración posterior del autor: reducir los cortes de palabras con guion. Con aprobación del autor, se aplicó un ajuste local que evita la partición de palabras y conserva el texto y la justificación. El párrafo quedó marcado en celeste. Verificado en el PDF: sin cortes con guion ni desbordes (versión 11.5; 8 de octubre de 2026).}
+  {}
+
+\ficha{C017}{Hecho}{24}{6}
+  {Metástasis en la clasificación terapéutica}
+  {clasificación terapéutica.}
+  {Incorporar las metástasis hepáticas en la presentación del contexto terapéutico.}
+  {“METÁSTASIS!!!!”.}
+  {}
+
+\ficha{C018}{Hecho}{24}{6}
+  {Indicación quirúrgica y multifocalidad}
+  {indicación quirúrgica.}
+  {Precisar la condición relativa a la ausencia de multifocalidad.}
+  {“... y no multifocal”.}
+  {}
+
+\ficha{H008}{Hecho}{24}{6}
+  {Definición de TARE}
+  {tratamiento locorregional.}
+  {Revisar la formulación o definición de la radioembolización transarterial.}
+  {Resaltado sin texto sobre la mención de la radioembolización transarterial (TARE); revisar esa formulación o definición.}
+  {}
+
+\ficha{R004}{Hecho}{25}{7}
+  {Epígrafe incrustado del diagrama BCLC}
+  {Figura 2.1.}
+  {Pasar el epígrafe de la imagen a LaTeX y conservar su descripción, siglas y fuente.}
+  {Se retiró de la imagen el epígrafe incrustado y se incorporó su descripción completa y las siglas al epígrafe de LaTeX, manteniendo la atribución bibliográfica y la página apaisada.}
+  {}
+
+\ficha{C019}{Hecho}{27}{9}
+  {Metástasis y reserva hepática}
+  {carga tumoral/reserva hepática.}
+  {Incorporar las metástasis en el contexto de carga tumoral y reserva hepática.}
+  {“FALTAN METS!!!!”.}
+  {}
+
+\ficha{C020}{Hecho}{27}{9}
+  {Vena central del lobulillo}
+  {irrigación del lobulillo.}
+  {Explicar el papel de la vena central en la organización vascular del lobulillo.}
+  {“que pasa con la vena central???”.}
+  {}
+
+\ficha{C021}{Hecho}{28}{10}
+  {Vénula y arteriola del lobulillo}
+  {anatomía del lobulillo.}
+  {Precisar los nombres de los vasos que integran las microestructuras lobulillares.}
+  {“en lobullilo: vénula, arteriola, etc”.}
+  {}
+
+\ficha{C022}{Hecho}{28}{10}
+  {Cirrosis y modelo geométrico}
+  {geometría lobulillar.}
+  {Explicar las implicancias del modelo lobulillar para la terapia y para pacientes con cirrosis.}
+  {“Implicancias respecto a RMT, qué pasa para pacientes con cirrosis?”.}
+  {}
+
+\ficha{H009}{Hecho}{28}{10}
+  {Carácter simplificado de la geometría}
+  {geometría idealizada.}
+  {Indicar que la geometría lobulillar utilizada es una representación simplificada.}
+  {Añadir o conservar la calificación “simplificada”.}
+  {}
+
+\ficha{R005}{Hecho}{28}{10}
+  {Dimensiones del lobulillo idealizado}
+  {dimensiones del lobulillo idealizado.}
+  {Distinguir longitud axial, apotema y radio circunscrito del hexágono.}
+  {Se aclaró que 1,5 mm es la longitud axial, 0,6 mm el apotema de la sección hexagonal y 0,693 mm el radio circunscrito, igual al lado del hexágono regular.}
+  {}
+
+\ficha{C023}{Hecho}{30}{12}
+  {Metástasis y radioterapia}
+  {radioterapia y tipos de tumor.}
+  {Incluir las metástasis hepáticas en la descripción de los tipos de tumor tratados.}
+  {“y las METS!!!!???”.}
+  {}
+
+\ficha{H010}{Hecho}{30}{12}
+  {Equivalencias de tolerancia hepática}
+  {tolerancia hepática.}
+  {Verificar el valor de \(\alpha/\beta\), el modelo radiobiológico y el criterio de equivalencia empleados.}
+  {Verificar el valor de \(\alpha/\beta\), el modelo radiobiológico y el criterio usados para obtener las equivalencias a una fracción única de los dos primeros ítems.}
+  {}
+
+\ficha{H011}{Hecho}{30}{12}
+  {Distribución de los agentes de terapia interna}
+  {radioterapia interna.}
+  {Ampliar la descripción de cómo se absorben o distribuyen los agentes.}
+  {Sustituir o ampliar “absorbidos” por “absorbidos por y/o distribuidos a través”.}
+  {}
+
+\ficha{R006}{Hecho}{30}{12}
+  {Trayectoria del haz de radioterapia externa}
+  {tipos de radioterapia.}
+  {Clarificar que el haz atraviesa la piel y los tejidos situados en su trayectoria antes de llegar al tumor.}
+  {Se aprobó y aplicó la redacción: “el haz llega al tumor tras atravesar la piel y los tejidos situados en su trayectoria”.}
+  {}
+
+\ficha{C024}{Hecho}{34}{16}
+  {Energía y alcance de las emisiones}
+  {propiedades físicas del \(^{90}\mathrm{Y}\).}
+  {Revisar los valores y la referencia indicados por el revisor antes de incorporarlos.}
+  {Añadir/revisar los datos de energía y alcance anotados: espectro de Bethe; Emax 0.7387, alcance 0,33 cm en tejido blando; energía media 0.36935 MeV, alcance 0,1 cm; referencia Bethe y Heitler (1934), DOI 10.1098/rspa.1934.0140. Verificar los valores antes de incorporarlos.}
+  {}
+
+\ficha{R007}{Hecho}{34}{16}
+  {Título de propiedades físicas del \(^{90}\mathrm{Y}\)}
+  {título 2.4.2.}
+  {Hacer explícita la relación entre las propiedades físicas y la obtención de imágenes.}
+  {Se aprobó y aplicó el título “Propiedades físicas del \(^{90}\mathrm{Y}\) y fundamentos de la obtención de imágenes”; la modificación quedó marcada en celeste.}
+  {}
+
+\ficha{C025}{Hecho}{35}{17}
+  {Radiaciones acompañantes del \(^{90}\mathrm{Y}\)}
+  {radiaciones acompañantes.}
+  {Describir las radiaciones que acompañan al decaimiento y verificar sus datos.}
+  {“Incluir radiaciones que acompañan... ver en \url{https://www.nndc.bnl.gov/nudat3/indx_dec.jsp}”.}
+  {}
+
+\ficha{C026}{Hecho}{35}{17}
+  {Función de las radiaciones acompañantes}
+  {radiaciones acompañantes.}
+  {Explicar sus consecuencias y su relación con el resto del trabajo.}
+  {“CONSECUENCIAS Y ROLES DE ESTAS RADIACIONES - ENFOCANDO EN LO REFERIDO AL RESTO DEL TRABAJO”.}
+  {}
+
+\ficha{C028}{Hecho}{36}{18}
+  {Microesferas de holmio}
+  {tipos comerciales de microesferas.}
+  {Incluir las microesferas de holmio en la descripción de los tipos disponibles.}
+  {“y las de Holmio???”.}
+  {}
+
+\ficha{R008}{Hecho}{36}{18}
+  {Vida útil desde la calibración}
+  {vida útil de microesferas de resina y vidrio.}
+  {Aclarar desde qué momento se cuenta la vida útil de las microesferas.}
+  {Se aprobó y aplicó la aclaración: “vida útil desde la calibración: un día para las microesferas de resina y 12 días para las de vidrio”; la modificación quedó marcada en celeste.}
+  {}
+
+\ficha{R009}{Hecho}{36}{18}
+  {Relación entre el número de microesferas}
+  {relación entre número de esferas.}
+  {Contextualizar cómo cambia la relación entre resina y vidrio según el momento de administración.}
+  {Se contextualizaron los escenarios de administración inmediatamente después de la calibración y al final de la vida útil, explicando la variación de la relación entre microesferas de resina y de vidrio de 50:1 a aproximadamente 2,2:1; el cambio quedó marcado en celeste.}
+  {}
+
+\ficha{H012}{Hecho}{37}{19}
+  {Dosis elevada en las estructuras portales}
+  {alcance beta/dosis portal.}
+  {Reformular la afirmación sobre dónde se encuentran las dosis más elevadas.}
+  {Reformular la frase “la mayor parte de la dosis absorbida se concentra...”; sugerencia del revisor: “las dosis más elevadas...”.}
+  {}
+
+\ficha{H013}{Hecho}{37}{19}
+  {Dosis de cientos de gray}
+  {dosis de cientos de Gy.}
+  {Revisar el alcance de esa afirmación con el trabajo AATN2014.}
+  {“y más!!! trabajo de AATN2014”.}
+  {}
+
+\ficha{R010}{Hecho}{37}{19}
+  {Impurezas radionucleídicas de las microesferas}
+  {tabla de propiedades de microesferas.}
+  {Explicar su origen y su consideración en la gestión de residuos radiactivos.}
+  {Se aprobó y agregó después de la tabla un párrafo sobre el origen de las impurezas radionucleídicas en vidrio, las trazas de estroncio-90 en resina y su consideración en la gestión de residuos radiactivos, con respaldo en Handbook y EANM; el texto quedó marcado en celeste (versión 10.9).}
+  {}
+
+\ficha{H014}{Hecho}{39}{21}
+  {Número de partículas de resina, vidrio y MAA}
+  {comparación entre resina, vidrio y MAA.}
+  {Reordenar la comparación entre el número de partículas administradas.}
+  {Reordenar la comparación del número de partículas/microesferas.}
+  {}
+
+\ficha{R011}{Hecho}{39}{21}
+  {Palabra fuera del margen}
+  {sección 2.5.2.}
+  {Comprobar que el texto sobre macroagregados quede dentro del margen.}
+  {Resuelto por maquetación, con aprobación del autor. En el PDF revisado, “agregados” sobresalía del margen derecho; en la versión 10.9 (PDF 44, impresa 24), “macroagregados” pasa a la línea siguiente y queda dentro del margen. No se modificó la redacción ni se incrementó la versión por este cierre.}
+  {}
+
+\ficha{R012}{Hecho}{39}{21}
+  {Comparación de forma y tamaño}
+  {comparación MAA-microesferas.}
+  {Clarificar qué diferencias ilustra la Figura 2.11.}
+  {Se aprobó y aplicó la redacción: “En la Figura 2.11 se ilustran las diferencias de forma y tamaño entre los macroagregados de albúmina y las microesferas”. La referencia a la figura se conserva automática en LaTeX y el texto quedó marcado en celeste (versión 11.0).}
+  {}
+
+\ficha{C029}{Hecho}{40}{22}
+  {Microesferas poliméricas para la simulación}
+  {alternativas al \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA.}
+  {Revisar la alternativa a \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA señalada en el trabajo AATN2024.}
+  {“Ver AATN2024 - microS poliméricas”.}
+  {}
+
+\ficha{H015}{Hecho}{40}{22}
+  {Fuente de la imagen de MAA y microesferas}
+  {Figura 2.11.}
+  {Identificar y verificar la procedencia bibliográfica de la Figura 2.11.}
+  {Incorporar y verificar la referencia bibliográfica de procedencia de la imagen. Alejandro Amor-Coarasa (2013), Microspheres for Liver Radiomicrospheres Therapy and Planning, tesis doctoral en Biomedical Engineering, Florida International University, Miami, Florida, 158 páginas más preliminares. DOI verificado: 10.25148/etd.FI13080524. Archivo consultado: base\_conocimiento/MAA-vs-uS/Tesis\_Alex\_fulltext.pdf. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026).}
+  {R013, R014, R015. Se conservan como entradas separadas.}
+
+\ficha{R013}{Hecho}{40}{22}
+  {Referencia de la Figura 2.11}
+  {Figura 2.11.}
+  {Identificar y verificar la fuente de la imagen.}
+  {Círculo rojo grande alrededor de “Referencia bibliográfica pendiente”. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026). Fuente: Amor-Coarasa (2013), DOI 10.25148/etd.FI13080524. Datos completos en H015 y en base\_conocimiento/MAA-vs-uS/AmorCoarasa\_2013\_ficha.md.}
+  {H015, R014, R015. Se conservan como entradas separadas.}
+
+\ficha{R014}{Hecho}{40}{22}
+  {Segunda marca sobre la fuente de la Figura 2.11}
+  {Figura 2.11.}
+  {Revisar la marca adicional sobre la fuente de la Figura 2.11. Se refiere al mismo asunto que R013.}
+  {Marca roja pequeña adicional sobre el mismo epígrafe/referencia pendiente. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026). Fuente: Amor-Coarasa (2013), DOI 10.25148/etd.FI13080524. Datos completos en H015 y en base\_conocimiento/MAA-vs-uS/AmorCoarasa\_2013\_ficha.md.}
+  {H015, R013, R015. Se conservan como entradas separadas.}
+
+\ficha{R015}{Hecho}{40}{22}
+  {Tesis de Alex como fuente de la Figura 2.11}
+  {Figura 2.11.}
+  {Localizar la tesis señalada por el revisor y comprobar la procedencia de la imagen.}
+  {Marca con el comentario “tesis de Alex” como posible fuente de la imagen. Por solicitud expresa del autor, se verificó la imagen y se añadió la referencia AmorCoarasa2013Microspheres al epígrafe de la Figura 2.11, marcada en celeste. Se retiró el comentario amarillo de referencia pendiente (versión 11.6; 8 de octubre de 2026). Fuente: Amor-Coarasa (2013), DOI 10.25148/etd.FI13080524. Datos completos en H015 y en base\_conocimiento/MAA-vs-uS/AmorCoarasa\_2013\_ficha.md.}
+  {H015, R013, R014. Se conservan como entradas separadas.}
+
+\ficha{H016}{Hecho}{41}{23}
+  {Imagen del vial de microesferas}
+  {Figura 2.12.}
+  {Incluir una imagen del vial y su atribución en la Figura 2.12.}
+  {Agregar una imagen del vial que contiene las microesferas radiactivas.}
+  {}
+
+\ficha{R016}{Hecho}{41}{23}
+  {Introducción de la etapa de administración}
+  {sección 2.5.3.}
+  {Añadir una transición entre la evaluación pretratamiento y la prescripción y administración.}
+  {Se aprobó y agregó al inicio de “Prescripción de actividad y administración” la transición: “Una vez completada la evaluación pretratamiento, se define la actividad a administrar y se planifica la infusión intraarterial de las microesferas”. La frase quedó marcada en celeste (versión 11.1).}
+  {}
+
+\ficha{R018}{Hecho}{42}{24}
+  {Distribuciones relacionadas, no necesariamente idénticas}
+  {relación entre \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA y microesferas.}
+  {Reformular la relación entre la actividad prescrita, la distribución prevista y la distribución posterior al tratamiento.}
+  {Se aprobó y reemplazó la primera oración de la síntesis por dos oraciones que vinculan la actividad prescrita con la distribución prevista mediante \(^{99\mathrm{m}}\mathrm{Tc}\)-MAA y la de las microesferas de \(^{90}\mathrm{Y}\) tras su administración, y aclaran: “Estas dos distribuciones están relacionadas, pero no son necesariamente idénticas”. Se conservó el resto del párrafo y la notación nuclear con los números másicos en superíndice. El cambio quedó marcado en celeste (versión 11.3).}
+  {}
+
+\ficha{R019}{Hecho}{42}{24}
+  {Ubicación de la síntesis dosimétrica}
+  {sección 2.6.}
+  {Integrar la síntesis como última subsección del flujo clínico y ajustar su título.}
+  {Se aprobó integrar la síntesis como última subsección de “Flujo clínico del tratamiento”, después de “Verificación postratamiento”, con el título “Implicancias dosimétricas del flujo clínico” (2.5.5). Se conservaron los dos párrafos, incluida la corrección de R018 y la transición al capítulo 3. El título quedó marcado en celeste y se mantuvo sin marcas en el índice y los marcadores PDF (versión 11.4).}
+  {}
+
+\ficha{C030}{Hecho}{43}{25}
+  {Título de la sección de magnitudes dosimétricas}
+  {título de la sección 3.1.}
+  {Revisar la formulación del título de la sección 3.1.}
+  {Comentario “¿?” junto a “Qué se calcula en radioterapia con microesferas”.}
+  {}
+
+\ficha{R020}{Hecho}{43}{25}
+  {Formato de la explicación de la ecuación 3.1}
+  {ecuación 3.1.}
+  {Comprobar la alineación del párrafo que comienza con “donde”.}
+  {Círculo rojo alrededor de “donde”; comienzo verificado, ya estaba alineado al margen y no requería ajuste.}
+  {}
+
+\ficha{C032}{Hecho}{44}{26}
+  {Masas de modelos estandarizados}
+  {masas obtenidas por volumetría.}
+  {Mencionar la posibilidad de usar masas de un modelo estandarizado, además de la volumetría.}
+  {“o de algún modelo estandarizado”.}
+  {}
+
+\ficha{H017}{Hecho}{44}{26}
+  {Explicación posterior a la ecuación 3.5}
+  {explicación posterior a la ecuación 3.5.}
+  {Revisar la frase sobre dosis objetivo, dosis máxima y límite de toxicidad.}
+  {Se eliminó la frase cuestionada (“Por tanto, no representa una dosis objetivo, una dosis máxima ni un límite de toxicidad”); la oración previa conserva la explicación del factor.}
+  {}
+
+\ficha{R021}{Hecho}{44}{26}
+  {Formato de la explicación de la ecuación 3.3}
+  {ecuación 3.3.}
+  {Corregir la sangría del párrafo explicativo posterior a la ecuación.}
+  {Círculo rojo alrededor de “donde”; se corrigió la sangría del párrafo explicativo posterior a la ecuación.}
+  {}
+
+\ficha{R022}{Hecho}{44}{26}
+  {Verbo usado para presentar el cálculo}
+  {ecuación 3.3.}
+  {Revisar “se evalúa” y su reemplazo por “se obtiene”.}
+  {Anotación manuscrita: “cambiar palabra”, junto a “evalúa” en “se evalúa:”; reemplazo aprobado: “se obtiene” resaltado en celeste.}
+  {}
+
+\ficha{R023}{Hecho}{44}{26}
+  {Derivación pulmonar y anastomosis}
+  {título 3.2.}
+  {Clarificar la relación entre las anastomosis arteriovenosas y la derivación hepatopulmonar.}
+  {Círculo rojo sobre “derivación”, con comentario “anastomosis¿?”; se aclaró que las anastomosis arteriovenosas pueden causar la derivación hepatopulmonar y se añadió esa explicación resaltada en celeste, conservando “derivación pulmonar” como nombre del fenómeno clínico medido por la LSF.}
+  {}
+
+\ficha{R024}{Hecho}{45}{27}
+  {Formato de la explicación de la ecuación 3.6}
+  {ecuación 3.6.}
+  {Corregir la sangría de la explicación de la fracción de derivación pulmonar.}
+  {Círculo rojo alrededor de “donde”; se corrigió la sangría de la explicación de la fracción de derivación pulmonar.}
+  {}
+
+\ficha{C034}{Hecho}{46}{28}
+  {Fundamento del método de superficie corporal}
+  {ecuación 3.11/BSA.}
+  {Explicar brevemente el argumento que fundamenta la estimación del método BSA.}
+  {“mencionar brevemente argumento racional para esta estimación”.}
+  {}
+
+\ficha{R025}{Hecho}{46}{28}
+  {Formato de la explicación de la ecuación 3.10}
+  {ecuación 3.10.}
+  {Corregir la sangría de la explicación de los volúmenes.}
+  {Círculo rojo alrededor de “donde”; se corrigió la sangría de la explicación de los volúmenes V\_T y V\_NL.}
+  {}
+
+\ficha{R026}{Hecho}{46}{28}
+  {Formato de la explicación de la ecuación 3.11}
+  {ecuación 3.11.}
+  {Corregir la sangría de la frase sobre las unidades de h y w.}
+  {Círculo rojo alrededor de “con”; se corrigió la sangría de la frase “con h en metros y w en kilogramos”.}
+  {}
+
+\ficha{R027}{Hecho}{47}{29}
+  {Corte de “tridimensional” en un título}
+  {título 3.6.}
+  {Mantener completa la palabra en el título de la sección.}
+  {Se evitó que “tridimensional” se parta y deje “nal” aislado, manteniendo la palabra completa en el título.}
+  {}
+
+\ficha{C037}{Hecho}{48}{30}
+  {Métodos tridimensionales usados en la clínica}
+  {métodos de cálculo tridimensional.}
+  {Indicar qué métodos se utilizan y en qué contexto clínico.}
+  {“MENCIONAR CUÁLES SE USAN (MÁS) HOY EN DÍA Y EN QUÉ CONTEXTO”.}
+  {}
+
+\ficha{H018}{Hecho}{48}{30}
+  {Kernels y Monte Carlo completo}
+  {cálculo voxelizado.}
+  {Describir brevemente ambos enfoques en el cálculo voxelizado.}
+  {Describir brevemente los kernels -que pueden calcularse con Monte Carlo- y el enfoque Monte Carlo completo.}
+  {}
+
+\ficha{R028}{Hecho}{49}{31}
+  {Corte de “clínicos” en un título}
+  {título 3.7.}
+  {Mantener completa la palabra en el título de la sección.}
+  {Se evitó que “clínicos” se parta y deje “nicos” aislado, manteniendo la palabra completa en el título.}
+  {}
+
+\ficha{C039}{Hecho}{50}{32}
+  {LDA en la fila de segmentación y márgenes}
+  {tabla comparativa, fila de segmentación/márgenes.}
+  {Revisar cómo se explicita LDA en esa fila de la tabla comparativa.}
+  {“LDA”.}
+  {}
+
+\ficha{C040}{Hecho}{50}{32}
+  {LDA en la fila sobre microesferas de resina}
+  {tabla comparativa, fila sobre resina.}
+  {Revisar cómo se explicita LDA en esa fila de la tabla comparativa.}
+  {“LDA”.}
+  {}
+
+\ficha{C041}{Hecho}{50}{32}
+  {LDA en la fila tumoral}
+  {tabla comparativa, fila tumoral.}
+  {Revisar cómo se explicita LDA en esa fila de la tabla comparativa.}
+  {“LDA”.}
+  {}
+
+\ficha{C042}{Hecho}{50}{32}
+  {LDA y heterogeneidad intratumoral}
+  {tabla comparativa, ecuación 3.15/heterogeneidad intratumoral.}
+  {Revisar la indicación de LDA junto a la ecuación 3.15.}
+  {“LDA”.}
+  {}
+
+\ficha{C043}{Hecho}{50}{32}
+  {LDA frente a kernels}
+  {tabla comparativa, ecuación 3.17.}
+  {Aclarar la distinción entre LDA y kernels junto a la ecuación 3.17.}
+  {“LDA vs Kernels”.}
+  {}
+
+\ficha{H019}{Hecho}{51}{33}
+  {Rango y alcance de los electrones}
+  {electrones beta.}
+  {Distinguir la longitud de trayectoria de la penetración o distancia proyectada.}
+  {Resolver “rango” frente a “alcance”: para una trayectoria tortuosa, el rango es mayor que el alcance entendido como distancia proyectada o profundidad de penetración.}
+  {}
+
+\ficha{C044}{Hecho}{117}{99}
+  {Datos de un trabajo presentado en congreso}
+  {bibliografía, entrada “Trabajo presentado en congreso”.}
+  {Completar los datos bibliográficos de esa contribución.}
+  {“info bibliográfica completa”.}
+  {}
+
+\ficha{C045}{Hecho}{117}{99}
+  {DOI en la bibliografía}
+  {bibliografía.}
+  {Incluir DOI verificados cuando estén disponibles.}
+  {“USAR DOI DONDE SEA POSIBLE”.}
+  {}
+
+\phantomsection\label{ultimapagina}
+\end{document}

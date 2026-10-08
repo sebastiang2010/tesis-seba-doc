@@ -612,6 +612,13 @@ No utilizarlas como formato permanente de la tesis.
 
 `comentarios/PRIMS.md` debe conservarse para el flujo específico de comentarios de Overleaf/PRISM y no convertirse en una segunda versión de estas reglas.
 
+## 13.5 Paginación de los comentarios
+
+Al presentar o discutir un comentario, indicar siempre la página del PDF de
+comentarios original y, cuando esté disponible, su página impresa. No sustituir
+esta ubicación por la página del `main.pdf` actual, cuya paginación puede cambiar
+durante la revisión.
+
 ---
 
 # 14. ARCHIVOS PROTEGIDOS
