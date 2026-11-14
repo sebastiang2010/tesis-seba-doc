@@ -15,7 +15,8 @@ El caso se presenta de forma anonimizada y se utiliza como ejemplo práctico del
 
 \subsection{Descripción clínica del caso}
 
-El caso corresponde a un varón de 52~años con diagnóstico de \gls{HCC} voluminoso en el lóbulo hepático derecho, de aproximadamente 17~cm, clasificado clínicamente como \gls{bclc} C. Esta categoría se asocia a enfermedad avanzada dentro de la estrategia \gls{bclc} y suele requerir una evaluación multidisciplinaria para seleccionar terapias locorregionales o sistémicas según la función hepática, la extensión tumoral y el estado general~\cite{Clinic_Barcelona_Reig2022,EANM}.
+% Medidas comunicadas: 172 mm y 168 mm. Pendiente aclarar qué representa cada una y a qué estudio corresponde; no asignar ejes ni interpretarlas como diámetros.
+El caso corresponde a un varón de 52~años con diagnóstico de \gls{HCC} en el lóbulo hepático derecho, \hlceleste{con un volumen tumoral informado de 776~cm$^3$}, clasificado clínicamente como \gls{bclc} C. Esta categoría se asocia a enfermedad avanzada dentro de la estrategia \gls{bclc} y suele requerir una evaluación multidisciplinaria para seleccionar terapias locorregionales o sistémicas según la función hepática, la extensión tumoral y el estado general~\cite{Clinic_Barcelona_Reig2022,EANM}.
 
 Como antecedentes relevantes, presentaba cirrosis de probable etiología enólica, con serologías negativas para virus de hepatitis B y C, función hepática Child--Pugh B y estado funcional 0 según la escala del \gls{ecog}. También registraba diabetes mellitus tipo~II insulinorrequirente e hipertensión arterial. Al ingreso se describió malnutrición; posteriormente recibió \gls{tace} y soporte nutricional enteral, con mejoría del estado general antes de la evaluación para terapia con radiomicroesferas.
 
@@ -29,7 +30,7 @@ La Tabla~\ref{tab:ejemplo_datos_clinicos} resume los datos clínicos y de labora
 \textbf{Variable} & \textbf{Registro disponible} \\
 \midrule
 Edad y sexo & 52~años, masculino \\
-Diagnóstico principal & \gls{HCC} de lóbulo derecho, aproximadamente 17~cm \\
+Diagnóstico principal & \gls{HCC} de lóbulo derecho; \hlceleste{volumen tumoral de 776~cm$^3$} \\
 Estadio clínico & \gls{bclc} C \\
 Enfermedad hepática de base & Cirrosis de probable etiología enólica; \gls{hbv} y \gls{hcv} negativos \\
 Función hepática y estado general & Child--Pugh B; \gls{ecog}~0 \\
@@ -43,21 +44,24 @@ Creatinina & 0.82~mg/dL \\
 \end{tabular}
 \end{table}
 
-\subsection{Datos de planificación y actividad administrada}
+\subsection[Datos de planificación y aplicación terapéutica]{\hlceleste{Datos de planificación y aplicación terapéutica}}
 
 Los datos clínicos registrados durante la evaluación pretratamiento indicaron un peso de 77~kg y una altura de 172~cm, lo que corresponde a una superficie corporal aproximada de 1.90~m\(^2\) según la fórmula de Du Bois. El informe de planificación del hospital registró una \gls{lsf} de 12~\% y ausencia de captaciones extrahepáticas relevantes. Estos dos puntos son centrales en la terapia con radiomicroesferas, porque la derivación pulmonar limita la actividad administrable y las captaciones extrahepáticas pueden asociarse a toxicidad gastrointestinal si no se corrigen antes del tratamiento~\cite{Dezarn2011,EANM}.
 
-A partir de los datos de planificación hospitalaria se consignó un volumen tumoral total de 1961~cm\(^3\), obtenido como suma de dos componentes de 1185~cm\(^3\) y 776~cm\(^3\), y un volumen hepático total de 3637~cm\(^3\). Con estos valores, la fracción volumétrica tumoral aproximada fue de 0.54. El registro hospitalario informó una actividad administrada de 73~mCi (2.70~GBq) de microesferas de resina marcadas con \(^{90}\mathrm{Y}\); en esta tesis ese valor se conserva como dato clínico recibido y no como un cálculo independiente de la actividad por el método \gls{bsa}.
+% Aclaración del autor (2026-10-14): 1185 cm3 incluye el tumor de 776 cm3; una única aplicación. Sustituye la interpretación de los volúmenes en la presentación clínica original.
+\hlceleste{El volumen hepático total fue de 3637~cm$^3$ y el volumen hepático previsto para el tratamiento fue de 1185~cm$^3$, dentro del cual se encontraba un volumen tumoral de 776~cm$^3$. Por diferencia, el volumen hepático no tumoral incluido en la región a tratar fue de 409~cm$^3$. El tumor representaba aproximadamente el 21.3~\% del volumen hepático total y el 65.5~\% del volumen previsto para el tratamiento. La terapia con microesferas de resina cargadas con $^{90}\mathrm{Y}$ se realizó en una única aplicación.}
+
+\hlceleste{La documentación de planificación consigna una actividad calculada de 73~mCi (2.70~GBq). Su correspondencia con la actividad efectivamente administrada queda pendiente de confirmación documental.} En esta tesis ese valor se conserva como dato clínico recibido y no como un cálculo independiente de la actividad por el método \gls{bsa}.
 
 En la terapia con radiomicroesferas, la actividad administrada es el único parámetro físico directamente medible; la dosis absorbida es una magnitud derivada que requiere cuantificar la actividad en función del tiempo y del espacio~\cite{sgouros2021icru}.
 
 Posteriormente, 3Dosim procesó el caso con sus propias segmentaciones y estimó volúmenes diferentes para tumor, región peritumoral e hígado no tumoral. En este ejemplo, los volúmenes de hígado y tumor utilizados por 3Dosim provinieron de segmentaciones delineadas manualmente en \gls{mitk}, sin validación médica independiente. Por este motivo, pueden diferir del marcado clínico inicial tanto en volumen como en localización espacial; en la interpretación final se conservaron ambos grupos de datos: los clínicos iniciales como referencia de planificación y los volúmenes segmentados como entrada efectiva de la herramienta.
 
-La Tabla~\ref{tab:ejemplo_datos_operativos} resume los parámetros de planificación y la actividad administrada.
+La Tabla~\ref{tab:ejemplo_datos_operativos} resume los parámetros de planificación y \hlceleste{el esquema de aplicación terapéutica}.
 
 \begin{table}[H]
 \centering
-\caption{Datos de planificación del caso y actividad administrada.}\label{tab:ejemplo_datos_operativos}
+\caption[Datos de planificación del caso y esquema de aplicación terapéutica]{\hlceleste{Datos de planificación del caso y esquema de aplicación terapéutica.}}\label{tab:ejemplo_datos_operativos}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
 \toprule
 \textbf{Parámetro} & \textbf{Valor} \\
@@ -67,9 +71,12 @@ Altura & 172~cm \\
 Superficie corporal estimada & 1.90~m\(^2\) \\
 \gls{lsf} & 12~\% \\
 Captación extrahepática & No evidenciada en el registro disponible \\
-Volumen tumoral de planificación & 1185 + 776 = 1961~cm\(^3\) \\
+Volumen tumoral de planificación & \hlceleste{776~cm$^3$} \\
 Volumen hepático total de planificación & 3637~cm\(^3\) \\
-Actividad administrada & 73~mCi (2.70~GBq) \\
+\hlceleste{Volumen hepático a tratar} & \hlceleste{1185~cm$^3$, incluido el tumor} \\
+\hlceleste{Hígado no tumoral dentro de la región a tratar} & \hlceleste{409~cm$^3$, calculados por diferencia} \\
+\hlceleste{Aplicaciones terapéuticas} & \hlceleste{Una} \\
+\hlceleste{Actividad calculada en planificación} & \hlceleste{73~mCi (2.70~GBq); pendiente de confirmar la actividad efectivamente administrada} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -103,7 +110,7 @@ El flujo de 3Dosim comienza con el registro de las imágenes \gls{pet} y \gls{ct
 
 Luego se revisaron las regiones de interés utilizadas por 3Dosim. La definición de estas regiones es crítica, ya que todos los indicadores posteriores dependen de la máscara asignada a cada vóxel. En este caso, las segmentaciones de hígado y tumor fueron delineadas manualmente en \gls{mitk} y no contaron con validación médica independiente; por lo tanto, deben considerarse máscaras operativas para demostrar el flujo de cálculo, no contornos clínicos definitivos. En particular, la región denominada ``Peritumoral'' debe interpretarse como un volumen auxiliar de análisis, no como un tejido con propiedades físicas diferentes.
 
-La discrepancia entre el volumen tumoral de planificación y el informado por 3Dosim es un punto crítico del caso. La segmentación de 3Dosim produjo un volumen tumoral de 170~cm\(^3\), equivalente a aproximadamente el 8.6~\% de los 1961~cm\(^3\) consignados inicialmente. Las máscaras se delinearon manualmente en \gls{mitk} sin validación médica, de modo que el volumen y la ubicación del tumor pueden no coincidir con el marcado clínico original. La diferencia no invalida el caso como ejemplo metodológico, pero impide extraer conclusiones clínicas definitivas sin revisar las máscaras originales, la etapa del estudio a la que corresponde cada volumen y la definición exacta de la región ``Peritumoral''.
+La discrepancia entre el volumen tumoral de planificación y el informado por 3Dosim es un punto crítico del caso. La segmentación de 3Dosim produjo un volumen tumoral de 170~cm$^3$, \hlceleste{equivalente a aproximadamente el 21.9~\% del volumen tumoral clínico de 776~cm$^3$}. Las máscaras se delinearon manualmente en \gls{mitk} sin validación médica, de modo que el volumen y la ubicación del tumor pueden no coincidir con el marcado clínico original. La diferencia no invalida el caso como ejemplo metodológico, pero impide extraer conclusiones clínicas definitivas sin revisar las máscaras originales, la etapa del estudio a la que corresponde cada volumen y la definición exacta de la región ``Peritumoral''.
 
 Las segmentaciones principales utilizadas para el análisis dosimétrico del caso corresponden a las máscaras de entrada del cálculo, delineadas manualmente en \gls{mitk} como se describió anteriormente.
 
@@ -233,7 +240,7 @@ La diferencia entre la dosis media tumoral y la \gls{eud} tumoral es relevante: 
 
 La \gls{bed} media del tumor fue 98~Gy~\gls{bed}, mientras que la \gls{eubed} fue 43~Gy~\gls{bed}\@. La diferencia indica que una distribución heterogénea no puede leerse solo mediante la dosis media. Con \(\alpha/\beta=10~\mathrm{Gy}\), las \gls{eqdii} recalculadas a partir de los valores medios de \gls{bed} fueron 59, 82 y 80~Gy para hígado no tumoral, tumor y región peritumoral, respectivamente. Estos valores verifican la identidad \(\mathrm{EQD2}=(5/6)\cdot\mathrm{BED}\) y deben interpretarse junto con la definición de cada máscara y los parámetros radiobiológicos utilizados.
 
-\subsection{\texorpdfstring{\gls{dvh}}{DVH}}
+\subsection[\texorpdfstring{\glsentryshort{dvh}}{DVH}]{\texorpdfstring{\gls{dvh}}{DVH}}
 
 La interpretación del caso se apoya en el \gls{dvh} (definido en el Capítulo~\ref{herramienta}), presentado en la Figura~\ref{fig:ejemplo_dvh_general}, junto con las estadísticas de la Tabla~\ref{tab:ejemplo_resultados_fisicos}.
 
@@ -334,7 +341,7 @@ El caso ilustra cómo 3Dosim organiza en un mismo análisis los datos clínicos,
 
 Los resultados muestran una distribución espacial marcadamente heterogénea. En el tumor, la dosis media fue mayor que la \gls{eud}, lo que indica que la cobertura no fue uniforme y que existen subvolúmenes con baja contribución radiobiológica. En el hígado no tumoral y en la región peritumoral, los valores máximos y las colas de los \gls{dvh} evidencian que pequeñas fracciones de volumen pueden recibir dosis elevadas, aun cuando las dosis medias sean moderadas. Por lo tanto, la interpretación dosimétrica se beneficia de integrar mapas de dosis, curvas de isodosis e histogramas junto con los promedios compartimentales.
 
-La principal limitación del caso es la trazabilidad clínica de las segmentaciones utilizadas. La discrepancia entre el volumen tumoral de planificación (1961~cm\(^3\)) y el volumen tumoral procesado por 3Dosim (170~cm\(^3\)), junto con la definición operativa de la región peritumoral, impide utilizar estos resultados como validación clínica o como base para decisiones terapéuticas definitivas. Sin embargo, esta misma limitación refuerza la utilidad de la herramienta como plataforma de revisión: 3Dosim permite detectar discrepancias, hacer explícitos los supuestos de segmentación y relacionar cada métrica con la región anatómica que la originó.
+La principal limitación del caso es la trazabilidad clínica de las segmentaciones utilizadas. La discrepancia entre el volumen tumoral de planificación (\hlceleste{776~cm$^3$}) y el volumen tumoral procesado por 3Dosim (170~cm$^3$), junto con la definición operativa de la región peritumoral, impide utilizar estos resultados como validación clínica o como base para decisiones terapéuticas definitivas. Sin embargo, esta misma limitación refuerza la utilidad de la herramienta como plataforma de revisión: 3Dosim permite detectar discrepancias, hacer explícitos los supuestos de segmentación y relacionar cada métrica con la región anatómica que la originó.
 
 En conclusión, el caso muestra que 3Dosim puede organizar información anatómica, funcional, dosimétrica y radiobiológica dentro de una misma cadena de análisis. La trazabilidad cuantitativa todavía está limitada por la ausencia de parámetros archivados de remuestreo, normalización e incertidumbre Monte Carlo. Su valor principal en esta etapa no reside en establecer umbrales clínicos ni en validar la exactitud paciente-específica, sino en demostrar una metodología para describir la heterogeneidad de dosis y generar reportes que puedan refinarse en estudios futuros con segmentaciones validadas, controles de calidad documentados y mayor número de pacientes.
 

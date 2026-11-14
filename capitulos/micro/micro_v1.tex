@@ -6,7 +6,7 @@
 
 La terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) produce una distribución de actividad muy heterogénea a escala microscópica, porque las microesferas quedan retenidas en las arteriolas terminales de los tractos portales (véanse las Figuras~\ref{fig:lobullillo_esq} y~\ref{fig:micro_esferas_bilbao}). En estas condiciones, una misma dosis absorbida macroscópica puede corresponder a patrones locales distintos de deposición de energía. Esto depende, entre otros factores, de la distancia entre microesferas, del \hlgreen{alcance espacial} de los electrones beta y de la geometría del parénquima hepático.\ \hlgreen{En este capítulo, el término alcance designa la distancia proyectada o profundidad de penetración respecto del punto de emisión. En cambio, el rango obtenido mediante la} \glsfirst{csda} \hlgreen{se refiere a la longitud media de trayectoria estimada bajo la aproximación de frenado continuo y tabulada por} \glsfirst{estar}\hlgreen{. Debido a la dispersión múltiple, la trayectoria es tortuosa y su longitud es mayor que la penetración proyectada}~\cite{NIST_ESTAR}.
 
-El análisis distingue dos escalas complementarias que responden a preguntas diferentes. La \textbf{microanatomía hepática} (o análisis de \textbf{microestructuras}) describe la geometría del lobulillo y la localización vascular de las microesferas: las tríadas portales, los sinusoides, la vena central y la distribución de las partículas en el espacio periportal~\cite{Manu_Gulec}. La \textbf{microdosimetría}, en cambio, estudia la deposición estocástica de energía en volúmenes micrométricos mediante magnitudes como la energía lineal (\(y\), expresada habitualmente en \(\mathrm{keV}/\mu\mathrm{m}\)) y la energía específica (\(z\), expresada en \(\mathrm{Gy}\)). Así complementa la dosimetría absorbida macroscópica y permite estimar la respuesta biológica mediante el \gls{mkm}\cite{Rossi_1996,libro_micro_expermiental,Manu_Gulec}.
+\hlceleste{Para estudiar la deposición de energía en el lobulillo hepático, en este capítulo se distinguen dos enfoques complementarios: la descripción microanatómica y el análisis microdosimétrico.} La \textbf{microanatomía hepática} (o análisis de \textbf{microestructuras}) describe la geometría del lobulillo y la localización vascular de las microesferas: las tríadas portales, los sinusoides, la vena central y la distribución de las partículas en el espacio periportal~\cite{Manu_Gulec}. La \textbf{microdosimetría}, en cambio, estudia la deposición estocástica de energía en volúmenes micrométricos mediante magnitudes como la energía lineal (\(y\), expresada habitualmente en \(\mathrm{keV}/\mu\mathrm{m}\)) y la energía específica (\(z\), expresada en \(\mathrm{Gy}\)). Así complementa la dosimetría absorbida macroscópica y permite estimar la respuesta biológica mediante el \gls{mkm}\cite{Rossi_1996,libro_micro_expermiental,Manu_Gulec}.
 
 %Para analizar el impacto del espectro microdosimétrico sobre la respuesta biológica, en este capítulo utilizamos el \gls{mkm} desarrollado por Hawkins para estimar la \gls{bed} en distintas regiones del lobulillo hepático~\cite{Hawkins_2003,Sato_2006}.
 
@@ -79,8 +79,14 @@ La relación entre $z$ e $y$ para volúmenes esféricos es:
 \noindent Por eso, a partir de la energía lineal media de dosis $y_{D}$ es posible estimar la \gls{bed}:
 
 \begin{equation}\label{eq:BED}
-  BED\left ( \mathrm{Gy} \right )=\frac{-\ln(S)}{\alpha}
+  \text{\colorbox{ChangeHighlightCyan}{$\displaystyle \mathrm{BED}=\frac{-\ln S}{\alpha}=D+\frac{\beta G(\tau)D^2}{\alpha_0+\beta z_{1D}^{*}}.$}}
 \end{equation}
+
+\noindent\hlceleste{En la aproximación sin saturación, $z_{1D}^{*}\simeq z_{1D}=(l/m)y_D$, por lo que la dependencia de la BED con la energía lineal media de dosis queda explícita:}
+\[
+  \text{\colorbox{ChangeHighlightCyan}{$\displaystyle \mathrm{BED}\simeq D+\frac{\beta G(\tau)D^2}{\alpha_0+\beta(l/m)y_D},$}}
+\]
+\noindent\hlceleste{donde $l$ y $m$ son la longitud media de cuerda y la masa del dominio, respectivamente, expresadas en unidades compatibles con $y_D$.}
 
 \subsection{Simulación computacional}
 La dosis biológica efectiva en las distintas regiones del lobulillo hepático se obtuvo mediante simulaciones Monte Carlo con el código \gls{phits}~\cite{PHITS}.
@@ -117,7 +123,7 @@ El aporte de los lobulillos vecinos se representa mediante superficies reflectan
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=1\linewidth]{imagenes/esferas_de_medicion_es.png}
-  \caption{Regiones esféricas de \(1~\mu\mathrm{m}\) de diámetro utilizadas para evaluar la dosis absorbida y las magnitudes microdosimétricas dentro del lobulillo hepático.}\label{fig:Regiones}
+  \caption[Regiones esféricas de \(1~\mu\mathrm{m}\) de diámetro utilizadas para evaluar la dosis absorbida y las magnitudes microdosimétricas dentro del lobulillo hepático.]{Regiones esféricas de \(1~\mu\mathrm{m}\) de diámetro utilizadas para evaluar la dosis absorbida y las magnitudes microdosimétricas dentro del lobulillo hepático. \hlceleste{La región de medición 10 se encuentra en el interior de la vena central.}}\label{fig:Regiones}
 \end{figure}
 
 Planteamos cuatro escenarios diferentes de distribución de microesferas en las tríadas portales del lobulillo. La Tabla~\ref{tab:escenarios_phits} recupera la clasificación utilizada originalmente y explicita las dos variables del diseño: el número de fuentes y el uso de superficies reflectantes.
@@ -139,7 +145,7 @@ Planteamos cuatro escenarios diferentes de distribución de microesferas en las 
 
 La comparación entre escenarios con y sin superficies reflectantes permite estimar la importancia del aporte de electrones que provienen de microesferas ubicadas fuera del lobulillo modelado. Esta distinción es relevante porque el alcance de los electrones beta del \(^{90}\mathrm{Y}\) puede ser comparable con las dimensiones lobulillares, por lo que el transporte entre estructuras vecinas puede modificar la distribución local de dosis. Los rangos de electrones calculados mediante la \glsfirst{csda} en materiales de interés dosimétrico pueden consultarse en la \glsfirst{estar}, mantenida por el \glsfirst{nist}~\cite{NIST_ESTAR}.
 
-Consideramos los siguientes parámetros para el modelo \gls{mkm}~\cite{Sato_interna}:
+\hlceleste{Consideramos los siguientes parámetros para el modelo \gls{mkm}~\cite{Takada_2020,Sato_interna,Sato_2009}:}
 \begin{itemize}
   \item \(R_{n} = 4.1~\mu\mathrm{m}\)
   \item \(r_d = 0.282~\mu\mathrm{m}\)
@@ -147,14 +153,16 @@ Consideramos los siguientes parámetros para el modelo \gls{mkm}~\cite{Sato_inte
   \item \(\beta = 0.0615~\mathrm{Gy}^{-2}\)
   \item \(\alpha_0 = 0.155~\mathrm{Gy}^{-1}\)
 \end{itemize}
-La unidad de \(\beta\) es \(\mathrm{Gy}^{-2}\), ya que multiplica a \(D^2\) en el término cuadrático del modelo \gls{lq} y hace que \(\beta z_{1D}^{*}\) tenga unidades de \(\mathrm{Gy}^{-1}\) en la ecuación~\ref{eq:alpha}. En este análisis, \(\alpha_0\) y \(\beta\) se mantienen como parámetros celulares, mientras que \(\alpha\) se calcula para cada región a partir de \(z_{1D}^{*}\) mediante la ecuación~\ref{eq:alpha}; los valores obtenidos se encuentran aproximadamente entre \(0.24\) y \(0.25~\mathrm{Gy}^{-1}\). La célula de referencia es la \glsfirst{hsg}. Aunque estos parámetros no corresponden específicamente a hepatocitos, se adoptan como una primera aproximación para evaluar el efecto relativo de los cambios microdosimétricos entre regiones del lobulillo.
+La unidad de \(\beta\) es \(\mathrm{Gy}^{-2}\), ya que multiplica a \(D^2\) en el término cuadrático del modelo \gls{lq} y hace que \(\beta z_{1D}^{*}\) tenga unidades de \(\mathrm{Gy}^{-1}\) en la ecuación~\ref{eq:alpha}. En este análisis, \(\alpha_0\) y \(\beta\) se mantienen como parámetros celulares, mientras que \(\alpha\) se calcula para cada región a partir de \(z_{1D}^{*}\) mediante la ecuación~\ref{eq:alpha}; los valores obtenidos se encuentran aproximadamente entre \(0.24\) y \(0.25~\mathrm{Gy}^{-1}\).
+
+\hlceleste{Se adopta la línea de \glsfirst{hsg} como referencia radiobiológica por disponer de parámetros del \gls{mkm} documentados en estudios que lo integran con \gls{phits}. Los valores de $\alpha_0$, $\beta$ e $y_0$ corresponden a los utilizados por Takada \textit{et al.}~\cite{Takada_2020}, mientras que el radio de dominio $r_d$ coincide con el empleado por Sato \textit{et al.}~\cite{Sato_interna}. El radio nuclear $R_n$ corresponde al valor utilizado para células \gls{hsg} por Sato \textit{et al.}~\cite{Sato_2009}. Estos parámetros se mantienen constantes entre regiones y escenarios para comparar los resultados bajo una misma referencia celular. Su adopción tiene un propósito comparativo y no constituye una parametrización específica de hepatocitos.}
 
 Por eso, los valores de \gls{bed} obtenidos en esta sección deben interpretarse como indicadores comparativos dentro del modelo y no como una predicción clínica directa de respuesta hepática. La extrapolación a hepatocitos, células endoteliales o tejido tumoral requeriría parámetros radiobiológicos propios de cada población celular y una validación biológica independiente~\cite{Hawkins_2003,Sato_interna,sgouros2021icru}.
 
-El modelo no incluye la corrección por saturación porque los valores de energía lineal media de dosis \(y_D\) se mantienen por debajo del parámetro crítico \(y_0\). En estas condiciones, la diferencia entre \(y_D\) e \(y^*\) es pequeña y la aproximación sin saturación resulta adecuada~\cite{Sato_2006,Kase_2006}.
-
 \section{Resultados}
 \subsection{Distribución de dosis}
+
+\hlceleste{Las tasas de dosis se obtuvieron mediante el tally T-Deposit de \gls{phits} en las diez regiones de medición, con las opciones \texttt{output = dose} y \texttt{unit = 0}. La fuente de $^{90}\mathrm{Y}$ se definió mediante \texttt{e-type = 28}, con una actividad de 2500 Bq por microesfera y \texttt{norm = 0}. Esta configuración incorpora la actividad en la normalización de los resultados y permite obtener directamente la tasa de dosis absorbida en $\mathrm{Gy/s}$, sin una conversión posterior por actividad.}
 
 La figura~\ref{fig:Dosis_reg} muestra la distribución de la tasa de dosis en las regiones consideradas.
 \begin{figure}[htbp]
@@ -225,6 +233,8 @@ Para determinar la \gls{bed}, se calcularon las distribuciones de energía linea
 
 Las figuras~\ref{fig:Espectro_a},~\ref{fig:Espectro_b},~\ref{fig:Espectro_c} y~\ref{fig:Espectro_d} muestran las distribuciones microdosimétricas \(y d(y)\) para los cuatro escenarios. Esta representación pondera la distribución de probabilidad por la energía lineal y permite identificar qué intervalos de \(y\) contribuyen más a la dosis microscópica~\cite{Rossi_1996,libro_micro_expermiental}.
 
+\hlceleste{Como se observa en la Figura~\ref{fig:Espectro_escenarios}, las distribuciones microdosimétricas de los cuatro escenarios concentran su contribución en valores de energía lineal inferiores al parámetro $y_0 = 93.4~\mathrm{keV}/\mu\mathrm{m}$, mientras que, a la escala de representación utilizada, la contribución próxima a ese valor es prácticamente nula. Este comportamiento respalda cualitativamente el uso de la aproximación $y^* \simeq y_D$}~\cite{Sato_2009}.
+
 \begin{figure}[htbp]
   \begin{subfigure}{0.5\linewidth}
     \centering
@@ -256,7 +266,7 @@ Las figuras~\ref{fig:Espectro_a},~\ref{fig:Espectro_b},~\ref{fig:Espectro_c} y~\
 
 Determinamos el tiempo necesario para que la dosis en cada región alcanzara \(1~\mathrm{Gy}\), con el fin de comparar las distintas regiones del lobulillo hepático para una misma dosis absorbida normalizada, conservando en cada caso el efecto temporal asociado con la tasa de dosis.
 
-Para cada región \(r\) y escenario \(s\), se calculó de forma independiente el tiempo \(\tau_{r,s}\) necesario para alcanzar \(1~\mathrm{Gy}\). Con ese tiempo se evaluó el factor \(G(\tau_{r,s})\), que se sustituyó en la ecuación~\ref{eq:S} para obtener la sobrevida celular y se incorporó en la \gls{bed} mediante la ecuación~\ref{eq:BED}. Por tanto, \(G\) no se fijó en 1 ni se consideró común a todas las regiones: varió según el tiempo requerido para alcanzar la dosis normalizada.
+Para cada región \(r\) y escenario \(s\), se calculó de forma independiente el tiempo \(\tau_{r,s}\) necesario para alcanzar \(1~\mathrm{Gy}\). Con ese tiempo se evaluó el factor \(G(\tau_{r,s})\), que se sustituyó en la ecuación~\ref{eq:S} para obtener la sobrevida celular y se incorporó en la \gls{bed} mediante la ecuación~\ref{eq:BED}. Por tanto, \(G\) no se fijó en 1 ni se consideró común a todas las regiones: varió según el tiempo requerido para alcanzar la dosis normalizada. \hlceleste{Los valores obtenidos abarcaron un intervalo estrecho: entre $0.78$ y $1.0$ en los cuatro escenarios, con los valores más bajos en el escenario d ($0.78$ a $0.82$), donde la menor tasa de dosis prolonga el tiempo necesario para alcanzar $1~\mathrm{Gy}$ y permite una mayor reparación del daño subletal.}
 
 El procedimiento general empleado para obtener el factor \(G\) se describe en el Capítulo~\ref{herramienta}: la ecuación~\ref{eq:G_integral} presenta la formulación integral de Lea-Catcheside y la ecuación~\ref{eq:G_inf} su límite para la irradiación prolongada debida al decaimiento del \(^{90}\mathrm{Y}\).
 
@@ -276,16 +286,16 @@ La Tabla~\ref{table:resultados} organiza los resultados de dosis absorbida, sobr
     \textbf{Región} & \textbf{Dosis (Gy)} & \textbf{\gls{bed} (Gy)} & \textbf{S} & \boldmath$\mathbf{z_{1D}}$~\textbf{(Gy)}
     & \textbf{Dosis (Gy)} & \textbf{\gls{bed} (Gy)} & \textbf{S} & \boldmath$\mathbf{z_{1D}}$~\textbf{(Gy)} \\
     \midrule
-    1  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    2  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    3  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    4  & 1.000 & 1.2 & 0.73 & 1.6 & 1.000 & 1.2 & 0.73 & 1.5 \\
-    5  & 1.000 & 1.2 & 0.74 & 1.4 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    6  & 1.000 & 1.2 & 0.74 & 1.4 & 1.000 & 1.2 & 0.73 & 1.6 \\
-    7  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    8  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    9  & 1.000 & 1.2 & 0.74 & 1.4 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    10 & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.73 & 1.5 \\
+    1  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.462} & 1.000 & \hlceleste{1.219} & \hlceleste{0.736} & \hlceleste{1.454} \\
+    2  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.464} & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.464} \\
+    3  & 1.000 & \hlceleste{1.225} & \hlceleste{0.735} & \hlceleste{1.480} & 1.000 & \hlceleste{1.218} & \hlceleste{0.737} & \hlceleste{1.450} \\
+    4  & 1.000 & \hlceleste{1.247} & \hlceleste{0.731} & \hlceleste{1.570} & 1.000 & \hlceleste{1.232} & \hlceleste{0.734} & \hlceleste{1.509} \\
+    5  & 1.000 & \hlceleste{1.203} & \hlceleste{0.739} & \hlceleste{1.390} & 1.000 & \hlceleste{1.218} & \hlceleste{0.737} & \hlceleste{1.451} \\
+    6  & 1.000 & \hlceleste{1.217} & \hlceleste{0.737} & \hlceleste{1.446} & 1.000 & \hlceleste{1.249} & \hlceleste{0.731} & \hlceleste{1.576} \\
+    7  & 1.000 & \hlceleste{1.223} & \hlceleste{0.736} & \hlceleste{1.472} & 1.000 & \hlceleste{1.229} & \hlceleste{0.735} & \hlceleste{1.496} \\
+    8  & 1.000 & \hlceleste{1.220} & \hlceleste{0.736} & \hlceleste{1.461} & 1.000 & \hlceleste{1.222} & \hlceleste{0.736} & \hlceleste{1.467} \\
+    9  & 1.000 & \hlceleste{1.216} & \hlceleste{0.737} & \hlceleste{1.444} & 1.000 & \hlceleste{1.225} & \hlceleste{0.735} & \hlceleste{1.480} \\
+    10 & 1.000 & \hlceleste{1.218} & \hlceleste{0.737} & \hlceleste{1.450} & 1.000 & \hlceleste{1.236} & \hlceleste{0.733} & \hlceleste{1.525} \\
     \bottomrule
   \end{tabular}
 
@@ -298,29 +308,29 @@ La Tabla~\ref{table:resultados} organiza los resultados de dosis absorbida, sobr
     \textbf{Región} & \textbf{Dosis (Gy)} & \textbf{\gls{bed} (Gy)} & \textbf{S} & \boldmath$\mathbf{z_{1D}}$~\textbf{(Gy)}
     & \textbf{Dosis (Gy)} & \textbf{\gls{bed} (Gy)} & \textbf{S} & \boldmath$\mathbf{z_{1D}}$~\textbf{(Gy)} \\
     \midrule
-    1  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    2  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    3  & 1.000 & 1.2 & 0.73 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    4  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.73 & 1.6 \\
-    5  & 1.000 & 1.2 & 0.73 & 1.5 & 1.000 & 1.2 & 0.74 & 1.4 \\
-    6  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.4 \\
-    7  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    8  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
-    9  & 1.000 & 1.2 & 0.74 & 1.5 & 1.000 & 1.2 & 0.74 & 1.4 \\
-    10 & 1.000 & 1.2 & 0.73 & 1.5 & 1.000 & 1.2 & 0.74 & 1.5 \\
+    1  & 1.000 & \hlceleste{1.226} & \hlceleste{0.735} & \hlceleste{1.485} & 1.000 & 1.2 & 0.74 & 1.5 \\
+    2  & 1.000 & \hlceleste{1.219} & \hlceleste{0.736} & \hlceleste{1.455} & 1.000 & 1.2 & 0.74 & 1.5 \\
+    3  & 1.000 & \hlceleste{1.230} & \hlceleste{0.734} & \hlceleste{1.498} & 1.000 & 1.2 & 0.74 & 1.5 \\
+    4  & 1.000 & \hlceleste{1.228} & \hlceleste{0.735} & \hlceleste{1.490} & 1.000 & 1.2 & 0.73 & 1.6 \\
+    5  & 1.000 & \hlceleste{1.230} & \hlceleste{0.734} & \hlceleste{1.501} & 1.000 & 1.2 & 0.74 & 1.4 \\
+    6  & 1.000 & \hlceleste{1.227} & \hlceleste{0.735} & \hlceleste{1.489} & 1.000 & 1.2 & 0.74 & 1.4 \\
+    7  & 1.000 & \hlceleste{1.224} & \hlceleste{0.736} & \hlceleste{1.474} & 1.000 & 1.2 & 0.74 & 1.5 \\
+    8  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.461} & 1.000 & 1.2 & 0.74 & 1.5 \\
+    9  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.462} & 1.000 & 1.2 & 0.74 & 1.4 \\
+    10 & 1.000 & \hlceleste{1.234} & \hlceleste{0.734} & \hlceleste{1.518} & 1.000 & 1.2 & 0.74 & 1.5 \\
     \bottomrule
   \end{tabular}
 
   \medskip
   \begin{minipage}{0.88\textwidth}
     \footnotesize
-    \textit{Nota:} $S$ corresponde a la fracción de sobrevida celular y $z_{1D}$ a la energía específica promediada en dosis. La dosis absorbida se normalizó a $1~\mathrm{Gy}$ en los cuatro escenarios.
+    \textit{Nota:} $S$ corresponde a la fracción de sobrevida celular y $z_{1D}$ a la energía específica promediada en dosis. La dosis absorbida se normalizó a $1~\mathrm{Gy}$ en los cuatro escenarios. \hlceleste{Los resultados de a, b y c se presentan con tres decimales; los de d conservan el redondeo anterior.}
   \end{minipage}
 \end{table}
 
 \subsection{Lectura de los resultados microdosimétricos}
 
-A partir de los valores tabulados, la \gls{bed} normalizada a \(1~\mathrm{Gy}\) se mantiene aproximadamente en 1.2 Gy, mientras que la sobrevida celular calculada varía entre 0.73 y 0.74. Los valores de \(z_{1D}\) se ubican entre 1.4 y 1.6 Gy. Estas variaciones son acotadas frente a los cambios visibles en las distribuciones macroscópicas de tasa de dosis. Para las condiciones simuladas, la localización de las microesferas modifica con mayor intensidad la tasa de dosis espacial que el espectro microdosimétrico local en las regiones esféricas evaluadas.
+A partir de los valores tabulados, la \gls{bed} normalizada a \(1~\mathrm{Gy}\) se mantiene aproximadamente en 1.2 Gy, mientras que la sobrevida celular calculada varía entre 0.73 y 0.74. Los valores de \(z_{1D}\) se ubican entre 1.4 y 1.6 Gy. Estas variaciones son acotadas frente a los cambios visibles en las distribuciones macroscópicas de tasa de dosis. Para las condiciones simuladas, la localización de las microesferas modifica con mayor intensidad la tasa de dosis espacial que el espectro microdosimétrico local en las regiones esféricas evaluadas. \hlceleste{Las diferencias relativas máximas entre escenarios, evaluadas región por región, fueron de 4.1\,\% en la \gls{bed}, 1.2\,\% en la sobrevida celular y 13\,\% en $z_{1D}$, mientras que la tasa de dosis espacial cambia hasta en más de dos órdenes de magnitud entre escenarios para una misma región (Figura~\ref{fig:Dosis_reg}).}
 
 Esta lectura depende de la normalización a \(1~\mathrm{Gy}\), del diámetro de las regiones de análisis y de los parámetros celulares \gls{hsg} usados en el \gls{mkm}. El resultado debe leerse como comparación interna entre escenarios, no como una conclusión general sobre la respuesta hepática a \(^{90}\mathrm{Y}\).
 
@@ -343,6 +353,8 @@ La Figura~\ref{fig:Espectro} compara la distribución de energía lineal obtenid
 
 La comparación de \(y f(y)\) muestra una concordancia cualitativa principalmente en el intervalo comprendido entre \(0.02\) y \(0.2~\mathrm{keV}/\mu\mathrm{m}\), junto con diferencias visibles fuera de ese rango. Además, esta representación de frecuencia no es idéntica a la distribución ponderada en dosis \(y d(y)\) utilizada en los cálculos anteriores. Por lo tanto, la comparación constituye una verificación cualitativa parcial del estimador \gls{tsed}, pero no demuestra por sí sola la exactitud de \(y_D\), \(z_{1D}\) o la \gls{bed}; una validación cuantitativa requeriría comparar la misma distribución en ambos métodos e informar una métrica sobre el intervalo completo de interés.
 
+\hlceleste{La forma de ambos espectros está condicionada por la estadística de conteo, porque la energía impartida en un sitio de $1~\mu\mathrm{m}$ se acumula a partir de un número reducido de eventos. En la Figura~\ref{fig:Espectro}, la curva de estructura de trazas presenta fluctuaciones entre $0.02$ y $2~\mathrm{keV}/\mu\mathrm{m}$ y se interrumpe cerca de $4~\mathrm{keV}/\mu\mathrm{m}$, donde la frecuencia de eventos registrados deja de sostener el histograma; la curva de \gls{tsed} es lisa porque las funciones analíticas de trayectoria no arrastran esa fluctuación muestral. Por eso la comparación debe leerse sobre la tendencia del espectro y no punto por punto, y la diferencia en la cola de altas $y$ refleja el distinto tratamiento estadístico de ambos estimadores más que una discrepancia física.}
+
 \section{Conclusiones}
 
 Calculamos la \gls{bed} en diferentes regiones del lobulillo hepático utilizando el modelo \gls{mkm} sin saturación. La comparación de las dimensiones del modelo con los rangos \gls{csda} de electrones disponibles en \gls{estar} ubica el alcance espacial de los electrones beta del \(^{90}\mathrm{Y}\) y apoya la importancia de considerar el transporte entre regiones vecinas del parénquima~\cite{NIST_ESTAR}.
@@ -350,3 +362,5 @@ Calculamos la \gls{bed} en diferentes regiones del lobulillo hepático utilizand
 Para una dosis absorbida normalizada de \(1~\mathrm{Gy}\), los valores de \gls{bed}, sobrevida celular y \(z_{1D}\) muestran variaciones pequeñas entre las regiones tabuladas. En lugar de afirmar una ausencia estadística de diferencias, la lectura más prudente es que, bajo las condiciones simuladas, no se ven cambios numéricos grandes en el espectro microdosimétrico local de las regiones esféricas analizadas.
 
 Los valores medios de \(y\), del orden de \(2.4~\mathrm{keV}/\mu\mathrm{m}\), respaldan la suposición de que la corrección por saturación no domina el cálculo en estas condiciones. Los resultados sugieren que las diferencias geométricas en la localización de las microesferas modifican sobre todo la distribución macroscópica de tasa de dosis, mientras que el espectro microdosimétrico local permanece relativamente estable en las regiones analizadas. Esta conclusión queda limitada por el tamaño de los sitios de muestreo, los parámetros celulares adoptados y las configuraciones tabuladas.
+
+\hlceleste{En consecuencia, bajo las condiciones estudiadas, estos resultados orientan el análisis dosimétrico hacia la distribución espacial de la dosis y su dependencia de la localización de las microesferas y de la geometría hepática. Este enfoque se retoma en el capítulo siguiente mediante 3Dosim, que combina la evaluación de la dosis a escala de vóxel con su estimación en microestructuras del parénquima hepático. El aporte práctico de este capítulo consiste en ofrecer un marco para interpretar esas estimaciones, distinguiendo la heterogeneidad espacial de la dosis de las variaciones del espectro microdosimétrico local.}

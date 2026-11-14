@@ -86,6 +86,16 @@ Cuando la tarea se relacione con la revisión exportada desde Overleaf/PRISM:
 Nunca aceptar, rechazar, resolver o aplicar automáticamente todos los comentarios
 o cambios controlados.
 
+### Orden de trabajo de los comentarios
+
+Procesar los ítems del registro en este orden: **primero todos los `Cxxx`, después
+los `Hxxx` y por último los `Rxxx`**. No se adelanta un ítem de un grupo posterior
+mientras queden ítems pendientes en un grupo anterior.
+
+Única excepción: cuando un comentario quede bloqueado por falta de datos o de
+material que deba aportar el autor, se registra esa situación en su ficha y se
+continúa con el siguiente ítem del mismo grupo, sin saltar de grupo.
+
 Las páginas indicadas al presentar o discutir un comentario deben corresponder
 siempre al PDF de comentarios original, no a la paginación del `main.pdf` actual.
 Conservar también la página impresa de ese PDF cuando esté disponible.

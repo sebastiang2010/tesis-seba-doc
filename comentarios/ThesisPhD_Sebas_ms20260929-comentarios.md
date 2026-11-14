@@ -4,8 +4,8 @@ Registro actualizado de la revisión que estamos trabajando. Cada entrada conser
 
 - **PDF de comentarios:** `ThesisPhD_Sebas_ms20260929.pdf`.
 - **Fecha del PDF revisado:** 30 de septiembre de 2026.
-- **Registro actualizado:** 8 de octubre de 2026.
-- **Versión de la tesis al preparar esta lista:** 11.7.
+- **Registro actualizado:** 9 de octubre de 2026.
+- **Versión de la tesis al preparar esta lista:** 11.8.
 - **Versión imprimible:** `ThesisPhD_Sebas_ms20260929-comentarios.pdf`.
 - **Fuente LaTeX de esta lista:** `ThesisPhD_Sebas_ms20260929-comentarios.tex`.
 
