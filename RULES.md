@@ -150,6 +150,19 @@ Cuando exista una abreviatura definida mediante `glossaries`, usar la entrada co
 
 No se pueden usar comillas angulares de apertura (U+00AB) ni de cierre (U+00BB) en los textos del proyecto. Esta prohibición incluye tanto los caracteres directos como los comandos LaTeX que generen esas comillas.
 
+## 3.5 Prohibición de rayas para incisos
+
+No se usan rayas ni guiones largos (`---`, `--`, `—`) para introducir incisos, aclaraciones o enumeraciones en el texto de la tesis.
+
+El paréntesis se reserva para **observaciones, aclaraciones y comentarios incidentales**. No se usa para encerrar el contenido principal de la oración.
+
+- Correcto (observación): `la dosis media del lobulillo (calculada sobre el volumen segmentado) se aplica a cada microestructura`.
+- Incorrecto (contenido principal en paréntesis): `la cadena completa (procesamiento, segmentación, transporte y dosimetría) puede ejecutarse`.
+- Correcto (enumeración integrada, con comas): `las estructuras del lobulillo son la arteriola, la vénula portal, el ductillo biliar, el parénquima y la vénula central`.
+- Incorrecto: `las estructuras del lobulillo —arteriola, vénula portal, ductillo biliar, parénquima y vénula central—`.
+
+La prohibición aplica al manuscrito, a las propuestas de redacción, a las notas del registro de comentarios y a los informes de revisión.
+
 ---
 
 # 4. ARQUITECTURA LATEX DEL PROYECTO

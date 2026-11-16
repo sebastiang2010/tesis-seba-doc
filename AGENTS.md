@@ -137,3 +137,23 @@ consistente + técnicamente compilable.**
 
 Cuando falte evidencia, reconocer la ausencia antes que completar la información
 por suposición.
+
+## 9. Estilo de la prosa: paréntesis solo para observaciones
+
+- En el texto de la tesis no se usan rayas ni guiones largos (`---`, `--`, `—`)
+  para introducir incisos, aclaraciones o enumeraciones.
+- El paréntesis `(...)` se reserva para **observaciones, aclaraciones y
+  comentarios incidentales**: información accesoria que se aparta del hilo de la
+  oración. No se usa para encerrar el contenido principal de la oración.
+- Correcto (observación): `la dosis media del lobulillo (calculada sobre el
+  volumen segmentado) se aplica a cada microestructura`.
+- Incorrecto (contenido principal dentro del paréntesis): `la cadena completa
+  (procesamiento, segmentación, transporte y dosimetría) puede ejecutarse`.
+- Correcto (enumeración integrada, con comas): `la cadena completa, desde el
+  procesamiento de imágenes hasta el análisis de microestructuras, puede
+  ejecutarse`. También: `las estructuras del lobulillo son la arteriola, la
+  vénula portal, el ductillo biliar, el parénquima y la vénula central`.
+- Incorrecto: `las estructuras del lobulillo —arteriola, vénula portal,
+  ductillo biliar, parénquima y vénula central—`.
+- La regla aplica también a las propuestas de redacción, a las notas del registro
+  de comentarios y a los informes de revisión.

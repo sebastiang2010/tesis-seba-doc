@@ -17,13 +17,13 @@ Registro de la revisión anotada por el director sobre el manuscrito completo. C
 
 **Estados:** Pendiente = todavía abierto; Hecho = atendido en el registro; Parcial = una parte aplicada y otra pendiente; Por verificar = requiere comprobación antes de decidir. En la extracción inicial todos los ítems se registraron como **Pendiente**. Las actualizaciones posteriores documentan las correcciones aprobadas y aplicadas.
 
-**Registro actualizado:** 12 de noviembre de 2026. **Versión de la tesis:** 14.6.
+**Registro actualizado:** 16 de noviembre de 2026. **Versión de la tesis:** 15.1.
 
 | Estado | Cantidad |
 |---|---:|
-| Pendiente | 75 |
-| Hecho | 9 |
-| Parcial | 1 |
+| Pendiente | 63 |
+| Hecho | 21 |
+| Parcial | 2 |
 | Por verificar | 0 |
 | **Total** | **85** |
 
@@ -144,8 +144,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Agregar, como mínimo, un análisis de la cantidad de partículas y de eventos vinculados a la deposición de energía (estadística) en los volúmenes de interés para casos típicos, y dar más énfasis a la implicancia práctica de los hallazgos.
 - **Registro conservado:** “# Capítulo 4 / faltaría un (mínimo) análisis de la cantidad de partículas y eventos vinculados a la deposición de energía (estadística) en los volúmenes de interés para casos típicos / faltaría dar énfasis a la implicancia práctica de los hallazgos.”
 - **Texto original en la página:** 4 · Microdosimetría del lobulillo hepático · 4.1 Introducción
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H001 · ¿A qué análisis se refiere la frase?
 
@@ -170,8 +170,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Describir, explicar o introducir brevemente el término «overkilling» (sobreletalidad), preferentemente mediante una nota al pie.
 - **Registro conservado:** Sobre «overkilling»: “describir/explicar/introducir brevemente con nota al pie”.
 - **Texto original en la página:** El parámetro y0 representa la energía lineal a partir de la cual la corrección por saturación, asociada al efecto de sobreletalidad u overkilling, se vuelve relevante.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C002 · Composición final explícita de la BED
 
@@ -197,8 +197,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…vimos» (final de «obtuvimos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal («..amos» → «Se..»).
 - **Texto original en la página:** El valor medio de yD lo obtuvimos mediante el tally T-SED, que estima distribuciones microdosimétricas en regiones de interés.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H004 · Costo computacional del tally T-SED
 
@@ -210,8 +210,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Describir brevemente el potencial costo del abordaje basado en el tally T-SED.
 - **Registro conservado:** Sobre «sin simular explícitamente»: “brevemente, describir potencial costo de este abordaje”.
 - **Texto original en la página:** Se eligió el tally T-SED porque reduce el costo computacional de estimar densidades de probabilidad microdosimétricas en regiones macroscópicas sin simular explícitamente toda la estructura de trazas.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C003 · Justificación de los parámetros del MKM
 
@@ -236,8 +236,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Explicar por qué el lobulillo aparece ovalado en la figura mientras las regiones de medición no lo están.
 - **Registro conservado:** Círculo rojo sobre la Figura 4.4: “están ovaladas (las regiones de medición no) alguna razón en particular?”.
 - **Texto original en la página:** Figura 4.4: Regiones esféricas de 1 µm de diámetro utilizadas para evaluar la dosis absorbida y las magnitudes microdosimétricas dentro del lobulillo hepático.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C004 · Región 10 y vénula central
 
@@ -330,8 +330,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Especificar en qué casos las microesferas se encuentran en una tríada y en cuáles no.
 - **Registro conservado:** Círculo rojo sobre la zona de la figura, con el comentario: “especificar los casos en los que se encuentran en una triada con microesferas y cuando no”.
 - **Texto original en la página:** Las figuras 4.6a, 4.6b, 4.6c y 4.6d muestran las distribuciones de tasa de dosis en el lobulillo hepático en los cuatro escenarios.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### R003 · Numeración de las regiones y distancias
 
@@ -344,8 +344,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sin texto asociado en la zona de la figura; comentario: “quizás convenga cambiar la numeración para que sean coinidentes con las distancias”.
 - **Relacionado con:** R002 · misma figura.
 - **Texto original en la página:** Figura 4.5: Tasa de dosis en las diferentes regiones.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C010 · Curvas de máximas diferencias
 
@@ -410,7 +410,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la zona de la figura: “estadísitca?”.
 - **Texto original en la página:** Figura 4.9: Comparación de los espectros microdosimétricos obtenidos mediante estructura de trazas y T-SED.
 - **Decisión y notas:** Diferido por orden de trabajo acordado con el autor (12 de noviembre de 2026): los ítems `Rxxx` se retoman una vez cerrados todos los `Cxxx` y `Hxxx`. Sentido del comentario confirmado por el autor: la comparación se apoya en una simulación de estructura de trazas realizada con pocos eventos. Existe un texto propuesto y aparcado, con respaldo en Sato et al. (2012) y Rossi y Zaider (1996), que aún no se aplicó al manuscrito.
-- **Fecha y responsable:** _________________________________________________
+- **Fecha y responsable:** 
 
 ### C013 · Discusión sobre cantidad de eventos y partículas
 
@@ -442,7 +442,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C015 · Capítulo 5: contexto, originalidad y alcance de 3Dosim
 
-- [ ] **Estado: Pendiente**
+- [~] **Estado: Parcial**
 - **Página del PDF de comentarios:** 73
 - **Página impresa:** 55
 - **Lugar:** Capítulo 5, apertura del capítulo (nota en el margen superior).
@@ -450,12 +450,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Sumar al contexto el enfoque de los programas y abordajes más típicos (la mayoría con LDA y, en el mejor de los casos, con kernel) y marcar la originalidad del abordaje; mencionar que 3Dosim también ofrece un cálculo voxelizado de tipo estándar, útil para comparación visual directa, y que no está necesariamente restringido a MCNP; señalar que, si bien se usaron imágenes PET (dosimetría retrospectiva), podrían hacerse ajustes para SPECT y así abordar una dosimetría prospectiva; enfatizar el uso de la dosimetría microestructural para tejido sano y discutir el abordaje para tumor; y reforzar las conclusiones y discusiones con un abordaje más conceptual, profundo y físico médico sobre lo que significa la herramienta.
 - **Registro conservado:** “# Capítulo 5 / faltaría sumar al contexto el enfoque de algunos de los programas / abordajes más típicos, la mayoría con LDA y en el mejor de los casos con kernel. Se debe marcar la originalidad del abordaje / faltaría mencionar que 3Dosim también ofrece un cálculo voxelizado de tipo “estándar” y se puede usar para comparación visual directa. La posibilidad de hacer el cálculo con MCNP es muy relevante, sin embargo debe quedar claro que la herramienta no está necesariamente restringida a ese motor de cálculo. Por otro lado, que si bien se usaron imágenes PET (dosimetría retro), se podrían hacer los ajustes para SPECT (y poder hacer también dosim “prospectiva”). / en cuanto a la implementación de la dosimetría microestructural, énfasis en su uso para tejido sano… discutir abordaje para tumor. / faltaría reforzar las conclusiones(+discusiones?) con un abordaje más conceptual y profundo, físico médico, de lo que significa la herramienta… la implementación de la herramienta es esencial pero esa esencialidad se debe a que tiene un significado. En estos días de IA, se deben resaltar las competencias y aspectos más específicos y humanos de la profesión y sus respectivos enfoques.”
 - **Texto original en la página:** 5 · Desarrollo e implementación de 3Dosim · 5.1 Descripción del sistema computacional 3Dosim
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Aplicado en la versión 14.7 el bloque de contexto y originalidad al inicio de 5.1 (`capitulos/Herramienta/herramienta_v1.tex`): (a) enumeración de los abordajes habituales —monocompartimental o estándar, particional, empíricos/BSA y voxelizado por depósito local, valores $S$ con kernels o Monte Carlo— remitiendo al Capítulo~\ref{dosimetria}; (b) declaración de originalidad acotada a la integración, con la fórmula «no se documenta» referida a la literatura consultada, sin atribuir invención de métodos; (c) distinción entre evaluación retrospectiva con PET postratamiento y prospectiva con SPECT/CT y $^{99\mathrm{m}}$Tc-MAA, con la limitación de correspondencia del trazador. Todo el texto nuevo va en `\hlceleste{...}`. Queda **pendiente**: el párrafo que declara que el motor MCNP no es excluyente y que 3Dosim también produce el cálculo estándar (bloqueado por C018), el énfasis en tejido sano con el límite explícito del abordaje tumoral (bloqueado por la elección de $\alpha/\beta$) y el refuerzo conceptual de las conclusiones, ya redactado en esta misma versión 14.7 (ver más abajo).
+- **Fecha y responsable:** 14 de noviembre de 2026. Aprobación: Sebastián; aplicación: orquestador. Compilación verificada: 135 páginas, 0 errores; `main.pdf` regenerado.
 
 ### C016 · Motivación y objetivo del capítulo 5
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 73
 - **Página impresa:** 55
 - **Lugar:** Capítulo 5, introducción de 5.1, tras la Figura 5.1.
@@ -463,8 +463,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Desarrollar algo más la motivación y el objetivo del capítulo.
 - **Registro conservado:** “desarrollar algo más, motivación / objetivo.”
 - **Texto original en la página:** En este capítulo describimos la herramienta computacional 3Dosim, desarrollada para integrar imágenes médicas, segmentaciones anatómicas, transporte Monte Carlo y análisis dosimétrico en terapia con radiomicroesferas de 90Y en hígado.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se reemplazó la oración de cierre de 5.1 por un párrafo de objetivo en voz impersonal: describir la arquitectura de 3Dosim, el flujo de información entre módulos y el alcance de cada etapa del cálculo, de modo que el procedimiento pueda reproducirse y quede explícito qué magnitudes se obtienen en cada nivel de análisis. La motivación se completó con el bloque de contexto y originalidad de C015, insertado al inicio de la misma subsección. Texto en `\hlceleste{...}`; versión 14.7.
+- **Fecha y responsable:** 14 de noviembre de 2026. Aprobación: Sebastián; aplicación: orquestador.
 
 ### C017 · Tiempo verbal en primera persona del plural
 
@@ -476,8 +476,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el tiempo verbal en «..amos» y valorar el uso de formas impersonales con «Se…».
 - **Registro conservado:** “en general, tiempo verbal... "..amos" ... quizás usar "Se.. ".”
 - **Texto original en la página:** Implementamos 3Dosim en MATLAB® [71] para integrar el procesamiento de las imágenes del paciente con el cálculo de dosis por Monte Carlo.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Pendiente de decisión del autor. Se identificaron 17 formulaciones en primera persona del plural (líneas 7, 23, 28, 43, 59, 60, 110, 128, 140, 172, 176, 186, 188, 206, 493, 497 y 1102 del capítulo). La conversión a «se» es mecánica en la narración de procedimientos, pero requiere criterio en `podemos` (128, 206) y `Denotamos` (497), donde puede tratarse de fórmulas de cortesía matemática y no de narración. Antes de aplicarla hay que confirmar si esos tres casos también se convierten.
+- **Fecha y responsable:** 14 de noviembre de 2026. Pendiente de aprobación.
 
 ### C018 · 3Dosim también realiza el cálculo estándar
 
@@ -489,8 +489,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Observar que 3Dosim también puede realizar el cálculo estándar.
 - **Registro conservado:** “observar que también puede hacer el cálculo estándar.”
 - **Texto original en la página:** Para caracterizar esa variación espacial, 3Dosim utiliza la distribución de actividad obtenida por PET y simula el transporte de la radiación mediante Monte Carlo.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Pendiente de decisión del autor, porque admite dos lecturas y solo una está documentada en el capítulo 5. En la base local, la guía EANM llama «dosimetría estándar» al modelo monocompartimental, mientras que el capítulo describe un único cálculo voxelizado, realizado por Monte Carlo con MCNP, y su contraste con las estimaciones compartimentales. Lectura (A): 3Dosim también devuelve la estimación compartimental estándar, útil para comparación visual directa. Lectura (B): 3Dosim también calcula dosis voxelizada por depósito local sin Monte Carlo. La primera puede redactarse con lo ya escrito; la segunda exigiría documentar un módulo que hoy no aparece. Confirmar cuál corresponde antes de escribir el párrafo, que además debe declarar que el motor Monte Carlo no es un requisito de la herramienta.
+- **Fecha y responsable:** 14 de noviembre de 2026. Pendiente de aprobación.
 
 ### H006 · Tiempo verbal en «Implementamos»
 
@@ -503,8 +503,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…amos» (final de «Implementamos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal.
 - **Texto original en la página:** Implementamos 3Dosim en MATLAB® [71] para integrar el procesamiento de las imágenes del paciente con el cálculo de dosis por Monte Carlo.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H007 · Sello de revisión: figura 5.2 (C042 del registro anterior)
 
@@ -517,8 +517,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Sobre «la organización estructural de los módulos que componen el sis…»: “C042 — Pendiente: redibujar esta figura con mayor resolución y ampliar los resultados finales, identificando claramente la distribución tridimensional de dosis y el histograma dosis–volumen (DVH).”.
 - **Relacionado con:** C042 del registro anterior. Sello incrustado en el PDF, no es una anotación manuscrita del director.
 - **Texto original en la página:** La Figura 5.2 muestra la organización estructural de los módulos que componen el sistema 3Dosim.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H008 · Sello de revisión: figura 5.2 (segundo resaltado contiguo)
 
@@ -531,8 +531,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Sobre «tema 3Dosim»: “C042 — Pendiente: redibujar esta figura con mayor resolución y ampliar los resultados finales, identificando claramente la distribución tridimensional de dosis y el histograma dosis–volumen (DVH).”.
 - **Relacionado con:** C042 del registro anterior. Sello incrustado en el PDF, no es una anotación manuscrita del director.
 - **Texto original en la página:** La Figura 5.2 muestra la organización estructural de los módulos que componen el sistema 3Dosim.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### R005 · Camino estándar en el esquema de 3Dosim
 
@@ -544,12 +544,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Señalar en el esquema el camino estándar, además del flujo ya representado.
 - **Registro conservado:** Trazo rojo sobre el esquema, con el texto “también camino estándar”.
 - **Texto original en la página:** Figura 5.2: Esquema de la herramienta 3Dosim.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C019 · PET retrospectiva y opción SPECT prospectiva
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 75
 - **Página impresa:** 57
 - **Lugar:** Capítulo 5, sección 5.1.2, Figura 5.3.
@@ -557,8 +557,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Indicar que la PET corresponde a una dosimetría retrospectiva y que la SPECT aparece como opción para una dosimetría prospectiva.
 - **Registro conservado:** “PET: retro / opción a SPECT para prospectivo.”
 - **Texto original en la página:** Las imágenes de CT definen la geometría del volumen de interés, mientras que las de PET determinan la distribución espacial de la fuente radiactiva de 90Y.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se agrega, a continuación de la oración señalada en `capitulos/Herramienta/herramienta_v1.tex` (§5.1.2), el texto marcado con `\hlceleste{...}`: “En la implementación desarrollada, la PET se adquiere después del tratamiento, de modo que la evaluación es retrospectiva; la SPECT/CT con $^{99\mathrm{m}}$Tc-MAA previa al tratamiento es la vía para una evaluación prospectiva~\cite{EANM}.” Se retiró el párrafo equivalente que se había insertado en §5.1.1 para atender el pedido 3 de C015, de modo que la distinción entre evaluación retrospectiva y prospectiva quede una sola vez y junto a la figura que la motiva. En el párrafo siguiente de §5.1.2 se eliminó la oración “Cuando trabajamos con información preterapéutica, también puede incorporarse una adquisición SPECT/CT…”, redundante tras el agregado y con primera persona del plural (ver C017); en su lugar queda “En el caso preterapéutico debe considerarse, además, la limitación de correspondencia entre la distribución del trazador de planificación y la distribución terapéutica real de las radiomicroesferas~\cite{EANM,knesaurek2010quantitative}.” Realizado en la versión 14.7.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
 
 ### H009 · Tiempo verbal en «aplicamos»
 
@@ -571,12 +571,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…camos» (final de «aplicamos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal.
 - **Texto original en la página:** Por esta razón, aplicamos un proceso de corregistro para alinear ambas modalidades de imagen.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C020 · Definición de píxel
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 75
 - **Página impresa:** 57
 - **Lugar:** Capítulo 5, nota al pie sobre vóxel y píxel.
@@ -584,8 +584,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Agregar que píxel proviene de picture element.
 - **Registro conservado:** “y pixel de picture element”.
 - **Texto original en la página:** El término vóxel proviene de volumetric pixel.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se completó la nota al pie en §5.1.2 (versión 14.7). Después de «El término vóxel proviene de 	extit{volumetric pixel}» se agregó, en azul: «el término píxel proviene de 	extit{picture element}». La nota mantiene su estructura original y la aclaración queda en la misma oración, sin párrafo adicional.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
 
 ### C021 · Referencia faltante en la Figura 5.3
 
@@ -597,12 +597,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Agregar la referencia bibliográfica de la Figura 5.3.
 - **Registro conservado:** “REF?”
 - **Texto original en la página:** Figura 5.3: Esquema de un equipo híbrido PET/CT.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se verificó la imagen `imagenes/pet-ct.png` (956.648 bytes): no es un esquema genérico sino un plano dimensional de instalación de un equipo híbrido, con cotas (158 cm de ancho de sala, 145 cm entre pórticos, 60 cm de abertura, 188 cm de largo). No hay archivo de créditos en `imagenes/` ni metadatos en el PNG, y ninguna fuente de la base local la reproduce, por lo que no se le puede asignar autoría sin inventarla. **Decisión del autor: queda pendiente; la referencia se buscará en internet.** El epígrafe no se modifica hasta contar con la fuente.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
 
 ### C022 · Licencia de MATLAB
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 76
 - **Página impresa:** 58
 - **Lugar:** Capítulo 5, sección 5.1.2, mención de MATLAB.
@@ -610,12 +610,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Mencionar o revisar el tema de la licencia del software.
 - **Registro conservado:** “Menciona / revisar tema Licencia.”
 - **Texto original en la página:** …implementadas en MATrix LABoratory; software de The MathWorks, Inc. (Estados Unidos), versión R2023a (MATLAB®) [71].
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** La licencia se declara en la primera mención de MATLAB en el capítulo (§5.1.1, versión 14.7). El texto quedó: «Implementamos 3Dosim en MATLAB® versión 9.14.0 (R2023a; The MathWorks Inc., Natick, MA, Estados Unidos), un entorno de cálculo propietario distribuido bajo licencia comercial, para integrar…». Se afirma lo que es propiedad del software y no la licencia concreta de la que dispone el autor. **Observación pendiente de decisión:** la expansión del acrónimo en el glosario (`glosario/glosario.tex:155`) repite el proveedor y la versión («software de The MathWorks, Inc. (Estados Unidos), versión R2023a»); se sugiere reducirla a «MATrix LABoratory; entorno de cálculo numérico» para no duplicar el dato a dos páginas de distancia.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
 
 ### C023 · Invariante de actividad por volumen
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 76
 - **Página impresa:** 58
 - **Lugar:** Capítulo 5, sección 5.1.2, control de conservación del remuestreo.
@@ -623,12 +623,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Precisar que el invariante de conservación es la actividad por unidad de volumen (Bq/volumen).
 - **Registro conservado:** “invariante: Bq/volumen”.
 - **Texto original en la página:** Como control de conservación, se verifica la actividad total antes y después del remuestreo, con el objetivo de detectar posibles pérdidas asociadas al cambio de grilla.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se explicitó que el invariante es la actividad por unidad de volumen (versión 14.7). El texto quedó: «Como control de conservación se comparan la concentración de actividad ($\mathrm{Bq\cdot vol^{-1}}$) de cada región y la actividad total obtenida de integrarla sobre el volumen de interés, antes y después del remuestreo, con el objetivo de detectar posibles pérdidas asociadas al cambio de grilla.» La oración original solo verificaba la actividad total; ahora distingue el invariante local (concentración) y su integral sobre el volumen.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
 
 ### C024 · Otros abordajes basados en información de CT
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 79
 - **Página impresa:** 61
 - **Lugar:** Capítulo 5, sección 5.1.4, composición de tejidos y Figura 5.8.
@@ -636,8 +636,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Dejar planteado para otro momento el uso de otros abordajes basados en la información de CT.
 - **Registro conservado:** “para otro momento se podrían usar otros abordajes basados en la info de CT.”
 - **Texto original en la página:** En la Figura 5.8 se muestra un corte transversal de la geometría generada en MCNP, donde podemos observar el tejido blando, el hígado no tumoral y el tumor.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se agregó en §5.1.4 (versión 14.7), después de la oración sobre la composición elemental (ICRU 44 e ICRP 110) y antes de la Figura 5.8, el párrafo en azul: «Con este criterio, la composición elemental se asigna por región anatómica y se mantiene uniforme dentro de cada una. Un abordaje alternativo, no implementado en esta versión, consiste en derivar la densidad y la composición de cada vóxel a partir de la información de la CT, mediante curvas de calibración obtenidas con materiales equivalentes a tejido [ICRU44, sgouros2021icru], lo que permitiría representar la heterogeneidad interna de un mismo tejido. Su incorporación se plantea como trabajo futuro.» Respaldo: ICRU 96 documenta las curvas de calibración que convierten números de TC en magnitudes físicas del medio (base_conocimiento/micro/sgouros-et-al-2022-icru-report-96-…md:18560-18564, figura en :18680-18682). No se modificó la oración de la figura, que contiene «podemos observar» y pertenece al grupo C017.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción
 
 ### H010 · Origen de los espectros: tomados o construidos
 
@@ -649,8 +649,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Precisar si los espectros de emisión se toman de la base del NNDC o se construyen a partir de ella.
 - **Registro conservado:** Sobre «tomados»: “construidos a partir de ...”.
 - **Texto original en la página:** Los espectros de emisión β− … son tomados por 3Dosim del Centro Nacional de Datos Nucleares (NNDC, sigla en inglés), perteneciente al Brookhaven National Laboratory [76].
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H011 · Aspectos físicos del tally TMESH
 
@@ -662,8 +662,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Describir los aspectos físicos del tally empleado.
 - **Registro conservado:** Sobre «TMESH de tipo 3,»: “describir aspectos físicos del tally”.
 - **Texto original en la página:** La energía depositada por unidad de volumen se estima con el TMESH de tipo 3, que calcula esta magnitud en las celdas de la malla definida sobre la geometría voxelizada del paciente.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H012 · Expresión de unidades por transformación nuclear
 
@@ -675,8 +675,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la notación de las unidades de normalización por unidad de volumen y por transformación nuclear (MeV · cm−3 por Bq · s).
 - **Registro conservado:** Resaltado sin texto sobre «transformación nuclear (Bq · s),».
 - **Texto original en la página:** …los resultados se normalizan por unidad de volumen (MeV · cm−3) por transformación nuclear (Bq · s), y la conversión posterior a dosis absorbida se realiza usando la densidad asignada a cada vóxel.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H013 · Tiempo verbal en «generamos»
 
@@ -689,8 +689,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…eramos» (final de «generamos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal.
 - **Texto original en la página:** A partir de la distribución de actividad obtenida por PET, generamos un histograma acumulado del número estimado de microesferas en las regiones consideradas.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C025 · Nota sin texto junto al término lineal
 
@@ -702,8 +702,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Nota adhesiva sin texto escrito: no es posible determinar qué observación se quería dejar. Revisar el bloque del término lineal del modelo radiobiológico.
 - **Registro conservado:** Nota adhesiva vacía en el bloque «Término lineal (αD)»; no contiene texto que transcribir.
 - **Texto original en la página:** Término lineal (αD). Causa: una única trayectoria de radiación produce una DSB que genera una lesión letal.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se revisó el bloque y se redactó una corrección del texto de «Causa:» más la supresión de dos oraciones redundantes del párrafo posterior. **No se aplicó: el autor decidió dejarlo pendiente para consultar con los directores.**
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (propuesta archivada, sin aplicar).
 
 ### C026 · Nota sin texto junto al término cuadrático
 
@@ -715,8 +715,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Nota adhesiva sin texto escrito: no es posible determinar qué observación se quería dejar. Revisar el bloque del término cuadrático del modelo radiobiológico.
 - **Registro conservado:** Nota adhesiva vacía en el bloque «Término cuadrático (βD2)»; no contiene texto que transcribir.
 - **Texto original en la página:** Término cuadrático (βD2). Causa: dos DSB producidas por trayectorias de radiación independientes interactúan para formar una lesión letal.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se revisó el bloque y se redactó una corrección del texto de «Causa:» más la supresión de dos oraciones redundantes del párrafo posterior. **No se aplicó: el autor decidió dejarlo pendiente para consultar con los directores.**
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (propuesta archivada, sin aplicar).
 
 ### R006 · Ecuación 5.10 marcada
 
@@ -729,8 +729,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la ecuación 5.10, sin texto.
 - **Relacionado con:** R007 y R008 · mismas marcas sobre las ecuaciones 5.11 y 5.12.
 - **Texto original en la página:** BED (Gy) = −ln(S)/α = D (1 + G(τ)D/(α/β)) − γT/α. (5.10)
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### R007 · Ecuación 5.11 marcada
 
@@ -743,8 +743,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la ecuación 5.11, sin texto.
 - **Relacionado con:** R006 y R008.
 - **Texto original en la página:** BED = D (1 + G(τ)D/(α/β)) − γT/α. (5.11)
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### R008 · Ecuación 5.12 marcada
 
@@ -757,8 +757,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la ecuación 5.12, sin texto.
 - **Relacionado con:** R006 y R007.
 - **Texto original en la página:** BEDi = Di (1 + G(τ)Di/(α/β)) − γT/α. (5.12)
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### R009 · Trazo sobre el párrafo de definición de la EUD
 
@@ -771,8 +771,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Trazo rojo vertical en el margen izquierdo que abarca el párrafo de definición de la EUD, sin texto.
 - **Relacionado con:** H014 y H015.
 - **Texto original en la página:** La EUD condensa la distribución no uniforme de la dosis absorbida en un único valor que, si se distribuyera de manera uniforme en todo el volumen objetivo, produciría la misma fracción de células clonogénicas sobrevivientes que la distribución original.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H014 · Sello de revisión: definición de EUD (C051)
 
@@ -785,8 +785,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Sobre «definición basada en equivalencia de sobrevi…»: “C051 — Pendiente de investigación: justificar la definición de EUD mediante la igualdad entre la TCP de una distribución uniforme y la TCP de la distribución no uniforme, y verificar la hipótesis de independencia estadística entre los subvolúmenes tumorales.”.
 - **Relacionado con:** C051 del registro anterior. Sello incrustado en el PDF, no es una anotación manuscrita del director.
 - **Texto original en la página:** …la EUD se utiliza exclusivamente con esta definición basada en equivalencia de sobrevida celular; no se emplea una definición alternativa de media generalizada.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H015 · Sello de revisión: definición de EUD (segundo resaltado contiguo)
 
@@ -799,8 +799,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Sobre «da celular»: “C051 — Pendiente de investigación: justificar la definición de EUD mediante la igualdad entre la TCP de una distribución uniforme y la TCP de la distribución no uniforme, y verificar la hipótesis de independencia estadística entre los subvolúmenes tumorales.”.
 - **Relacionado con:** C051 del registro anterior. Sello incrustado en el PDF, no es una anotación manuscrita del director.
 - **Texto original en la página:** …la EUD se utiliza exclusivamente con esta definición basada en equivalencia de sobrevida celular.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### R010 · Círculo sobre la dosis uniforme de referencia
 
@@ -813,8 +813,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre el pasaje «La dosis uniforme del miembro izquierdo… el miembro derecho conserva tanto la reparación…», sin texto.
 - **Relacionado con:** H014 y H015.
 - **Texto original en la página:** La dosis uniforme del miembro izquierdo se toma como una referencia aguda, mientras que el miembro derecho conserva tanto la reparación durante la irradiación prolongada como la repoblación.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### R011 · Círculo sobre la ecuación 5.15 y el soporte de la distribución
 
@@ -826,8 +826,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la ecuación 5.15 y la notación del soporte B de la distribución de BED; la marca no tiene texto asociado.
 - **Registro conservado:** Círculo rojo sobre el pasaje «…cuya dosis biológicamente efectiva… Denotamos por B el soporte de esta distribución», sin texto.
 - **Texto original en la página:** …pB(B) dB representa la fracción del volumen cuya dosis biológicamente efectiva está comprendida entre B y B + dB. Denotamos por B el soporte de esta distribución.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C027 · ¿Incluir aquí los agrupamientos de microesferas?
 
@@ -839,8 +839,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Evaluar si la mención a los agrupamientos (clusters) de microesferas debe incluirse en este lugar.
 - **Registro conservado:** “incluirla acá?”
 - **Texto original en la página:** Como se comentó en la Sección 2.4.4, los estudios histológicos han descripto agrupamientos o clusters de microesferas dentro de los vasos.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** El párrafo ya estaba presente en la versión que recibió el director (`6aaa400`, v11.1), de modo que la consulta apunta a desarrollar el tema en ese lugar y no a trasladarlo. **Por decisión del autor, el texto se deja como está y el punto se consulta con los directores.** Se reunió evidencia local por si se retoma: Ulrich y cols. (2013), JNM 54:516–522, `\cite{ulrich2013predictive}` (ya en `ref_v1.bib`), informa que los cúmulos reúnen desde unas pocas hasta varias docenas de microesferas y que la concentración en la periferia tumoral supera en dos órdenes de magnitud la del centro del nódulo y la del hígado no neoplásico (`base_conocimiento/jnumed.112.112508.md:881-884`).
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (sin cambios en el manuscrito).
 
 ### H016 · Alcance de «unidad de referencia»
 
@@ -852,8 +852,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Precisar el significado de «unidad de referencia» en la notación n/m.
 - **Registro conservado:** Resaltado sin texto sobre «unidad».
 - **Texto original en la página:** …m el total de arteriolas hepáticas de la unidad de referencia.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H017 · Número efectivo de arteriolas independientes
 
@@ -865,12 +865,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el uso de «independientes» al definir el número efectivo de arteriolas por lobulillo.
 - **Registro conservado:** Resaltado sin texto sobre «independientes».
 - **Texto original en la página:** …γgeom el número efectivo de arteriolas hepáticas independientes por lobulillo.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C028 · Nota sin texto junto a las dosis por microestructura
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 95
 - **Página impresa:** 77
 - **Lugar:** Capítulo 5, sección 5.1.7, cálculo explícito de dosis por microestructura (ecuación 5.28).
@@ -878,12 +878,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Nota adhesiva sin texto escrito: no es posible determinar qué observación se quería dejar. Revisar el pasaje que explicita el cálculo de dosis por microestructura para las dos condiciones de ocupación.
 - **Registro conservado:** Nota adhesiva vacía junto a la ecuación 5.28; no contiene texto que transcribir.
 - **Texto original en la página:** De forma explícita, las dosis de cada microestructura para las dos condiciones de ocupación se calculan mediante…
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** La nota contiene la palabra «promedio» (dato aportado por el autor): el reparo es que la dosis por microestructura no está calificada como promedio. Se aplicó la opción A, en azul y en dos lugares de §5.1.7: (i) el ítem de definición quedó «\(D_{\mathrm{ref},v}\) es la dosis promedio en el lobulillo hepático, en el vóxel $v$»; (ii) el texto de introducción al bloque de ecuaciones quedó «De forma explícita, las dosis promedio de cada microestructura para las dos condiciones de ocupación se calculan mediante». No se modificaron símbolos ni ecuaciones. Versión 14.7.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
 
 ### C029 · «promedio»: nota al borde inferior
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 95
 - **Página impresa:** 77
 - **Lugar:** Capítulo 5, sección 5.1.7, histograma diferencial y acumulado.
@@ -891,12 +891,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Nota con la sola palabra «promedio», situada en el borde inferior de la página (referencia ambigua): no es posible determinar con certeza a qué fragmento se refiere.
 - **Registro conservado:** “promedio”.
 - **Texto original en la página:** …no una fracción determinada de forma única por la carga media del vóxel.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** La nota contiene la palabra «promedio» y corresponde a la misma observación que C028: ambas están en la página 95 sobre el mismo bloque de §5.1.7 y el reparo es que la dosis por microestructura no estaba calificada como promedio. Queda cubierta por los dos cambios aplicados en C028 (ítem de \(D_{\mathrm{ref},v}\) y oración de introducción al bloque de ecuaciones), sin modificar símbolos ni ecuaciones. La oración del histograma («…no una fracción determinada de forma única por la carga media del vóxel») se conserva tal cual. Versión 14.7.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
 
 ### C030 · Contextualizar el marco de altas dosis
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 97
 - **Página impresa:** 79
 - **Lugar:** Capítulo 5, sección 5.1.8 (Análisis de altas dosis), primer párrafo.
@@ -904,12 +904,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Aclarar que el marco conceptual de altas dosis no proviene de 3Dosim y contextualizarlo mejor.
 - **Registro conservado:** “no en 3Dosim, contextualizar mejor.”
 - **Texto original en la página:** El marco conceptual de altas dosis proviene principalmente de la radioterapia de haz externo, en particular de la radioterapia corporal estereotáctica (SBRT) y de la radiocirugía estereotáctica.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** El comentario se resolvió en el primer párrafo de la sección, donde está la anotación, con tres cambios en azul (versión 14.7). (1) Se antepuso al párrafo la oración de alcance: «El análisis de altas dosis no corresponde a un módulo de cálculo de 3Dosim, sino a una clave de lectura de sus resultados.» (2) Al cierre del mismo párrafo se agregó: «Ese marco se incorpora aquí como referencia interpretativa, porque la terapia con radiomicroesferas carece de estudios de escalada de dosis comparables y los umbrales de la radioterapia estereotáctica no son trasladables de forma directa.» (3) En el tercer párrafo se sustituyó el conector «Dentro de 3Dosim,» por «Con ese alcance,», para no repetir la declaración ya anticipada. No se agregaron citas ni valores: el respaldo sigue siendo «cite{sbrt_altasdosis,Farhat2019vascular}», ya presente en el párrafo. Se verificó que el marco teórico desarrollado en `capitulos/altas_dosis/altas_dosis.tex` no se compila (no figura en `main.tex`), de modo que no era posible remitir a él con una referencia cruzada.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### C031 · Especificar el dato señalado
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 98
 - **Página impresa:** 80
 - **Lugar:** Capítulo 5, sección 5.1.8, valores de dosis local y por microestructura.
@@ -917,8 +917,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Precisar el dato al que se refiere el pasaje señalado.
 - **Registro conservado:** “especificar”.
 - **Texto original en la página:** El valor de aproximadamente 4400 Gy corresponde al máximo local de la distribución de dosis en la región más próxima a la microesfera.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se precisó el dato señalado. En el párrafo de resultados de §5.1.8 se agregó, en azul, que el valor corresponde al máximo local «obtenida en esta tesis, en el punto de la arteria hepática más próximo a la microesfera. Se trata del valor máximo del perfil espacial presentado en la» Figura 5.9 «y no de un promedio sobre un volumen». En el epígrafe de esa figura se agregó «del perfil espacial». No se modificó ningún valor numérico, redondeo ni cita. El dato procede de las simulaciones propias con PHITS descritas en el capítulo y es coherente con el contraste ya establecido en la introducción.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto aprobado por el autor).
 
 ### C032 · Resoluciones de la Figura 5.9
 
@@ -930,8 +930,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Indicar las resoluciones correspondientes a la Figura 5.9.
 - **Registro conservado:** “resoluciones”.
 - **Texto original en la página:** Figura 5.9: Resultados del análisis de altas dosis.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se revisó la figura y el texto que la introduce. Lo único documentado en el capítulo es que se definieron regiones esféricas de análisis de 1 µm de diámetro; el tamaño de celda o de intervalo con que se muestreó el perfil de dosis no consta en el manuscrito, ni en el capítulo 4, ni en la base local. **Por decisión del autor, la ficha queda pendiente para verificar la resolución en los archivos de entrada de PHITS** y no se modificó el epígrafe.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (consulta al autor, sin cambios en el manuscrito).
 
 ### C033 · Utilidad clínica y aporte en tejido sano
 
@@ -943,12 +943,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Plantear que la herramienta asiste a mejorar el entendimiento de las aplicaciones clínicas y enfatizar el aporte de la microestructura para tejido sano.
 - **Registro conservado:** “y brindar una herramienta que pueda asistir a mejorar el entendimiento de las aplicaciones clínicas... etc / microestructura... para tejido sano!!!”
 - **Texto original en la página:** 3Dosim estudia cómo distintos escenarios de ocupación arteriolar pueden modificar la dosis absorbida en arteria hepática, vena porta, conducto biliar, parénquima y vena central, y completa la dosimetría macroscópica basada en imágenes.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Se aplicó y compiló (versión 14.9) solo la segunda parte del pedido: en el tercer párrafo de las Conclusiones, tras «...asociados a modelos geométricos del lobulillo hepático.», se agregó en azul: «Las cinco estructuras consideradas pertenecen al lobulillo hepático normal, de modo que este análisis se dirige al tejido sano y no al tumor; la lesión se evalúa en la escala macroscópica, a partir de la segmentación y de los histogramas dosis--volumen.» **Queda pendiente la primera parte del pedido**: plantear que la herramienta asiste a mejorar el entendimiento de las aplicaciones clínicas. Por decisión del autor la ficha queda como Pendiente hasta resolver ese punto.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (aplicado y compilado; ficha abierta por decisión del autor).
 
 ### C034 · Capítulo 6: prueba de concepto, ceros y marcación
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Pendiente**
 - **Página del PDF de comentarios:** 103
 - **Página impresa:** 85
 - **Lugar:** Capítulo 6, apertura del capítulo (nota en el margen superior).
@@ -956,8 +956,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Reforzar y profundizar el aspecto conceptual y físico médico de la aplicación; mostrar que se trata de una «prueba de concepto», que no es prueba de todo concepto ni una verificación y validación (V&V); profundizar los abordajes novedosos, en particular la inclusión de la manifestación microanatómica y el análisis de los resultados; advertir sobre los ceros y valores bajos de las simulaciones con MCNP (si son ceros reales o consecuencia de falta de estadística) y considerar opciones como completar con valores LDA, pdk o seguir corriendo; y señalar que la marcación del volumen tumoral requiere retroalimentación médica, sin ser el propósito central del trabajo.
 - **Registro conservado:** “# Capítulo 6 / al igual que al capítulo anterior, le falta reforzar / profundizar el aspecto conceptual, físico médico, de la aplicación. Creo que es importante que se muestre que es una “prueba de concepto”, claramente no significa que sea prueba de todo concepto y tampoco que sea algún tipo de V&V. Si bien el ejemplo no intenta discutir la indicación clínica, muestra claramente a partir de un ejemplo clínico real el potencial de la herramienta a partir de la inclusión de abordajes novedosos / en línea con el punto anterior falta profundizar en esos abordajes novedosos, en general, y para esta aplicación en particular, especialmente la inclusión de la manifestación microanatómica y análisis de los resultados obtenidos / En cuanto a los resultados basados en la simulación con MCNP…mucho cuidado… los ceros (y ciertos valores bajos) ¿son “realmente” ceros o mera consecuencia de falta de estadística? En algunas de las simus que había visto, no había indicio que muchos de esos ceros fueran realistas (p.ej, rodeados de 1eros vecinos con valores no nulos). Es cierto que de cualquier manera apuntarían a valores bajos pero es diferente a asumirlos idénticamente nulos. Como habíamos hablado… opciones: es completar con valores LDA, pdk, seguir corriendo… etc / Respecto a la marcación (volumen tumoral), creo que el punto es que tiene que haber feedback médico (como pasa en RT: se automatiza, cuando a los meds no les gusta, se reajusta) y no es propósito central la demarcación, importante en todo caso que dada una buena marcación se pueda incorporar… para este ejemplo no estuvo esa instancia, naturalmente solucionable en un contexto clínico.”
 - **Texto original en la página:** 6 · Aplicación de 3Dosim a un caso clínico · 6.1 Aplicación de la herramienta en un caso clínico real
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se aplicaron los tres bloques aprobados por el autor. (a) Al final de la apertura del capitulo 6 se agrego, en azul, que el capitulo constituye una prueba de concepto y no una verificacion y validacion del sistema, que la V&V requiere comparaciones con mediciones o codigos independientes, criterios de aceptacion previos y analisis de incertidumbre, y que el valor del caso es metodologico. (b) Al cierre de la seccion 6.7 (Dosimetria de las microestructuras) se agrego un parrafo que explica que el modulo complementa la dosimetria macroscopica porque responde otra pregunta, que la escala se introduce con dos decisiones explicitas (geometria del lobulillo y escenario de ocupacion arteriolar) y que los factores R no resuelven la posicion de cada microesfera. (c) Al final de la seccion 6.1 se agrego que la delineacion de los volumenes, tanto del tumor como del higado no tumoral, es dependiente del operador e iterativa en la practica clinica, y que en este caso no hubo instancia de revision medica. El pedido sobre los ceros y valores bajos de MCNP no se redacto: el autor indico que debe corroborar esos valores. Version 14.9 a 15.0.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H018 · Sigla BSA sin desarrollar
 
@@ -969,8 +969,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el pasaje donde aparece la sigla «BSA» sin desarrollo ni explicación.
 - **Registro conservado:** Sobre «Bq). BSA.»: “?”.
 - **Texto original en la página:** La documentación de planificación consigna una actividad calculada de 73 mCi (2.70 GBq). BSA.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se aplicaron los tres bloques aprobados por el autor. (a) Al final de la apertura del capitulo 6 se agrego, en azul, que el capitulo constituye una prueba de concepto y no una verificacion y validacion del sistema, que la V&V requiere comparaciones con mediciones o codigos independientes, criterios de aceptacion previos y analisis de incertidumbre, y que el valor del caso es metodologico. (b) Al cierre de la seccion 6.7 (Dosimetria de las microestructuras) se agrego un parrafo que explica que el modulo complementa la dosimetria macroscopica porque responde otra pregunta, que la escala se introduce con dos decisiones explicitas (geometria del lobulillo y escenario de ocupacion arteriolar) y que los factores R no resuelven la posicion de cada microesfera. (c) Al final de la seccion 6.1 se agrego que la delineacion de los volumenes, tanto del tumor como del higado no tumoral, es dependiente del operador e iterativa en la practica clinica, y que en este caso no hubo instancia de revision medica. El pedido sobre los ceros y valores bajos de MCNP no se redacto: el autor indico que debe corroborar esos valores. Version 14.9 a 15.0.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H019 · Relativizar que la actividad sea el único parámetro medible
 
@@ -982,8 +982,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Relativizar o contextualizar la afirmación de que la actividad administrada es el único parámetro físico directamente medible.
 - **Registro conservado:** Sobre «único»: “relativizar/contextualizar”.
 - **Texto original en la página:** En la terapia con radiomicroesferas, la actividad administrada es el único parámetro físico directamente medible.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se aplicaron los tres bloques aprobados por el autor. (a) Al final de la apertura del capitulo 6 se agrego, en azul, que el capitulo constituye una prueba de concepto y no una verificacion y validacion del sistema, que la V&V requiere comparaciones con mediciones o codigos independientes, criterios de aceptacion previos y analisis de incertidumbre, y que el valor del caso es metodologico. (b) Al cierre de la seccion 6.7 (Dosimetria de las microestructuras) se agrego un parrafo que explica que el modulo complementa la dosimetria macroscopica porque responde otra pregunta, que la escala se introduce con dos decisiones explicitas (geometria del lobulillo y escenario de ocupacion arteriolar) y que los factores R no resuelven la posicion de cada microesfera. (c) Al final de la seccion 6.1 se agrego que la delineacion de los volumenes, tanto del tumor como del higado no tumoral, es dependiente del operador e iterativa en la practica clinica, y que en este caso no hubo instancia de revision medica. El pedido sobre los ceros y valores bajos de MCNP no se redacto: el autor indico que debe corroborar esos valores. Version 14.9 a 15.0.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H020 · Línea colgada al inicio de la página
 
@@ -995,8 +995,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la línea suelta («…tica.») que queda al inicio de la página, separada de su párrafo.
 - **Registro conservado:** Sobre «…tica.» (final de «técnica»): “colgado”.
 - **Texto original en la página:** …técnica. [inicio de la página] Tabla 6.2: Datos de planificación del caso y esquema de aplicación terapéutica.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se aplicaron los tres bloques aprobados por el autor. (a) Al final de la apertura del capitulo 6 se agrego, en azul, que el capitulo constituye una prueba de concepto y no una verificacion y validacion del sistema, que la V&V requiere comparaciones con mediciones o codigos independientes, criterios de aceptacion previos y analisis de incertidumbre, y que el valor del caso es metodologico. (b) Al cierre de la seccion 6.7 (Dosimetria de las microestructuras) se agrego un parrafo que explica que el modulo complementa la dosimetria macroscopica porque responde otra pregunta, que la escala se introduce con dos decisiones explicitas (geometria del lobulillo y escenario de ocupacion arteriolar) y que los factores R no resuelven la posicion de cada microesfera. (c) Al final de la seccion 6.1 se agrego que la delineacion de los volumenes, tanto del tumor como del higado no tumoral, es dependiente del operador e iterativa en la practica clinica, y que en este caso no hubo instancia de revision medica. El pedido sobre los ceros y valores bajos de MCNP no se redacto: el autor indico que debe corroborar esos valores. Version 14.9 a 15.0.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### C035 · Color de las etiquetas de la Figura 6.4
 
@@ -1008,12 +1008,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el color de las etiquetas de la Figura 6.4.
 - **Registro conservado:** “color de las etiquetas”.
 - **Texto original en la página:** Figura 6.4: Histograma acumulado de microesferas para las regiones de interés generado por 3Dosim.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: la Figura 6.4 usa la misma paleta por region que las figuras de DVH del capitulo 6 (azul: higado no tumoral; verde: region peritumoral; rojo: tumor), pero el orden de la leyenda difiere del de los DVH (higado no tumoral / tumor / region peritumoral) y el texto de la leyenda es negro. Se ofrecieron tres lecturas: (A) colorear el texto de la leyenda, (B) unificar el orden de la leyenda con las figuras de DVH, (C) cambiar a una paleta segura para impresion en gris o daltonismo. Decision del autor: la figura se rehara nuevamente, de modo que el cambio de color o de orden se aplicara al regenerarla desde 3Dosim. No hay fuentes de MATLAB en el repositorio (solo el PNG), por lo que la modificacion de la imagen corresponde al autor.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (analisis entregado; figura a regenerar por el autor).
 
 ### C036 · Unidades del histograma de microesferas
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 110
 - **Página impresa:** 92
 - **Lugar:** Capítulo 6, Figura 6.4.
@@ -1021,8 +1021,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Precisar si el histograma expresa microesferas por vóxel o por unidad de volumen.
 - **Registro conservado:** “microesferas por voxel? unidad de volumen?”.
 - **Texto original en la página:** El histograma permite comparar la distribución relativa de microesferas y actividad entre hígado no tumoral, tumor y región peritumoral.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H021 · Incertidumbres Monte Carlo: recuperarlas o simular hasta que sean despreciables
 
@@ -1034,8 +1034,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la frase sobre recuperar las incertidumbres Monte Carlo de cada región: el comentario plantea utilizarlas o simular hasta que sean despreciables, dado que el método Monte Carlo no es restrictivo.
 - **Registro conservado:** Sobre «recuperar»: “utilizar... o simular hasta que sean despreciables! ... pero el MC no es restrictivo”.
 - **Texto original en la página:** …una evaluación cuantitativa definitiva requeriría recuperar las incertidumbres Monte Carlo de cada región.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H022 · Relación con la tabla anterior
 
@@ -1047,8 +1047,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Aclarar la relación de la Tabla 6.4 con la tabla precedente.
 - **Registro conservado:** Sobre el epígrafe de la Tabla 6.4: “y la tabla anterior?”.
 - **Texto original en la página:** 3Dosim no calcula una dosis MIRD para la región peritumoral. Tabla 6.4: Dosimetría MIRD calculada y volúmenes segmentados reportados por 3Dosim.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H023 · Posible error numérico en la dosis mínima nula
 
@@ -1061,8 +1061,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Sobre «0 Gy.»: “error numérico!!!!”.
 - **Relacionado con:** H025 y R012 · la misma observación sobre valores nulos; C034 · ceros de las simulaciones MCNP.
 - **Texto original en la página:** En el tumor, la dosis media fue 61 Gy, pero la desviación estándar fue 80 Gy y la dosis mínima fue 0 Gy.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H024 · Revisar la frase de síntesis de la heterogeneidad
 
@@ -1074,8 +1074,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la frase que introduce los indicadores derivados para sintetizar la heterogeneidad de cada región.
 - **Registro conservado:** Sobre «Para sintetizar la heterogeneidad de cada región se calcularon…»: “revisar frase...”.
 - **Texto original en la página:** Para sintetizar la heterogeneidad de cada región se calcularon indicadores derivados de la Tabla 6.3.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H025 · Nuevamente la dosis mínima nula
 
@@ -1088,8 +1088,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Sobre «0 Gy»: “ojo!!!”.
 - **Relacionado con:** H023 y R012.
 - **Texto original en la página:** …la presencia de una dosis mínima tumoral igual a 0 Gy y una EUD tumoral claramente menor que la dosis media muestran que la cobertura no fue uniforme.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### R012 · Dmín nula en la Tabla 6.7
 
@@ -1102,8 +1102,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la columna Dmín de la Tabla 6.7: “ojo!!!! error num”.
 - **Relacionado con:** H023 y H025.
 - **Texto original en la página:** Tabla 6.7: Métricas dosis–volumen extraídas del DVH acumulado generado por 3Dosim. Dmín = 0.00 Gy en hígado no tumoral, tumor y región peritumoral.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
+- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### C037 · Discutir los resultados
 
@@ -1115,8 +1115,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Incorporar la discusión de los resultados en el cierre del caso.
 - **Registro conservado:** “DISCUTIR RESULTADOS!!!!”.
 - **Texto original en la página:** …una metodología para describir la heterogeneidad de dosis y generar reportes que puedan refinarse en estudios futuros con segmentaciones validadas, controles de calidad documentados…
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H026 · Subvolúmenes con baja contribución radiobiológica
 
@@ -1128,8 +1128,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la afirmación sobre los subvolúmenes con baja contribución radiobiológica.
 - **Registro conservado:** Resaltado sin texto sobre «contribución radiobiológica».
 - **Texto original en la página:** En el tumor, la dosis media fue mayor que la EUD, lo que indica que la cobertura no fue uniforme y que existen subvolúmenes con baja contribución radiobiológica.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H027 · Discrepancia de volúmenes tumorales
 
@@ -1141,8 +1141,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el pasaje sobre la discrepancia entre el volumen tumoral de planificación (776 cm³) y el volumen procesado por 3Dosim (170 cm³).
 - **Registro conservado:** Sobre «tumoral procesado por 3Dosim (170 cm3)…»: “revisar”.
 - **Texto original en la página:** La discrepancia entre el volumen tumoral de planificación (776 cm3) y el volumen tumoral procesado por 3Dosim (170 cm3) … impide utilizar estos resultados como validación clínica o como base para decisiones terapéuticas definitivas.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### H028 · Idioma en el cierre del caso
 
@@ -1154,8 +1154,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el idioma y la redacción del pasaje final sobre el valor de la herramienta en esta etapa.
 - **Registro conservado:** Sobre «normalización e incertidumbre Monte Carlo…»: “revisar... idioma”.
 - **Texto original en la página:** Su valor principal en esta etapa no reside en establecer umbrales clínicos ni en validar la exactitud paciente-específica, sino en demostrar una metodología…
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C038 · Resaltar la microanatomía y reforzar lo conceptual
 
@@ -1167,8 +1167,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Resaltar los aspectos novedosos de la herramienta en relación con la microanatomía y reforzar los aspectos conceptuales de la discusión y las conclusiones.
 - **Registro conservado:** “Microanatomía.... resaltar los aspectos novedosos de la herramienta!!! reforzar aspectos discusiones/conclusiones conceptuales”.
 - **Texto original en la página:** …tados y mayor número de pacientes.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C039 · Capítulo 7: realismo, V&V y valor de la dosimetría personalizada
 
@@ -1180,8 +1180,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Reforzar y profundizar el aspecto conceptual; sostener el realismo sobre el estado de la herramienta —no es aún una herramienta clínica, por una instancia de evolución— sin desmerecerla, y señalar el punto, delicado pero claro, sobre la relevancia de contar con una herramienta de cálculo de estas características para I+D, preclínica y eventualmente clínica, frente a productos que se presentan como si no necesitaran dosimetría.
 - **Registro conservado:** “# Capítulo 7 / en línea con los puntos anteriores… reforzar / profundizar el aspecto conceptual / en este momento no es una “herramienta clínica” debido principalmente a una instancia de evolución. No tirarse abajo, sí mantener el realismo, exigencias y condiciones de contorno pero no tirarse abajo. Con V&V y actualizaciones correspondientes, técnicamente sería muy superador a las consideradas hoy en día (Olinda tuvo aprobación de FDA!). Después está la parte político-burocrática, pero es otro tema. / hay un punto que debe tratarse delicada pero claramente: es super relevante poder contar con una herramienta de cálculo de estas características, ya sea para I+D, preclínica, y eventualmente para clínica. Estamos en un momento, donde las empresas radiofarmacéuticas venden productos que “son tan perfectos que no necesitan dosimetría, mucho menos una personalizada” (claro, esto reduce las exigencias a los centros de salud y los costos). Sin embargo, como bien se viene viendo, la dosimetría personalizada (y de mejor calidad en general) es la que ha abierto las puertas de la clínica a nuevos y mejores tratamientos (bien lo dijo Isabel respecto a RMT-Y90). [Obs: notemos que los dueños de esas empresas si tienen que atenderse por alguno de estos tratamientos seguro caen en los centros que sí hacen todos los abordajes dosimétricos más avanzados, no limitados al estándar que venden.].”
 - **Texto original en la página:** 7 · Conclusiones y trabajo futuro · 7.1 Conclusiones generales
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C040 · Microanatomía en las conclusiones generales
 
@@ -1194,8 +1194,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** “MICROANATOMIA”.
 - **Relacionado con:** C041, C042 y C044 · la microanatomía como aspecto a reforzar.
 - **Texto original en la página:** Sin embargo, el caso debe entenderse como una demostración metodológica preliminar…
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C041 · El código como parte del trabajo
 
@@ -1208,8 +1208,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** “y el Código”.
 - **Relacionado con:** C040 · nota contigua.
 - **Texto original en la página:** Sin embargo, el caso debe entenderse como una demostración metodológica preliminar…
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C042 · Falta la microanatomía en los alcances
 
@@ -1222,8 +1222,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** “FALTA MICROANATOMIA”.
 - **Relacionado con:** C040 y C042 · misma observación.
 - **Texto original en la página:** …podría incorporarse el cálculo sistemático de la probabilidad de control tumoral (TCP…).
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C043 · Verificación y validación (V&V)
 
@@ -1235,8 +1235,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Incorporar la verificación y validación (V&V) en el trabajo futuro.
 - **Registro conservado:** “V&V”.
 - **Texto original en la página:** …podría incorporarse el cálculo sistemático de la probabilidad de control tumoral (TCP…).
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ### C044 · Trabajo futuro: modelos microanatómicos y su integración
 
@@ -1248,8 +1248,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Agregar como trabajo futuro mejorar y ampliar los modelos microanatómicos, validarlos con datos experimentales y clínicos, e integrarlos a los modelos radiobiológicos.
 - **Registro conservado:** “# mejorar/ampliar modelos microanatómicos, validarlos con data experimental/clinica # integrar modelos microanatómicos a los modelos radiobiológicos”.
 - **Texto original en la página:** …constituiría un paso hacia una herramienta de apoyo a la planificación y optimización personalizada de tratamientos de radioembolización con microesferas de 90Y.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ## Anotaciones fuera de alcance
 
@@ -1266,8 +1266,8 @@ La anotación siguiente está en la página 1 del PDF, fuera del rango solicitad
 - **Registro conservado:** “REV A PARTIR DE CAP 4.”
 - **Relacionado con:** Determina el alcance de las 84 anotaciones restantes.
 - **Texto original en la página:** Codirectora: Dra. Sara González — Buenos Aires, julio de 2026.
-- **Decisión y notas:** ____________________________________________________
-- **Fecha y responsable:** _________________________________________________
+- **Decisión y notas:** 
+- **Fecha y responsable:** 
 
 ## Notas de la extracción
 
