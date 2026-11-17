@@ -825,3 +825,14 @@ Cuando exista conflicto entre agregar contenido y preservar la trazabilidad cien
 Cuando exista conflicto entre una solución rápida y la arquitectura LaTeX existente, priorizar la arquitectura existente salvo necesidad justificada.
 
 Cuando falte evidencia en `base_conocimiento/`, reconocer la ausencia antes que inventar información.
+
+---
+
+# 23. NOTACIÓN DECIMAL
+
+1. Todos los valores numéricos decimales se escriben con **punto decimal**, no con coma.
+   - Correcto: `0.073~Gy`, `74.5~\%`, `1.8`, `0.9~mg/dL`
+   - Incorrecto: `0,073~Gy`, `74{,}5~\%`, `1,8`, `0,9~mg/dL`
+2. No usar la construcción LaTeX `{,}` para decimales; escribir el número directamente con punto.
+3. Excepciones: citas textuales de una fuente, títulos de publicaciones y entradas bibliográficas en `referencias/ref_v1.bib`, que conservan su forma original.
+4. Al revisar un capítulo, verificar que no queden decimales con coma fuera de las excepciones anteriores.

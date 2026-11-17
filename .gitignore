@@ -24,6 +24,7 @@
 *.gls
 *.glsdefs
 *.idx
+/build/
 *.ind
 *.ilg
 *.nav

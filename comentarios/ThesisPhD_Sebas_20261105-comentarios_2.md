@@ -254,7 +254,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C005 · Dónde se observa la ausencia de saturación
 
-- [ ] **Estado: Parcial**
+- [~] **Estado: Parcial**
 - **Página del PDF de comentarios:** 63
 - **Página impresa:** 45
 - **Lugar:** Capítulo 4, sección 4.1.2, alcance del modelo sin corrección por saturación.
@@ -948,7 +948,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C034 · Capítulo 6: prueba de concepto, ceros y marcación
 
-- [x] **Estado: Pendiente**
+- [ ] **Estado: Pendiente**
 - **Página del PDF de comentarios:** 103
 - **Página impresa:** 85
 - **Lugar:** Capítulo 6, apertura del capítulo (nota en el margen superior).
@@ -969,7 +969,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el pasaje donde aparece la sigla «BSA» sin desarrollo ni explicación.
 - **Registro conservado:** Sobre «Bq). BSA.»: “?”.
 - **Texto original en la página:** La documentación de planificación consigna una actividad calculada de 73 mCi (2.70 GBq). BSA.
-- **Decisión y notas:** Nota: se aplicaron los tres bloques aprobados por el autor. (a) Al final de la apertura del capitulo 6 se agrego, en azul, que el capitulo constituye una prueba de concepto y no una verificacion y validacion del sistema, que la V&V requiere comparaciones con mediciones o codigos independientes, criterios de aceptacion previos y analisis de incertidumbre, y que el valor del caso es metodologico. (b) Al cierre de la seccion 6.7 (Dosimetria de las microestructuras) se agrego un parrafo que explica que el modulo complementa la dosimetria macroscopica porque responde otra pregunta, que la escala se introduce con dos decisiones explicitas (geometria del lobulillo y escenario de ocupacion arteriolar) y que los factores R no resuelven la posicion de cada microesfera. (c) Al final de la seccion 6.1 se agrego que la delineacion de los volumenes, tanto del tumor como del higado no tumoral, es dependiente del operador e iterativa en la practica clinica, y que en este caso no hubo instancia de revision medica. El pedido sobre los ceros y valores bajos de MCNP no se redacto: el autor indico que debe corroborar esos valores. Version 14.9 a 15.0.
+- **Decisión y notas:** Sin registro de cambios aplicado; el comentario permanece pendiente de revisión del autor.
 - **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H019 · Relativizar que la actividad sea el único parámetro medible
@@ -982,7 +982,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Relativizar o contextualizar la afirmación de que la actividad administrada es el único parámetro físico directamente medible.
 - **Registro conservado:** Sobre «único»: “relativizar/contextualizar”.
 - **Texto original en la página:** En la terapia con radiomicroesferas, la actividad administrada es el único parámetro físico directamente medible.
-- **Decisión y notas:** Nota: se aplicaron los tres bloques aprobados por el autor. (a) Al final de la apertura del capitulo 6 se agrego, en azul, que el capitulo constituye una prueba de concepto y no una verificacion y validacion del sistema, que la V&V requiere comparaciones con mediciones o codigos independientes, criterios de aceptacion previos y analisis de incertidumbre, y que el valor del caso es metodologico. (b) Al cierre de la seccion 6.7 (Dosimetria de las microestructuras) se agrego un parrafo que explica que el modulo complementa la dosimetria macroscopica porque responde otra pregunta, que la escala se introduce con dos decisiones explicitas (geometria del lobulillo y escenario de ocupacion arteriolar) y que los factores R no resuelven la posicion de cada microesfera. (c) Al final de la seccion 6.1 se agrego que la delineacion de los volumenes, tanto del tumor como del higado no tumoral, es dependiente del operador e iterativa en la practica clinica, y que en este caso no hubo instancia de revision medica. El pedido sobre los ceros y valores bajos de MCNP no se redacto: el autor indico que debe corroborar esos valores. Version 14.9 a 15.0.
+- **Decisión y notas:** Sin registro de cambios aplicado; el comentario permanece pendiente de revisión del autor.
 - **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### H020 · Línea colgada al inicio de la página
@@ -995,7 +995,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la línea suelta («…tica.») que queda al inicio de la página, separada de su párrafo.
 - **Registro conservado:** Sobre «…tica.» (final de «técnica»): “colgado”.
 - **Texto original en la página:** …técnica. [inicio de la página] Tabla 6.2: Datos de planificación del caso y esquema de aplicación terapéutica.
-- **Decisión y notas:** Nota: se aplicaron los tres bloques aprobados por el autor. (a) Al final de la apertura del capitulo 6 se agrego, en azul, que el capitulo constituye una prueba de concepto y no una verificacion y validacion del sistema, que la V&V requiere comparaciones con mediciones o codigos independientes, criterios de aceptacion previos y analisis de incertidumbre, y que el valor del caso es metodologico. (b) Al cierre de la seccion 6.7 (Dosimetria de las microestructuras) se agrego un parrafo que explica que el modulo complementa la dosimetria macroscopica porque responde otra pregunta, que la escala se introduce con dos decisiones explicitas (geometria del lobulillo y escenario de ocupacion arteriolar) y que los factores R no resuelven la posicion de cada microesfera. (c) Al final de la seccion 6.1 se agrego que la delineacion de los volumenes, tanto del tumor como del higado no tumoral, es dependiente del operador e iterativa en la practica clinica, y que en este caso no hubo instancia de revision medica. El pedido sobre los ceros y valores bajos de MCNP no se redacto: el autor indico que debe corroborar esos valores. Version 14.9 a 15.0.
+- **Decisión y notas:** Sin registro de cambios aplicado; el comentario permanece pendiente de revisión del autor.
 - **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
 
 ### C035 · Color de las etiquetas de la Figura 6.4
@@ -1279,3 +1279,10 @@ La anotación siguiente está en la página 1 del PDF, fuera del rango solicitad
 6. Se conservan las grafías y erratas del original entre comillas («estadísitca», «coinidentes», «simulitud», «promedio»). En las notas de varias líneas se usa una barra para indicar el corte de línea del original.
 
 Cada tanda de cambios aprobada se aplica con resaltado `\hlceleste{...}` e incrementa la versión en 0.1 (RULES.md §4.4). El PDF anotado se conserva sin cambios.
+
+
+## Conteo unificado (2026-11-17)
+
+Rótulos de estado: **Pendiente 63 · Hecho 20 · Parcial 2** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
+Casilleros: `[ ]` 63 · `[~]` 2 · `[x]` 20 (total 85).
+Tras corregir C005 (cambiar casillero de `[ ]` a `[~]`), los casilleros y los rótulos coinciden en las 85 fichas sin discrepancias.

@@ -155,5 +155,24 @@ por suposición.
   vénula portal, el ductillo biliar, el parénquima y la vénula central`.
 - Incorrecto: `las estructuras del lobulillo —arteriola, vénula portal,
   ductillo biliar, parénquima y vénula central—`.
-- La regla aplica también a las propuestas de redacción, a las notas del registro
-  de comentarios y a los informes de revisión.
+## Cifras significativas
+
+1. Todos los valores numéricos en el documento deben usar **2 cifras significativas** como regla general.
+2. Excepciones aceptables:
+   - Constantes físicas fundamentales (ej: vida media del \(^{90}\)Y, energía beta media, coeficientes de conversión) — conservan su precisión estándar.
+   - Parámetros de modelos radiobiológicos validados (\( \alpha, \beta, \alpha/\beta \)) — conservan su precisión de publicación original.
+   - Valores enteros exactos (ej: número de pacientes, dosis umbrales de la literatura, dimensiones de imagen en píxeles).
+3. En tablas de resultados dosimétricos (dosis media, Dx, Vy, BED, EUD, EQD2, volúmenes), redondear siempre a 2 cifras significativas.
+4. Al recibir valores de 3Dosim con alta precisión decimal, redondearlos a 2 cifras significativas antes de incorporarlos al texto o tablas.
+5. Al revisar un capítulo, verificar que ningún valor numérico nuevo supere 2 cifras significativas, salvo las excepciones listadas.
+
+## Notación decimal
+
+1. Todos los valores numéricos decimales se escriben con **punto decimal**, no con coma.
+   - Correcto: `0.073~Gy`, `74.5~\%`, `1.8`, `0.9~mg/dL`
+   - Incorrecto: `0,073~Gy`, `74{,}5~\%`, `1,8`, `0,9~mg/dL`
+2. No usar la construcción LaTeX `{,}` para decimales; escribir el número directamente con punto.
+3. Excepciones: citas textuales de una fuente, títulos de publicaciones y entradas bibliográficas en `referencias/ref_v1.bib`, que conservan su forma original.
+4. Al revisar un capítulo, verificar que no queden decimales con coma fuera de las excepciones anteriores.
+5. La regla aplica también a las propuestas de redacción, a las notas del registro
+   de comentarios y a los informes de revisión.
