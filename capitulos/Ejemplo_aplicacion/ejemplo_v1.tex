@@ -174,8 +174,9 @@ Los archivos conservados para este caso no incluyen el número de historias de
 se presentan como valores descriptivos de los resultados disponibles y no como
 estimadores robustos de dosis absorbida local. Para interpretar las colas de
 alta dosis se priorizan métricas volumétricas como \(D_2\), acompañadas por el
-mapa anatómico y el \gls{dvh}; una evaluación cuantitativa definitiva requeriría
-recuperar las incertidumbres Monte Carlo de cada región.
+mapa anatómico y el \gls{dvh}; \hlceleste{una evaluación cuantitativa definitiva requiere incorporar las
+incertidumbres Monte Carlo de cada región o simular hasta que resulten
+despreciables, ya que el método no impone esa restricción.}
 
 La dosimetría \gls{mird} calculada por 3Dosim para los compartimentos principales se resume en la Tabla~\ref{tab:ejemplo_mird_volumenes}. Estos valores corresponden a una estimación compartimental promedio basada en la actividad asignada a cada región y su volumen, por lo que deben interpretarse como complemento de las estadísticas voxelizadas. 3Dosim no calcula una dosis \gls{mird} para la región peritumoral.
 
@@ -364,6 +365,8 @@ Los resultados muestran una distribución espacial marcadamente heterogénea. En
 \looseness=-1
 La principal limitación del caso es la trazabilidad clínica de las segmentaciones utilizadas. La discrepancia entre el volumen tumoral de planificación (\hlceleste{776~cm$^3$}) y el volumen tumoral procesado por 3Dosim (170~cm$^3$), junto con la definición operativa de la región peritumoral, impide utilizar estos resultados como validación clínica o como base para decisiones terapéuticas definitivas. Sin embargo, esta misma limitación refuerza la utilidad de la herramienta como plataforma de revisión: 3Dosim permite detectar discrepancias, hacer explícitos los supuestos de segmentación y relacionar cada métrica con la región anatómica que la originó.
 
-En conclusión, el caso muestra que 3Dosim puede organizar información anatómica, funcional, dosimétrica y radiobiológica dentro de una misma cadena de análisis. La trazabilidad cuantitativa todavía está limitada por la ausencia de parámetros archivados de remuestreo, normalización e incertidumbre Monte Carlo. Su valor principal en esta etapa no reside en establecer umbrales clínicos ni en validar la exactitud paciente-específica, sino en demostrar una metodología para describir la heterogeneidad de dosis y generar reportes que puedan refinarse en estudios futuros con segmentaciones validadas, controles de calidad documentados y mayor número de pacientes.
+\hlceleste{La herramienta desarrollada permite integrar diferentes niveles de análisis dosimétrico, desde las estimaciones compartimentales y la distribución espacial de dosis a escala voxelizada hasta su evaluación en las estructuras microanatómicas del lobulillo hepático. Esta última capacidad constituye uno de los aportes más relevantes del desarrollo, ya que permite estudiar cómo la distribución de las microesferas y su localización respecto de las estructuras del tejido influyen en la dosis absorbida localmente. Este análisis complementa la dosimetría macroscópica y permite explorar la heterogeneidad de dosis en una escala que las imágenes clínicas no resuelven. Los resultados dependen de las hipótesis adoptadas para representar la distribución de las microesferas y, por lo tanto, corresponden a escenarios modelados y no a una reconstrucción de su localización real en el paciente.}
+
+\hlceleste{La principal contribución de 3Dosim reside en la integración de estos niveles de análisis dentro de una metodología común, que vincula las imágenes clínicas con los cálculos dosimétricos y radiobiológicos. Los resultados del caso presentado ilustran las posibilidades de esta aproximación, mientras que su aplicación clínica requiere avanzar en la validación de las segmentaciones, la trazabilidad de los procedimientos de cálculo y la evaluación de las incertidumbres asociadas.}
 
 \endgroup

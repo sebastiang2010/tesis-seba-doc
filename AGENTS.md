@@ -101,11 +101,16 @@ siempre al PDF de comentarios original, no a la paginación del `main.pdf` actua
 Conservar también la página impresa de ese PDF cuando esté disponible.
 
 El registro editable de la revisión actual es
-`comentarios/ThesisPhD_Sebas_ms20260929-comentarios.md`. Después de actualizar
-una ficha, mantener sus totales y regenerar la copia LaTeX mediante
-`comentarios/generar_lista_revision.mjs`; compilar el `.tex` del mismo nombre
-con XeLaTeX para actualizar el PDF imprimible. Conservar los identificadores,
-las páginas originales y los estados, sin mezclarlos con la revisión de agosto.
+`comentarios/ThesisPhD_Sebas_20261105-comentarios_2.md`, que constituye el único
+registro activo de la revisión del 5 de noviembre de 2026. Los registros
+anteriores, en particular `comentarios/ThesisPhD_Sebas_ms20260929-comentarios.md`,
+se conservan como documentación histórica y no deben modificarse. El script
+`comentarios/generar_lista_revision.mjs` corresponde al flujo anterior y no debe
+ejecutarse para regenerar el registro actual ni para sobrescribir los archivos
+asociados. Cualquier operación de actualización de comentarios debe realizarse
+exclusivamente sobre el registro vigente; después de actualizar una ficha,
+mantener sus totales y conservar los identificadores, las páginas originales y
+los estados.
 
 ## 6. Formato matemático y contenido visible en Markdown
 

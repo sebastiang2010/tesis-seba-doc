@@ -17,13 +17,13 @@ Registro de la revisión anotada por el director sobre el manuscrito completo. C
 
 **Estados:** Pendiente = todavía abierto; Hecho = atendido en el registro; Parcial = una parte aplicada y otra pendiente; Por verificar = requiere comprobación antes de decidir. En la extracción inicial todos los ítems se registraron como **Pendiente**. Las actualizaciones posteriores documentan las correcciones aprobadas y aplicadas.
 
-**Registro actualizado:** 16 de noviembre de 2026. **Versión de la tesis:** 15.1.
+**Registro actualizado:** 17 de noviembre de 2026. **Versión de la tesis:** 15.6.
 
 | Estado | Cantidad |
 |---|---:|
-| Pendiente | 63 |
-| Hecho | 21 |
-| Parcial | 2 |
+| Pendiente | 51 |
+| Hecho | 30 |
+| Parcial | 4 |
 | Por verificar | 0 |
 | **Total** | **85** |
 
@@ -935,7 +935,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C033 · Utilidad clínica y aporte en tejido sano
 
-- [ ] **Estado: Pendiente**
+- [~] **Estado: Parcial**
 - **Página del PDF de comentarios:** 101
 - **Página impresa:** 83
 - **Lugar:** Capítulo 5, sección 5.2 (Conclusiones).
@@ -948,7 +948,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C034 · Capítulo 6: prueba de concepto, ceros y marcación
 
-- [ ] **Estado: Pendiente**
+- [~] **Estado: Parcial**
 - **Página del PDF de comentarios:** 103
 - **Página impresa:** 85
 - **Lugar:** Capítulo 6, apertura del capítulo (nota en el margen superior).
@@ -1026,7 +1026,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### H021 · Incertidumbres Monte Carlo: recuperarlas o simular hasta que sean despreciables
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 113
 - **Página impresa:** 95
 - **Lugar:** Capítulo 6, sección 6.1.6, interpretación de las colas de alta dosis.
@@ -1034,8 +1034,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la frase sobre recuperar las incertidumbres Monte Carlo de cada región: el comentario plantea utilizarlas o simular hasta que sean despreciables, dado que el método Monte Carlo no es restrictivo.
 - **Registro conservado:** Sobre «recuperar»: “utilizar... o simular hasta que sean despreciables! ... pero el MC no es restrictivo”.
 - **Texto original en la página:** …una evaluación cuantitativa definitiva requeriría recuperar las incertidumbres Monte Carlo de cada región.
-- **Decisión y notas:** Nota: se declaro la lectura de ejes en el epigrafe de la Figura 6.4 (capitulo 6), en azul: «El eje horizontal representa el numero de microesferas por voxel, en escala logaritmica, y el eje vertical el porcentaje del volumen de cada region cuyo numero de microesferas por voxel es mayor o igual que ese valor.» La magnitud por voxel coincide con lo documentado en el capitulo 5 (3Dosim estima el numero de microesferas por voxel y el numero medio por lobulillo; el histograma acumulado se construye a partir del numero estimado de microesferas en las regiones consideradas, con 50 Bq por microesfera de resina). Se conserva la convencion acumulada ya usada para el DVH («porcentaje de volumen cuya dosis es mayor o igual que D»). La figura no se modifico. Version 15.1.
-- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción (texto revisado y aprobado por el autor).
+- **Decisión y notas:** Reformulada la frase final del párrafo de §6.1.6 (capítulo 6) para responder a la observación: la evaluación cuantitativa definitiva requiere incorporar las incertidumbres Monte Carlo de cada región o simular hasta que resulten despreciables, y se explicita que el método Monte Carlo no impone esa restricción. El texto nuevo quedó en azul (`\hlceleste`) en `capitulos/Ejemplo_aplicacion/ejemplo_v1.tex`. Reemplaza una nota errónea que repetía el contenido de C036.
+- **Fecha y responsable:** 17 de noviembre de 2026; asistente de redacción (texto aplicado, pendiente de lectura del autor).
 
 ### H022 · Relación con la tabla anterior
 
@@ -1107,7 +1107,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C037 · Discutir los resultados
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 120
 - **Página impresa:** 102
 - **Lugar:** Capítulo 6, sección 6.1.10 (Interpretación integrada y conclusión del caso).
@@ -1115,8 +1115,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Incorporar la discusión de los resultados en el cierre del caso.
 - **Registro conservado:** “DISCUTIR RESULTADOS!!!!”.
 - **Texto original en la página:** …una metodología para describir la heterogeneidad de dosis y generar reportes que puedan refinarse en estudios futuros con segmentaciones validadas, controles de calidad documentados…
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** El bloque de discusión de §6.1.10 (capítulo 6), de siete párrafos, atiende el pedido: diferencia entre estimación Monte Carlo y monocompartimental, heterogeneidad espacial con sus métricas, explicación física de la heterogeneidad, comparación con los umbrales publicados de resina y vidrio, lectura de las microestructuras, interpretación radiobiológica y alcance del aporte propio, con las limitaciones del caso. Texto en azul (`\hlceleste`) en `capitulos/Ejemplo_aplicacion/ejemplo_v1.tex`; el pedido sobre los ceros de MCNP que figura en la misma sección se sigue en C034, H023, H025 y R012.
+- **Fecha y responsable:** 17 de noviembre de 2026; asistente de redacción (texto aplicado, pendiente de lectura del autor).
 
 ### H026 · Subvolúmenes con baja contribución radiobiológica
 
@@ -1159,7 +1159,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C038 · Resaltar la microanatomía y reforzar lo conceptual
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 121
 - **Página impresa:** 103
 - **Lugar:** Capítulo 6, cierre de 6.1.10.
@@ -1167,12 +1167,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Resaltar los aspectos novedosos de la herramienta en relación con la microanatomía y reforzar los aspectos conceptuales de la discusión y las conclusiones.
 - **Registro conservado:** “Microanatomía.... resaltar los aspectos novedosos de la herramienta!!! reforzar aspectos discusiones/conclusiones conceptuales”.
 - **Texto original en la página:** …tados y mayor número de pacientes.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Aprobada la redacción definitiva (17 de noviembre). El cierre de §6.1.10 quedó en dos párrafos, ambos en azul (`\hlceleste`) en `capitulos/Ejemplo_aplicacion/ejemplo_v1.tex`. El primero integra los niveles de análisis dosimétrico —compartimental, voxelizado y microanatómico—, presenta la evaluación en las estructuras microanatómicas del lobulillo hepático como uno de los aportes más relevantes del desarrollo y aclara que los resultados corresponden a escenarios modelados y no a una reconstrucción de la localización real de las microesferas. El segundo atribuye la contribución principal de 3Dosim a la integración de esos niveles en una metodología común y deja las limitaciones como conclusión natural: validación de las segmentaciones, trazabilidad de los procedimientos de cálculo e incertidumbres asociadas. Trazabilidad de la modificación: se descartó por esquemático y con tono de respuesta al revisor el párrafo de tres ideas de la opción B (fórmulas «Tres ideas resumen el alcance del caso», «La primera», «La segunda», «La tercera»; construcciones «no podría hacerlo» y «deja de ser el sujeto único de la dosis»); se retiraron las dos oraciones originales sobre trazabilidad cuantitativa y sobre el valor del caso en esta etapa, cuyo contenido quedó comprimido en «trazabilidad de los procedimientos de cálculo» y en «ilustran las posibilidades de esta aproximación»; la tercera oración del primer párrafo se abrevió a «Este análisis complementa la dosimetría macroscópica y permite explorar la heterogeneidad de dosis en una escala que las imágenes clínicas no resuelven.» para reducir el solapamiento con §6.7. Versión de la tesis: 15.2. Paginación: 139 páginas, capítulo 6 cerrando en la impresa 105 con 8 líneas; el autor decidió no modificar la composición para reducir páginas.
+- **Fecha y responsable:** 17 de noviembre de 2026; asistente de redacción (redacción aprobada por el autor; versión 15.2).
 
 ### C039 · Capítulo 7: realismo, V&V y valor de la dosimetría personalizada
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 123
 - **Página impresa:** 105
 - **Lugar:** Capítulo 7, apertura del capítulo (nota en el margen superior).
@@ -1180,12 +1180,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Reforzar y profundizar el aspecto conceptual; sostener el realismo sobre el estado de la herramienta —no es aún una herramienta clínica, por una instancia de evolución— sin desmerecerla, y señalar el punto, delicado pero claro, sobre la relevancia de contar con una herramienta de cálculo de estas características para I+D, preclínica y eventualmente clínica, frente a productos que se presentan como si no necesitaran dosimetría.
 - **Registro conservado:** “# Capítulo 7 / en línea con los puntos anteriores… reforzar / profundizar el aspecto conceptual / en este momento no es una “herramienta clínica” debido principalmente a una instancia de evolución. No tirarse abajo, sí mantener el realismo, exigencias y condiciones de contorno pero no tirarse abajo. Con V&V y actualizaciones correspondientes, técnicamente sería muy superador a las consideradas hoy en día (Olinda tuvo aprobación de FDA!). Después está la parte político-burocrática, pero es otro tema. / hay un punto que debe tratarse delicada pero claramente: es super relevante poder contar con una herramienta de cálculo de estas características, ya sea para I+D, preclínica, y eventualmente para clínica. Estamos en un momento, donde las empresas radiofarmacéuticas venden productos que “son tan perfectos que no necesitan dosimetría, mucho menos una personalizada” (claro, esto reduce las exigencias a los centros de salud y los costos). Sin embargo, como bien se viene viendo, la dosimetría personalizada (y de mejor calidad en general) es la que ha abierto las puertas de la clínica a nuevos y mejores tratamientos (bien lo dijo Isabel respecto a RMT-Y90). [Obs: notemos que los dueños de esas empresas si tienen que atenderse por alguno de estos tratamientos seguro caen en los centros que sí hacen todos los abordajes dosimétricos más avanzados, no limitados al estándar que venden.].”
 - **Texto original en la página:** 7 · Conclusiones y trabajo futuro · 7.1 Conclusiones generales
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Aprobado por el autor el 17 de noviembre de 2026. Se incorporaron dos párrafos conceptuales en §7.1, entre el párrafo del caso de aplicación y la síntesis final: el primero sitúa a 3Dosim como herramienta de investigación en desarrollo y enuncia las etapas que faltan (verificación y validación de los módulos de cálculo, incertidumbres asociadas, reproducibilidad) sin desmerecer el valor del desarrollo; el segundo desarrolla su relevancia para I+D y preclínica, el contexto actual de prescripción por actividad administrada frente a objetivos dosimétricos individuales, y el respaldo clínico de DOSISPHERE-01 junto con la cautela de que esos resultados no demuestran la superioridad de una metodología voxelizada particular. Se aplicó A1 (la síntesis final abre con «En conjunto, la tesis vincula…», sin «establece una base metodológica para») y se mantuvo A2 sin aplicar: «principal aporte integrador» se conserva en el párrafo de 3Dosim. Se descartó nombrar productos comerciales, atribuir intenciones a la industria y presentar SIRFLOX/FOXFIRE frente a DOSISPHERE-01 como comparación directa. La oración de transición hacia DOSISPHERE-01 fue redactada para evitar repetir los objetivos dosimétricos individuales y quedó aprobada en esos términos. §7.2 y §7.3 no se modificaron. Texto nuevo en azul en `conclusiones/conclusiones.tex`; versión 15.3.
+- **Fecha y responsable:** 17 de noviembre de 2026; asistente de redacción (redacción aprobada por el autor; versión 15.3).
 
 ### C040 · Microanatomía en las conclusiones generales
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 123
 - **Página impresa:** 105
 - **Lugar:** Capítulo 7, sección 7.1 (Conclusiones generales).
@@ -1194,12 +1194,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** “MICROANATOMIA”.
 - **Relacionado con:** C041, C042 y C044 · la microanatomía como aspecto a reforzar.
 - **Texto original en la página:** Sin embargo, el caso debe entenderse como una demostración metodológica preliminar…
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Aprobado por el autor el 17 de noviembre de 2026. Se agregó un párrafo en §7.1, entre el párrafo de microdosimetría y el del caso de aplicación, que presenta el análisis microanatómico como contribución original: el modelo relaciona la dosis media lobulillar con las dosis estimadas en la arteria hepática, los tractos portales, la vena central y el parénquima mediante factores de dosis relativa y escenarios de ocupación arteriolar; los resultados muestran diferencias superiores a un orden de magnitud entre estructuras para una misma dosis media lobulillar. Se reformuló respecto de la propuesta inicial para no afirmar una relación demostrada entre dosis microanatómica y tolerancia hepática: el texto dice que el enfoque permite explorar cómo la irradiación de estructuras específicas podría contribuir a comprender los efectos sobre el tejido no tumoral. No repite el cierre de §6.1.10 (C038) ni los párrafos de C039. Texto nuevo en azul en `conclusiones/conclusiones.tex`; versión 15.4.
+- **Fecha y responsable:** 17 de noviembre de 2026; asistente de redacción (redacción aprobada por el autor; versión 15.4).
 
 ### C041 · El código como parte del trabajo
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 123
 - **Página impresa:** 105
 - **Lugar:** Capítulo 7, sección 7.1 (Conclusiones generales).
@@ -1208,12 +1208,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** “y el Código”.
 - **Relacionado con:** C040 · nota contigua.
 - **Texto original en la página:** Sin embargo, el caso debe entenderse como una demostración metodológica preliminar…
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Aprobado por el autor el 17 de noviembre de 2026. Se agregaron dos oraciones al final del párrafo de §7.1 que presenta a 3Dosim como principal aporte integrador, para reconocer el código como resultado concreto del trabajo doctoral: desarrollo e implementación de código propio que integra las etapas de cálculo en una misma herramienta, sistematiza los procedimientos, facilita su revisión y permite reutilizar la metodología en nuevos casos, y constituye una base para incorporar controles de calidad y mecanismos de trazabilidad y reproducibilidad. Se evitó afirmar que la implementación garantiza por sí sola la reproducibilidad, y no se repite el valor de disponer de una herramienta propia ya desarrollado en C039. Texto nuevo en azul en `conclusiones/conclusiones.tex`; versión 15.4.
+- **Fecha y responsable:** 17 de noviembre de 2026; asistente de redacción (redacción aprobada por el autor; versión 15.4).
 
 ### C042 · Falta la microanatomía en los alcances
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 124
 - **Página impresa:** 106
 - **Lugar:** Capítulo 7, sección 7.2 (Alcances del trabajo).
@@ -1222,12 +1222,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** “FALTA MICROANATOMIA”.
 - **Relacionado con:** C040 y C042 · misma observación.
 - **Texto original en la página:** …podría incorporarse el cálculo sistemático de la probabilidad de control tumoral (TCP…).
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Aprobado por el autor el 18 de noviembre de 2026. Se agregó un párrafo al final de §7.2 (después del párrafo sobre trazabilidad de los datos de entrada) que delimita el alcance del modelo microanatómico: permite estimar la dosis absorbida en las estructuras del lobulillo a partir de la dosis media lobulillar y de factores de dosis relativa; las estimaciones dependen de los escenarios de ocupación arteriolar y de las hipótesis geométricas sobre la distribución de las microesferas; por lo tanto no constituyen una reconstrucción de la localización individual de las microesferas, sino una evaluación de la heterogeneidad de dosis asociada a distintas configuraciones microanatómicas, y su correspondencia con la distribución real requiere validación histológica y experimental. No lo presenta como un enfoque «más restringido» que la dosimetría voxelizada, sino complementario, y no repite los resultados enumerados en C040. Texto en azul en `conclusiones/conclusiones.tex`; versión 15.5.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (redacción aprobada por el autor; versión 15.5).
 
 ### C043 · Verificación y validación (V&V)
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 124
 - **Página impresa:** 106
 - **Lugar:** Capítulo 7, sección 7.3 (Trabajo futuro).
@@ -1235,12 +1235,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Incorporar la verificación y validación (V&V) en el trabajo futuro.
 - **Registro conservado:** “V&V”.
 - **Texto original en la página:** …podría incorporarse el cálculo sistemático de la probabilidad de control tumoral (TCP…).
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Aprobado por el autor el 18 de noviembre de 2026. Se agregó un párrafo al comienzo de §7.3 (antes de «Como continuidad inmediata de esta tesis…») que distingue verificación de validación: la verificación comprueba la correcta implementación de los métodos mediante soluciones analíticas, problemas de referencia y códigos independientes; la validación evalúa la correspondencia entre las predicciones de los modelos y las observaciones experimentales, incorporando información clínica cuando se disponga de datos adecuados; el proceso debe incluir criterios de aceptación definidos de antemano, evaluación de incertidumbres y procedimientos documentados de trazabilidad y reproducibilidad. Desarrolla los requisitos de V&V ya enunciados en C039 sin duplicarlos (allí se mencionan como etapas; aquí se especifica su contenido) y no promete que la V&V permita atribuir todas las diferencias a decisiones metodológicas. Texto en azul en `conclusiones/conclusiones.tex`; versión 15.5.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (redacción aprobada por el autor; versión 15.5).
 
 ### C044 · Trabajo futuro: modelos microanatómicos y su integración
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 125
 - **Página impresa:** 107
 - **Lugar:** Capítulo 7, sección 7.3 (Trabajo futuro).
@@ -1248,8 +1248,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Agregar como trabajo futuro mejorar y ampliar los modelos microanatómicos, validarlos con datos experimentales y clínicos, e integrarlos a los modelos radiobiológicos.
 - **Registro conservado:** “# mejorar/ampliar modelos microanatómicos, validarlos con data experimental/clinica # integrar modelos microanatómicos a los modelos radiobiológicos”.
 - **Texto original en la página:** …constituiría un paso hacia una herramienta de apoyo a la planificación y optimización personalizada de tratamientos de radioembolización con microesferas de 90Y.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Texto aportado por el autor y aplicado el 18 de noviembre de 2026 en §7.3 (capítulo 7), en dos párrafos insertados entre la integración de PHITS y el flujo clínico integral. El primero amplía el modelo microanatómico: representación más detallada de la distribución de microesferas y de la deposición de energía por estructura, otras configuraciones geométricas y de ocupación arteriolar, y contraste con observaciones histológicas y datos experimentales. El segundo integra esos modelos con las herramientas de evaluación radiobiológica de la tesis, para estudiar la respuesta biológica por estructura con parámetros específicos e incertidumbres. La validación se enuncia como acción concreta (evaluar las hipótesis adoptadas) y no repite el diagnóstico de C042 ni el programa de V&V de C043; no se propone extender el modelo a resina y vidrio porque el capítulo 5 ya distingue ambos casos. Texto nuevo en azul en `conclusiones/conclusiones.tex`; versión 15.6.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (redacción aprobada por el autor; versión 15.6).
 
 ## Anotaciones fuera de alcance
 
@@ -1257,7 +1257,7 @@ La anotación siguiente está en la página 1 del PDF, fuera del rango solicitad
 
 ### C045 · Alcance de la revisión: a partir del capítulo 4
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 1
 - **Página impresa:** Sin número impreso
 - **Lugar:** Fuera del rango pedido. Portada y página de aprobación de la tesis (fuera del cuerpo).
@@ -1266,8 +1266,8 @@ La anotación siguiente está en la página 1 del PDF, fuera del rango solicitad
 - **Registro conservado:** “REV A PARTIR DE CAP 4.”
 - **Relacionado con:** Determina el alcance de las 84 anotaciones restantes.
 - **Texto original en la página:** Codirectora: Dra. Sara González — Buenos Aires, julio de 2026.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Cerrada como informativa. La anotación «REV A PARTIR DE CAP 4» delimita el alcance de la revisión del 5 de noviembre de 2026 a los capítulos 4 en adelante y no requiere modificaciones del texto de la tesis: los capítulos 1 a 3 quedaron fuera de esta ronda de revisión, de modo que la ausencia de anotaciones en ellos no indica falta de observaciones pendientes. No se modificó ningún archivo `.tex` ni `main.pdf`; la tesis permanece en la versión 15.6.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (cierre aprobado por el autor; sin cambios en la tesis).
 
 ## Notas de la extracción
 
@@ -1283,6 +1283,6 @@ Cada tanda de cambios aprobada se aplica con resaltado `\hlceleste{...}` e incre
 
 ## Conteo unificado (2026-11-17)
 
-Rótulos de estado: **Pendiente 63 · Hecho 20 · Parcial 2** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
-Casilleros: `[ ]` 63 · `[~]` 2 · `[x]` 20 (total 85).
-Tras corregir C005 (cambiar casillero de `[ ]` a `[~]`), los casilleros y los rótulos coinciden en las 85 fichas sin discrepancias.
+Rótulos de estado: **Pendiente 51 · Hecho 30 · Parcial 4** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
+Casilleros: `[ ]` 51 · `[~]` 4 · `[x]` 30 (total 85).
+Tras corregir C005 (cambiar casillero de `[ ]` a `[~]`), los casilleros y los rótulos coinciden en las 85 fichas sin discrepancias. Con H021 (17 de noviembre) quedan **Pendiente 62 · Hecho 21 · Parcial 2**.
