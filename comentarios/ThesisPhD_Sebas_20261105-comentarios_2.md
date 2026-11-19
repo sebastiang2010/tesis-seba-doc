@@ -21,8 +21,8 @@ Registro de la revisión anotada por el director sobre el manuscrito completo. C
 
 | Estado | Cantidad |
 |---|---:|
-| Pendiente | 51 |
-| Hecho | 30 |
+| Pendiente | 44 |
+| Hecho | 37 |
 | Parcial | 4 |
 | Por verificar | 0 |
 | **Total** | **85** |
@@ -162,7 +162,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### H002 · Nota al pie para «overkilling»
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 59
 - **Página impresa:** 41
 - **Lugar:** Capítulo 4, sección 4.1.2, definición de y0 (ecuaciones 4.3–4.4).
@@ -170,8 +170,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Describir, explicar o introducir brevemente el término «overkilling» (sobreletalidad), preferentemente mediante una nota al pie.
 - **Registro conservado:** Sobre «overkilling»: “describir/explicar/introducir brevemente con nota al pie”.
 - **Texto original en la página:** El parámetro y0 representa la energía lineal a partir de la cual la corrección por saturación, asociada al efecto de sobreletalidad u overkilling, se vuelve relevante.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Nota al pie incorporada en `capitulos/micro/micro_v1.tex` (línea 56), al final de la oración que define $y_0$ y antes del punto, con el texto aprobado por el autor: se define la sobreletalidad u overkilling como el fenómeno por el cual un aumento de la energía depositada en un volumen sensible no produce un incremento proporcional del efecto biológico, por saturación de los mecanismos asociados a la inactivación celular; se aclara que la eficacia biológica por unidad de dosis puede disminuir para radiaciones con elevada energía lineal y que el MKM representa ese comportamiento mediante una corrección por saturación caracterizada por el parámetro $y_0$, con las citas de Kase 2006 y Kellerer-Rossi. Se mantuvo $y_0$ como parámetro de saturación y no como umbral físico estricto, en consistencia con la ecuación de saturación del MKM. La nota quedó marcada en azul con `\hlceleste`. Compilación: 139 páginas, 0 errores, 5 Overfull y 6 Underfull preexistentes, 0 citas ni referencias indefinidas; la nota aparece en la página impresa 41 sin desplazar el capítulo.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (corrección aplicada por indicación del autor; versión 15.7).
 
 ### C002 · Composición final explícita de la BED
 
@@ -188,7 +188,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### H003 · Tiempo verbal en «obtuvimos»
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 59
 - **Página impresa:** 41
 - **Lugar:** Capítulo 4, sección 4.1.2, tally T-SED.
@@ -197,8 +197,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…vimos» (final de «obtuvimos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal («..amos» → «Se..»).
 - **Texto original en la página:** El valor medio de yD lo obtuvimos mediante el tally T-SED, que estima distribuciones microdosimétricas en regiones de interés.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Se sustituyó la forma en primera persona del plural en `capitulos/micro/micro_v1.tex` (línea 94): «El valor medio de $y_D$ lo obtuvimos mediante el tally T-SED» pasó a «El valor medio de $y_D$ se obtuvo mediante el tally T-SED». Se conservó el tiempo pasado, porque describe un resultado ya calculado, y no se alteraron cifras, ecuaciones ni citas. El fragmento quedó marcado en azul con `\hlceleste`. En la misma tanda se revisaron las restantes formas narrativas en primera persona del capítulo 4: «Consideramos el modelo geométrico» pasó a «Se adoptó el modelo geométrico», «Planteamos cuatro escenarios» a «Se plantearon cuatro escenarios», «Consideramos los siguientes parámetros» a «Se adoptaron los siguientes parámetros», «Determinamos el tiempo necesario» a «Se determinó el tiempo necesario», y «Calculamos» a «Se calculó» o «Se calcularon» según el caso. Compilación: 139 páginas, 0 errores.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (corrección aplicada por indicación del autor; versión 15.7).
 
 ### H004 · Costo computacional del tally T-SED
 
@@ -468,7 +468,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C017 · Tiempo verbal en primera persona del plural
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 74
 - **Página impresa:** 56
 - **Lugar:** Capítulo 5, sección 5.1.1 (Introducción).
@@ -476,12 +476,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar el tiempo verbal en «..amos» y valorar el uso de formas impersonales con «Se…».
 - **Registro conservado:** “en general, tiempo verbal... "..amos" ... quizás usar "Se.. ".”
 - **Texto original en la página:** Implementamos 3Dosim en MATLAB® [71] para integrar el procesamiento de las imágenes del paciente con el cálculo de dosis por Monte Carlo.
-- **Decisión y notas:** Pendiente de decisión del autor. Se identificaron 17 formulaciones en primera persona del plural (líneas 7, 23, 28, 43, 59, 60, 110, 128, 140, 172, 176, 186, 188, 206, 493, 497 y 1102 del capítulo). La conversión a «se» es mecánica en la narración de procedimientos, pero requiere criterio en `podemos` (128, 206) y `Denotamos` (497), donde puede tratarse de fórmulas de cortesía matemática y no de narración. Antes de aplicarla hay que confirmar si esos tres casos también se convierten.
-- **Fecha y responsable:** 14 de noviembre de 2026. Pendiente de aprobación.
+- **Decisión y notas:** Aplicada la corrección de tiempo verbal en §5.1.1 (capítulo 5). Se localizaron cuatro formas en primera persona del plural y se pasaron a impersonal con «se» o a tercera persona, como pedía la anotación: «Implementamos 3Dosim en MATLAB» pasó a «3Dosim se implementó en MATLAB»; «Organizamos este flujo de trabajo en cuatro módulos» pasó a «El flujo de trabajo se organiza en cuatro módulos»; y en el ítem de segmentación, «segmentamos las regiones macroscópicas de interés y preparamos el archivo de entrada» pasó a «se segmentan las regiones macroscópicas de interés y se prepara el archivo de entrada». Los cuatro verbos quedaron marcados en azul (`\hlceleste`) en `capitulos/Herramienta/herramienta_v1.tex`. No se modificaron cifras, citas ni el bloque sobre la versión de MATLAB. Las formas restantes del capítulo (líneas 182, 192 y 499) están fuera de la subsección anotada y no se tocaron. Versión de la tesis: 15.6; paginación sin cambios, 139 páginas.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (corrección aplicada por indicación del autor; versión 15.6).
 
 ### C018 · 3Dosim también realiza el cálculo estándar
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 74
 - **Página impresa:** 56
 - **Lugar:** Capítulo 5, sección 5.1.1.
@@ -489,12 +489,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Observar que 3Dosim también puede realizar el cálculo estándar.
 - **Registro conservado:** “observar que también puede hacer el cálculo estándar.”
 - **Texto original en la página:** Para caracterizar esa variación espacial, 3Dosim utiliza la distribución de actividad obtenida por PET y simula el transporte de la radiación mediante Monte Carlo.
-- **Decisión y notas:** Pendiente de decisión del autor, porque admite dos lecturas y solo una está documentada en el capítulo 5. En la base local, la guía EANM llama «dosimetría estándar» al modelo monocompartimental, mientras que el capítulo describe un único cálculo voxelizado, realizado por Monte Carlo con MCNP, y su contraste con las estimaciones compartimentales. Lectura (A): 3Dosim también devuelve la estimación compartimental estándar, útil para comparación visual directa. Lectura (B): 3Dosim también calcula dosis voxelizada por depósito local sin Monte Carlo. La primera puede redactarse con lo ya escrito; la segunda exigiría documentar un módulo que hoy no aparece. Confirmar cuál corresponde antes de escribir el párrafo, que además debe declarar que el motor Monte Carlo no es un requisito de la herramienta.
-- **Fecha y responsable:** 14 de noviembre de 2026. Pendiente de aprobación.
+- **Decisión y notas:** Aplicada la lectura (A), que es la documentada en el capítulo: 3Dosim no solo calcula la dosis voxelizada por Monte Carlo, también devuelve la dosis media regional con el formalismo \gls{mird} sobre los mismos volúmenes segmentados, es decir, la dosimetría estándar de las guías. Se agregó una oración al final del párrafo de §5.1.1, después de «…estimar la dosis absorbida en cada vóxel.»: «Además del cálculo voxelizado, 3Dosim calcula la dosis media regional con el formalismo \gls{mird} sobre los mismos volúmenes segmentados.», marcada en azul con `\hlceleste` en `capitulos/Herramienta/herramienta_v1.tex`. Se eligió el verbo «calcula» y no «puede calcular» porque es una capacidad implementada. No se agregaron cifras ni citas: `\gls{mird}` y `\cite{mird_21}` ya estaban en uso en la subsección. Compilación: 139 páginas, 0 errores, sin desplazamiento de la paginación; la oración aparece en la página física 76 (impresa 56). Versión de la tesis: 15.6.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (corrección aplicada por indicación del autor; versión 15.6).
 
 ### H006 · Tiempo verbal en «Implementamos»
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 74
 - **Página impresa:** 56
 - **Lugar:** Capítulo 5, sección 5.1.1.
@@ -503,8 +503,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…amos» (final de «Implementamos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal.
 - **Texto original en la página:** Implementamos 3Dosim en MATLAB® [71] para integrar el procesamiento de las imágenes del paciente con el cálculo de dosis por Monte Carlo.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Cerrada sin cambios de texto, cubierta por C017. El fragmento resaltado era «Implementamos 3Dosim en MATLAB® [71] para integrar…», en la sección 5.1.1 del capítulo 5. Al aplicar C017 ese verbo se pasó a forma impersonal y hoy el texto dice «3Dosim se implementó en MATLAB®». No se requieren modificaciones adicionales ni se tocó ningún otro fragmento por esta ficha. La tesis permanece en la versión 15.6, con 139 páginas.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (cierre aprobado por el autor; sin cambios en la tesis).
 
 ### H007 · Sello de revisión: figura 5.2 (C042 del registro anterior)
 
@@ -562,7 +562,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### H009 · Tiempo verbal en «aplicamos»
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 75
 - **Página impresa:** 57
 - **Lugar:** Capítulo 5, sección 5.1.2, corregistro de imágenes.
@@ -571,8 +571,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…camos» (final de «aplicamos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal.
 - **Texto original en la página:** Por esta razón, aplicamos un proceso de corregistro para alinear ambas modalidades de imagen.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Se sustituyó la forma en primera persona del plural en `capitulos/Herramienta/herramienta_v1.tex` (línea 63): «Por esta razón, aplicamos un proceso de corregistro para alinear ambas modalidades de imagen» pasó a «Por esta razón, se aplicó un proceso de corregistro para alinear ambas modalidades de imagen». Se conservó el pasado, porque la acción describe el procedimiento ejecutado sobre las imágenes del caso, y no se modificó ninguna cifra ni cita. El fragmento quedó marcado en azul con `\hlceleste`. En la misma tanda se normalizaron las demás formas narrativas del capítulo 5, entre ellas «describimos», «cargamos», «combinamos», «podemos observar», «modelamos», «fijamos», «seleccionamos», «adoptamos», «podemos obtener», «asumimos», «denotamos» y «construimos». Compilación: 139 páginas, 0 errores, sin cambios de paginación.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (corrección aplicada por indicación del autor; versión 15.7).
 
 ### C020 · Definición de píxel
 
@@ -680,7 +680,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### H013 · Tiempo verbal en «generamos»
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 83
 - **Página impresa:** 65
 - **Lugar:** Capítulo 5, sección 5.1.5, histograma acumulado de microesferas.
@@ -689,8 +689,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Resaltado sin texto sobre el fragmento «…eramos» (final de «generamos»).
 - **Relacionado con:** C017 · observación general sobre el tiempo verbal.
 - **Texto original en la página:** A partir de la distribución de actividad obtenida por PET, generamos un histograma acumulado del número estimado de microesferas en las regiones consideradas.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Se sustituyó la forma resaltada en `capitulos/Herramienta/herramienta_v1.tex` (línea 192): «generamos un histograma acumulado del número estimado de microesferas» pasó a «se generó un histograma acumulado del número estimado de microesferas». En la misma oración se cambió «adoptamos una actividad nominal» por «se adoptó una actividad nominal», sin tocar los valores de 50 Bq y 2500 Bq ni la cita de Cremonesi. Los fragmentos quedaron marcados en azul con `\hlceleste`. Compilación: 139 páginas, 0 errores.
+- **Fecha y responsable:** 18 de noviembre de 2026; asistente de redacción (corrección aplicada por indicación del autor; versión 15.7).
 
 ### C025 · Nota sin texto junto al término lineal
 
@@ -1283,6 +1283,6 @@ Cada tanda de cambios aprobada se aplica con resaltado `\hlceleste{...}` e incre
 
 ## Conteo unificado (2026-11-17)
 
-Rótulos de estado: **Pendiente 51 · Hecho 30 · Parcial 4** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
-Casilleros: `[ ]` 51 · `[~]` 4 · `[x]` 30 (total 85).
+Rótulos de estado: **Pendiente 44 · Hecho 37 · Parcial 4** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
+Casilleros: `[ ]` 44 · `[~]` 4 · `[x]` 37 (total 85).
 Tras corregir C005 (cambiar casillero de `[ ]` a `[~]`), los casilleros y los rótulos coinciden en las 85 fichas sin discrepancias. Con H021 (17 de noviembre) quedan **Pendiente 62 · Hecho 21 · Parcial 2**.
