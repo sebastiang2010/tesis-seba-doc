@@ -15,7 +15,12 @@ la trazabilidad científica y la arquitectura existente del proyecto.
 
 ## 2. Alcance y seguridad de edición
 
-- Trabajar únicamente dentro de la carpeta del proyecto.
+- Trabajar dentro de la carpeta del proyecto, con la siguiente excepción para
+  `C:\Seba\Doctorado\micro` y sus subcarpetas:
+  - Consultar los originales en modo de solo lectura.
+  - Usar exclusivamente `C:\Seba\Doctorado\micro\ai` para guardar copias de
+    trabajo, modificarlas y generar archivos, incluidos temporales y resultados.
+    Toda escritura relacionada con esos originales debe realizarse en `ai`.
 - Usar rutas relativas dentro del contenido LaTeX; no introducir rutas absolutas
   en archivos `.tex`.
 - Realizar ediciones quirúrgicas y conservar comentarios, macros y estructura

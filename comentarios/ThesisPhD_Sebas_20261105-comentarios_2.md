@@ -21,8 +21,8 @@ Registro de la revisión anotada por el director sobre el manuscrito completo. C
 
 | Estado | Cantidad |
 |---|---:|
-| Pendiente | 39 |
-| Hecho | 42 |
+| Pendiente | 38 |
+| Hecho | 43 |
 | Parcial | 4 |
 | Por verificar | 0 |
 | **Total** | **85** |
@@ -66,7 +66,6 @@ Los cuatro resaltados rotulados «Revisión» (H007, H008, H014 y H015) no son a
 | R002 | 64 | 46 | Círculo | Tríadas con y sin microesferas |
 | R003 | 64 | 46 | Círculo | Numeración de las regiones y distancias |
 | C010 | 66 | 48 | Nota adhesiva | Curvas de máximas diferencias |
-| H005 | 68 | 50 | Resaltado | Redondeo dispar en la nota de la tabla |
 | R004 | 70 | 52 | Círculo | Estadística en la comparación de espectros |
 | C015 | 73 | 55 | Nota adhesiva | Capítulo 5: contexto, originalidad y alcance de 3Dosim |
 | C016 | 73 | 55 | Texto azul | Motivación y objetivo del capítulo 5 |
@@ -371,11 +370,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** “mencionar valores de G utilizados (o un intervalo).”
 - **Texto original en la página:** El procedimiento general empleado para obtener el factor G se describe en el Capítulo 5: la ecuación 5.5 presenta la formulación integral de Lea-Catcheside.
 - **Decisión y notas:** Se agregó en el manuscrito el intervalo del factor G: entre 0.78 y 1.0 en los cuatro escenarios, con los valores más bajos en el escenario d (0.78 a 0.82). El intervalo se reconstruyó invirtiendo la ecuación de BED con β = 0.0615 Gy⁻², α₀ = 0.155 Gy⁻¹ y los valores tabulados de BED y z₁D. La oración va marcada con `\hlceleste{...}` en `capitulos/micro/micro_v1.tex`. Esos valores de G se van a contrastar con MATLAB mediante un cálculo independiente.
+- **Verificación del 1 de diciembre de 2026.** La ejecución de `verifico_solo_caso_1_Gy.m` en MATLAB R2023b dio G entre 0.037 y 0.99 para las 40 combinaciones de región y escenario. Se actualizó el intervalo en el texto y se incorporó la figura de G(t) al alcanzar 1 Gy, con los marcadores de las diez regiones de cada escenario.
 - **Fecha y responsable:** 12 de noviembre de 2026. Decisión: Sebastián; aplicación: Codex.
 
 ### H005 · Redondeo dispar en la nota de la tabla
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 68
 - **Página impresa:** 50
 - **Lugar:** Capítulo 4, nota de la Tabla 4.2.
@@ -383,7 +383,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Revisar la nota que indica que los resultados de a, b y c se presentan con tres decimales mientras los de d se conservan con el redondeo anterior.
 - **Registro conservado:** Sobre «los de d conservan el redondeo anterior.»: “¿?”.
 - **Texto original en la página:** Los resultados de a, b y c se presentan con tres decimales; los de d conservan el redondeo anterior.
-- **Decisión y notas:** Propuesta de unificar toda la tabla a 2 cifras significativas y eliminar la nota: **no aceptada** por el autor (12 de noviembre de 2026). Decisión: se agregarán en la Tabla 4.2 los datos del escenario d con la misma precisión que a, b y c, y entonces la nota sobre el redondeo anterior dejará de tener sentido y se eliminará. Queda pendiente hasta disponer de esos valores. Los ítems H se retoman después de cerrar los C.
+- **Decisión y notas:** Propuesta de unificar toda la tabla a 2 cifras significativas y eliminar la nota: **no aceptada** por el autor (12 de noviembre de 2026). Decisión: se agregarán en la Tabla 4.2 los datos del escenario d con la misma precisión que a, b y c, y entonces la nota sobre el redondeo anterior dejará de tener sentido y se eliminará. Los ítems H se retoman después de cerrar los C. **Verificación del 1 de diciembre de 2026.** Los valores de d se recalcularon desde `ydy_1_lattice.mat` con el script vigente: BED entre 1.263 y 1.266 Gy, S = 0.728 y z₁D entre 1.634 y 1.645 Gy. Se incorporaron con tres decimales y `\hlceleste{...}` en la Tabla 4.2 y se eliminó la oración de la nota sobre el redondeo anterior.
 - **Fecha y responsable:** 10 de noviembre de 2026; decisión registrada el 12 de noviembre de 2026. Decisión: Sebastián; registro: Codex.
 
 ### C012 · Máximas diferencias relativas
@@ -1283,6 +1283,6 @@ Cada tanda de cambios aprobada se aplica con resaltado `\hlceleste{...}` e incre
 
 ## Conteo unificado (2026-11-30)
 
-Rótulos de estado: **Pendiente 39 · Hecho 42 · Parcial 4** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
+Rótulos de estado: **Pendiente 38 · Hecho 43 · Parcial 4** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
 Casilleros: `[ ]` 39 · `[~]` 4 · `[x]` 42 (total 85).
 Tras corregir C005 (cambiar casillero de `[ ]` a `[~]`), los casilleros y los rótulos coinciden en las 85 fichas sin discrepancias. Con H021 (17 de noviembre) quedan **Pendiente 62 · Hecho 21 · Parcial 2**.

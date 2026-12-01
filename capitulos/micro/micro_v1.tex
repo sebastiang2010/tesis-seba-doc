@@ -266,9 +266,19 @@ Las figuras~\ref{fig:Espectro_a},~\ref{fig:Espectro_b},~\ref{fig:Espectro_c} y~\
 
 \hlceleste{Se determinó} el tiempo necesario para que la dosis en cada región alcanzara \(1~\mathrm{Gy}\), con el fin de comparar las distintas regiones del lobulillo hepático para una misma dosis absorbida normalizada, conservando en cada caso el efecto temporal asociado con la tasa de dosis.
 
-Para cada región \(r\) y escenario \(s\), se calculó de forma independiente el tiempo \(\tau_{r,s}\) necesario para alcanzar \(1~\mathrm{Gy}\). Con ese tiempo se evaluó el factor \(G(\tau_{r,s})\), que se sustituyó en la ecuación~\ref{eq:S} para obtener la sobrevida celular y se incorporó en la \gls{bed} mediante la ecuación~\ref{eq:BED}. Por tanto, \(G\) no se fijó en 1 ni se consideró común a todas las regiones: varió según el tiempo requerido para alcanzar la dosis normalizada. \hlceleste{Los valores obtenidos abarcaron un intervalo estrecho: entre $0.78$ y $1.0$ en los cuatro escenarios, con los valores más bajos en el escenario d ($0.78$ a $0.82$), donde la menor tasa de dosis prolonga el tiempo necesario para alcanzar $1~\mathrm{Gy}$ y permite una mayor reparación del daño subletal.}
+Para cada región \(r\) y escenario \(s\), se calculó de forma independiente el tiempo \(\tau_{r,s}\) necesario para alcanzar \(1~\mathrm{Gy}\). Con ese tiempo se evaluó el factor \(G(\tau_{r,s})\), que se sustituyó en la ecuación~\ref{eq:S} para obtener la sobrevida celular y se incorporó en la \gls{bed} mediante la ecuación~\ref{eq:BED}. \hlceleste{La Figura~\ref{fig:micro_g_tiempo_1gy} muestra que las diez regiones del escenario a alcanzan $1~\mathrm{Gy}$ antes de una hora, con valores de $G$ entre $0.89$ y $0.99$. En el escenario d, la región de menor tasa inicial tarda alrededor de $1.3\times10^{2}~\mathrm{h}$ en acumular la misma dosis. Durante ese intervalo, la reparación reduce a $0.037$ el factor que multiplica a $\beta D^2$ en el modelo de sobrevida.}
 
 El procedimiento general empleado para obtener el factor \(G\) se describe en el Capítulo~\ref{herramienta}: la ecuación~\ref{eq:G_integral} presenta la formulación integral de Lea-Catcheside y la ecuación~\ref{eq:G_inf} su límite para la irradiación prolongada debida al decaimiento del \(^{90}\mathrm{Y}\).
+
+% Figura exportada de MATLAB R2023b a partir de verifico_solo_caso_1_Gy.m y f_plot_G.m.
+% Los paneles a, b, c y d corresponden a las entradas 2, 1, 4 y 3 de la variable G.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{imagenes/factor_g_tiempo_1gy.pdf}
+  \caption[Factor de Lea-Catcheside al alcanzar 1 Gy en las regiones del lobulillo]{Factor de Lea-Catcheside en función del tiempo de irradiación. Cada marcador indica el instante en que una región alcanza \(1~\mathrm{Gy}\) y el valor de \(G\) empleado para esa región. Los cuatro paneles comparten la misma curva, calculada con un semiperíodo físico de \(64.1~\mathrm{h}\) y un semiperíodo de reparación de \(1.5~\mathrm{h}\). El eje temporal es logarítmico. La línea discontinua indica \(G(\infty)=0.023\).}\label{fig:micro_g_tiempo_1gy}
+\end{figure}
+
+\hlceleste{Cuando la tasa disminuye por decaimiento físico, una región alcanza la dosis de referencia en un tiempo finito si $D_{\mathrm{ref}}<\dot{D}_r(0)/\lambda$, donde $\dot{D}_r(0)$ es su tasa inicial y $\lambda$ es la constante de decaimiento del $^{90}\mathrm{Y}$. Con las estimaciones centrales de las tasas, las diez regiones de cada escenario alcanzan $1~\mathrm{Gy}$. Al elevar la referencia a $30~\mathrm{Gy}$, la alcanzan diez regiones en el escenario a, cuatro en b, siete en c y tres en d.}
 
 La Tabla~\ref{table:resultados} organiza los resultados de dosis absorbida, sobrevida celular, \gls{bed} y $z_{1D}$ por escenario. Los cuatro escenarios se presentan en una sola tabla, distribuidos en dos bloques horizontales para facilitar su comparación.
 
@@ -308,23 +318,23 @@ La Tabla~\ref{table:resultados} organiza los resultados de dosis absorbida, sobr
     \textbf{Región} & \textbf{Dosis (Gy)} & \textbf{\gls{bed} (Gy)} & \textbf{S} & \boldmath$\mathbf{z_{1D}}$~\textbf{(Gy)}
     & \textbf{Dosis (Gy)} & \textbf{\gls{bed} (Gy)} & \textbf{S} & \boldmath$\mathbf{z_{1D}}$~\textbf{(Gy)} \\
     \midrule
-    1  & 1.000 & \hlceleste{1.226} & \hlceleste{0.735} & \hlceleste{1.485} & 1.000 & 1.2 & 0.74 & 1.5 \\
-    2  & 1.000 & \hlceleste{1.219} & \hlceleste{0.736} & \hlceleste{1.455} & 1.000 & 1.2 & 0.74 & 1.5 \\
-    3  & 1.000 & \hlceleste{1.230} & \hlceleste{0.734} & \hlceleste{1.498} & 1.000 & 1.2 & 0.74 & 1.5 \\
-    4  & 1.000 & \hlceleste{1.228} & \hlceleste{0.735} & \hlceleste{1.490} & 1.000 & 1.2 & 0.73 & 1.6 \\
-    5  & 1.000 & \hlceleste{1.230} & \hlceleste{0.734} & \hlceleste{1.501} & 1.000 & 1.2 & 0.74 & 1.4 \\
-    6  & 1.000 & \hlceleste{1.227} & \hlceleste{0.735} & \hlceleste{1.489} & 1.000 & 1.2 & 0.74 & 1.4 \\
-    7  & 1.000 & \hlceleste{1.224} & \hlceleste{0.736} & \hlceleste{1.474} & 1.000 & 1.2 & 0.74 & 1.5 \\
-    8  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.461} & 1.000 & 1.2 & 0.74 & 1.5 \\
-    9  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.462} & 1.000 & 1.2 & 0.74 & 1.4 \\
-    10 & 1.000 & \hlceleste{1.234} & \hlceleste{0.734} & \hlceleste{1.518} & 1.000 & 1.2 & 0.74 & 1.5 \\
+    1  & 1.000 & \hlceleste{1.226} & \hlceleste{0.735} & \hlceleste{1.485} & 1.000 & \hlceleste{1.265} & \hlceleste{0.728} & \hlceleste{1.644} \\
+    2  & 1.000 & \hlceleste{1.219} & \hlceleste{0.736} & \hlceleste{1.455} & 1.000 & \hlceleste{1.264} & \hlceleste{0.728} & \hlceleste{1.640} \\
+    3  & 1.000 & \hlceleste{1.230} & \hlceleste{0.734} & \hlceleste{1.498} & 1.000 & \hlceleste{1.265} & \hlceleste{0.728} & \hlceleste{1.641} \\
+    4  & 1.000 & \hlceleste{1.228} & \hlceleste{0.735} & \hlceleste{1.490} & 1.000 & \hlceleste{1.266} & \hlceleste{0.728} & \hlceleste{1.647} \\
+    5  & 1.000 & \hlceleste{1.230} & \hlceleste{0.734} & \hlceleste{1.501} & 1.000 & \hlceleste{1.264} & \hlceleste{0.728} & \hlceleste{1.640} \\
+    6  & 1.000 & \hlceleste{1.227} & \hlceleste{0.735} & \hlceleste{1.489} & 1.000 & \hlceleste{1.263} & \hlceleste{0.728} & \hlceleste{1.636} \\
+    7  & 1.000 & \hlceleste{1.224} & \hlceleste{0.736} & \hlceleste{1.474} & 1.000 & \hlceleste{1.263} & \hlceleste{0.728} & \hlceleste{1.634} \\
+    8  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.461} & 1.000 & \hlceleste{1.265} & \hlceleste{0.728} & \hlceleste{1.643} \\
+    9  & 1.000 & \hlceleste{1.221} & \hlceleste{0.736} & \hlceleste{1.462} & 1.000 & \hlceleste{1.263} & \hlceleste{0.728} & \hlceleste{1.634} \\
+    10 & 1.000 & \hlceleste{1.234} & \hlceleste{0.734} & \hlceleste{1.518} & 1.000 & \hlceleste{1.266} & \hlceleste{0.728} & \hlceleste{1.645} \\
     \bottomrule
   \end{tabular}
 
   \medskip
   \begin{minipage}{0.88\textwidth}
     \footnotesize
-    \textit{Nota:} $S$ corresponde a la fracción de sobrevida celular y $z_{1D}$ a la energía específica promediada en dosis. La dosis absorbida se normalizó a $1~\mathrm{Gy}$ en los cuatro escenarios. \hlceleste{Los resultados de a, b y c se presentan con tres decimales; los de d conservan el redondeo anterior.}
+    \textit{Nota:} $S$ corresponde a la fracción de sobrevida celular y $z_{1D}$ a la energía específica promediada en dosis. La dosis absorbida se normalizó a $1~\mathrm{Gy}$ en los cuatro escenarios.
   \end{minipage}
 \end{table}
 
