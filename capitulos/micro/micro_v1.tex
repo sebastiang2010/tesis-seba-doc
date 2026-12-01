@@ -35,7 +35,7 @@ El modelo cinético microdosimétrico se basa en las siguientes suposiciones~\ci
 Basándose en estas suposiciones, Hawkins~\cite{Hawkins_2003} proporcionó una interpretación microdosimétrica del modelo \gls{lq}, en la cual la fracción de sobrevida $S$ de las células irradiadas con una dosis absorbida $D$ se expresa como:
 
 \begin{equation}\label{eq:S}
-  S(D)=\exp[-\alpha D-\beta G(\tau)D^2].
+  S(D)=\exp[-\alpha \cdot D-\beta \cdot G(\tau) \cdot D^2].
 \end{equation}
 
 \noindent El factor $G(\tau)$ representa la corrección temporal asociada con la reparación de daño subletal durante una irradiación de duración $\tau$. Para irradiaciones agudas, en las que el tiempo de entrega de dosis es corto frente al tiempo característico de reparación, $G(\tau) \simeq 1$. En irradiaciones prolongadas o de baja tasa de dosis, $G(\tau)$ disminuye y reduce la contribución cuadrática del modelo \gls{lq}, reflejando la reparación parcial de lesiones subletales durante la exposición~\cite{Dale1985,Dale1986,Hawkins_2003}.
@@ -43,24 +43,24 @@ Basándose en estas suposiciones, Hawkins~\cite{Hawkins_2003} proporcionó una i
 Hawkins demostró matemáticamente que $\beta$ es independiente del tipo de radiación y que $\alpha$ se puede estimar a partir de la constante $\beta$ mediante la siguiente ecuación~\ref{eq:alpha}:
 
 \begin{equation}\label{eq:alpha}
-  \alpha = \alpha_{0}+\beta z_{1D}^*
+  \alpha = \alpha_{0}+\beta \cdot z_{1D}^*
 \end{equation}
 
 \noindent donde $\alpha_{0}$ es una constante que representa la pendiente inicial de la curva de sobrevida en el límite de \glsfirst{let} igual a 0, y $z_{1D}^*$ es la energía específica promediada en dosis corregida por saturación. En el modelo \gls{mkm} mejorado~\cite{Kase_2006}, $z_{1D}^*$ puede calcularse a partir de la energía lineal media de dosis corregida por saturación, utilizando la ecuación propuesta originalmente por Kellerer y Rossi~\cite{keller-Rossi}:
 
 \begin{equation}\label{eq:z1_D_larga}
-  z_{1D}^*=\frac{l}{m}y^*
-  = \frac{1}{\rho \pi r_{d}^2}y_{0}^2\int_{0}^{\infty}\frac{1-\exp(-\frac{y^2}{y_{0}^2})}{y}d(y,2r_{d})dy,
+  z_{1D}^*=\frac{l}{m} \cdot y^*
+  = \frac{1}{\rho \cdot \pi \cdot r_{d}^2} \cdot y_{0}^2 \cdot \int_{0}^{\infty}\frac{1-\exp(-\frac{y^2}{y_{0}^2})}{y} \cdot d(y,2 \cdot r_{d}) \cdot \mathrm{d}y,
 \end{equation}
 
-\noindent donde $l$, $m$, $\rho$ y $r_{d}$ son la longitud media de cuerda, la masa, la densidad y el radio del dominio, respectivamente. Además, $d(y,2r_{d})$ es la distribución de probabilidad en dosis de $y$ para un diámetro de sitio igual a $2r_{d}$. El parámetro $y_{0}$ representa la energía lineal a partir de la cual la corrección por saturación, asociada al efecto de sobreletalidad u overkilling, se vuelve relevante\footnote{\hlceleste{Se denomina sobreletalidad, u \textit{overkilling}, al fenómeno por el cual un aumento de la energía depositada en un volumen sensible no produce un incremento proporcional del efecto biológico, debido a la saturación de los mecanismos asociados a la inactivación celular. Como consecuencia, la eficacia biológica por unidad de dosis puede disminuir para radiaciones con elevada energía lineal. En el \gls{mkm}, este comportamiento se representa mediante una corrección por saturación caracterizada por el parámetro $y_0$~\cite{Kase_2006,keller-Rossi}.}}. En el modelo \gls{mkm}, el valor numérico de $y_{0}$ se calcula mediante:
+\noindent donde $l$, $m$, $\rho$ y $r_{d}$ son la longitud media de cuerda, la masa, la densidad y el radio del dominio, respectivamente. Además, $d(y,2 \cdot r_{d})$ es la distribución de probabilidad en dosis de $y$ para un diámetro de sitio igual a $2 \cdot r_{d}$. El parámetro $y_{0}$ representa la energía lineal a partir de la cual la corrección por saturación, asociada al efecto de sobreletalidad u overkilling, se vuelve relevante\footnote{\hlceleste{Se denomina sobreletalidad, u \textit{overkilling}, al fenómeno por el cual un aumento de la energía depositada en un volumen sensible no produce un incremento proporcional del efecto biológico, debido a la saturación de los mecanismos asociados a la inactivación celular. Como consecuencia, la eficacia biológica por unidad de dosis puede disminuir para radiaciones con elevada energía lineal. En el \gls{mkm}, este comportamiento se representa mediante una corrección por saturación caracterizada por el parámetro $y_0$~\cite{Kase_2006,keller-Rossi}.}}. En el modelo \gls{mkm}, el valor numérico de $y_{0}$ se calcula mediante:
 \begin{equation}\label{eq:y0}
-  y_{0}=\frac{\rho \pi r_{d} R_{n}^2}{\sqrt{\beta \left ( r_{d}^2+R_{n}^2 \right )}},
+  y_{0}=\frac{\rho \cdot \pi \cdot r_{d} \cdot R_{n}^2}{\sqrt{\beta \cdot \left ( r_{d}^2+R_{n}^2 \right )}},
 \end{equation}
 
 \noindent donde $R_{n}$ es el radio del núcleo de la célula.
 
-Los parámetros $z_{1D}^*$ e $y^*$ son casi iguales a $z_{1D}$ e $y_{D}$, respectivamente, en situaciones donde $d(y, 2r_{d})$ en la región de alto $y$ es muy pequeña~\cite{Sato_2006}.
+Los parámetros $z_{1D}^*$ e $y^*$ son casi iguales a $z_{1D}$ e $y_{D}$, respectivamente, en situaciones donde $d(y, 2 \cdot r_{d})$ en la región de alto $y$ es muy pequeña~\cite{Sato_2006}.
 
 Para la aproximación $y \ll y_{0}$:
 
@@ -79,12 +79,12 @@ La relación entre $z$ e $y$ para volúmenes esféricos es:
 \noindent Por eso, a partir de la energía lineal media de dosis $y_{D}$ es posible estimar la \gls{bed}:
 
 \begin{equation}\label{eq:BED}
-  \text{\colorbox{ChangeHighlightCyan}{$\displaystyle \mathrm{BED}=\frac{-\ln S}{\alpha}=D+\frac{\beta G(\tau)D^2}{\alpha_0+\beta z_{1D}^{*}}.$}}
+  \text{\colorbox{ChangeHighlightCyan}{$\displaystyle \mathrm{BED}=\frac{-\ln S}{\alpha}=D+\frac{\beta \cdot G(\tau) \cdot D^2}{\alpha_0+\beta \cdot z_{1D}^{*}}.$}}
 \end{equation}
 
-\noindent\hlceleste{En la aproximación sin saturación, $z_{1D}^{*}\simeq z_{1D}=(l/m)y_D$, por lo que la dependencia de la BED con la energía lineal media de dosis queda explícita:}
+\noindent\hlceleste{En la aproximación sin saturación, $z_{1D}^{*}\simeq z_{1D}=(l/m) \cdot y_D$, por lo que la dependencia de la BED con la energía lineal media de dosis queda explícita:}
 \[
-  \text{\colorbox{ChangeHighlightCyan}{$\displaystyle \mathrm{BED}\simeq D+\frac{\beta G(\tau)D^2}{\alpha_0+\beta(l/m)y_D},$}}
+  \text{\colorbox{ChangeHighlightCyan}{$\displaystyle \mathrm{BED}\simeq D+\frac{\beta \cdot G(\tau) \cdot D^2}{\alpha_0+\beta \cdot (l/m) \cdot y_D},$}}
 \]
 \noindent\hlceleste{donde $l$ y $m$ son la longitud media de cuerda y la masa del dominio, respectivamente, expresadas en unidades compatibles con $y_D$.}
 
@@ -153,7 +153,7 @@ La comparación entre escenarios con y sin superficies reflectantes permite esti
   \item \(\beta = 0.0615~\mathrm{Gy}^{-2}\)
   \item \(\alpha_0 = 0.155~\mathrm{Gy}^{-1}\)
 \end{itemize}
-La unidad de \(\beta\) es \(\mathrm{Gy}^{-2}\), ya que multiplica a \(D^2\) en el término cuadrático del modelo \gls{lq} y hace que \(\beta z_{1D}^{*}\) tenga unidades de \(\mathrm{Gy}^{-1}\) en la ecuación~\ref{eq:alpha}. En este análisis, \(\alpha_0\) y \(\beta\) se mantienen como parámetros celulares, mientras que \(\alpha\) se calcula para cada región a partir de \(z_{1D}^{*}\) mediante la ecuación~\ref{eq:alpha}; los valores obtenidos se encuentran aproximadamente entre \(0.24\) y \(0.25~\mathrm{Gy}^{-1}\).
+La unidad de \(\beta\) es \(\mathrm{Gy}^{-2}\), ya que multiplica a \(D^2\) en el término cuadrático del modelo \gls{lq} y hace que \(\beta \cdot z_{1D}^{*}\) tenga unidades de \(\mathrm{Gy}^{-1}\) en la ecuación~\ref{eq:alpha}. En este análisis, \(\alpha_0\) y \(\beta\) se mantienen como parámetros celulares, mientras que \(\alpha\) se calcula para cada región a partir de \(z_{1D}^{*}\) mediante la ecuación~\ref{eq:alpha}; los valores obtenidos se encuentran aproximadamente entre \(0.24\) y \(0.25~\mathrm{Gy}^{-1}\).
 
 \hlceleste{Se adopta la línea de \glsfirst{hsg} como referencia radiobiológica por disponer de parámetros del \gls{mkm} documentados en estudios que lo integran con \gls{phits}. Los valores de $\alpha_0$, $\beta$ e $y_0$ corresponden a los utilizados por Takada \textit{et al.}~\cite{Takada_2020}, mientras que el radio de dominio $r_d$ coincide con el empleado por Sato \textit{et al.}~\cite{Sato_interna}. El radio nuclear $R_n$ corresponde al valor utilizado para células \gls{hsg} por Sato \textit{et al.}~\cite{Sato_2009}. Estos parámetros se mantienen constantes entre regiones y escenarios para comparar los resultados bajo una misma referencia celular. Su adopción tiene un propósito comparativo y no constituye una parametrización específica de hepatocitos.}
 
@@ -231,7 +231,7 @@ Las distribuciones corresponden a tasa de dosis en \(\mathrm{Gy\cdot s^{-1}}\) p
 \subsection{Distribuciones de energía lineal}
 Para determinar la \gls{bed}, se calcularon las distribuciones de energía lineal de los cuatro escenarios en las regiones de interés. A partir de ellas se obtuvieron \(y_D\) y \(z_{1D}\).
 
-Las figuras~\ref{fig:Espectro_a},~\ref{fig:Espectro_b},~\ref{fig:Espectro_c} y~\ref{fig:Espectro_d} muestran las distribuciones microdosimétricas \(y d(y)\) para los cuatro escenarios. Esta representación pondera la distribución de probabilidad por la energía lineal y permite identificar qué intervalos de \(y\) contribuyen más a la dosis microscópica~\cite{Rossi_1996,libro_micro_expermiental}.
+Las figuras~\ref{fig:Espectro_a},~\ref{fig:Espectro_b},~\ref{fig:Espectro_c} y~\ref{fig:Espectro_d} muestran las distribuciones microdosimétricas \(y \cdot d(y)\) para los cuatro escenarios. Esta representación pondera la distribución de probabilidad por la energía lineal y permite identificar qué intervalos de \(y\) contribuyen más a la dosis microscópica~\cite{Rossi_1996,libro_micro_expermiental}.
 
 \hlceleste{Como se observa en la Figura~\ref{fig:Espectro_escenarios}, las distribuciones microdosimétricas de los cuatro escenarios concentran su contribución en valores de energía lineal inferiores al parámetro $y_0 = 93.4~\mathrm{keV}/\mu\mathrm{m}$, mientras que, a la escala de representación utilizada, la contribución próxima a ese valor es prácticamente nula. Este comportamiento respalda cualitativamente el uso de la aproximación $y^* \simeq y_D$}~\cite{Sato_2009}.
 
@@ -261,7 +261,7 @@ Las figuras~\ref{fig:Espectro_a},~\ref{fig:Espectro_b},~\ref{fig:Espectro_c} y~\
     \includegraphics[width=\linewidth]{imagenes/espectro_micro_escenario_d_es.png}
     \caption{Espectro microdosimétrico. Escenario d.}\label{fig:Espectro_d}
   \end{subfigure}
-  \caption{Distribuciones microdosimétricas \(y d(y)\) para los cuatro escenarios simulados.}\label{fig:Espectro_escenarios}
+  \caption{Distribuciones microdosimétricas \(y \cdot d(y)\) para los cuatro escenarios simulados.}\label{fig:Espectro_escenarios}
 \end{figure}
 
 \hlceleste{Se determinó} el tiempo necesario para que la dosis en cada región alcanzara \(1~\mathrm{Gy}\), con el fin de comparar las distintas regiones del lobulillo hepático para una misma dosis absorbida normalizada, conservando en cada caso el efecto temporal asociado con la tasa de dosis.
@@ -351,7 +351,7 @@ La Figura~\ref{fig:Espectro} compara la distribución de energía lineal obtenid
   \caption{Comparación de los espectros microdosimétricos obtenidos mediante estructura de trazas y \gls{tsed}.}\label{fig:Espectro}
 \end{figure}
 
-La comparación de \(y f(y)\) muestra una concordancia cualitativa principalmente en el intervalo comprendido entre \(0.02\) y \(0.2~\mathrm{keV}/\mu\mathrm{m}\), junto con diferencias visibles fuera de ese rango. Además, esta representación de frecuencia no es idéntica a la distribución ponderada en dosis \(y d(y)\) utilizada en los cálculos anteriores. Por lo tanto, la comparación constituye una verificación cualitativa parcial del estimador \gls{tsed}, pero no demuestra por sí sola la exactitud de \(y_D\), \(z_{1D}\) o la \gls{bed}; una validación cuantitativa requeriría comparar la misma distribución en ambos métodos e informar una métrica sobre el intervalo completo de interés.
+La comparación de \(y \cdot f(y)\) muestra una concordancia cualitativa principalmente en el intervalo comprendido entre \(0.02\) y \(0.2~\mathrm{keV}/\mu\mathrm{m}\), junto con diferencias visibles fuera de ese rango. Además, esta representación de frecuencia no es idéntica a la distribución ponderada en dosis \(y \cdot d(y)\) utilizada en los cálculos anteriores. Por lo tanto, la comparación constituye una verificación cualitativa parcial del estimador \gls{tsed}, pero no demuestra por sí sola la exactitud de \(y_D\), \(z_{1D}\) o la \gls{bed}; una validación cuantitativa requeriría comparar la misma distribución en ambos métodos e informar una métrica sobre el intervalo completo de interés.
 
 \hlceleste{La forma de ambos espectros está condicionada por la estadística de conteo, porque la energía impartida en un sitio de $1~\mu\mathrm{m}$ se acumula a partir de un número reducido de eventos. En la Figura~\ref{fig:Espectro}, la curva de estructura de trazas presenta fluctuaciones entre $0.02$ y $2~\mathrm{keV}/\mu\mathrm{m}$ y se interrumpe cerca de $4~\mathrm{keV}/\mu\mathrm{m}$, donde la frecuencia de eventos registrados deja de sostener el histograma; la curva de \gls{tsed} es lisa porque las funciones analíticas de trayectoria no arrastran esa fluctuación muestral. Por eso la comparación debe leerse sobre la tendencia del espectro y no punto por punto, y la diferencia en la cola de altas $y$ refleja el distinto tratamiento estadístico de ambos estimadores más que una discrepancia física.}
 

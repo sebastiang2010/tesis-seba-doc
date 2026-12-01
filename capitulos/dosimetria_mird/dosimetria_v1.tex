@@ -20,18 +20,18 @@ La magnitud fundamental utilizada en dosimetría interna es la dosis absorbida \
 D=\frac{d\bar{\varepsilon}}{dm},\label{eq:definicion_dosis_absorbida}
 \end{equation}
 
-donde \(d\bar{\varepsilon}\) representa la energía media impartida al volumen de interés y \(dm\) su masa. La unidad en el Sistema Internacional es el gray (\(\mathrm{Gy}\)), equivalente a \(1\,\mathrm{J\,kg^{-1}}\).
+donde \(d\bar{\varepsilon}\) representa la energía media impartida al volumen de interés y \(dm\) su masa. La unidad en el Sistema Internacional es el gray (\(\mathrm{Gy}\)), equivalente a \(1\,\mathrm{J\cdot kg^{-1}}\).
 
 La energía media del espectro beta por transformación nuclear se obtiene de la función de densidad espectral \(\phi(E)\)~\cite{Handbook}:
 
 \begin{equation}
-\bar E_\beta = \int_0^{E_{\max}} E\,\phi(E)\,dE = 0.935\,\mathrm{MeV}=1.498\times10^{-13}\,\mathrm{J}.\label{eq:handbook_ebar}
+\bar E_\beta = \int_0^{E_{\max}} E \cdot \phi(E) \cdot dE = 0.935\,\mathrm{MeV}=1.498 \cdot 10^{-13}\,\mathrm{J}.\label{eq:handbook_ebar}
 \end{equation}
 
 Bajo la hipótesis de absorción local completa, la energía total impartida al tejido se calcula integrando la actividad remanente a lo largo del tiempo~\cite{Handbook}:
 
 \begin{equation}
-E_{\mathrm{tot}} = A_0 \cdot \bar E_\beta \cdot \int_0^\infty e^{-\lambda t}\,dt
+E_{\mathrm{tot}} = A_0 \cdot \bar E_\beta \cdot \int_0^\infty e^{-\lambda \cdot t} \cdot dt
 = A_0 \cdot \frac{\bar E_\beta}{\lambda},\label{eq:handbook_etot}
 \end{equation}
 
@@ -44,7 +44,7 @@ E_{\mathrm{tot}}\,(\mathrm{J}) = A_0\,(\mathrm{GBq}) \cdot 10^9 \cdot \frac{\bar
 
 \noindent donde \(\lambda = \ln 2 / T_{1/2}\) y \(k_{^{90}\mathrm{Y}} = 10^9 \cdot \bar E_\beta / \lambda\). Evaluando numéricamente,
 \[
-k_{^{90}\mathrm{Y}} = \frac{10^9 \cdot 1.498\times10^{-13}}{\ln 2 / (64.24\cdot3600)}
+k_{^{90}\mathrm{Y}} = \frac{10^9 \cdot 1.498 \cdot 10^{-13}}{\ln 2 / (64.24\cdot3600)}
  = 49.98\ (\mathrm{J\cdot GBq^{-1}})
  = 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}},
 \]
@@ -53,7 +53,7 @@ que resume la contribución energética del \(^{90}\mathrm{Y}\) por unidad de ac
 En unidades clínicas:
 
 \begin{equation}
-D\,(\mathrm{Gy}) = 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\;
+D\,(\mathrm{Gy}) = 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\cdot
 \frac{A\,(\mathrm{GBq})}{M\,(\mathrm{kg})}.\label{eq:y90_conversion_clinica}
 \end{equation}
 
@@ -74,14 +74,14 @@ La fracción de derivación pulmonar, denotada como \(\mathrm{LSF}\) por su sigl
 \noindent donde \(A_{\mathrm{pulmon}}\) es la actividad detectada en el pulmón y \(A_{\mathrm{tot}}=A_{\mathrm{pulmon}}+A_{\mathrm{higado}}\) es la actividad total detectada durante la evaluación pretratamiento. Esta fracción permite separar la actividad total en una componente hepática y una componente pulmonar:
 
 \begin{align}
-A_{\mathrm{higado}} &= A_{\mathrm{tot}}(1-\mathrm{LSF}), \\
+A_{\mathrm{higado}} &= A_{\mathrm{tot}} \cdot (1-\mathrm{LSF}), \\
 A_{\mathrm{pulmon}} &= A_{\mathrm{tot}}\cdot\mathrm{LSF}.
 \end{align}
 
 \noindent Usando el mismo coeficiente de dosis de \(49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\), la dosis media pulmonar estimada es:
 
 \begin{equation}
-D_{\mathrm{pulmon}}\,(\mathrm{Gy})\simeq 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\,\frac{A_{\mathrm{tot}}\,(\mathrm{GBq})\,\mathrm{LSF}}{M_{\mathrm{pulmon}}\,(\mathrm{kg})}.\label{eq:dosis_pulmon_lsf}
+D_{\mathrm{pulmon}}\,(\mathrm{Gy})\simeq 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}} \cdot \frac{A_{\mathrm{tot}}\,(\mathrm{GBq}) \cdot \mathrm{LSF}}{M_{\mathrm{pulmon}}\,(\mathrm{kg})}.\label{eq:dosis_pulmon_lsf}
 \end{equation}
 
 \noindent En la práctica, las recomendaciones históricas reducen la actividad si \(\mathrm{LSF}=10\)--\(15\%\), la reducen más si \(\mathrm{LSF}=15\)--\(20\%\), y evitan el tratamiento si \(\mathrm{LSF}>20\%\). Sin embargo, el parámetro clínicamente relevante no es la fracción por sí sola, sino la dosis absorbida pulmonar, habitualmente limitada a valores del orden de \(30\,\mathrm{Gy}\) por tratamiento o \(50\,\mathrm{Gy}\) acumulados en tratamientos secuenciales~\cite{Handbook,Dezarn2011}.
@@ -121,7 +121,7 @@ A_M\,(\mathrm{GBq})=\frac{D_M\,(\mathrm{Gy})\cdot M\,(\mathrm{kg})}{49.98\,\math
 \noindent De forma equivalente, la dosis media administrada al volumen hepático perfundido puede calcularse con:
 
 \begin{equation}
-D_M\,(\mathrm{Gy})\simeq 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\,\frac{A_{\mathrm{adm}}\,(\mathrm{GBq})(1-\mathrm{LSF})}{M\,(\mathrm{kg})}.\label{eq:monocompartimental_dosis}
+D_M\,(\mathrm{Gy})\simeq 49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}} \cdot \frac{A_{\mathrm{adm}}\,(\mathrm{GBq}) \cdot (1-\mathrm{LSF})}{M\,(\mathrm{kg})}.\label{eq:monocompartimental_dosis}
 \end{equation}
 
 \noindent Su ventaja es que introduce volumetría real y expresa la prescripción en gray. Sin embargo, no discrimina entre tumor y parénquima no tumoral, no usa la avidez relativa del tumor y tampoco incorpora la carga tumoral como una variable dosimétrica independiente: tumor y tejido funcional quedan incluidos en una única masa perfundida. Además, no informa si una lesión fue subdosificada y asume distribución uniforme dentro del territorio tratado. Por eso, una dosis media de \(80\)--\(150\,\mathrm{Gy}\) al lóbulo o segmento tratado no implica que el tumor haya recibido esa dosis ni que el hígado no tumoral haya recibido una dosis homogénea~\cite{Cremonesi_2014,Handbook}.
@@ -139,7 +139,7 @@ El modelo particional es el paso clínico hacia una dosimetría más personaliza
 Si la prescripción se limita por una dosis máxima aceptable al hígado no tumoral \(D_{NL}^{\max}\), la actividad puede expresarse como~\cite{Cremonesi_2014,Handbook}:
 
 \begin{equation}
-A_{\mathrm{part}}\,(\mathrm{GBq})=\frac{D_{NL}^{\max}\,(\mathrm{Gy})\left((\mathrm{T{:}N})\cdot M_T+M_{NL}\right)}{49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\cdot(1-\mathrm{LSF})}.\label{eq:particional_actividad}
+A_{\mathrm{part}}\,(\mathrm{GBq})=\frac{D_{NL}^{\max}\,(\mathrm{Gy}) \cdot \left((\mathrm{T{:}N})\cdot M_T+M_{NL}\right)}{49.98\,\mathrm{Gy\cdot kg\cdot GBq^{-1}}\cdot(1-\mathrm{LSF})}.\label{eq:particional_actividad}
 \end{equation}
 
 \noindent Bajo las mismas hipótesis, la dosis media tumoral queda relacionada con la dosis media del hígado no tumoral por:
@@ -174,7 +174,7 @@ en el vóxel blanco \(j\), entonces:
 \begin{equation}
 \begin{aligned}
 D_j &= \sum_i \widetilde A_i\cdot S_{j\leftarrow i}, \\
-\widetilde A_i &= \int_0^\infty A_i(t)\,dt, \\
+\widetilde A_i &= \int_0^\infty A_i(t) \cdot dt, \\
 \widetilde A_i &\simeq \frac{A_i(t_0)}{\lambda}.
 \end{aligned}\label{eq:dosimetria_post_mird_voxel}
 \end{equation}

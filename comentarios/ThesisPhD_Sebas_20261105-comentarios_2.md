@@ -17,12 +17,12 @@ Registro de la revisión anotada por el director sobre el manuscrito completo. C
 
 **Estados:** Pendiente = todavía abierto; Hecho = atendido en el registro; Parcial = una parte aplicada y otra pendiente; Por verificar = requiere comprobación antes de decidir. En la extracción inicial todos los ítems se registraron como **Pendiente**. Las actualizaciones posteriores documentan las correcciones aprobadas y aplicadas.
 
-**Registro actualizado:** 17 de noviembre de 2026. **Versión de la tesis:** 15.6.
+**Registro actualizado:** 30 de noviembre de 2026. **Versión de la tesis:** 16.2.
 
 | Estado | Cantidad |
 |---|---:|
-| Pendiente | 44 |
-| Hecho | 37 |
+| Pendiente | 39 |
+| Hecho | 42 |
 | Parcial | 4 |
 | Por verificar | 0 |
 | **Total** | **85** |
@@ -589,7 +589,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### C021 · Referencia faltante en la Figura 5.3
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 76
 - **Página impresa:** 58
 - **Lugar:** Capítulo 5, Figura 5.3.
@@ -597,8 +597,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Agregar la referencia bibliográfica de la Figura 5.3.
 - **Registro conservado:** “REF?”
 - **Texto original en la página:** Figura 5.3: Esquema de un equipo híbrido PET/CT.
-- **Decisión y notas:** Se verificó la imagen `imagenes/pet-ct.png` (956.648 bytes): no es un esquema genérico sino un plano dimensional de instalación de un equipo híbrido, con cotas (158 cm de ancho de sala, 145 cm entre pórticos, 60 cm de abertura, 188 cm de largo). No hay archivo de créditos en `imagenes/` ni metadatos en el PNG, y ninguna fuente de la base local la reproduce, por lo que no se le puede asignar autoría sin inventarla. **Decisión del autor: queda pendiente; la referencia se buscará en internet.** El epígrafe no se modifica hasta contar con la fuente.
-- **Fecha y responsable:** 16 de noviembre de 2026; asistente de redacción.
+- **Decisión y notas:** El 16 de noviembre quedó pendiente identificar la fuente. Se incorporó al epígrafe la atribución como adaptación de la figura 3 de Townsend, Beyer y Blodgett (2003), página 197, DOI 10.1053/snuc.2003.127314. Por indicación del autor se conserva la imagen de la tesis con su cota de 60 cm. La publicación indica 80 cm de separación axial entre los campos de adquisición.
+- **Fecha y responsable:** 30 de noviembre de 2026. Atribución aprobada por Sebastián Gossio, versión 16.0.
 
 ### C022 · Licencia de MATLAB
 
@@ -654,7 +654,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### H011 · Aspectos físicos del tally TMESH
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 82
 - **Página impresa:** 64
 - **Lugar:** Capítulo 5, sección 5.1.4, tally TMESH de tipo 3.
@@ -662,8 +662,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Qué revisar:** Describir los aspectos físicos del tally empleado.
 - **Registro conservado:** Sobre «TMESH de tipo 3,»: “describir aspectos físicos del tally”.
 - **Texto original en la página:** La energía depositada por unidad de volumen se estima con el TMESH de tipo 3, que calcula esta magnitud en las celdas de la malla definida sobre la geometría voxelizada del paciente.
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** En la versión 16.1 se incorporó la descripción del estimador de malla de tipo 3 de MCNP, su opción TOTAL, las contribuciones físicas al depósito y la normalización por unidad de volumen y por partícula fuente. El párrafo cita el manual de MCNP 6.3.0 de Kulesza et al., sección 5.11.1.4.
+- **Fecha y responsable:** 30 de noviembre de 2026. Cierre aprobado por Sebastián Gossio y registrado en la versión 16.2.
 
 ### H012 · Expresión de unidades por transformación nuclear
 
@@ -720,7 +720,7 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 
 ### R006 · Ecuación 5.10 marcada
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 86
 - **Página impresa:** 68
 - **Lugar:** Capítulo 5, ecuación 5.10.
@@ -729,12 +729,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la ecuación 5.10, sin texto.
 - **Relacionado con:** R007 y R008 · mismas marcas sobre las ecuaciones 5.11 y 5.12.
 - **Texto original en la página:** BED (Gy) = −ln(S)/α = D (1 + G(τ)D/(α/β)) − γT/α. (5.10)
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Se conservó la definición general de la BED a partir de la fracción de supervivencia y se incorporaron las citas que acompañaban a la ecuación repetida.
+- **Fecha y responsable:** 30 de noviembre de 2026. Corrección aprobada por Sebastián Gossio, versión 15.9.
 
 ### R007 · Ecuación 5.11 marcada
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 86
 - **Página impresa:** 68
 - **Lugar:** Capítulo 5, ecuación 5.11.
@@ -743,12 +743,12 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la ecuación 5.11, sin texto.
 - **Relacionado con:** R006 y R008.
 - **Texto original en la página:** BED = D (1 + G(τ)D/(α/β)) − γT/α. (5.11)
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Se suprimió la ecuación que repetía la expresión general de la BED. Las referencias se trasladaron a la primera ecuación.
+- **Fecha y responsable:** 30 de noviembre de 2026. Corrección aprobada por Sebastián Gossio, versión 15.9.
 
 ### R008 · Ecuación 5.12 marcada
 
-- [ ] **Estado: Pendiente**
+- [x] **Estado: Hecho**
 - **Página del PDF de comentarios:** 86
 - **Página impresa:** 68
 - **Lugar:** Capítulo 5, ecuación 5.12.
@@ -757,8 +757,8 @@ Ordenadas por la página del PDF de comentarios. Los espacios de notas están de
 - **Registro conservado:** Círculo rojo sobre la ecuación 5.12, sin texto.
 - **Relacionado con:** R006 y R007.
 - **Texto original en la página:** BEDi = Di (1 + G(τ)Di/(α/β)) − γT/α. (5.12)
-- **Decisión y notas:** 
-- **Fecha y responsable:** 
+- **Decisión y notas:** Se conservó la ecuación por vóxel y se explicitó que el índice $i$ identifica cada vóxel del volumen analizado. Se definieron $D_i$ y $\mathrm{BED}_i$ para ese mismo vóxel.
+- **Fecha y responsable:** 30 de noviembre de 2026. Corrección aprobada por Sebastián Gossio, versión 15.9.
 
 ### R009 · Trazo sobre el párrafo de definición de la EUD
 
@@ -1281,8 +1281,8 @@ La anotación siguiente está en la página 1 del PDF, fuera del rango solicitad
 Cada tanda de cambios aprobada se aplica con resaltado `\hlceleste{...}` e incrementa la versión en 0.1 (RULES.md §4.4). El PDF anotado se conserva sin cambios.
 
 
-## Conteo unificado (2026-11-17)
+## Conteo unificado (2026-11-30)
 
-Rótulos de estado: **Pendiente 44 · Hecho 37 · Parcial 4** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
-Casilleros: `[ ]` 44 · `[~]` 4 · `[x]` 37 (total 85).
+Rótulos de estado: **Pendiente 39 · Hecho 42 · Parcial 4** (total 85 fichas: C001-C045, H001-H028 y R001-R012).
+Casilleros: `[ ]` 39 · `[~]` 4 · `[x]` 42 (total 85).
 Tras corregir C005 (cambiar casillero de `[ ]` a `[~]`), los casilleros y los rótulos coinciden en las 85 fichas sin discrepancias. Con H021 (17 de noviembre) quedan **Pendiente 62 · Hecho 21 · Parcial 2**.

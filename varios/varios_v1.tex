@@ -18,6 +18,82 @@
 \StopTemporaryStrikethrough
 }
 
+\section{Justificación de la independencia de \texorpdfstring{\(\beta\)}{beta} respecto de la calidad de la radiación}
+\label{sec:varios-independencia-beta}
+
+En el \gls{mkm}, la independencia de \(\beta\) respecto de la calidad de la radiación se obtiene bajo una condición: para una misma población celular, se mantienen fijos el número de dominios por núcleo y el coeficiente que describe la formación de lesiones letales por interacción de lesiones subletales en un dominio. Sato et al.\ atribuyen este resultado al modelo de Hawkins de 1996 en el pasaje que precede a su ecuación~(4)~\href{https://doi.org/10.3109/09553002.2011.611216}{(Sato et al., 2012)}. La ecuación~(2) de Kase et al.~\cite{Kase_2006} permite identificar en qué paso interviene esa condición.
+
+Para una irradiación aguda, en la que \(G(\tau)\simeq 1\), el número medio de lesiones letales en un dominio que recibe una energía específica \(z\) se expresa como \(L(z)=A \cdot z+B \cdot z^2\). Los coeficientes \(A\) y \(B\) caracterizan las contribuciones lineal y cuadrática a la producción de lesiones en el dominio. Para promediar sobre los dominios, sea \(z=\sum_{i=1}^{\nu}z_i\), donde \(z_i\) es la energía específica impartida por un evento y \(\nu\) es el número de eventos. Si los eventos son independientes, sus aportes tienen la misma distribución para un campo dado y \(\nu\) sigue una distribución de Poisson de media \(\lambda\) independiente de dichos aportes, se obtiene
+\begin{equation}
+  \begin{aligned}
+    \langle z\rangle &= \lambda \cdot \langle z_i\rangle=D,
+    & z_{1D} &= \frac{\langle z_i^2\rangle}{\langle z_i\rangle},\\
+    \langle z^2\rangle &= \lambda \cdot \langle z_i^2\rangle+\lambda^2 \cdot \langle z_i\rangle^2
+                        =D \cdot z_{1D}+D^2.
+  \end{aligned}
+\end{equation}
+El término \(D \cdot z_{1D}\) procede del cuadrado de la energía específica de cada evento y contiene la dependencia con el espectro microdosimétrico. El término \(D^2\) procede de los productos entre los aportes de eventos distintos.
+
+Para un núcleo con \(N\) dominios equivalentes, el número medio de lesiones letales es \(N \cdot \langle L(z)\rangle\). Si el número de lesiones letales por núcleo sigue una distribución de Poisson con esa media, la fracción de sobrevida \(S\) es la probabilidad de que el núcleo quede libre de lesiones letales. Por tanto,
+\begin{equation}
+  -\ln S=N \cdot \bigl(A \cdot \langle z\rangle+B \cdot \langle z^2\rangle\bigr)
+        =(N \cdot A+N \cdot B \cdot z_{1D}) \cdot D+N \cdot B \cdot D^2.
+\end{equation}
+La comparación con \(-\ln S=\alpha \cdot D+\beta \cdot D^2\) da \(\alpha_0=N \cdot A\), \(\beta=N \cdot B\) y \(\alpha=\alpha_0+\beta \cdot z_{1D}\). Al cambiar el campo de radiación, una variación de \(z_{1D}\) modifica \(\alpha\). El coeficiente de \(D^2\) conserva su valor siempre que \(N\) y \(B\) sean los mismos en los campos comparados. Si la calidad de la radiación modificara \(B\), también cambiaría \(\beta\).
+
+\href{https://doi.org/10.1118/1.598307}{Hawkins (1998)} examinó el alcance experimental de esta aproximación. Para los tres tipos celulares analizados, interpretó el aumento aproximadamente lineal de la eficacia biológica relativa en el límite de dosis nula con la \gls{let} como evidencia compatible con un valor constante de \(\beta\) en ese intervalo. A mayor \gls{let}, la escasa curvatura de las curvas de sobrevida en el intervalo de dosis medible dificulta estimar \(\beta\) de forma independiente. En la formulación con corrección por saturación, Kase et al.~\cite{Kase_2006} determinaron \(\beta\) con rayos X de referencia y mantuvieron ese valor al comparar los haces. La relación utilizada en la ecuación~\eqref{eq:alpha}, \(\alpha=\alpha_0+\beta \cdot z_{1D}^{*}\), incorpora la corrección por saturación en el término lineal.
+
+\subsection{Interpretación de \texorpdfstring{\(\alpha_0\)}{alfa cero} como pendiente inicial}
+\label{sec:varios-pendiente-alfa0}
+
+Para una calidad de radiación dada y una irradiación aguda, la fracción de sobrevida es \(S(D)=\exp(-\alpha \cdot D-\beta \cdot D^2)\). La pendiente inicial se evalúa en \(D=0\), donde \(S(0)=1\). Su signo depende de la magnitud representada en el eje vertical:
+\begin{equation}
+  \left.\frac{\mathrm{d}S}{\mathrm{d}D}\right|_{D=0}=-\alpha,
+  \qquad
+  \left.\frac{\mathrm{d}(-\ln S)}{\mathrm{d}D}\right|_{D=0}=\alpha.
+\end{equation}
+Así, cerca del origen, la fracción de sobrevida disminuye según \(S(D)\simeq 1-\alpha \cdot D\). El término \(\beta \cdot D^2\) contribuye a la curvatura de \(-\ln S\) y su derivada se anula en el origen.
+
+El parámetro \(\alpha_0\) representa el valor límite de esa pendiente en la representación de \(-\ln S\) frente a \(D\). En el \gls{mkm}, la relación \(\alpha=\alpha_0+\beta \cdot z_{1D}^{*}\) implica que \(\alpha\) tiende a \(\alpha_0\) cuando la energía específica media en dosis por evento, corregida por saturación, \(z_{1D}^{*}\), tiende a cero~\cite{Kase_2006}. La Figura~\ref{fig:varios-pendiente-alfa0} ilustra ambos límites. La tangente a cada curva se obtiene al hacer tender la dosis a cero para ese campo. La comparación entre campos muestra cómo cambia esa tangente al variar \(z_{1D}^{*}\).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{imagenes/pendiente_inicial_alfa0_mkm.png}
+  \caption[Interpretación de la pendiente inicial en el MKM]{Fracción de sobrevida \(S\) (izquierda) y \(-\ln S\) (derecha) en función de la dosis absorbida para células \gls{hsg}. La curva azul corresponde al límite \(z_{1D}^{*}\to 0\), con \(\alpha=\alpha_0=0.155~\mathrm{Gy}^{-1}\). La curva naranja representa un campo ilustrativo con \(\alpha=0.25~\mathrm{Gy}^{-1}\). Ambas curvas utilizan \(\beta=0.0615~\mathrm{Gy}^{-2}\). Las líneas discontinuas son las tangentes en \(D=0\). Elaboración propia con los parámetros \(\alpha_0\) y \(\beta\) de Takada et al.~\cite{Takada_2020}.}
+  \label{fig:varios-pendiente-alfa0}
+\end{figure}
+
+\subsection{Justificación de la aproximación \texorpdfstring{\(y^{*}\simeq y_D\)}{entre la energía lineal corregida por saturación y la media en dosis}}
+\label{sec:varios-aproximacion-y-saturacion}
+
+Sea \(d(y)\) la densidad de probabilidad en dosis de la energía lineal \(y\) para el diámetro de sitio considerado. La energía lineal media en dosis \(y_D\) y su valor corregido por saturación \(y^{*}\) se obtienen del mismo espectro. Al reordenar la expresión del \gls{mkm} de la ecuación~\eqref{eq:z1_D_larga}, se identifica el factor \(R(y)\) que modifica el aporte de cada intervalo de energía lineal~\cite{Kase_2006}:
+\begin{equation}
+  y_D=\int_0^\infty y \cdot d(y)\,\mathrm{d}y,
+  \qquad
+  y^{*}=\int_0^\infty y \cdot d(y) \cdot R(y)\,\mathrm{d}y,
+  \qquad
+  R(y)=\frac{1-\exp[-(y/y_0)^2]}{(y/y_0)^2}.
+\end{equation}
+El factor \(R(y)\) es la fracción del aporte a \(y_D\) que se conserva al calcular \(y^{*}\). Para \(y\ll y_0\), el desarrollo de la exponencial da \(R(y)\simeq 1-\tfrac{1}{2} \cdot (y/y_0)^2\). Con el valor \(y_0=93.4~\mathrm{keV}/\mu\mathrm{m}\) adoptado para las células \gls{hsg}~\cite{Takada_2020}, la expresión exacta da una reducción de apenas \(0.57~\%\) del aporte a \(y=10~\mathrm{keV}/\mu\mathrm{m}\). Para \(y=y_0\), la reducción alcanza el \(37~\%\).
+
+En los cuatro escenarios de la Figura~\ref{fig:Espectro_escenarios}, el máximo principal de \(y \cdot d(y)\) se encuentra entre \(2\) y \(3~\mathrm{keV}/\mu\mathrm{m}\), donde \(R(y)\) es próximo a la unidad. Las curvas descienden por encima de \(10~\mathrm{keV}/\mu\mathrm{m}\) y su contribución en las proximidades de \(y_0\) es prácticamente nula a la escala de la figura. La escasa contribución de los valores altos de \(y\), para los cuales la corrección sería apreciable, respalda cualitativamente la aproximación \(y^{*}\simeq y_D\). La reducción porcentual del promedio para cada escenario se obtiene al integrar su espectro completo y calcular \(100 \cdot (1-y^{*}/y_D)\).
+
+\section{Diferencias relativas máximas entre escenarios en una misma región}
+\label{sec:varios-diferencias-escenarios}
+
+Para cuantificar cuánto cambia una magnitud \(X\) al variar la configuración de las fuentes, se comparan los cuatro escenarios en una misma región \(r\) del lobulillo. A partir de la Tabla~\ref{table:resultados}, se identifican el mayor y el menor valor de \(X\) en esa región, \(X_{\max,r}\) y \(X_{\min,r}\). La diferencia se expresa como porcentaje del menor valor. Luego se toma el máximo entre las diez regiones, por separado para la \gls{bed}, la fracción de sobrevida celular \(S\) y la energía específica media en dosis por evento \(z_{1D}\):
+\begin{equation}
+  \Delta_r(X)=100 \cdot \frac{X_{\max,r}-X_{\min,r}}{X_{\min,r}},
+  \qquad
+  \Delta_{\max}(X)=\max_{1\leq r\leq 10}\Delta_r(X).
+\end{equation}
+
+Con los valores tabulados, los tres máximos se obtienen en la región~6 al comparar los escenarios b y d. Ambos tienen una sola fuente. El escenario b utiliza superficies reflectantes para representar el aporte de los lobulillos vecinos y el escenario d excluye ese aporte (Tabla~\ref{tab:escenarios_phits}). En b, la \gls{bed} supera en un \(4.1~\%\) a la de d y \(z_{1D}\) en un \(13~\%\). Para \(S\), el menor valor corresponde a b. La sobrevida pasa de \(0.731\) en b a \(0.74\) en d, una diferencia absoluta de \(0.90\) puntos porcentuales. Al dividir esa diferencia por la sobrevida de b, se obtiene una diferencia relativa del \(1.2~\%\).
+
+Todas las comparaciones corresponden a una dosis absorbida de \(1~\mathrm{Gy}\). El tiempo necesario para alcanzarla se calcula por separado para cada región y escenario. Por ello, una variación de la tasa de dosis modifica el tiempo de irradiación y, a través del factor de reparación \(G(\tau)\), influye en la \gls{bed} y en \(S\), aun cuando la dosis acumulada sea la misma.
+
+La precisión de los máximos depende del redondeo de la tabla original. Por ejemplo, el \(13~\%\) se obtiene al comparar los valores impresos de \(z_{1D}\), \(1.576~\mathrm{Gy}\) en b y \(1.4~\mathrm{Gy}\) en d. Dado que el segundo valor se presenta con un solo decimal, la diferencia calculada con los resultados de simulación antes del redondeo podría ser distinta.
+
 \section{Notas y fragmentos pendientes de integración}
 
 \begin{materialusado}{incorporado de forma adaptada en los capítulos de Introducción y Dosimetría}
@@ -223,12 +299,12 @@ La Figura 9.4a muestra la dosis $D(r)$ entregada en un medio en función de la d
 \hl{en el paper esta distinto, la que yo gradique coincide con Manuel}
 
 $$
-D(r) = D_0 \left( 1 - \frac{r}{R} \right)^2
+D(r) = D_0 \cdot \left( 1 - \frac{r}{R} \right)^2
 $$
 
 donde $D_0$ es la dosis máxima y $R$ es el alcance máximo de los electrones β.
 
-La dosis $D(r)$ disminuye rápidamente con la distancia $r$. Sin embargo, cuando la actividad está distribuida en una región amplia del tejido, es mejor considerar la función $4\pi r^2 D(r)$. Esta función describe la dosis recibida en un punto desde toda la actividad localizada a una distancia $r$ cuando la captación es uniforme. En este caso, puede verse claramente que la dosis absorbida media proveniente de la región circundante dentro de un radio de 0,7 mm (área gris oscura en la Figura 9.4b) es mucho menor que la proveniente de actividad más lejana (área gris clara en la Figura 9.4b).
+La dosis $D(r)$ disminuye rápidamente con la distancia $r$. Sin embargo, cuando la actividad está distribuida en una región amplia del tejido, es mejor considerar la función $4 \cdot \pi \cdot r^2 \cdot D(r)$. Esta función describe la dosis recibida en un punto desde toda la actividad localizada a una distancia $r$ cuando la captación es uniforme. En este caso, puede verse claramente que la dosis absorbida media proveniente de la región circundante dentro de un radio de 0,7 mm (área gris oscura en la Figura 9.4b) es mucho menor que la proveniente de actividad más lejana (área gris clara en la Figura 9.4b).
 
 Las pequeñas diferencias entre los distintos cálculos de MC se deben principalmente a configuraciones distintas: Cross et al. (1992) modelaron una fuente puntual de ⁹⁰Y en agua; Gulec et al. (2010) modelaron una distribución de actividad esférica de 32 μm de diámetro dentro de un medio equivalente a tejido blando; y Paxton et al. (2012) también modelaron la densidad real de las microesferas.
 
@@ -245,7 +321,7 @@ donde $N_{mns}$ es el número de transformaciones nucleares que ocurren en el v�
 El núcleo de dosis por vóxel $K$ puede calcularse mediante simulaciones Monte Carlo o, más fácilmente, integrando la ley de Russell (Ecuación 9.2):
 
 $$
-K_{uvw} = \frac{1}{V} \int_{x \in V} \int_{y \in V_{uvw}} D(\lVert y - x \rVert) \, dx \, dy
+K_{uvw} = \frac{1}{V} \cdot \int_{x \in V} \int_{y \in V_{uvw}} D(\lVert y - x \rVert) \, dx \, dy
 $$
 
 donde $V_{uvw}$ es el volumen del vóxel $(u,v,w)$ y $V$ es el volumen del vóxel central.
@@ -253,7 +329,7 @@ donde $V_{uvw}$ es el volumen del vóxel $(u,v,w)$ y $V$ es el volumen del vóxe
 La Ecuación 9.4 no puede resolverse analíticamente, por lo que uno podría intentar resolverla numéricamente de la siguiente manera:
 
 $$
-K_{uvw} = \frac{1}{N^6} \sum_{i=0}^{N-1} \sum_{j=0}^{N-1} \sum_{k=0}^{N-1} \sum_{m=0}^{N-1} \sum_{n=0}^{N-1} \sum_{s=0}^{N-1} D\left( \sqrt{(uH + ih - mh)^2 + (vH + jh - nh)^2 + (wH + kh - sh)^2} \right)
+K_{uvw} = \frac{1}{N^6} \cdot \sum_{i=0}^{N-1} \sum_{j=0}^{N-1} \sum_{k=0}^{N-1} \sum_{m=0}^{N-1} \sum_{n=0}^{N-1} \sum_{s=0}^{N-1} D\left( \sqrt{(u \cdot H + i \cdot h - m \cdot h)^2 + (v \cdot H + j \cdot h - n \cdot h)^2 + (w \cdot H + k \cdot h - s \cdot h)^2} \right)
 $$
 
 donde $H$ es el tamaño del vóxel y $h = H/N$.
@@ -261,7 +337,7 @@ donde $H$ es el tamaño del vóxel y $h = H/N$.
 Sin embargo, de forma mucho más eficiente, esta ecuación puede reducirse a una **triple suma**:
 
 $$
-K_{uvw} = \frac{1}{N^3} \sum_{i=-N}^{N} \sum_{j=-N}^{N} \sum_{k=-N}^{N} D(uH + ih, vH + jh, wH + kh)
+K_{uvw} = \frac{1}{N^3} \cdot \sum_{i=-N}^{N} \sum_{j=-N}^{N} \sum_{k=-N}^{N} D(u \cdot H + i \cdot h, v \cdot H + j \cdot h, w \cdot H + k \cdot h)
 $$
 
 
@@ -325,7 +401,7 @@ Recientemente, Schwen y Preusser (2012) construyeron un árbol arterial realista
 
 Según Brenner y colegas, el factor \(G(T)\) se define como:
 \[
-G(T) = \frac{2}{D^2} \int_{0}^{T} \dot{D}(t)\,dt \int_{0}^{t} \dot{D}(w)\, e^{-\mu (t - w)}\,dw
+G(T) = \frac{2}{D^2} \cdot \int_{0}^{T} \dot{D}(t)\,dt \int_{0}^{t} \dot{D}(w) \cdot e^{-\mu \cdot (t - w)}\,dw
 \]
 donde:
 \begin{itemize}
@@ -346,7 +422,7 @@ Esta doble integral considera:
 
 En el modelo LQ, la sobrevivencia clonogénica viene dada por:
 \[
-S = \exp\bigl(-\alpha D - \beta G D^2\bigr)
+S = \exp\bigl(-\alpha \cdot D - \beta \cdot G \cdot D^2\bigr)
 \]
 con \(0 \le G \le 1\); valores bajos de \(G\) indican alta reparación durante irradiación prolongada.
 
@@ -354,7 +430,7 @@ con \(0 \le G \le 1\); valores bajos de \(G\) indican alta reparación durante i
 
 Si la tasa de dosis decae según:
 \[
-\dot{D}(t) = \dot{D}_0 e^{-\lambda t}, \quad D = \frac{\dot{D}_0}{\lambda}
+\dot{D}(t) = \dot{D}_0 \cdot e^{-\lambda \cdot t}, \quad D = \frac{\dot{D}_0}{\lambda}
 \]
 entonces, al reemplazar en la definición general y resolver para \(T \to \infty\), se obtiene:
 \[
@@ -366,7 +442,7 @@ este resultado es estándar para el caso de irradiación continua con decaimient
 
 \begin{itemize}
   \item Las células sufren daño subletal (DSB) con una tasa proporcional a \(\dot{D}(t)\).
-  \item Cada daño se repara con cinética exponencial: \(e^{-\mu (t-w)}\).
+  \item Cada daño se repara con cinética exponencial: \(e^{-\mu \cdot (t-w)}\).
   \item Aunque \(\lambda\) sea muy baja, mientras \(\lambda > 0\) existe una probabilidad residual de solapamiento de dos DSB sin reparar → da lugar a \(G_\infty > 0\).
   \item Si \(\lambda \to 0\), entonces \(G_\infty \approx \lambda/(\lambda + \mu) \to 0\) pero no llega a cero mientras haya exposición radiactiva.
 \end{itemize}
@@ -375,9 +451,9 @@ este resultado es estándar para el caso de irradiación continua con decaimient
 
 Comenzando con:
 \[
-G_{\infty} = \lim_{T\to\infty} \frac{2}{D^2} \int_0^T \dot{D}(t)\,dt \int_0^t \dot{D}(w)\,e^{-\mu(t-w)}\,dw
+G_{\infty} = \lim_{T\to\infty} \frac{2}{D^2} \cdot \int_0^T \dot{D}(t)\,dt \int_0^t \dot{D}(w) \cdot e^{-\mu \cdot (t-w)}\,dw
 \]
-y usando \(\dot D(t) = \dot D_0 e^{-\lambda t}\), se puede resolver analíticamente mediante integrales dobles exponenciales, con el resultado final:
+y usando \(\dot D(t) = \dot D_0 \cdot e^{-\lambda \cdot t}\), se puede resolver analíticamente mediante integrales dobles exponenciales, con el resultado final:
 \[
 G_{\infty} = \frac{\lambda}{\lambda + \mu}
 \]
@@ -483,7 +559,7 @@ Esto equivale al patrón denominado \textbf{``1 every other portal tract''}, es 
 \begin{materialusado}{incorporado de forma adaptada en la sección de Verificación de Microdosimetría}
 En esta sección se describe el procedimiento seguido para la obtención de las distribuciones microdosimétricas a partir de (a) la estructura de trazas y (b) las salidas del código PHITS, así como la forma en que se asegura la consistencia entre ambas representaciones.
 
-\subsubsection*{(a) Distribución $y f(y)$ y reconstrucción desde estructura de trazas}
+\subsubsection*{(a) Distribución $y \cdot f(y)$ y reconstrucción desde estructura de trazas}
 
 La matriz \texttt{E\_deposit} contiene la información histogramada de la energía depositada por evento. En particular, la tercera columna representa el número de eventos por bin, que se normaliza por el número total de historias simuladas $n$,
 \[
@@ -516,13 +592,13 @@ lo cual se implementa numéricamente mediante integración trapezoidal sobre el 
 [f(y)] = (\text{keV}/\mu\text{m})^{-1}.
 \]
 
-Esta representación es equivalente a la que proporciona PHITS cuando se reconstruye $f(y)$ a partir de la magnitud $y f(y)$, por lo que la distribución obtenida se denomina $f(y)$ tipo PHITS.
+Esta representación es equivalente a la que proporciona PHITS cuando se reconstruye $f(y)$ a partir de la magnitud $y \cdot f(y)$, por lo que la distribución obtenida se denomina $f(y)$ tipo PHITS.
 
 \subsubsection*{(b) Reconstrucción de $f(y)$ a partir de PHITS}
 
-El código PHITS proporciona directamente la distribución $y f(y)$, la cual es adimensional por definición. A partir de esta magnitud, la distribución frecuencial de energía lineal se reconstruye mediante la relación
+El código PHITS proporciona directamente la distribución $y \cdot f(y)$, la cual es adimensional por definición. A partir de esta magnitud, la distribución frecuencial de energía lineal se reconstruye mediante la relación
 \[
-f(y_i) = \frac{y f(y_i)}{y_i}.
+f(y_i) = \frac{y \cdot f(y_i)}{y_i}.
 \]
 
 Dado que los resultados de PHITS corresponden a histogramas discretos, la función $f(y)$ obtenida se normaliza explícitamente para asegurar que cumpla la condición de densidad de probabilidad,
@@ -532,7 +608,7 @@ Dado que los resultados de PHITS corresponden a histogramas discretos, la funci�
 
 El procedimiento de normalización se realiza utilizando el mismo operador de integración numérica que en el caso de la estructura de trazas, garantizando así una comparación consistente entre ambas distribuciones.
 
-Finalmente, la distribución $f(y)$ obtenida a partir de PHITS presenta unidades inversas de energía lineal, $(\text{keV}/\mu\text{m})^{-1}$, mientras que el producto $y f(y)$ permanece adimensional. Esta consistencia dimensional confirma que ambas metodologías describen el mismo objeto microdosimétrico cuando se emplean definiciones y normalizaciones equivalentes.
+Finalmente, la distribución $f(y)$ obtenida a partir de PHITS presenta unidades inversas de energía lineal, $(\text{keV}/\mu\text{m})^{-1}$, mientras que el producto $y \cdot f(y)$ permanece adimensional. Esta consistencia dimensional confirma que ambas metodologías describen el mismo objeto microdosimétrico cuando se emplean definiciones y normalizaciones equivalentes.
 \end{materialusado}
 
 

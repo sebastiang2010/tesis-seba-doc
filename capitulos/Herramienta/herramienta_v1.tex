@@ -57,7 +57,7 @@ Las imágenes obtenidas se almacenan en formato \glsfirst{dicom}, el estándar i
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1\linewidth]{imagenes/pet-ct.png}
-\caption{Esquema de un equipo híbrido \gls{pet}/\gls{ct}.}\label{fig:PET/CT}
+\caption[Esquema de un equipo híbrido \gls{pet}/\gls{ct}.]{Esquema de un equipo híbrido \gls{pet}/\gls{ct}. \hlceleste{Adaptado de la figura 3 de Townsend et al.~\cite{Townsend2003PETCT}.}}\label{fig:PET/CT}
 \end{figure}
 
 Aunque las imágenes de \gls{pet} y \gls{ct} se adquieren en el mismo equipo, la adquisición se realiza en posiciones distintas, como se observa en la Figura~\ref{fig:PET/CT}. Por esta razón, \hlceleste{se aplicó} un proceso de corregistro para alinear ambas modalidades de imagen. Este paso asegura que la información anatómica y funcional quede superpuesta de forma consistente.
@@ -115,7 +115,7 @@ Las segmentaciones del hígado y de los tumores, exportadas en formato \gls{nift
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1\linewidth]{imagenes/segmentacion_higado_tumor_es.png}
+\includegraphics[width=1\linewidth]{imagenes/segmentacion_general_es.png}
 \par\smallskip
 {\footnotesize\textbf{Leyenda:} azul oscuro, aire exterior; celeste, tejido blando; rojo, hígado no tumoral; rojo oscuro, tumor.}
 \caption{Segmentación del hígado no tumoral y del tumor obtenida mediante la integración, realizada en la herramienta 3Dosim, de la segmentación general y de las lesiones definidas con el programa \glsentryshort{mitk}.}\label{fig:higado-tumor}
@@ -147,9 +147,7 @@ Una vez generada la geometría voxelizada, la fuente de \(^{90}\mathrm{Y}\) se d
 
 Los espectros de emisión \(\beta^-\), así como los fotones monoenergéticos (rayos X y gamma), electrones monoenergéticos (por emisión Auger o conversión interna) y positrones generados por producción interna de pares, son tomados por 3Dosim del \glsfirst{nndc}, perteneciente al \textit{Brookhaven National Laboratory}~\cite{NNDC_ENSDF}.
 
-La dosis absorbida en cada vóxel se estima mediante una malla rectangular superpuesta a la geometría del modelo con el \gls{tmesh}. La discretización se ajusta al tamaño de los vóxeles, de modo que la resolución de la malla coincide con la del modelo geométrico y cada celda representa el volumen de un vóxel.
-
-La energía depositada por unidad de volumen se estima con el \gls{tmesh} de tipo 3, que calcula esta magnitud en las celdas de la malla definida sobre la geometría voxelizada del paciente.
+\hlceleste{En 3Dosim se utiliza el estimador de depósito de energía en malla superpuesta de tipo 3 de \gls{mcnp} ({\glsentryshort{tmesh}}). La malla se define de forma independiente de la geometría de transporte y, en este modelo, cada celda coincide con un vóxel del paciente. Con la opción predeterminada {\texttt{TOTAL}}, \gls{mcnp} calcula la energía media depositada en cada celda por unidad de volumen y por partícula fuente. El cálculo incluye, según los procesos que ocurran durante el transporte, la energía cedida durante el frenado de las partículas cargadas, la contribución del retroceso nuclear y la energía que el código asigna localmente a las partículas secundarias que se generan y no se transportan. El resultado se expresa en $\mathrm{MeV}\cdot\mathrm{cm}^{-3}$ por partícula fuente~\cite{Kulesza2022MCNP630}.}
 
 El cálculo de la dosis en la malla para electrones implica los siguientes pasos:
 
@@ -196,7 +194,7 @@ Luego, \hlceleste{se carga} el archivo \textit{mctal} generado por \gls{mcnp}, q
 El número total de transformaciones nucleares (\(\mathrm{Bq\cdot s}\)), también denominado actividad integrada en el tiempo ($\widetilde{A}$), se obtiene mediante la integración directa de la ley de decaimiento radiactivo.
 
 \begin{equation}\label{eq:N_trans}
-\widetilde{A}~(\mathrm{Bq\cdot s}) = \int_{0}^{\infty} A_{0} e^{-\lambda t}\, dt = \frac{A_{0}}{\lambda}
+\widetilde{A}~(\mathrm{Bq\cdot s}) = \int_{0}^{\infty} A_{0} \cdot e^{-\lambda \cdot t} \cdot dt = \frac{A_{0}}{\lambda}
 \end{equation}
 
 \noindent Una vez conocida la energía depositada \(E_{\text{dep}}\) en cada vóxel, la dosis absorbida se calcula a partir de la densidad local, la actividad integrada (\(\widetilde{A}\)) y el factor \(k\), que convierte \(\mathrm{MeV/g}\) en \(\mathrm{J/kg}\). El resultado es la dosis absorbida, expresada en \(\mathrm{Gy}\), de cada vóxel del volumen discretizado.
@@ -249,16 +247,16 @@ asociados respectivamente a lesiones simples e interacciones de daño subletal.
 La relación se expresa mediante:
 
 \begin{equation}\label{eq:SS}
-S(D)=\exp(-\alpha D-\beta D^2).
+S(D)=\exp(-\alpha \cdot D-\beta \cdot D^2).
 \end{equation}
 
-\noindent El término lineal ($\alpha D$) representa el daño letal causado por una única
+\noindent El término lineal ($\alpha \cdot D$) representa el daño letal causado por una única
 trayectoria de radiación, mientras que el término cuadrático
-($\beta D^{2}$) representa el daño letal producido por la interacción entre
+($\beta \cdot D^{2}$) representa el daño letal producido por la interacción entre
 dos o más \glsfirstplural{dsb} originadas en trayectorias de
 radiación distintas.
 
-\subsubsection*{Término lineal ($\alpha D$)}
+\subsubsection*{Término lineal ($\alpha \cdot D$)}
 
 \begin{itemize}
     \item \textbf{Causa:} Una única trayectoria de radiación produce una
@@ -269,7 +267,7 @@ radiación distintas.
     celular a bajas dosis.
 \end{itemize}
 
-\subsubsection*{Término cuadrático ($\beta D^{2}$)}
+\subsubsection*{Término cuadrático ($\beta \cdot D^{2}$)}
 
 \begin{itemize}
     \item \textbf{Causa:} Dos \glspl{dsb} producidas por trayectorias de radiación
@@ -298,8 +296,8 @@ $\mu$ es la constante de tasa de reparación y se expresa en
 $\mathrm{h}^{-1}$ bajo el supuesto de una cinética de tipo exponencial.
 
 \begin{equation}\label{eq:G_integral}
-G(\tau) = \frac{2}{D^{2}}\int_{0}^{\infty} \frac{dD(t)}{dt}\,dt
-\int_{0}^{t}\frac{dD(t')}{dt'}\,e^{-\mu(t-t')}\,dt',
+G(\tau) = \frac{2}{D^{2}} \cdot \int_{0}^{\infty} \frac{dD(t)}{dt} \cdot
+\left[\int_{0}^{t}\frac{dD(t')}{dt'} \cdot e^{-\mu \cdot (t-t')} \cdot dt'\right] \cdot dt,
 \end{equation}
 
 \noindent En el caso particular de la dosimetría con radiomicroesferas marcadas con
@@ -311,7 +309,7 @@ radiomicroesferas, la ecuación de sobrevida para la fracción de células
 supervivientes se convierte en:
 
 \begin{equation}\label{eq:S_G}
-S(D)=\exp(-\alpha D-\beta G(\tau)D^2)
+S(D)=\exp(-\alpha \cdot D-\beta \cdot G(\tau) \cdot D^2)
 \end{equation}
 
 \noindent En tratamientos con \(^{90}\mathrm{Y}\), las microesferas quedan retenidas en las
@@ -347,7 +345,7 @@ Bajo estas condiciones, la expresión para la fracción clonogénica remanente
 luego de una dosis absorbida es:
 
 \begin{equation}\label{eq:S_G_final}
-S(D) = \exp\left(-\alpha D - \beta G(\infty) D^2 + \gamma T\right),
+S(D) = \exp\left(-\alpha \cdot D - \beta \cdot G(\infty) \cdot D^2 + \gamma \cdot T\right),
 \end{equation}
 
 \noindent donde $T$ es la duración total de la irradiación y $\gamma$ representa la tasa
@@ -362,34 +360,27 @@ neto~\cite{Dale1989Repopulation,Konijnenberg2011}.
 
 La \gls{bed}, que incorpora el efecto de la tasa de
 dosis y la reparación celular, permite estimar el impacto biológico de la
-radiación sobre los tejidos mediante la relación:
+radiación sobre los tejidos mediante la relación~\hlceleste{\cite{Dale1985,Dale1986,Dale1989Repopulation,Konijnenberg2011}}
 
 \begin{equation}\label{eq:BED1}
 \begin{split}
 \mathrm{BED}\,(\mathrm{Gy})
   &=\frac{-\ln(S)}{\alpha}\\
-  &=D\left(1+\frac{G(\tau)D}{\alpha/\beta}\right)
-    -\frac{\gamma T}{\alpha}.
+  &=D \cdot \left(1+\frac{G(\tau) \cdot D}{\alpha/\beta}\right)
+    -\frac{\gamma \cdot T}{\alpha}.
 \end{split}
 \end{equation}
 
-Una formulación aplicable a las radiomicroesferas se obtiene a partir de la
-siguiente expresión~\cite{Dale1985,Dale1986,Dale1989Repopulation,Konijnenberg2011}:
-
-\begin{equation}\label{eq:BED_D}
-\mathrm{BED}=D\left(1+\frac{G(\tau)D}{\alpha/\beta} \right)
--\frac{\gamma T}{\alpha},
-\end{equation}
-
-\noindent y, a nivel de cada unidad de volumen (vóxel $i$), la dosis biológicamente
-efectiva se calcula como:
+\hlceleste{Para calcular la distribución espacial de la dosis biológicamente
+efectiva, se aplica la expresión anterior a cada vóxel del volumen analizado.
+El índice $i$ identifica cada vóxel. A partir de la dosis absorbida $D_i$ en
+ese vóxel, se calcula su dosis biológicamente efectiva $\mathrm{BED}_i$
+mediante la expresión}
 
 \begin{equation}\label{eq:BED_D2}
-\mathrm{BED}_i=D_i\left(1+\frac{G(\tau)D_i}{\alpha/\beta} \right)
--\frac{\gamma T}{\alpha},
+\mathrm{BED}_i=D_i \cdot \left(1+\frac{G(\tau) \cdot D_i}{\alpha/\beta} \right)
+-\frac{\gamma \cdot T}{\alpha}.
 \end{equation}
-
-\noindent donde $D_i$ es la dosis absorbida en el vóxel $i$.
 
 Dos tumores pueden recibir la misma dosis absorbida media y diferir en la
 proporción de su volumen que recibe dosis bajas. Esta distinción resultó
@@ -424,14 +415,14 @@ región de interés.
 Poisson. Sea} $N_{0,i}$ \hlcyan{el número inicial medio de células clonogénicas
 del vóxel} $i$ \hlcyan{y sea} $S_i$ \hlcyan{su fracción superviviente. Si el
 número} $n_i$ \hlcyan{de clonógenos supervivientes se modela mediante una
-variable de Poisson de media }$N_{0,i}S_i$\hlcyan{, la probabilidad de control
+variable de Poisson de media }$N_{0,i} \cdot S_i$\hlcyan{, la probabilidad de control
 para la distribución heterogénea, bajo el supuesto de independencia
 condicional entre los recuentos de los distintos vóxeles, es}~\cite{sgouros2021icru,ODonoghue1999,Chiesa2015radioembolization}
 
 \begin{equation*}
 \mathrm{TCP}_{\mathrm{het}}
 =\Pr\!\left(\sum_{i=1}^{N}n_i=0\right)
-=\exp\!\left(-\sum_{i=1}^{N}N_{0,i}S_i\right).
+=\exp\!\left(-\sum_{i=1}^{N}N_{0,i} \cdot S_i\right).
 \tag{\thechapter.\arabic{equation}a}\label{eq:TCP_heterogenea}
 \end{equation*}
 
@@ -440,7 +431,7 @@ $N_0=\sum_{i=1}^{N}N_{0,i}$\hlcyan{, se obtiene}
 
 \begin{equation*}
 \mathrm{TCP}_{\mathrm{EUD}}
-=\exp\!\left(-N_0S_{\mathrm{EUD}}\right).
+=\exp\!\left(-N_0 \cdot S_{\mathrm{EUD}}\right).
 \tag{\thechapter.\arabic{equation}b}\label{eq:TCP_EUD}
 \end{equation*}
 
@@ -449,7 +440,7 @@ $\mathrm{TCP}_{\mathrm{EUD}}=\mathrm{TCP}_{\mathrm{het}}$\hlcyan{, resulta}
 
 \begin{equation*}
 S_{\mathrm{EUD}}
-=\sum_{i=1}^{N}f_i S_i,
+=\sum_{i=1}^{N}f_i \cdot S_i,
 \qquad
 f_i=\frac{N_{0,i}}{N_0},
 \qquad
@@ -475,9 +466,9 @@ verificación experimental de independencia biológica.}
 
 \begin{equation}\label{eq:EUD1}
 \begin{split}
-S &=e^{-\alpha \mathrm{EUD} - \beta \mathrm{EUD}^{2}}, \\
+S &=e^{-\alpha \cdot \mathrm{EUD} - \beta \cdot \mathrm{EUD}^{2}}, \\
   &=\frac{\sum_{i=1}^{N}
-  e^{-\alpha D_{i}- \beta G(\tau) D_{i}^{2}+\gamma T}}{N}.
+  e^{-\alpha \cdot D_{i}- \beta \cdot G(\tau) \cdot D_{i}^{2}+\gamma \cdot T}}{N}.
 \end{split}
 \end{equation}
 
@@ -485,10 +476,10 @@ S &=e^{-\alpha \mathrm{EUD} - \beta \mathrm{EUD}^{2}}, \\
 \gls{eud}~\cite{Hobbs2011a}:
 
 \begin{equation}\label{eq:EUD2}
-\mathrm{EUD}=\frac{1}{2\beta}\left( -\alpha +
-\sqrt{\alpha^2-4\beta\ln\left(
+\mathrm{EUD}=\frac{1}{2 \cdot \beta} \cdot \left( -\alpha +
+\sqrt{\alpha^2-4 \cdot \beta \cdot \ln\left(
 \frac{\sum_{i=1}^{N}
-e^{-\alpha D_{i}-\beta G(\tau) D_{i}^2+\gamma T}}{N}
+e^{-\alpha \cdot D_{i}-\beta \cdot G(\tau) \cdot D_{i}^2+\gamma \cdot T}}{N}
 \right)} \right).
 \end{equation}
 
@@ -498,7 +489,7 @@ distribución real de dosis.
 
 Si \hlceleste{se asume} que la distribución de dosis absorbida en la región de interés está
 descripta por la densidad de probabilidad $p_D(D)$ y la distribución de
-\gls{bed} resultante por $p_B(B)$, entonces $p_B(B)\,dB$ representa la fracción
+\gls{bed} resultante por $p_B(B)$, entonces $p_B(B) \cdot dB$ representa la fracción
 del volumen cuya dosis biológicamente efectiva está comprendida entre $B$ y
 $B+dB$. \hlceleste{Se denota} por $\mathcal{B}$ el soporte de esta distribución.
 
@@ -507,9 +498,9 @@ La sobrevida celular puede expresarse como~\cite{ODonoghue1999}:
 \begin{equation}\label{eq:ODonoghue}
 \begin{split}
 S
-&=\int_{0}^{\infty}p_D(D)\,
-e^{-\alpha D-\beta G(\tau)D^2+\gamma T}\,dD\\
-&=\int_{\mathcal{B}}p_B(B)\,e^{-\alpha B}\,dB,
+&=\int_{0}^{\infty}p_D(D)\cdot
+e^{-\alpha \cdot D-\beta \cdot G(\tau) \cdot D^2+\gamma \cdot T} \cdot dD\\
+&=\int_{\mathcal{B}}p_B(B) \cdot e^{-\alpha \cdot B} \cdot dB,
 \end{split}
 \end{equation}
 
@@ -517,9 +508,9 @@ y, en consecuencia, la \gls{eubed} queda:
 
 \begin{equation}\label{eq:EUBED_formula}
 \begin{split}
-\mathrm{EUBED} &=-\frac{1}{\alpha}\ln(S)\\
-     &=-\frac{1}{\alpha}\ln\!\left(
-        \int_{\mathcal{B}}p_B(B)\,e^{-\alpha B}\,dB
+\mathrm{EUBED} &=-\frac{1}{\alpha} \cdot \ln(S)\\
+     &=-\frac{1}{\alpha} \cdot \ln\!\left(
+        \int_{\mathcal{B}}p_B(B) \cdot e^{-\alpha \cdot B} \cdot dB
         \right).
 \end{split}
 \end{equation}
@@ -533,9 +524,9 @@ y $p_i$ la fracción de volumen que corresponde a ese intervalo
 discreta
 \begin{equation*}
 \begin{split}
-S &\approx \sum_{i=1}^{N}p_i\,e^{-\alpha\,\mathrm{BED}_i}\\
-  &=\sum_{i=1}^{N}p_i\,
-  e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T},
+S &\approx \sum_{i=1}^{N}p_i \cdot e^{-\alpha \cdot \mathrm{BED}_i}\\
+  &=\sum_{i=1}^{N}p_i\cdot
+  e^{-\alpha \cdot D_i-\beta \cdot G(\tau) \cdot D_i^2+\gamma \cdot T},
 \end{split}
 \tag{\thechapter.\arabic{equation}a}\label{eq:supervivencia_discreta_EUBED}
 \end{equation*}
@@ -543,24 +534,24 @@ y la \gls{eubed} queda
 \begin{equation*}
 \begin{split}
 \mathrm{EUBED}
-&=-\frac{1}{\alpha}\ln\!\left(
-\sum_{i=1}^{N}p_i\,e^{-\alpha\,\mathrm{BED}_i}\right)\\
-&=-\frac{1}{\alpha}\ln\!\left(
-\sum_{i=1}^{N}p_i\,
-e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}\right).
+&=-\frac{1}{\alpha} \cdot \ln\!\left(
+\sum_{i=1}^{N}p_i \cdot e^{-\alpha \cdot \mathrm{BED}_i}\right)\\
+&=-\frac{1}{\alpha} \cdot \ln\!\left(
+\sum_{i=1}^{N}p_i\cdot
+e^{-\alpha \cdot D_i-\beta \cdot G(\tau) \cdot D_i^2+\gamma \cdot T}\right).
 \end{split}
 \tag{\thechapter.\arabic{equation}b}\label{eq:EUBED_discreta}
 \end{equation*}
 Si los intervalos (o vóxeles) tienen igual volumen, entonces
 $p_i = 1/N$ y las expresiones anteriores se reducen a
 \begin{align*}
-S &\approx \frac{1}{N}\sum_{i=1}^{N}
-e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T},
+S &\approx \frac{1}{N} \cdot \sum_{i=1}^{N}
+e^{-\alpha \cdot D_i-\beta \cdot G(\tau) \cdot D_i^2+\gamma \cdot T},
 \tag{\thechapter.\arabic{equation}c}\label{eq:supervivencia_volumen_igual}\\
 \mathrm{EUBED}
-&=-\frac{1}{\alpha}\ln\!\left(
-\frac{1}{N}\sum_{i=1}^{N}
-e^{-\alpha D_i-\beta G(\tau)D_i^2+\gamma T}\right).
+&=-\frac{1}{\alpha} \cdot \ln\!\left(
+\frac{1}{N} \cdot \sum_{i=1}^{N}
+e^{-\alpha \cdot D_i-\beta \cdot G(\tau) \cdot D_i^2+\gamma \cdot T}\right).
 \tag{\thechapter.\arabic{equation}d}\label{eq:EUBED_volumen_igual}
 \end{align*}
 
@@ -580,9 +571,9 @@ y una dosis total $D$~\cite{Cremonesi_2014}:
 &=\mathrm{BED}\cdot
 \frac{\alpha/\beta}{2~\mathrm{Gy}+\alpha/\beta}\\
 &=\left[
-D\left(1+\frac{G(\tau)D}{\alpha/\beta}\right)
--\frac{\gamma T}{\alpha}
-\right]
+D \cdot \left(1+\frac{G(\tau) \cdot D}{\alpha/\beta}\right)
+-\frac{\gamma \cdot T}{\alpha}
+\right]\cdot
 \frac{\alpha/\beta}{2~\mathrm{Gy}+\alpha/\beta}.
 \end{split}
 \end{equation}
@@ -862,7 +853,7 @@ arteriolas ocupadas y \(\overline{k}_{\mathrm{ocup},M}\) el número medio de
 microesferas entre las arteriolas ocupadas, se cumple
 
 \begin{equation}
-\eta_M=q_M\overline{k}_{\mathrm{ocup},M}.
+\eta_M=q_M \cdot \overline{k}_{\mathrm{ocup},M}.
 \label{eq:relacion_eta_q_microestructuras}
 \end{equation}
 
@@ -904,7 +895,7 @@ arteriolas por lobulillo y una actividad nominal por esfera de
 El volumen del vóxel se obtiene de sus dimensiones en la imagen:
 
 \begin{equation}
-V_v=\Delta x_v\,\Delta y_v\,\Delta z_v,
+V_v=\Delta x_v \cdot \Delta y_v \cdot \Delta z_v,
 \label{eq:volumen_voxel_microestructuras}
 \end{equation}
 
@@ -914,7 +905,7 @@ concentración de actividad en el instante \(t\), la actividad total contenida
 en ese vóxel es
 
 \begin{equation}
-A_v(t)=c_{A,v}(t)V_v.
+A_v(t)=c_{A,v}(t) \cdot V_v.
 \label{eq:actividad_voxel_microestructuras}
 \end{equation}
 
@@ -923,7 +914,7 @@ El número esperado de microesferas se calcula como
 \begin{equation}
 \nu_{\mu\mathrm{S},v}
 =\frac{A_v(t)}{a_{\mu\mathrm{S}}(t)}
-=\frac{c_{A,v}(t)V_v}{a_{\mu\mathrm{S}}(t)},
+=\frac{c_{A,v}(t) \cdot V_v}{a_{\mu\mathrm{S}}(t)},
 \label{eq:numero_microesferas_voxel_herramienta}
 \end{equation}
 
@@ -937,8 +928,8 @@ independientes por lobulillo, entonces
 N_{\mathrm{lob},v}=\frac{V_v}{V_{\mathrm{lob}}},
 \qquad
 N_{\mathrm{ah},v}
-=\gamma_{\mathrm{geom}}N_{\mathrm{lob},v}
-=\gamma_{\mathrm{geom}}\frac{V_v}{V_{\mathrm{lob}}},
+=\gamma_{\mathrm{geom}} \cdot N_{\mathrm{lob},v}
+=\gamma_{\mathrm{geom}} \cdot \frac{V_v}{V_{\mathrm{lob}}},
 \label{eq:numero_arteriolas_voxel_herramienta}
 \end{equation}
 
@@ -953,7 +944,7 @@ El número medio estimado de microesferas por lobulillo dentro del vóxel es
 \begin{equation}
 \overline{\nu}_{\mu\mathrm{S},\mathrm{lob},v}
 =\frac{\nu_{\mu\mathrm{S},v}}{N_{\mathrm{lob},v}}
-=\frac{c_{A,v}(t)V_{\mathrm{lob}}}{a_{\mu\mathrm{S}}(t)}.
+=\frac{c_{A,v}(t) \cdot V_{\mathrm{lob}}}{a_{\mu\mathrm{S}}(t)}.
 \label{eq:numero_microesferas_lobulillo_herramienta}
 \end{equation}
 
@@ -969,8 +960,8 @@ arteriolar utilizada para seleccionar el escenario:
 \eta_v
 =\frac{\nu_{\mu\mathrm{S},v}}{N_{\mathrm{ah},v}}
 =\frac{\overline{\nu}_{\mu\mathrm{S},\mathrm{lob},v}}{\gamma_{\mathrm{geom}}}
-=\frac{c_{A,v}(t)V_{\mathrm{lob}}}
-{a_{\mu\mathrm{S}}(t)\gamma_{\mathrm{geom}}}.
+=\frac{c_{A,v}(t) \cdot V_{\mathrm{lob}}}
+{a_{\mu\mathrm{S}}(t) \cdot \gamma_{\mathrm{geom}}}.
 \label{eq:carga_media_voxel_herramienta}
 \end{equation}
 
@@ -1058,7 +1049,7 @@ hepática, no a la presencia de microesferas en las demás estructuras:
 
 \begin{equation}\label{eq:R_dosis_estructura}
 D_{s,g,v}^{(M)}
-=R_{s,g}^{(M)}D_{\mathrm{ref},v},
+=R_{s,g}^{(M)} \cdot D_{\mathrm{ref},v},
 \end{equation}
 
 \noindent donde:
@@ -1077,11 +1068,11 @@ de ocupación se calculan mediante
 
 \begin{align}
 D_{s,\mathrm{con},v}^{(M)}
-&=R_{s,\mathrm{con}}^{(M)}D_{\mathrm{ref},v},
+&=R_{s,\mathrm{con}}^{(M)} \cdot D_{\mathrm{ref},v},
 &&\text{arteriola hepática con \(\mu\mathrm{S}\)},
 \label{eq:dosis_microestructura_con_us}\\
 D_{s,\mathrm{sin},v}^{(M)}
-&=R_{s,\mathrm{sin}}^{(M)}D_{\mathrm{ref},v},
+&=R_{s,\mathrm{sin}}^{(M)} \cdot D_{\mathrm{ref},v},
 &&\text{arteriola hepática sin \(\mu\mathrm{S}\)}.
 \label{eq:dosis_microestructura_sin_us}
 \end{align}
@@ -1096,7 +1087,7 @@ microesferas. Por tanto, para cada microestructura se calcula la dosis
 
 \begin{equation}
 D_{s,\mathrm{con},v}^{(6/6)}
-=R_{s,\mathrm{con}}^{(6/6)}D_{\mathrm{ref},v}.
+=R_{s,\mathrm{con}}^{(6/6)} \cdot D_{\mathrm{ref},v}.
 \label{eq:dosis_ah_modelo_22}
 \end{equation}
 
@@ -1140,7 +1131,7 @@ condición sin microesferas en el modelo \(6/6\).
 El histograma acumulado normalizado se define como:
 
 \begin{equation}\label{eq:DVH_acumulativo}
-\text{DVH}_{\text{acum}}(D) = \frac{\sum_{k \mid D_k \ge D} \text{DVH}(D_k)}{\sum_k \text{DVH}(D_k)} \times 100
+\text{DVH}_{\text{acum}}(D) = \frac{\sum_{k \mid D_k \ge D} \text{DVH}(D_k)}{\sum_k \text{DVH}(D_k)} \cdot 100
 \end{equation}
 
 \noindent donde:
