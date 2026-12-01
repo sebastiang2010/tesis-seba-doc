@@ -264,6 +264,31 @@ Las figuras~\ref{fig:Espectro_a},~\ref{fig:Espectro_b},~\ref{fig:Espectro_c} y~\
   \caption{Distribuciones microdosimétricas \(y \cdot d(y)\) para los cuatro escenarios simulados.}\label{fig:Espectro_escenarios}
 \end{figure}
 
+\hlceleste{La Figura~\ref{fig:diferencia_espectral} compara los espectros de los cuatro escenarios. El panel (a) muestra que las cuatro curvas coinciden prácticamente en todo el rango. Para cuantificar esa coincidencia, el panel (b) representa la diferencia entre el mayor y el menor de los cuatro espectros en cada $y$, normalizada por el máximo global.}
+
+\begin{equation}
+\color{blue}
+\Delta(y) = 100\,\frac{\max_s F_s(y) - \min_s F_s(y)}{F_{\max,\mathrm{global}}}, \qquad F_s(y) = y \cdot d_s(y),
+\label{eq:diferencia_espectral}
+\end{equation}
+
+\hlceleste{donde $F_{\max,\mathrm{global}}$ es el máximo de $y \cdot d(y)$ sobre todos los escenarios y todas las $y$. Esa diferencia nunca supera $1.3~\%$ y su máximo ocurre en $y = 0.13~\mathrm{keV}/\mu\mathrm{m}$. Por encima de $1~\mathrm{keV}/\mu\mathrm{m}$ queda por debajo de $1~\%$. La diferencia se concentra en la cola de baja energía, donde $y \cdot d(y)$ es pequeño. Por eso, a la escala de la figura, los cuatro espectros resultan indistinguibles.}
+
+\begin{figure}[htbp]
+  \begin{subfigure}{0.5\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/comparacion_espectral_a.png}
+    \caption{Espectros promedio \(y \cdot d(y)\).}\label{fig:diferencia_espectral_a}
+  \end{subfigure}%
+  \hfill
+  \begin{subfigure}{0.5\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/comparacion_espectral_b.png}
+    \caption{Diferencia normalizada \(\Delta(y)\).}\label{fig:diferencia_espectral_b}
+  \end{subfigure}
+  \caption{Comparación de los espectros microdosimétricos de los cuatro escenarios.}\label{fig:diferencia_espectral}
+\end{figure}
+
 \hlceleste{Se determinó} el tiempo necesario para que la dosis en cada región alcanzara \(1~\mathrm{Gy}\), con el fin de comparar las distintas regiones del lobulillo hepático para una misma dosis absorbida normalizada, conservando en cada caso el efecto temporal asociado con la tasa de dosis.
 
 Para cada región \(r\) y escenario \(s\), se calculó de forma independiente el tiempo \(\tau_{r,s}\) necesario para alcanzar \(1~\mathrm{Gy}\). Con ese tiempo se evaluó el factor \(G(\tau_{r,s})\), que se sustituyó en la ecuación~\ref{eq:S} para obtener la sobrevida celular y se incorporó en la \gls{bed} mediante la ecuación~\ref{eq:BED}. \hlceleste{La Figura~\ref{fig:micro_g_tiempo_1gy} muestra que las diez regiones del escenario a alcanzan $1~\mathrm{Gy}$ antes de una hora, con valores de $G$ entre $0.89$ y $0.99$. En el escenario d, la región de menor tasa inicial tarda alrededor de $1.3\times10^{2}~\mathrm{h}$ en acumular la misma dosis. Durante ese intervalo, la reparación reduce a $0.037$ el factor que multiplica a $\beta D^2$ en el modelo de sobrevida.}
@@ -274,8 +299,8 @@ El procedimiento general empleado para obtener el factor \(G\) se describe en el
 % Los paneles a, b, c y d corresponden a las entradas 2, 1, 4 y 3 de la variable G.
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{imagenes/factor_g_tiempo_1gy.pdf}
-  \caption[Factor de Lea-Catcheside al alcanzar 1 Gy en las regiones del lobulillo]{Factor de Lea-Catcheside en función del tiempo de irradiación. Cada marcador indica el instante en que una región alcanza \(1~\mathrm{Gy}\) y el valor de \(G\) empleado para esa región. Los cuatro paneles comparten la misma curva, calculada con un semiperíodo físico de \(64.1~\mathrm{h}\) y un semiperíodo de reparación de \(1.5~\mathrm{h}\). El eje temporal es logarítmico. La línea discontinua indica \(G(\infty)=0.023\).}\label{fig:micro_g_tiempo_1gy}
+  \includegraphics[width=\linewidth]{imagenes/factor_g_tiempo_1gy.png}
+  \caption[Factor de Lea-Catcheside al alcanzar 1 Gy en las regiones del lobulillo]{Factor de Lea-Catcheside en función del tiempo de irradiación. Cada marcador indica el instante en que una región alcanza \(1~\mathrm{Gy}\) y el valor de \(G\) empleado para esa región. Los cuatro paneles comparten la misma curva, calculada con un semiperíodo físico de \(64.1~\mathrm{h}\) y un semiperíodo de reparación de \(1.5~\mathrm{h}\). El eje temporal es lineal. La línea discontinua indica \(G(\infty)=0.023\).}\label{fig:micro_g_tiempo_1gy}
 \end{figure}
 
 \hlceleste{Cuando la tasa disminuye por decaimiento físico, una región alcanza la dosis de referencia en un tiempo finito si $D_{\mathrm{ref}}<\dot{D}_r(0)/\lambda$, donde $\dot{D}_r(0)$ es su tasa inicial y $\lambda$ es la constante de decaimiento del $^{90}\mathrm{Y}$. Con las estimaciones centrales de las tasas, las diez regiones de cada escenario alcanzan $1~\mathrm{Gy}$. Al elevar la referencia a $30~\mathrm{Gy}$, la alcanzan diez regiones en el escenario a, cuatro en b, siete en c y tres en d.}

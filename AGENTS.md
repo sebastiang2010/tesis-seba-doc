@@ -187,7 +187,26 @@ por suposición.
 5. La regla aplica también a las propuestas de redacción, a las notas del registro
    de comentarios y a los informes de revisión.
 
-<!-- BEGIN opencode-rag -->
+## Figuras MATLAB
+
+1. Todas las figuras generadas desde MATLAB para la tesis deben usar el estilo
+   tipográfico uniforme de los scripts de referencia:
+
+   ```matlab
+   extraInputs = {'interpreter','latex','fontsize',14};
+   ```
+
+2. Aplicar `extraInputs{:}` como argumentos finales de `xlabel`, `ylabel` y
+   `title`, y `'Interpreter','latex','FontSize',14` en `legend`.
+3. Configurar los ticks con
+   `set(gca,'TickLabelInterpreter','latex','FontSize',14)`.
+4. Usar notación matemática LaTeX en los rótulos (`$y\cdot d(y)$`,
+   `$\Delta_{\max}$`, etc.).
+5. Evitar acentos con apóstrofo dentro de cadenas MATLAB: escribir `maxima` sin
+   tilde o usar `\acute{a}` solo si el intérprete lo acepta.
+6. Este estilo replica el de las figuras de referencia del análisis a 1 Gy
+   (`verifico_solo_caso_1_Gy.m`) y debe mantenerse en todas las figuras nuevas.
+
 ## Code Navigation
 
 OpenCodeRAG indexes this workspace.
