@@ -4,7 +4,7 @@
 % chktex-file 1
 \documentclass[a4paper,12pt,twoside,openright,final]{book}
 \def\compilingmain{}
-\newcommand{\versiondocumento}{16.5}
+\newcommand{\versiondocumento}{17.4}
 \newif\ifmostrarversion
 \mostrarversiontrue
 \input{preamble.tex}
@@ -56,8 +56,6 @@
 \begingroup
 \setlength{\emergencystretch}{8em}
 \hbadness=10000
-\let\hrefsinresaltado\href
-\renewcommand{\href}[2]{\hrefsinresaltado{#1}{\hlceleste{#2}}}
 \bibliographystyle{unsrturl}
 \bibliography{referencias/ref_v1}
 \endgroup

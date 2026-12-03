@@ -4,7 +4,7 @@
 % chktex-file 3 chktex-file 8 chktex-file 35
 \section{Descripción del sistema computacional 3Dosim}
 
-En este capítulo \hlceleste{se describe} la herramienta computacional 3Dosim, desarrollada para integrar imágenes médicas, segmentaciones anatómicas, transporte Monte Carlo y análisis dosimétrico en terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) en hígado.
+En este capítulo se describe la herramienta computacional 3Dosim, desarrollada para integrar imágenes médicas, segmentaciones anatómicas, transporte Monte Carlo y análisis dosimétrico en terapia con radiomicroesferas de \(^{90}\mathrm{Y}\) en hígado.
 
 La Figura~\ref{fig:lanzador} muestra la interfaz principal de 3Dosim. El lanzador permite al usuario seleccionar y ejecutar cada módulo de forma independiente, siguiendo la secuencia lógica del flujo de trabajo dosimétrico.
 
@@ -16,20 +16,20 @@ La Figura~\ref{fig:lanzador} muestra la interfaz principal de 3Dosim. El lanzado
 
 \subsection{Introducción}
 
-\hlceleste{La planificación de la terapia con radiomicroesferas de $^{90}\mathrm{Y}$ se ha organizado en abordajes de complejidad creciente: el modelo monocompartimental, que asigna una dosis media al volumen perfundido sin distinguir el tumor del parénquima y que las guías de práctica denominan dosimetría estándar~\cite{EANM}; el modelo particional, que distribuye la actividad entre compartimentos a partir de la relación tumor--tejido normal~\cite{EANM}; los métodos empíricos basados en la superficie corporal, hoy desplazados por la recomendación de los paneles de expertos~\cite{EANM}; y la dosimetría voxelizada, que estima la dosis en cada vóxel mediante la aproximación de depósito local, valores $S$ voxelizados con kernels de dosis o simulación Monte Carlo~\cite{sgouros2021icru}. El Capítulo~\ref{dosimetria} describe estos métodos y sus supuestos; aquí interesa qué información devuelve cada uno.}
+La planificación de la terapia con radiomicroesferas de $^{90}\mathrm{Y}$ se ha organizado en abordajes de complejidad creciente: el modelo monocompartimental, que asigna una dosis media al volumen perfundido sin distinguir el tumor del parénquima y que las guías de práctica denominan dosimetría estándar~\cite{EANM}; el modelo particional, que distribuye la actividad entre compartimentos a partir de la relación tumor--tejido normal~\cite{EANM}; los métodos empíricos basados en la superficie corporal, hoy desplazados por la recomendación de los paneles de expertos~\cite{EANM}; y la dosimetría voxelizada, que estima la dosis en cada vóxel mediante la aproximación de depósito local, valores $S$ voxelizados con kernels de dosis o simulación Monte Carlo~\cite{sgouros2021icru}. El Capítulo~\ref{dosimetria} describe estos métodos y sus supuestos; aquí interesa qué información devuelve cada uno.
 
-\hlceleste{En la literatura consultada, estos métodos se ofrecen como módulos independientes dentro de plataformas comerciales o de investigación~\cite{EANM}. No se documenta una herramienta que reúna en un mismo flujo de trabajo el procesamiento de imágenes, la segmentación anatómica, el transporte Monte Carlo, la evaluación de bioefectos y el análisis a escala de microestructuras hepáticas. La contribución de este trabajo es esa integración y no la formulación de un método de cálculo nuevo: 3Dosim articula métodos ya establecidos y permite contrastarlos sobre la misma anatomía del paciente.}
+Estos métodos se ofrecen como módulos independientes dentro de plataformas comerciales o de investigación~\cite{EANM}. No se documenta una herramienta que reúna en un mismo flujo de trabajo el procesamiento de imágenes, la segmentación anatómica, el transporte Monte Carlo, la evaluación de bioefectos y el análisis a escala de microestructuras hepáticas.
 
-Los capítulos anteriores establecieron la base dosimétrica necesaria para interpretar la terapia con radiomicroesferas. Las dosis medias regionales calculadas mediante el formalismo \gls{mird} permiten comparar la irradiación del tumor y del hígado no tumoral~\cite{mird_21}. Sin embargo, un mismo valor medio puede corresponder a distribuciones de dosis diferentes dentro de una región~\cite{sgouros2021icru}. Para caracterizar esa variación espacial, 3Dosim utiliza la distribución de actividad obtenida por \gls{pet} y simula el transporte de la radiación mediante Monte Carlo para estimar la dosis absorbida en cada vóxel. \hlceleste{Además del cálculo voxelizado, 3Dosim calcula la dosis media regional con el formalismo \gls{mird} sobre los mismos volúmenes segmentados.}
+Los capítulos anteriores establecieron la base dosimétrica necesaria para interpretar la terapia con radiomicroesferas. Las dosis medias en las regiones, calculadas mediante el formalismo \gls{mird}, permiten comparar la irradiación del tumor y del hígado no tumoral~\cite{mird_21}. Sin embargo, un mismo valor medio puede corresponder a distribuciones de dosis diferentes dentro de una región~\cite{sgouros2021icru}. Para caracterizar esa variación espacial, 3Dosim utiliza la distribución de actividad obtenida mediante \gls{pet} y simula el transporte de la radiación mediante Monte Carlo para estimar la dosis absorbida en cada vóxel. Además del cálculo voxelizado, 3Dosim calcula las dosis medias en las regiones con el formalismo \gls{mird} sobre los mismos volúmenes segmentados.
 
 Además, los estudios a escala microscópica muestran que la localización vascular y la distribución de las microesferas pueden modificar significativamente la deposición local de energía, incluso cuando la dosis media macroscópica es similar~\cite{manuel_aatn,Manu_Gulec,GULEC_ultimo}. Asimismo, la verificación postratamiento resulta necesaria, dado que la distribución real de las microesferas puede diferir de la estimada a partir de \(^{99\mathrm{m}}\mathrm{Tc}\)-\gls{maa} debido, entre otros factores, a cambios en la posición del catéter, la heterogeneidad vascular y el atrapamiento no uniforme~\cite{EANM,knesaurek2010quantitative,walrand2014low}. En este contexto, se desarrolló la herramienta computacional 3Dosim, que integra en un mismo flujo de trabajo la evaluación macrodosimétrica tridimensional basada en vóxeles y el análisis posterior de las microestructuras, permitiendo abordar de manera diferenciada pero complementaria las escalas macroscópica y microscópica de la dosimetría.
 
-\hlceleste{3Dosim se implementó} en MATLAB\textsuperscript{\textregistered}~\cite{MATLAB} \hlceleste{versión 9.14.0 (R2023a; The MathWorks Inc., Natick, MA, Estados Unidos), un entorno de cálculo propietario distribuido bajo licencia comercial,} para integrar el procesamiento de las imágenes del paciente con el cálculo de dosis por Monte Carlo. El sistema prepara la geometría anatómica y la distribución de \(^{90}\mathrm{Y}\) que se utilizan como entrada para \gls{mcnp}. Una vez finalizada la simulación, 3Dosim procesa la energía depositada en cada vóxel y representa la dosis absorbida sobre la anatomía del paciente. \hlceleste{El flujo de trabajo se organiza} en cuatro módulos:
+3Dosim se implementó en \glsunset{matlab}\gls{matlab}~\cite{MATLAB} versión 9.14.0 (R2023a; The MathWorks Inc., Natick, MA, Estados Unidos), un entorno de cálculo propietario distribuido bajo licencia comercial, para integrar el procesamiento de las imágenes del paciente con el cálculo de dosis por Monte Carlo. El sistema prepara la geometría anatómica y la distribución de \(^{90}\mathrm{Y}\) que se utilizan como entrada para Monte Carlo N-Particle (\gls{mcnp}). En esta tesis se utilizó la versión 6.3.0 de este código de transporte de radiación, desarrollado por Los Alamos National Laboratory (Los Alamos, Nuevo México, Estados Unidos). El código se distribuye bajo licencia a través del Radiation Safety Information Computational Center de Oak Ridge National Laboratory~\cite{Kulesza2022MCNP630}. Una vez finalizada la simulación, 3Dosim procesa la energía depositada en cada vóxel y representa la dosis absorbida sobre la anatomía del paciente. El flujo de trabajo se organiza en cuatro módulos:
 
 \begin{enumerate}
 \item \textbf{Procesamiento y adecuación de imágenes:} este módulo realiza el registro y el remuestreo de las imágenes médicas para que las distintas modalidades queden representadas en una misma grilla espacial. Este paso integra de forma coherente la información anatómica y funcional.
 
-\item \textbf{Segmentación y generación de archivos de entrada:} en esta etapa \hlceleste{se segmentan} las regiones macroscópicas de interés y \hlceleste{se prepara} el archivo de entrada para la simulación Monte Carlo. Dicho archivo incluye las propiedades del medio y las características de la fuente radiactiva necesarias para el cálculo dosimétrico.
+\item \textbf{Segmentación y generación de archivos de entrada:} en esta etapa se segmentan las regiones macroscópicas de interés y se prepara el archivo de entrada para la simulación Monte Carlo. Dicho archivo incluye las propiedades del medio y las características de la fuente radiactiva necesarias para el cálculo dosimétrico.
 
 \item \textbf{Evaluación macrodosimétrica:} este módulo calcula la distribución espacial de la dosis absorbida y genera los datos necesarios para el análisis dosimétrico del tratamiento.
 
@@ -44,11 +44,11 @@ La Figura~\ref{fig:Esquema_3dosim} muestra \comentariopdf{la organización estru
 \caption{Esquema de la herramienta 3Dosim.}\label{fig:Esquema_3dosim}
 \end{figure}
 
-\hlceleste{El objetivo de este capítulo es describir la arquitectura de 3Dosim, el flujo de información entre sus módulos y el alcance de cada etapa del cálculo, de modo que el procedimiento pueda reproducirse y que quede explícito qué magnitudes se obtienen en cada nivel de análisis. Las secciones siguientes describen el funcionamiento de cada módulo y su papel en la evaluación dosimétrica.}
+El objetivo de este capítulo es describir la arquitectura de 3Dosim, el flujo de información entre sus módulos y el alcance de cada etapa del cálculo. Las secciones siguientes describen el funcionamiento de cada módulo y su papel en la evaluación dosimétrica.
 
 \subsection{Procesamiento y adecuación de imágenes}
 
-La geometría voxelizada\footnote{Un vóxel es el elemento volumétrico mínimo de una estructura tridimensional digital, equivalente en \gls{d3} a un píxel en \gls{d2}. Sus dimensiones pueden ser diferentes en cada eje. El término vóxel proviene de \textit{volumetric pixel}; \hlceleste{el término píxel proviene de \textit{picture element}}.} y la distribución de la fuente en 3Dosim se generan a partir de imágenes de tomografía computada (\gls{ct}) y tomografía por emisión de positrones (\gls{pet}). Las imágenes de \gls{ct} definen la geometría del volumen de interés, mientras que las de \gls{pet} determinan la distribución espacial de la fuente radiactiva de \(^{90}\mathrm{Y}\). \hlceleste{En la implementación desarrollada, la \gls{pet} se adquiere después del tratamiento, de modo que la evaluación es retrospectiva; la \gls{spect}/\gls{ct} con $^{99\mathrm{m}}$Tc-\gls{maa} previa al tratamiento es la vía para una evaluación prospectiva~\cite{EANM}.}
+La geometría voxelizada\footnote{Un vóxel es el elemento volumétrico mínimo de una estructura tridimensional digital, equivalente en \gls{d3} a un píxel en \gls{d2}. Sus dimensiones pueden ser diferentes en cada eje. El término vóxel proviene de \textit{volumetric pixel}; el término píxel proviene de \textit{picture element}.} y la distribución de la fuente en 3Dosim se generan a partir de imágenes de tomografía computada (\gls{ct}) y tomografía por emisión de positrones (\gls{pet}). Las imágenes de \gls{ct} definen la geometría del volumen de interés, mientras que las de \gls{pet} determinan la distribución espacial de la fuente radiactiva de \(^{90}\mathrm{Y}\). En la implementación desarrollada, la imagen \gls{pet} se adquiere después del tratamiento, de modo que la evaluación es retrospectiva; la \gls{spect}/\gls{ct} con $^{99\mathrm{m}}$Tc-\gls{maa} previa al tratamiento es la vía para una evaluación prospectiva~\cite{EANM}.
 
 En la Figura~\ref{fig:PET/CT} se muestra un esquema de un equipo híbrido \gls{pet}/\gls{ct}, que combina ambas modalidades de imagen y permite adquirir imágenes anatómicas y funcionales en un mismo estudio.
 
@@ -57,19 +57,21 @@ Las imágenes obtenidas se almacenan en formato \glsfirst{dicom}, el estándar i
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1\linewidth]{imagenes/pet-ct.png}
-\caption[Esquema de un equipo híbrido \gls{pet}/\gls{ct}.]{Esquema de un equipo híbrido \gls{pet}/\gls{ct}. \hlceleste{Adaptado de la figura 3 de Townsend et al.~\cite{Townsend2003PETCT}.}}\label{fig:PET/CT}
+\caption[Esquema de un equipo híbrido \gls{pet}/\gls{ct}.]{Esquema de un equipo híbrido \gls{pet}/\gls{ct}. Adaptado de la figura 3 de Townsend et al.~\cite{Townsend2003PETCT}.}\label{fig:PET/CT}
 \end{figure}
 
-Aunque las imágenes de \gls{pet} y \gls{ct} se adquieren en el mismo equipo, la adquisición se realiza en posiciones distintas, como se observa en la Figura~\ref{fig:PET/CT}. Por esta razón, \hlceleste{se aplicó} un proceso de corregistro para alinear ambas modalidades de imagen. Este paso asegura que la información anatómica y funcional quede superpuesta de forma consistente.
-\hlceleste{En el caso preterapéutico debe considerarse, además, la limitación de correspondencia entre la distribución del trazador de planificación y la distribución terapéutica real de las radiomicroesferas~\cite{EANM,knesaurek2010quantitative}.}
+Aunque las imágenes de \gls{pet} y \gls{ct} se adquieren en el mismo equipo, la adquisición se realiza en posiciones distintas, como se observa en la Figura~\ref{fig:PET/CT}. Por esta razón, se aplicó un proceso de corregistro para alinear ambas modalidades de imagen. Este paso asegura que la información anatómica y funcional quede superpuesta de forma consistente.
+En el caso preterapéutico debe considerarse, además, la limitación de correspondencia entre la distribución del trazador de planificación y la distribución terapéutica real de las radiomicroesferas~\cite{EANM,knesaurek2010quantitative}.
 
 Además de corregistrar las imágenes, es necesario modificar la imagen \gls{pet} para ajustar sus dimensiones a las de la imagen \gls{ct}. Típicamente, las imágenes de \gls{ct} tienen un tamaño de \(512 \times 512 \times 171\) píxeles con un tamaño de vóxel de \(1 \times 1 \times 2\)~mm\(^3\), mientras que las imágenes \gls{pet} suelen tener un tamaño de \(200 \times 200 \times 171\) píxeles con un tamaño de vóxel de \(4 \times 4 \times 5\)~mm\(^3\).
 
 Si el equipo \gls{pet} está calibrado para cuantificar la actividad de \(^{90}\mathrm{Y}\) por unidad de volumen, los datos de cada vóxel pueden reescalarse para obtener la actividad expresada en becquereles (Bq).
 
-Para obtener una distribución de actividad que coincida con las dimensiones y el tamaño de vóxel de la imagen \gls{ct}, se aplican transformaciones afines e interpolación tridimensional por vecino más cercano, implementadas en \gls{matlab}~\cite{MATLAB}. Esta técnica asigna a cada punto de la imagen transformada el valor del vóxel más cercano en la imagen original y evita introducir valores intermedios durante el remuestreo.
+Para representar la distribución de actividad de la imagen \gls{pet} en una grilla con las mismas dimensiones y el mismo tamaño de vóxel que la imagen \gls{ct}, 3Dosim aplica una transformación afín y realiza un remuestreo tridimensional mediante el método del vecino más cercano (\textit{nearest neighbor}), implementado en \gls{matlab}~\cite{MATLAB}. A cada vóxel de la grilla de destino se le asigna el valor del vóxel de la imagen \gls{pet} cuyo centro se encuentra más próximo a la posición correspondiente.
 
-Dado que el remuestreo modifica el tamaño de los vóxeles de la imagen \gls{pet}, 3Dosim controla explícitamente las unidades de entrada de la imagen funcional. Los valores de actividad están originalmente definidos en los vóxeles de la imagen \gls{pet}. Cuando los datos se expresan como concentración de actividad, la actividad contenida en cada vóxel de \gls{pet} se determina a partir de dicha concentración y del volumen del vóxel correspondiente. Durante el remuestreo, la distribución de actividad definida originalmente en los vóxeles del \gls{pet} se representa en la grilla anatómica de destino establecida por la imagen de \gls{ct} del paciente, cuyos vóxeles pueden presentar dimensiones diferentes a las de la imagen \gls{pet}. \hlceleste{Como control de conservación se comparan la concentración de actividad ($\mathrm{Bq\cdot vol^{-1}}$) de cada región y la actividad total obtenida de integrarla sobre el volumen de interés, antes y después del remuestreo, con el objetivo de detectar posibles pérdidas asociadas al cambio de grilla.}
+Al copiar el valor de un único vóxel, el método conserva los valores seleccionados de la imagen \gls{pet} sin promediarlos con los de sus vecinos ni generar valores intermedios. El valor interpolado permanece constante mientras el vóxel más cercano sea el mismo y puede cambiar de forma abrupta al pasar al siguiente. Por ello, los bordes de las estructuras pueden presentar un aspecto escalonado en la imagen remuestreada.
+
+Dado que el remuestreo modifica el tamaño de los vóxeles de la imagen \gls{pet}, 3Dosim controla explícitamente las unidades de entrada de la imagen funcional. Los valores de actividad están originalmente definidos en los vóxeles de la imagen \gls{pet}. Cuando los datos se expresan como concentración de actividad, la actividad contenida en cada vóxel de \gls{pet} se determina a partir de dicha concentración y del volumen del vóxel correspondiente. Durante el remuestreo, la distribución de actividad definida originalmente en los vóxeles del \gls{pet} se representa en la grilla anatómica de destino establecida por la imagen de \gls{ct} del paciente, cuyos vóxeles pueden presentar dimensiones diferentes a las de la imagen \gls{pet}. Como control de conservación se comparan la concentración de actividad ($\mathrm{Bq\cdot vol^{-1}}$) de cada región y la actividad total obtenida de integrarla sobre el volumen de interés, antes y después del remuestreo, con el objetivo de detectar posibles pérdidas asociadas al cambio de grilla.
 
 El corregistro y el remuestreo permiten representar la distribución de actividad originalmente definida en los vóxeles de \gls{pet} sobre la grilla anatómica del paciente definida por la \gls{ct}. De este modo, los datos funcionales del \gls{pet} quedan asociados espacialmente con la anatomía correspondiente, utilizando una grilla común para las etapas posteriores del cálculo dosimétrico.
 
@@ -88,7 +90,7 @@ Toda la información relevante obtenida al finalizar cada módulo se guarda en u
 
 Para modelar la geometría del paciente en el código \gls{mcnp}, es necesario segmentar la anatomía en distintas regiones, tales como aire, pulmón, hueso, hígado no tumoral y tumor. Este módulo comienza cargando el archivo \texttt{paciente.mat}, que contiene las imágenes y la información necesaria para realizar la segmentación.
 
-La eliminación de la camilla y la segmentación automática de regiones como aire exterior, aire intraluminal, tejido blando, pulmones y hueso se realizan dentro de 3Dosim mediante rutinas implementadas en \gls{matlab}~\cite{MATLAB}. Estas rutinas combinan umbralización, binarización y operaciones morfológicas, como apertura y clausura, para refinar las regiones segmentadas, reducir el ruido y conectar componentes anatómicos. La detección de contornos identifica además los bordes de las estructuras presentes en la imagen.
+La eliminación de la camilla y la segmentación automática de regiones como aire exterior, aire intraluminal, tejido blando, pulmones y hueso se realizan dentro de 3Dosim mediante rutinas implementadas en \gls{matlab}~\cite{MATLAB}. Estas rutinas combinan binarización por umbralización, relleno de huecos, cierre morfológico, dilatación, detección de contornos y análisis de componentes conectados según su área y perímetro.
 
 En la Figura~\ref{fig:blando-pulmones} se muestra un corte transversal con la segmentación del aire exterior, el tejido blando y los pulmones, obtenida mediante el módulo Segmentación de la herramienta 3Dosim. En esta representación no se observa el tejido óseo, el cual es visible en la segmentación presentada posteriormente en la Figura~\ref{fig:higado-tumor}.
 
@@ -111,7 +113,7 @@ La Figura~\ref{fig:mitk} muestra el entorno de \gls{mitk} utilizado para segment
 \end{figure}
 
 
-Las segmentaciones del hígado y de los tumores, exportadas en formato \gls{nifti}, se incorporan a la segmentación general obtenida previamente en este módulo mediante un proceso de integración vóxel a vóxel. Para ello, \hlceleste{se cargan} las máscaras segmentadas del hígado y del tumor sobre la matriz de segmentaciones existente y \hlceleste{se combinan} mediante una operación de sustracción lógica. Esta integración se realiza dentro de la herramienta 3Dosim, lo que garantiza que todas las regiones anatómicas estén representadas de forma coherente en el modelo final. En la Figura~\ref{fig:higado-tumor} se muestra un corte transversal con la segmentación del hígado no tumoral y el tumor. En esta representación no se visualiza el hueso.
+Las segmentaciones del hígado y de los tumores, exportadas en formato \gls{nifti}, se incorporan a la segmentación general obtenida previamente en este módulo mediante un proceso de integración vóxel a vóxel. Para ello, se cargan las máscaras segmentadas del hígado y del tumor sobre la matriz de segmentaciones existente y se combinan mediante una operación de sustracción lógica. Esta integración se realiza dentro de la herramienta 3Dosim, lo que garantiza que todas las regiones anatómicas estén representadas de forma coherente en el modelo final. En la Figura~\ref{fig:higado-tumor} se muestra un corte transversal con la segmentación del hígado no tumoral y el tumor. En esta representación no se visualiza el hueso.
 
 \begin{figure}[htbp]
 \centering
@@ -129,9 +131,9 @@ El modelo geométrico de \gls{mcnp} se construye a partir de la imagen segmentad
 
 La composición elemental de los tejidos se basa en el Informe 44 de la \gls{icru}~\cite{ICRU44} y en la Publicación 110 de la \gls{icrp}~\cite{ICRP110}.
 
-\hlceleste{Con este criterio, la composición elemental se asigna por región anatómica y se mantiene uniforme dentro de cada una. Un abordaje alternativo, no implementado en esta versión, consiste en derivar la densidad y la composición de cada vóxel a partir de la información de la \gls{ct}, mediante curvas de calibración obtenidas con materiales equivalentes a tejido~\cite{ICRU44,sgouros2021icru}, lo que permitiría representar la heterogeneidad interna de un mismo tejido. Su incorporación se plantea como trabajo futuro.}
+Con este criterio, la composición elemental se asigna por región anatómica y se mantiene uniforme dentro de cada una. Un abordaje alternativo, no implementado en esta versión, consiste en derivar la densidad y la composición de cada vóxel a partir de la información de la \gls{ct}, mediante curvas de calibración obtenidas con materiales equivalentes a tejido~\cite{ICRU44,sgouros2021icru}, lo que permitiría representar la heterogeneidad interna de un mismo tejido.
 
-En la Figura~\ref{fig:geo_mcnp} se muestra un corte transversal de la geometría generada en \gls{mcnp}, donde \hlceleste{se observa} el tejido blando, el hígado no tumoral y el tumor.
+En la Figura~\ref{fig:geo_mcnp} se muestra un corte transversal de la geometría generada en \gls{mcnp}, donde se observa el tejido blando, el hígado no tumoral y el tumor.
 
 \begin{figure}[htbp]
 \centering
@@ -143,11 +145,11 @@ En la Figura~\ref{fig:geo_mcnp} se muestra un corte transversal de la geometría
 
 Una vez generada la geometría voxelizada, la fuente de \(^{90}\mathrm{Y}\) se define a partir de las imágenes \gls{pet} transformadas. Como estas poseen la misma resolución espacial que los vóxeles geométricos, la distribución de la fuente conserva su correspondencia con el modelo anatómico.
 
-\hlceleste{Se modeló} una única fuente distribuida espacialmente sobre los vóxeles de la imagen \gls{pet}. Cada vóxel constituye una región posible de muestreo de la fuente y, una vez seleccionado, la posición de emisión se distribuye uniformemente en su interior. La probabilidad de seleccionar cada vóxel se determina mediante el cociente \(A_{\text{voxel}} / A_{\text{total}}\), donde \(A_{\text{voxel}}\) representa la actividad contenida en ese vóxel y \(A_{\text{total}}\) corresponde a la actividad total presente en el hígado.
+Se modeló una única fuente distribuida espacialmente sobre los vóxeles de la imagen \gls{pet}. Cada vóxel constituye una región posible de muestreo de la fuente y, una vez seleccionado, la posición de emisión se distribuye uniformemente en su interior. La probabilidad de seleccionar cada vóxel se determina mediante el cociente \(A_{\text{voxel}} / A_{\text{total}}\), donde \(A_{\text{voxel}}\) representa la actividad contenida en ese vóxel y \(A_{\text{total}}\) corresponde a la actividad total presente en el hígado.
 
 Los espectros de emisión \(\beta^-\), así como los fotones monoenergéticos (rayos X y gamma), electrones monoenergéticos (por emisión Auger o conversión interna) y positrones generados por producción interna de pares, son tomados por 3Dosim del \glsfirst{nndc}, perteneciente al \textit{Brookhaven National Laboratory}~\cite{NNDC_ENSDF}.
 
-\hlceleste{En 3Dosim se utiliza el estimador de depósito de energía en malla superpuesta de tipo 3 de \gls{mcnp} ({\glsentryshort{tmesh}}). La malla se define de forma independiente de la geometría de transporte y, en este modelo, cada celda coincide con un vóxel del paciente. Con la opción predeterminada {\texttt{TOTAL}}, \gls{mcnp} calcula la energía media depositada en cada celda por unidad de volumen y por partícula fuente. El cálculo incluye, según los procesos que ocurran durante el transporte, la energía cedida durante el frenado de las partículas cargadas, la contribución del retroceso nuclear y la energía que el código asigna localmente a las partículas secundarias que se generan y no se transportan. El resultado se expresa en $\mathrm{MeV}\cdot\mathrm{cm}^{-3}$ por partícula fuente~\cite{Kulesza2022MCNP630}.}
+En 3Dosim se utiliza el estimador de depósito de energía en malla superpuesta de tipo 3 de \gls{mcnp} ({\glsentryshort{tmesh}}). La malla se define de forma independiente de la geometría de transporte y, en este modelo, cada celda coincide con un vóxel del paciente. Con la opción predeterminada {\texttt{TOTAL}}, \gls{mcnp} calcula la energía media depositada en cada celda por unidad de volumen y por partícula fuente. El cálculo incluye, según los procesos que ocurran durante el transporte, la energía cedida durante el frenado de las partículas cargadas, la contribución del retroceso nuclear y la energía que el código asigna localmente a las partículas secundarias que se generan y no se transportan. El resultado se expresa en $\mathrm{MeV}\cdot\mathrm{cm}^{-3}$ por partícula fuente~\cite{Kulesza2022MCNP630}.
 
 El cálculo de la dosis en la malla para electrones implica los siguientes pasos:
 
@@ -173,11 +175,9 @@ con
     \item \(\left(\frac{dE}{dx}\right)_i\): tasa de pérdida de energía del electrón (en \(\mathrm{MeV\cdot cm^{-1}}\)) en el material de la celda, que depende de la energía del electrón y de las propiedades del material.
 \end{itemize}
 
-El código \gls{mcnp} permite emplear tablas de poder de frenado con una mejor resolución de energía mediante el \gls{efac}~\cite{manuel_aatn}, que \hlceleste{se fijó} en 0.99. Esto garantiza una mayor precisión en los cálculos de deposición de energía.
+El código \gls{mcnp} permite emplear tablas de poder de frenado con una mejor resolución de energía mediante el \gls{efac}~\cite{manuel_aatn}, que se fijó en 0.99. Esto garantiza una mayor precisión en los cálculos de deposición de energía.
 
-Dado que la malla \gls{tmesh} es independiente de la geometría física definida en el código, una misma celda de la malla podría abarcar regiones con distintas composiciones y densidades. Por esta razón, los resultados se normalizan por unidad de volumen ($\mathrm{MeV\cdot cm^{-3}}$) por transformación nuclear ($\mathrm{Bq\cdot s}$), y la conversión posterior a dosis absorbida se realiza usando la densidad asignada a cada vóxel. En este modelo, cada celda de la malla se construye para coincidir con un vóxel de la segmentación y se asocia con un único tipo de tejido.
-
-El \gls{tmesh} reporta el error relativo en cada celda de la malla; por esta razón, para verificar la convergencia de los resultados \hlceleste{se seleccionaron} estimadores de dosis en vóxeles representativos de tumor e hígado no tumoral. Estos estimadores se asocian a indicadores estadísticos extendidos, como la \glsfirst{vov} y la \glsfirst{fom}, que permiten evaluar la convergencia de los resultados~\cite{mcnp}.
+El \gls{tmesh} reporta el error relativo en cada celda de la malla; por esta razón, para verificar la convergencia de los resultados se seleccionaron estimadores de dosis en vóxeles representativos de tumor e hígado no tumoral. Estos estimadores se asocian a indicadores estadísticos extendidos, como la \glsfirst{vov} y la \glsfirst{fom}, que permiten evaluar la convergencia de los resultados~\cite{mcnp}.
 
 Como resultado final, el módulo genera un archivo de texto con el \textit{input} para ejecutar el código Monte Carlo \gls{mcnp}.
 
@@ -187,9 +187,9 @@ Una vez ejecutado el código \gls{mcnp} y generado un número de historias sufic
 
 El análisis dosimétrico incorpora una región adicional de aproximadamente 1~cm alrededor del tumor, denominada región peritumoral. Esta región se obtiene mediante operaciones morfológicas sobre la segmentación original y funciona únicamente como volumen auxiliar de análisis; no modifica los materiales ni la configuración física del modelo. El módulo genera una visualización tridimensional del hígado no tumoral, la región peritumoral y el tumor.
 
-A partir de la distribución de actividad obtenida por \gls{pet}, \hlceleste{se generó} un histograma acumulado del número estimado de microesferas en las regiones consideradas. Para esta estimación, \hlceleste{se adoptó} una actividad nominal de \(50~\mathrm{Bq}\) por microesfera de resina y de \(2500~\mathrm{Bq}\) por microesfera de vidrio al tiempo de referencia~\cite{Cremonesi_2014}. Tanto la visualización tridimensional de las regiones como el histograma de microesferas se presentan aplicados al caso real en el Capítulo~\ref{ejemplo}.
+A partir de la distribución de actividad obtenida por \gls{pet}, se generó un histograma acumulado del número estimado de microesferas en las regiones consideradas. Para esta estimación, se adoptó una actividad nominal de \(50~\mathrm{Bq}\) por microesfera de resina y de \(2500~\mathrm{Bq}\) por microesfera de vidrio al tiempo de referencia~\cite{Cremonesi_2014}. Tanto la visualización tridimensional de las regiones como el histograma de microesferas se presentan aplicados al caso real en el Capítulo~\ref{ejemplo}.
 
-Luego, \hlceleste{se carga} el archivo \textit{mctal} generado por \gls{mcnp}, que contiene la información de los \textit{tallies}. Este archivo proporciona la distribución de energía depositada por unidad de volumen y por transformación nuclear (\(\mathrm{Bq\cdot s}\)), expresada en \(\mathrm{MeV\cdot cm^{-3}}\) en cada uno de los vóxeles.
+Luego, se carga el archivo \textit{mctal} generado por \gls{mcnp}, que contiene la información de los \textit{tallies}. Este archivo proporciona la distribución de energía depositada por unidad de volumen y por transformación nuclear (\(\mathrm{Bq\cdot s}\)), expresada en \(\mathrm{MeV\cdot cm^{-3}}\) en cada uno de los vóxeles.
 
 El número total de transformaciones nucleares (\(\mathrm{Bq\cdot s}\)), también denominado actividad integrada en el tiempo ($\widetilde{A}$), se obtiene mediante la integración directa de la ley de decaimiento radiactivo.
 
@@ -207,7 +207,7 @@ El número total de transformaciones nucleares (\(\mathrm{Bq\cdot s}\)), tambié
 
 Las curvas acumuladas de los \gls{dvh} se resumen mediante métricas dosis--volumen compatibles con la notación recomendada por la \gls{icru} para distribuciones no uniformes~\cite{ICRU83,sgouros2021icru}. En esta convención, \(D_x\) es la dosis absorbida que recibe al menos el \(x\)~\% del volumen evaluado; por ejemplo, \(D_{98}\) aproxima el mínimo, \(D_{50}\) corresponde a la mediana y \(D_2\) aproxima el máximo. A su vez, \(V_y\) es el porcentaje del volumen que recibe una dosis mayor o igual que \(y\), expresada en \(\mathrm{Gy}\). 3Dosim calcula estas magnitudes sobre el \gls{dvh} acumulado.
 
-También \hlceleste{se pueden obtener} curvas de isodosis, que representan contornos de igual valor de dosis sobre un plano de la imagen. Esta representación, incluida su superposición sobre la imagen \gls{ct}, se presenta aplicada al caso real en el Capítulo~\ref{ejemplo}.
+También se pueden obtener curvas de isodosis, que representan contornos de igual valor de dosis sobre un plano de la imagen. Esta representación, incluida su superposición sobre la imagen \gls{ct}, se presenta aplicada al caso real en el Capítulo~\ref{ejemplo}.
 
 \subsection{Modelado de bioefectos en la terapia con radiomicroesferas}
 
@@ -360,7 +360,7 @@ neto~\cite{Dale1989Repopulation,Konijnenberg2011}.
 
 La \gls{bed}, que incorpora el efecto de la tasa de
 dosis y la reparación celular, permite estimar el impacto biológico de la
-radiación sobre los tejidos mediante la relación~\hlceleste{\cite{Dale1985,Dale1986,Dale1989Repopulation,Konijnenberg2011}}
+radiación sobre los tejidos mediante la relación~\cite{Dale1985,Dale1986,Dale1989Repopulation,Konijnenberg2011}
 
 \begin{equation}\label{eq:BED1}
 \begin{split}
@@ -371,11 +371,11 @@ radiación sobre los tejidos mediante la relación~\hlceleste{\cite{Dale1985,Dal
 \end{split}
 \end{equation}
 
-\hlceleste{Para calcular la distribución espacial de la dosis biológicamente
+Para calcular la distribución espacial de la dosis biológicamente
 efectiva, se aplica la expresión anterior a cada vóxel del volumen analizado.
 El índice $i$ identifica cada vóxel. A partir de la dosis absorbida $D_i$ en
 ese vóxel, se calcula su dosis biológicamente efectiva $\mathrm{BED}_i$
-mediante la expresión}
+mediante la expresión
 
 \begin{equation}\label{eq:BED_D2}
 \mathrm{BED}_i=D_i \cdot \left(1+\frac{G(\tau) \cdot D_i}{\alpha/\beta} \right)
@@ -411,13 +411,13 @@ resume conjuntamente la heterogeneidad espacial y la cinética temporal del
 tratamiento. La magnitud se calcula considerando $N$ vóxeles del tumor o de una
 región de interés.
 
-\hlcyan{Para hacer explícita la equivalencia se adopta un modelo poblacional de
-Poisson. Sea} $N_{0,i}$ \hlcyan{el número inicial medio de células clonogénicas
-del vóxel} $i$ \hlcyan{y sea} $S_i$ \hlcyan{su fracción superviviente. Si el
-número} $n_i$ \hlcyan{de clonógenos supervivientes se modela mediante una
-variable de Poisson de media }$N_{0,i} \cdot S_i$\hlcyan{, la probabilidad de control
+Para hacer explícita la equivalencia se adopta un modelo poblacional de
+Poisson. Sea $N_{0,i}$ el número inicial medio de células clonogénicas
+del vóxel $i$ y sea $S_i$ su fracción superviviente. Si el
+número $n_i$ de clonógenos supervivientes se modela mediante una
+variable de Poisson de media $N_{0,i} \cdot S_i$, la probabilidad de control
 para la distribución heterogénea, bajo el supuesto de independencia
-condicional entre los recuentos de los distintos vóxeles, es}~\cite{sgouros2021icru,ODonoghue1999,Chiesa2015radioembolization}
+condicional entre los recuentos de los distintos vóxeles, es~\cite{sgouros2021icru,ODonoghue1999,Chiesa2015radioembolization}
 
 \begin{equation*}
 \mathrm{TCP}_{\mathrm{het}}
@@ -426,8 +426,8 @@ condicional entre los recuentos de los distintos vóxeles, es}~\cite{sgouros2021
 \tag{\thechapter.\arabic{equation}a}\label{eq:TCP_heterogenea}
 \end{equation*}
 
-\hlcyan{Para la irradiación uniforme equivalente, con}
-$N_0=\sum_{i=1}^{N}N_{0,i}$\hlcyan{, se obtiene}
+Para la irradiación uniforme equivalente, con
+$N_0=\sum_{i=1}^{N}N_{0,i}$, se obtiene
 
 \begin{equation*}
 \mathrm{TCP}_{\mathrm{EUD}}
@@ -435,8 +435,8 @@ $N_0=\sum_{i=1}^{N}N_{0,i}$\hlcyan{, se obtiene}
 \tag{\thechapter.\arabic{equation}b}\label{eq:TCP_EUD}
 \end{equation*}
 
-\hlcyan{Al imponer}
-$\mathrm{TCP}_{\mathrm{EUD}}=\mathrm{TCP}_{\mathrm{het}}$\hlcyan{, resulta}
+Al imponer
+$\mathrm{TCP}_{\mathrm{EUD}}=\mathrm{TCP}_{\mathrm{het}}$, resulta
 
 \begin{equation*}
 S_{\mathrm{EUD}}
@@ -448,21 +448,21 @@ f_i=\frac{N_{0,i}}{N_0},
 \tag{\thechapter.\arabic{equation}c}\label{eq:supervivencia_EUD_ponderada}
 \end{equation*}
 
-\hlcyan{Por tanto, la igualdad de las probabilidades de control equivale,
+Por tanto, la igualdad de las probabilidades de control equivale,
 dentro de este modelo, a conservar la fracción clonogénica superviviente
-ponderada. La forma empleada a continuación, con peso }$1/N$\hlcyan{,
+ponderada. La forma empleada a continuación, con peso $1/N$,
 corresponde al caso particular de vóxeles que representan la misma cantidad
 inicial de clonógenos; esto exige vóxeles de igual volumen y una densidad
 clonogénica uniforme. Si esas condiciones no se cumplen, debe conservarse la
-suma ponderada mediante }$f_i$\hlcyan{.}
+suma ponderada mediante $f_i$.
 
-\hlcyan{La independencia estadística no se considera una propiedad demostrada
+La independencia estadística no se considera una propiedad demostrada
 de los subvolúmenes del tumor del paciente. Es una hipótesis condicional de
 cálculo, una vez fijadas las dosis y los parámetros radiobiológicos, que
 excluye del modelo la migración celular, los efectos de vecindad, la
 señalización intercelular y otras interacciones entre vóxeles. Por ello, esta
 hipótesis debe declararse como una limitación del formalismo y no como una
-verificación experimental de independencia biológica.}
+verificación experimental de independencia biológica.
 
 \begin{equation}\label{eq:EUD1}
 \begin{split}
@@ -487,11 +487,11 @@ En paralelo, se define la \gls{eubed} como la dosis biológica efectiva que,
 distribuida de manera uniforme, produciría el mismo efecto biológico que la
 distribución real de dosis.
 
-Si \hlceleste{se asume} que la distribución de dosis absorbida en la región de interés está
+Si se asume que la distribución de dosis absorbida en la región de interés está
 descripta por la densidad de probabilidad $p_D(D)$ y la distribución de
 \gls{bed} resultante por $p_B(B)$, entonces $p_B(B) \cdot dB$ representa la fracción
 del volumen cuya dosis biológicamente efectiva está comprendida entre $B$ y
-$B+dB$. \hlceleste{Se denota} por $\mathcal{B}$ el soporte de esta distribución.
+$B+dB$. Aquí, $B$ representa un valor de \gls{bed}; $B_{\min}$ y $B_{\max}$ son los valores mínimo y máximo de \gls{bed} en la región de interés.
 
 La sobrevida celular puede expresarse como~\cite{ODonoghue1999}:
 
@@ -500,7 +500,7 @@ La sobrevida celular puede expresarse como~\cite{ODonoghue1999}:
 S
 &=\int_{0}^{\infty}p_D(D)\cdot
 e^{-\alpha \cdot D-\beta \cdot G(\tau) \cdot D^2+\gamma \cdot T} \cdot dD\\
-&=\int_{\mathcal{B}}p_B(B) \cdot e^{-\alpha \cdot B} \cdot dB,
+&=\int_{B_{\min}}^{B_{\max}}p_B(B) \cdot e^{-\alpha \cdot B} \cdot dB,
 \end{split}
 \end{equation}
 
@@ -510,7 +510,7 @@ y, en consecuencia, la \gls{eubed} queda:
 \begin{split}
 \mathrm{EUBED} &=-\frac{1}{\alpha} \cdot \ln(S)\\
      &=-\frac{1}{\alpha} \cdot \ln\!\left(
-        \int_{\mathcal{B}}p_B(B) \cdot e^{-\alpha \cdot B} \cdot dB
+        \int_{B_{\min}}^{B_{\max}}p_B(B) \cdot e^{-\alpha \cdot B} \cdot dB
         \right).
 \end{split}
 \end{equation}
@@ -1060,10 +1060,10 @@ D_{s,g,v}^{(M)}
 \item \(R_{s,g}^{(M)}\) es el factor de dosis relativa para la
 microestructura \(s\), la condición de ocupación \(g\) de la arteriola hepática
 y el modelo \(M\), definido en la ecuación~\ref{eq:definicion_R_microestructural}.
-\item \(D_{\mathrm{ref},v}\) es la dosis \hlceleste{promedio} en el lobulillo hepático\hlceleste{, en el vóxel $v$}.
+\item \(D_{\mathrm{ref},v}\) es la dosis promedio en el lobulillo hepático, en el vóxel $v$.
 \end{itemize}
 
-De forma explícita, las dosis \hlceleste{promedio} de cada microestructura para las dos condiciones
+De forma explícita, las dosis promedio de cada microestructura para las dos condiciones
 de ocupación se calculan mediante
 
 \begin{align}
@@ -1096,7 +1096,7 @@ modelo \(6/6\), indicado en la Tabla~\ref{tabla:factores_microestructurales}.
 El valor \(3.1\) corresponde únicamente a la arteriola hepática, no a las
 demás microestructuras.
 
-Para resumir la distribución resultante \hlceleste{se construye} un histograma diferencial y
+Para resumir la distribución resultante se construye un histograma diferencial y
 un histograma acumulado dosis--volumen para cada microestructura, ponderando la
 fracción de arteriolas cargadas y no cargadas del modelo adoptado, no una
 fracción determinada de forma única por la carga media del vóxel. El histograma diferencial se
@@ -1147,15 +1147,15 @@ La estimación de probabilidades de control tumoral o de complicación en tejido
 
 \subsection{Análisis de altas dosis}
 
-\hlceleste{El análisis de altas dosis no corresponde a un módulo de cálculo de 3Dosim, sino a una clave de lectura de sus resultados.} El marco conceptual de altas dosis proviene principalmente de la radioterapia de haz externo, en particular de la radioterapia corporal estereotáctica (\gls{sbrt}) y de la radiocirugía estereotáctica, donde se administran dosis elevadas por fracción con alta conformación geométrica. En ese contexto, la respuesta tumoral se interpreta como la combinación de daño directo al \gls{adn} y mecanismos indirectos asociados al microambiente, especialmente daño vascular, reducción de perfusión, hipoxia secundaria y activación inmunitaria~\cite{sbrt_altasdosis,Farhat2019vascular}. \hlceleste{Ese marco se incorpora aquí como referencia interpretativa, porque la terapia con radiomicroesferas carece de estudios de escalada de dosis comparables y los umbrales de la radioterapia estereotáctica no son trasladables de forma directa.}
+El análisis de altas dosis no corresponde a un módulo de cálculo de 3Dosim, sino a una clave de lectura de sus resultados. El marco conceptual de altas dosis proviene principalmente de la radioterapia de haz externo, en particular de la radioterapia corporal estereotáctica (\gls{sbrt}) y de la radiocirugía estereotáctica, donde se administran dosis elevadas por fracción con alta conformación geométrica. En ese contexto, la respuesta tumoral se interpreta como la combinación de daño directo al \gls{adn} y mecanismos indirectos asociados al microambiente, especialmente daño vascular, reducción de perfusión, hipoxia secundaria y activación inmunitaria~\cite{sbrt_altasdosis,Farhat2019vascular}. Ese marco se incorpora aquí como referencia interpretativa, porque la terapia con radiomicroesferas carece de estudios de escalada de dosis comparables y los umbrales de la radioterapia estereotáctica no son trasladables de forma directa.
 
 La evidencia experimental sobre altas dosis no establece un único blanco crítico universal. Algunos modelos señalan la contribución del endotelio tumoral y de la disrupción vascular, mientras que otros muestran que la radiosensibilización de la célula tumoral puede pesar más en el control local que el aumento aislado del daño endotelial~\cite{altas_dosis_3}. Esta discusión evita extrapolar directamente umbrales de \gls{sbrt} a la terapia con radiomicroesferas de \(^{90}\mathrm{Y}\), donde cambian la tasa de dosis, el tiempo de irradiación, la escala espacial de deposición y la distribución microvascular de la actividad.
 
-\hlceleste{Con ese alcance,} el análisis de altas dosis se incorpora como una lectura espacial complementaria de los resultados calculados por la herramienta, no como un modelo radiobiológico independiente. Las distribuciones voxelizadas, los \gls{dvh}, las curvas de isodosis y las magnitudes \gls{bed}, \gls{eud}, \gls{eubed} y \gls{eqdii} localizan subvolúmenes tumorales o peritumorales con dosis elevadas y los comparan con las regiones anatómicas segmentadas. En esta tesis, esta lectura se completa con la simulación microanatómica de la tríada portal realizada con \gls{phits}, porque allí se observan los gradientes locales más intensos de la terapia con radiomicroesferas.
+Con ese alcance, el análisis de altas dosis se incorpora como una lectura espacial complementaria de los resultados calculados por la herramienta, no como un modelo radiobiológico independiente. Las distribuciones voxelizadas, los \gls{dvh}, las curvas de isodosis y las magnitudes \gls{bed}, \gls{eud}, \gls{eubed} y \gls{eqdii} localizan subvolúmenes tumorales o peritumorales con dosis elevadas y los comparan con las regiones anatómicas segmentadas. En esta tesis, esta lectura se completa con la simulación microanatómica de la tríada portal realizada con \gls{phits}, porque allí se observan los gradientes locales más intensos de la terapia con radiomicroesferas.
 
 La simulación con \gls{phits} emplea una geometría lobulillar basada en el modelo de Gulec \textit{et al.}, con una vena central, seis tríadas portales en los vértices y microesferas de \(^{90}\mathrm{Y}\) retenidas en las arteriolas terminales del tracto portal~\cite{Manu_Gulec}. Se definieron regiones esféricas de análisis de \(1~\mu\mathrm{m}\) de diámetro y escenarios con una microesfera en cada tríada portal o con una única tríada cargada. Las condiciones con superficies reflectantes aproximan el aporte de lobulillos vecinos por irradiación cruzada; las condiciones sin esas superficies aíslan el aporte local.
 
-Los resultados obtenidos con \gls{phits}, presentados en la Figura~\ref{fig:altas_dosis_resultados_propios}, muestran que la dosis queda fuertemente concentrada alrededor de las tríadas portales que contienen microesferas. Al escalar esos resultados a la actividad de las microesferas y al decaimiento de \(^{90}\mathrm{Y}\), las dosis locales acumuladas superan ampliamente el orden de \(10~\mathrm{Gy}\) usado como referencia de dosis alta en \gls{sbrt}. El valor de aproximadamente \(4400~\mathrm{Gy}\) corresponde al \textbf{máximo local} de la distribución de dosis \hlceleste{obtenida en esta tesis, en el punto de la arteria hepática más próximo a la microesfera. Se trata del valor máximo del perfil espacial presentado en la} Figura~\ref{fig:alta_d2} \hlceleste{y no de un promedio sobre un volumen.} En cambio, los valores indicados en el recuadro de la figura corresponden a las \textbf{dosis medias} calculadas para cada microestructura: \(0.8362~\mathrm{Gy}\) en la arteria hepática, \(0.3527~\mathrm{Gy}\) en la vena porta y \(0.2533~\mathrm{Gy}\) en el conducto biliar. Por tanto, el máximo local y esos valores medios describen magnitudes espaciales diferentes y no deben interpretarse como resultados directamente equivalentes. La presencia del máximo local evidencia que la dosis promedio lobulillar no representa adecuadamente la exposición de las regiones vasculares inmediatamente cercanas a las microesferas. Esta comparación no significa que una fracción de \gls{sbrt} sea biológicamente equivalente a la irradiación prolongada de \(^{90}\mathrm{Y}\); su utilidad es mostrar que, a escala microscópica, la terapia con radiomicroesferas puede producir focos de dosis local muy superiores a los umbrales macroscópicos empleados para identificar dosis elevadas.
+Los resultados obtenidos con \gls{phits}, presentados en la Figura~\ref{fig:altas_dosis_resultados_propios}, muestran que la dosis queda fuertemente concentrada alrededor de las tríadas portales que contienen microesferas. Al escalar esos resultados a la actividad de las microesferas y al decaimiento de \(^{90}\mathrm{Y}\), las dosis locales acumuladas superan ampliamente el orden de \(10~\mathrm{Gy}\) usado como referencia de dosis alta en \gls{sbrt}. El valor de aproximadamente \(4400~\mathrm{Gy}\) corresponde al \textbf{máximo local} de la distribución de dosis obtenida en esta tesis, en el punto de la arteria hepática más próximo a la microesfera. Se trata del valor máximo del perfil espacial presentado en la Figura~\ref{fig:alta_d2} y no de un promedio sobre un volumen. En cambio, los valores indicados en el recuadro de la figura corresponden a las \textbf{dosis medias} calculadas para cada microestructura: \(0.8362~\mathrm{Gy}\) en la arteria hepática, \(0.3527~\mathrm{Gy}\) en la vena porta y \(0.2533~\mathrm{Gy}\) en el conducto biliar. Por tanto, el máximo local y esos valores medios describen magnitudes espaciales diferentes y no deben interpretarse como resultados directamente equivalentes. La presencia del máximo local evidencia que la dosis promedio lobulillar no representa adecuadamente la exposición de las regiones vasculares inmediatamente cercanas a las microesferas. Esta comparación no significa que una fracción de \gls{sbrt} sea biológicamente equivalente a la irradiación prolongada de \(^{90}\mathrm{Y}\); su utilidad es mostrar que, a escala microscópica, la terapia con radiomicroesferas puede producir focos de dosis local muy superiores a los umbrales macroscópicos empleados para identificar dosis elevadas.
 
 \begin{figure}[htbp]
     \centering
@@ -1170,7 +1170,7 @@ Los resultados obtenidos con \gls{phits}, presentados en la Figura~\ref{fig:alta
         \includegraphics[width=\linewidth]{imagenes/alta_d2_es.png}
         \caption{Detalle de la región próxima a la microesfera.}\label{fig:alta_d2}
     \end{subfigure}
-    \caption{Resultados del análisis de altas dosis. El valor de aproximadamente \(4400~\mathrm{Gy}\) corresponde al máximo local \hlceleste{del perfil espacial} en la zona más próxima a la microesfera. Los valores del recuadro son las dosis medias de las microestructuras: \(0.8362~\mathrm{Gy}\) en la arteria hepática, \(0.3527~\mathrm{Gy}\) en la vena porta y \(0.2533~\mathrm{Gy}\) en el conducto biliar.}\label{fig:altas_dosis_resultados_propios}
+    \caption{Resultados del análisis de altas dosis. El valor de aproximadamente \(4400~\mathrm{Gy}\) corresponde al máximo local del perfil espacial en la zona más próxima a la microesfera. Los valores del recuadro son las dosis medias de las microestructuras: \(0.8362~\mathrm{Gy}\) en la arteria hepática, \(0.3527~\mathrm{Gy}\) en la vena porta y \(0.2533~\mathrm{Gy}\) en el conducto biliar.}\label{fig:altas_dosis_resultados_propios}
 \end{figure}
 
 Como interpretación posible, una arteriola podría exhibir un comportamiento funcional análogo al de una estructura en serie: una lesión focal capaz de obstruir su luz podría reducir la perfusión de las regiones situadas aguas abajo~\cite{manuel_aatn}. Este planteamiento permite discutir la posible relevancia funcional de los máximos locales de dosis, pero no ha sido validado específicamente para arteriolas hepáticas irradiadas con \(^{90}\mathrm{Y}\). Por ello, no se adopta como una propiedad demostrada ni como una regla para estimar toxicidad. Su evaluación mediante métricas vasculares específicas y modelos de tolerancia para arteriolas irradiadas queda planteada como una línea de desarrollo futuro.
@@ -1187,8 +1187,8 @@ La herramienta 3Dosim integra en un mismo flujo de trabajo el procesamiento de i
 
 El módulo de bioefectos incorpora magnitudes derivadas del modelo lineal--cuadrático, como \gls{bed}, \gls{eud}, \gls{eubed} y \gls{eqdii}, y explicita los parámetros radiobiológicos utilizados y sus fuentes bibliográficas. De este modo analiza la heterogeneidad sin reducir el tratamiento a un único valor promedio.
 
-El módulo de microestructuras extiende la evaluación hacia escalas submilimétricas mediante factores de dosis relativa asociados a modelos geométricos del lobulillo hepático. \hlceleste{Las cinco estructuras consideradas pertenecen al lobulillo hepático normal, de modo que este análisis se dirige al tejido sano y no al tumor; la lesión se evalúa en la escala macroscópica, a partir de la segmentación y de los histogramas dosis--volumen.} Así, 3Dosim estudia cómo distintos escenarios de ocupación arteriolar pueden modificar la dosis absorbida en arteria hepática, vena porta, conducto biliar, parénquima y vena central, y completa la dosimetría macroscópica basada en imágenes.
+El módulo de microestructuras extiende la evaluación hacia escalas submilimétricas mediante factores de dosis relativa asociados a modelos geométricos del lobulillo hepático. Las cinco estructuras consideradas pertenecen al lobulillo hepático normal, de modo que este análisis se dirige al tejido sano y no al tumor; la lesión se evalúa en la escala macroscópica, a partir de la segmentación y de los histogramas dosis--volumen. Así, 3Dosim estudia cómo distintos escenarios de ocupación arteriolar pueden modificar la dosis absorbida en arteria hepática, vena porta, conducto biliar, parénquima y vena central, y completa la dosimetría macroscópica basada en imágenes.
 
-\hlceleste{En conjunto, la herramienta separa dos preguntas que la dosimetría clínica suele tratar como una sola. La dosis absorbida por vóxel responde qué distribución de dosis recibió el paciente, y con ella se prescribe la actividad, se evalúa la cobertura del tumor y se estima el riesgo para el parénquima. La dosimetría en microestructuras responde, en cambio, por qué el tejido sano tolera dosis medias que, distribuidas de otro modo, resultarían intolerables: las microesferas se alojan preferentemente en las tríadas portales, donde la dosis absorbida puede superar en más del doble la del parénquima circundante~\cite{Cremonesi_2014}, y esa heterogeneidad no queda representada por un valor medio regional. Ninguna de las dos preguntas se responde con la otra, y de ahí el interés de conservar ambas escalas dentro de una misma herramienta.}
+En conjunto, la herramienta separa dos preguntas que la dosimetría clínica suele tratar como una sola. La dosis absorbida por vóxel responde qué distribución de dosis recibió el paciente, y con ella se prescribe la actividad, se evalúa la cobertura del tumor y se estima el riesgo para el parénquima. La dosimetría en microestructuras responde, en cambio, por qué el tejido sano tolera dosis medias que, distribuidas de otro modo, resultarían intolerables: las microesferas se alojan preferentemente en las tríadas portales, donde la dosis absorbida puede superar en más del doble la del parénquima circundante~\cite{Cremonesi_2014}, y esa heterogeneidad no queda representada por un valor medio regional. Ninguna de las dos preguntas se responde con la otra, y de ahí el interés de conservar ambas escalas dentro de una misma herramienta.
 
-\hlceleste{Esa distinción es también la que da sentido a la implementación. La cadena de cálculo puede automatizarse, pero la interpretación de una distribución de dosis, la elección del modelo que corresponde a cada pregunta y la valoración de su alcance y de sus límites siguen siendo decisiones del especialista en física médica.}
+Esa distinción es también la que da sentido a la implementación. La cadena de cálculo puede automatizarse, pero la interpretación de una distribución de dosis, la elección del modelo que corresponde a cada pregunta y la valoración de su alcance y de sus límites siguen siendo decisiones del especialista en física médica.

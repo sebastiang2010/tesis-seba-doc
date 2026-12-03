@@ -174,7 +174,6 @@
 \definecolor{Pantone2395C}{cmyk}{0.23,0.96,0,0}
 \definecolor{PantonePurpleC}{cmyk}{0.36,0.89,0,0}
 \definecolor{Pantone213C}{cmyk}{0, 0.95, 0.09, 0}
-\definecolor{ChangeHighlightCyan}{RGB}{170,230,245}
 
 % Resaltado de texto. Se carga después de xcolor para que todos los nombres de
 % color estén definidos antes de usar \sethlcolor.
@@ -187,7 +186,7 @@
 \soulregister\gls7
 \soulregister\glsfirst7
 \sethlcolor{yellow}
-\newcommand{\hlceleste}[1]{{\sethlcolor{ChangeHighlightCyan}\hl{#1}}}
+\newcommand{\hlceleste}[1]{#1}
 \let\hlgreen\hlceleste
 \let\hlcyan\hlceleste
 \newcommand{\hlred}[1]{{\sethlcolor{red}\hl{#1}}}
