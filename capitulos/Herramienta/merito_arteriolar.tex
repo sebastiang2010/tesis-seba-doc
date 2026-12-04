@@ -1,0 +1,268 @@
+% !TeX root = ../../main.tex
+\subsection{Desarrollo preliminar de una magnitud de mérito radiobiológica basada en el daño microestructural hepático}
+\label{sec:merito_arteriolar}
+
+La metodología de la sección precedente permite estimar las dosis medias en las microestructuras hepáticas a partir de la dosis macroscópica y de las configuraciones de ocupación arteriolar. Estas dosis no determinan directamente la pérdida funcional del tejido. Dos lobulillos con la misma dosis media pueden diferir en la ocupación de los tractos portales y en la irradiación de sus componentes~\cite{Manu_Gulec,manuel_aatn}. A partir de esos antecedentes y del modelo hepático de Walrand \textit{et al.}~\cite{walrand2014hepatic}, se propone una magnitud de mérito exploratoria para estudiar complicaciones del hígado no tumoral, sin identificarla con la probabilidad clínica validada de una entidad específica. Primero se aísla el daño arteriolar para examinar la combinatoria; después se formula una extensión a la vénula portal, el conducto biliar, el parénquima y la vénula central. Esta extensión expresa hipótesis por investigar y no presupone su implementación computacional.
+
+\subsubsection{De la dosis de referencia a la respuesta de cada estructura}
+
+Para cada vóxel \(v\) del hígado no tumoral se dispone de la dosis de referencia \(D_{\mathrm{ref},v}\) y del escenario \(M(v)\), seleccionado por concentración de actividad según la Tabla~\ref{tabla:escenarios_modelos}. Sea \(s\in\{A,P,B,H,CV\}\) la arteriola hepática, la vénula portal, el conducto biliar, el parénquima hepatocelular o la vénula central, respectivamente. La condición \(g\in\{C,S\}\) indica presencia o ausencia de microesferas en la arteriola del tracto o de la capa correspondiente; las otras estructuras no alojan microesferas. Con los factores de la Tabla~\ref{tabla:factores_microestructurales}, definidos en la ecuación~\eqref{eq:R_dosis_estructura}, la dosis media estructural es
+\begin{equation}
+D_{s,g,v}=R_{s,g}^{M(v)}D_{\mathrm{ref},v}.
+\label{eq:merito_dosis}
+\end{equation}
+Los factores \(R\) se conservan sin renormalizarlos ni promediarlos entre condiciones. En el escenario \(6/6\) se emplean los factores tabulados para 22 microesferas por arteriola; la ocupación completa por sí sola no fija esa carga. La dosis media de una estructura tampoco determina la localización de la lesión en ella.
+
+Bajo actividad fija en el espacio, decaimiento exponencial de \(^{90}\mathrm{Y}\), reparación monoexponencial y ausencia de repoblación, el modelo lineal-cuadrático proporciona la \gls{bed} específica de cada estructura~\cite{Dale1996Tasa}:
+\begin{equation}
+\begin{aligned}
+B_{s,g,v}&=D_{s,g,v}\left(1+\frac{G_sD_{s,g,v}}{(\alpha/\beta)_s}\right),\\
+G_s&=\frac{\lambda}{\lambda+\mu_s}
+=\frac{\tau_{1/2,s}}{T_{1/2}+\tau_{1/2,s}},\\
+\lambda&=\frac{\ln 2}{T_{1/2}},\qquad
+\mu_s=\frac{\ln 2}{\tau_{1/2,s}}.
+\end{aligned}
+\label{eq:merito_bed}
+\end{equation}
+La expresión de \(G_s\) corresponde al límite de integración hasta el decaimiento completo de la actividad de la ecuación~\eqref{eq:G_inf}. \(B_s\) se expresa en Gy, pero no equivale a la dosis física \(D_s\): los parámetros ajustados sobre una escala no se transfieren a la otra sin una nueva calibración.
+
+Para un desenlace funcional definido en cada estructura, la familia log-logística propuesta relaciona su BED y la probabilidad de pérdida funcional:
+\begin{equation}
+p_s^{\mathrm{LL}}(B)=\frac{1}{1+(B_{50,s}/B)^{n_s}},\qquad
+p_s^{\mathrm{LL}}(0)=0.
+\label{eq:merito_sigmoide}
+\end{equation}
+El parámetro \(B_{50,s}\) es el punto medio de esa respuesta, y \(n_s\) determina su pendiente. Si \(\gamma_s=B_{50,s}p_s'(B_{50,s})\), entonces \(n_s=4\gamma_s\). Como alternativa, una logística clásica con el mismo punto medio y la misma pendiente local es
+\begin{equation}
+p_s^{\mathrm{L}}(B)=\frac{1}{1+\exp[-4\gamma_s(B/B_{50,s}-1)]}.
+\label{eq:merito_logistica}
+\end{equation}
+Ambas funciones dan \(0.5\) en \(B_{50,s}\), pero no coinciden globalmente: \(p_s^{\mathrm{L}}(0)=1/(1+\exp(4\gamma_s))>0\). Este valor no debe confundirse con toxicidad basal si se estudia únicamente lesión inducida por radiación. La forma log-logística se adopta como referencia para ese daño; una logística con origen nulo requeriría transformación y recalibración, sin imponerle una discontinuidad en cero. La comparación es matemática y no demuestra superioridad clínica.
+
+En el caso arteriolar se define la pérdida persistente de irrigación como desenlace de trabajo, y \(p_{g,v}=p_A^{\mathrm{LL}}(B_{A,g,v})\). La condición \(S\) puede recibir dosis por fuentes próximas y no implica \(p_{S,v}=0\). Los parámetros arteriolares de la Tabla~\ref{tab:merito_params} son supuestos nominales; los de las demás estructuras permanecen sin determinar. La Figura~\ref{fig:merito_respuestas} compara las dos familias con igual punto medio y pendiente.
+
+\begin{table}[htbp]
+\centering
+\caption{Parámetros de las respuestas estructurales. Los valores arteriolares son hipótesis nominales, no estimaciones experimentales. Los parámetros de las otras estructuras requieren definición de desenlace y calibración independientes.}
+\label{tab:merito_params}
+\begin{tabular}{lll}\toprule
+Estructura & Parámetros de respuesta & Estado\\ \midrule
+\(^{90}\mathrm{Y}\) & \(T_{1/2}=64.2~\mathrm{h}\) & Constante física\\
+Arteriola \(A\) & \(\tau_{1/2,A}=2.5~\mathrm{h}\), \((\alpha/\beta)_A=3~\mathrm{Gy}\) & Hipótesis\\
+Arteriola \(A\) & \(B_{50,A}=60~\mathrm{Gy}\), \(n_A=3\) & Hipótesis\\
+Vénula portal \(P\) & \(\tau_{1/2,P},(\alpha/\beta)_P,B_{50,P},n_P\) & Por determinar\\
+Conducto biliar \(B\) & \(\tau_{1/2,B},(\alpha/\beta)_B,B_{50,B},n_B\) & Por determinar\\
+Parénquima \(H\) & \(\tau_{1/2,H},(\alpha/\beta)_H,B_{50,H},n_H\) & Por determinar\\
+Vénula central \(CV\) & \(\tau_{1/2,CV},(\alpha/\beta)_{CV},B_{50,CV},n_{CV}\) & Por determinar\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{imagenes/ntcp_comparacion_respuestas.pdf}
+\caption{Comparación teórica entre las familias log-logística y logística clásica. En (a) se representa el daño arteriolar con \(B_{50,A}=60~\mathrm{Gy}\) y \(n_A=3\); en (b), la respuesta de órgano con \(\theta=0.4\) y \(4\gamma_H=8.29\). En cada panel las funciones comparten punto medio y pendiente local, pero difieren en el origen. Los parámetros son nominales y las curvas no representan datos de pacientes.}
+\label{fig:merito_respuestas}
+\end{figure}
+
+\subsubsection{Ocupación geométrica y distribución del número de arteriolas dañadas}
+
+El hexágono lobulillar idealizado tiene seis posiciones portales periféricas. Cada vértice pertenece a tres lobulillos vecinos. Por eso, para estimar la carga media de microesferas se contabilizan \(6/3=2\) arteriolas equivalentes por lobulillo, mientras que para estudiar la irrigación de un lobulillo concreto se examinan sus seis posiciones (Figura~\ref{fig:merito_geometria}). En el escenario \(M\), \(h_{M,j}\) es la fracción de lobulillos con exactamente \(j\) arteriolas ocupadas. Los pesos son no negativos y suman uno.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{imagenes/ntcp_geometria.pdf}
+\caption{Recuento de posiciones portales en los cuatro escenarios. Los círculos rellenos indican ocupación. En el escenario \(1/12\), un solo tracto ocupado aporta una incidencia a cada uno de los tres lobulillos vecinos. En \(6/16\), la capa sin fuentes contiene lobulillos con \(j=0\), y la capa con fuentes contiene lobulillos con \(j=4\) o \(j=6\). Los hexágonos ilustran el número de posiciones ocupadas que interviene en el cálculo. Esquema propio a partir de Sztejnberg y Gulec~\cite{manuel_aatn}.}
+\label{fig:merito_geometria}
+\end{figure}
+
+En la geometría periódica \(1/12\), el tracto 8 es común a los lobulillos \(d\), \(f\) y \(g\) de la Figura~1(i) de Sztejnberg y Gulec~\cite{manuel_aatn}. De seis lobulillos equivalentes, tres tienen una arteriola ocupada y tres carecen de ella. En el escenario \(6/16\), la Figura~1(ii) y la Tabla~2 de la publicación distinguen una capa con fuentes y una intermedia sin fuentes. En la primera se reconstruye un lobulillo equivalente con seis posiciones ocupadas y tres con cuatro. Si las dos capas aportan igual volumen, la mitad de los lobulillos corresponde a la capa sin fuentes. Estos pesos se deducen de la periodicidad propuesta. Las Tablas~1 y~2 del trabajo original informan dosis relativas en posiciones concretas. La reconstrucción de pesos debe corroborarse con la periodicidad longitudinal y los espesores de los archivos originales de transporte.
+
+\begin{table}[htbp]
+\centering
+\caption{Pesos geométricos y comprobación de la ocupación. \(L\) es el número de lobulillos equivalentes, \(I\) el número de incidencias arteriolares contadas desde los lobulillos y \(U\) el de tractos distintos. El subíndice \(C\) indica ocupación. Para \(3/6\) y \(6/6\) se eligen seis lobulillos equivalentes como unidad de comparación.}
+\label{tab:merito_geom}
+\begin{tabular}{llrrrrrr}\toprule
+\(M\)&Pesos distintos de cero&\(L\)&\(I\)&\(U\)&\(I_C\)&\(U_C\)&\(q_M\)\\ \midrule
+\(1/12\)&\(h_0=1/2,\ h_1=1/2\)&6&36&12&3&1&\(1/12\)\\
+\(6/16\)&\(h_0=1/2,\ h_4=3/8,\ h_6=1/8\)&8&48&16&18&6&\(6/16\)\\
+\(3/6\)&\(h_3=1\)&6&36&12&18&6&\(3/6\)\\
+\(6/6\)&\(h_6=1\)&6&36&12&36&12&\(6/6\)\\ \bottomrule
+\end{tabular}
+\end{table}
+
+La fracción ocupada se obtiene como \(q_M=\sum_{j=0}^6 jh_{M,j}/6=U_C/U\). La concordancia de la Tabla~\ref{tab:merito_geom} comprueba el recuento global, pero no identifica de manera única la disposición espacial ni establece representatividad clínica. Para explorar el espesor relativo de las capas en \(6/16\), sea \(w\) la fracción volumétrica de la capa con fuentes. Entonces \(h_0=1-w,\ h_4=3w/4,\ h_6=w/4\), y la ocupación global es \(q_M=3w/4\). El valor nominal \(w=1/2\) recupera la fracción \(6/16\). Al variar \(w\) cambia la ocupación efectiva: esos casos no son ya el escenario exacto \(6/16\), y mantener sus factores \(R\) sin recalcularlos es otra aproximación. También debe confirmarse el espesor real de las capas.
+
+En un vóxel dado, sea \(X_\ell=1\) si se pierde la función de la arteriola \(\ell\) y \(X_\ell=0\) si se conserva. El número de arteriolas dañadas es \(K=\sum_{\ell=1}^6 X_\ell\). Condicionados a la dosis y a la configuración de ocupación, se suponen independientes los seis sucesos, con \(P(X_\ell=1)=p_\ell\). Las \(2^6=64\) configuraciones posibles se reparten como se muestra en la Tabla~\ref{tab:merito_estados}. Para probabilidades individuales iguales a \(p\), cada estado con \(k\) daños tiene probabilidad \(p^k(1-p)^{6-k}\), y el número de esos estados da el coeficiente binomial. Si las probabilidades difieren, los estados con igual \(k\) pueden tener distintos pesos. La distribución resultante es Poisson-binomial:
+\begin{equation}
+P(K=k)=\sum_{\substack{U\subseteq\{1,\ldots,6\}\\ |U|=k}}
+\prod_{\ell\in U}p_\ell\prod_{\ell\notin U}(1-p_\ell).
+\label{eq:merito_pb}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Número de configuraciones de daño de seis arteriolas para cada \(k\), antes de asignarles probabilidades.}
+\label{tab:merito_estados}
+\begin{tabular}{lrrrrrrr}\toprule
+Arteriolas dañadas, \(k\)&0&1&2&3&4&5&6\\
+Configuraciones, \(\binom{6}{k}\)&1&6&15&20&15&6&1\\ \bottomrule
+\end{tabular}
+\end{table}
+
+Para evaluar la ecuación~\eqref{eq:merito_pb} basta multiplicar los polinomios \(1-p_\ell+p_\ell z\) y extraer el coeficiente de \(z^k\). Cada multiplicación corresponde a una convolución y agrega una arteriola sin enumerar nuevamente los estados. Escribiendo \(A_C=1-p_C+p_C z\) y \(A_S=1-p_S+p_S z\), y omitiendo el índice del vóxel, la función generadora condicionada a \(j\) es \(F_j(z)=A_C^j A_S^{6-j}\). En esa configuración, \(K\) es la suma de dos variables binomiales independientes, una para cada grupo. La probabilidad de \(k\) daños es
+\begin{equation}
+P(K=k\mid j)=\sum_{a=\max(0,k-6+j)}^{\min(j,k)}
+\binom ja p_C^a(1-p_C)^{j-a}
+\binom{6-j}{k-a}p_S^{k-a}(1-p_S)^{6-j-k+a}.
+\label{eq:merito_cond}
+\end{equation}
+Aquí \(a\) cuenta las arteriolas dañadas entre las ocupadas. Se utiliza la dosis media de cada grupo, tanto entre arteriolas de la misma condición como dentro de cada una. El azar representa el daño individual condicionado a esas dosis. La proporción de cada configuración de ocupación ya está fijada por la geometría.
+
+Al ponderar las configuraciones se obtiene \(F_M(z)=\sum_j h_{M,j}F_j(z)\). Para los cuatro escenarios nominales de la Tabla~\ref{tab:merito_geom}, las expresiones son
+\begin{equation}
+\begin{aligned}
+F_{1/12}&=\tfrac12 A_S^6+\tfrac12 A_CA_S^5, &
+F_{6/16}&=\tfrac12 A_S^6+\tfrac38 A_C^4A_S^2+\tfrac18 A_C^6,\\
+F_{3/6}&=A_C^3A_S^3, &
+F_{6/6}&=A_C^6 .
+\end{aligned}
+\label{eq:merito_gen}
+\end{equation}
+Para la generalización con \(w\), los tres coeficientes de \(F_{6/16}\) pasan a ser \(1-w,\ 3w/4,\ w/4\), respectivamente.
+
+\subsubsection{Modelo base de pérdida funcional arteriolar}
+
+Sea \(r\) el número mínimo de arteriolas dañadas que se considera suficiente para que el lobulillo pierda su función por este mecanismo. Para cada \(r=1,\ldots,6\) y vóxel \(v\), la probabilidad se calcula mediante la cola de la distribución anterior:
+\begin{equation}
+P_{\mathrm{lob},v}^{A}(r)=P(K_v\ge r)=
+\sum_{j=0}^6 h_{M(v),j}\sum_{k=r}^6 P(K_v=k\mid j).
+\label{eq:merito_lob}
+\end{equation}
+Con \(r=1\) basta una arteriola dañada. Con \(r=6\) la pérdida requiere daño en las seis. Los valores intermedios permiten estudiar diferentes grados de compensación vascular; ninguno es un umbral fisiológico validado. La función arteriolar no equivale a la de una tríada completa. Walrand \textit{et al.} consideraron suficiente la preservación de una tríada para posibilitar la recuperación del lobulillo, y señalaron que esa simplificación requería investigar el estado de las otras cinco~\cite{walrand2014hepatic}.
+
+Para el conjunto \(\Omega_H\) de vóxeles del hígado no tumoral, con volúmenes \(V_v\), una densidad uniforme de unidades lobulillares da la siguiente fracción esperada de lobulillos dañados:
+\begin{equation}
+T_f=\frac{\sum_{v\in\Omega_H}V_v P_{\mathrm{lob},v}}
+{\sum_{v\in\Omega_H}V_v}.
+\label{eq:merito_tf}
+\end{equation}
+La suma combina simultáneamente las dosis locales y los escenarios asignados a cada vóxel, sin identificar un vóxel con un único lobulillo. Los vóxeles de dosis nula permanecen en el denominador. Una actividad local nula puede coexistir con dosis procedente de vóxeles vecinos. Para el volumen sin escenario asignado, una cota inferior toma \(P_{\mathrm{lob},v}=0\) y una superior toma \(P_{\mathrm{lob},v}=1\), manteniendo ese volumen en ambos denominadores. Como sensibilidad al fuego cruzado puede considerarse que las seis posiciones carecen de microesferas y usar \(R_A=1\) con la dosis local. Este factor neutro es un supuesto adicional. En un estudio de escalado también debe indicarse si solo se multiplica la dosis con \(M(v)\) fijo o si se modifica la actividad y se vuelve a clasificar cada vóxel.
+
+En el modelo base, \(P_{\mathrm{lob},v}=P_{\mathrm{lob},v}^{A}(r)\); la extensión que sigue define otra probabilidad. La expresión supone densidad uniforme de lobulillos funcionales; si esta varía, la ponderación deberá basarse en el número de unidades funcionales. La compartición de tractos introduce dependencia entre lobulillos vecinos. Si \(Y_i\) indica la pérdida funcional de la unidad \(i\), entonces \(\mathrm{E}[\sum_iY_i/N]=\sum_iP(Y_i=1)/N\) por linealidad de la esperanza. Por ello, la ecuación~\eqref{eq:merito_tf} sigue dando la media, aunque la correlación modifica potencialmente su varianza, la extensión espacial del daño y la probabilidad de superar una fracción crítica.
+
+\subsubsection{Extensión propuesta a las estructuras del lobulillo}
+
+La tríada portal reúne arteriola, vénula portal y conducto biliar. La primera aporta irrigación arterial, la segunda aporta flujo portal y el tercero participa en el drenaje biliar. Una lesión de cualquiera de ellos puede tener consecuencias distintas para el lobulillo; no se les asigna un desenlace ni una respuesta comunes. La importancia del componente portal en radioembolización y la posibilidad de compromiso centrolobulillar en irradiación externa motivan estudiar ambos territorios, sin considerarlos mecanismos exclusivos ni transferir sus parámetros entre modalidades~\cite{Manu_Gulec,manuel_aatn,walrand2014hepatic}.
+
+Sea \(E_{s,i}\) el evento de pérdida funcional del componente \(s\in\{A,P,B\}\) en el tracto periférico \(i\). Como primera hipótesis serial, el tracto falla si pierde función cualquiera de esos componentes:
+\begin{equation}
+E_{TP,i}=E_{A,i}\cup E_{P,i}\cup E_{B,i},\qquad
+q_{TP,g,v}=1-(1-p_{A,g,v})(1-p_{P,g,v})(1-p_{B,g,v}).
+\label{eq:merito_triadas}
+\end{equation}
+La segunda igualdad exige independencia condicional entre los tres eventos, dada la dosis y la configuración. No se deduce de su proximidad, pues comparten irradiación y fisiología. Sin conocer las dependencias, la probabilidad de falla del tracto cumple
+\begin{equation}
+\max(p_A,p_P,p_B)\leq q_{TP}\leq
+\min(1,p_A+p_P+p_B).
+\label{eq:merito_cotas_tp}
+\end{equation}
+Estas cotas evitan sumar las tres probabilidades como si los eventos fueran disjuntos. La regla serial y la propia definición de pérdida funcional del tracto requieren contrastarse experimentalmente. En particular, una lesión reversible o parcial de un conducto o una vénula no implica necesariamente falla completa de la tríada.
+
+Condicionalmente a una configuración con \(j\) arteriolas ocupadas, y suponiendo además independencia entre los seis tractos, se reemplazan \(p_C,p_S\) de la combinatoria arteriolar por \(q_{TP,C},q_{TP,S}\):
+\begin{equation}
+\begin{aligned}
+F_{TP,j,v}(z)&=(1-q_{TP,C,v}+q_{TP,C,v}z)^j
+(1-q_{TP,S,v}+q_{TP,S,v}z)^{6-j},\\
+P_{TP,v}(r_{TP}\mid j)&=\sum_{k=r_{TP}}^6[z^k]F_{TP,j,v}(z),
+\qquad r_{TP}=1,\ldots,6.
+\end{aligned}
+\label{eq:merito_tp_gen}
+\end{equation}
+Aquí \(K_{TP}\) cuenta tractos dañados y \(r_{TP}\) fija el criterio de pérdida funcional por este mecanismo. No tiene por qué coincidir con el umbral arteriolar \(r\). La ocupación sigue siendo determinista: el azar de la ecuación~\eqref{eq:merito_tp_gen} corresponde a las respuestas funcionales, no a una nueva selección de tractos.
+
+El parénquima hepatocelular y la vénula central se representan como subsistemas lobulillares propios, no como seis tractos periféricos adicionales. Para cada configuración \(m\), sean \(p_{H,v\mid m}=p_H^{\mathrm{LL}}(B_{H,v\mid m})\) y \(p_{CV,v\mid m}=p_{CV}^{\mathrm{LL}}(B_{CV,v\mid m})\) sus probabilidades de pérdida funcional, con parámetros específicos todavía desconocidos. Para el parénquima deberá investigarse cómo la dosis media se relaciona con la fracción de hepatocitos funcionales, la perfusión, la reserva y la regeneración. Para la vénula central deberán estudiarse lesión endotelial, obstrucción del drenaje y mecanismos sinusoidales; su inclusión permite examinar el compromiso centrolobulillar asociado a la \gls{rild}, sin extrapolar automáticamente sus parámetros a la radioembolización~\cite{Manu_Gulec,manuel_aatn}. Ninguna de estas probabilidades se obtiene de la función de falla lobulillar de Walrand \textit{et al.}
+
+El índice \(m\) conserva la capa y la ocupación cuando ambas afectan las dosis. En \(6/16\), los lobulillos de la capa central con \(j=4\) o \(j=6\) emplean nominalmente \(R_H=1.2\) y \(R_{CV}=1.1\); los de la capa intermedia con \(j=0\), \(R_H=R_{CV}=0.8\), según la Tabla~\ref{tabla:factores_microestructurales}. No se reemplazan esas condiciones por el cociente \(j/6\). Los factores del parénquima y de la vénula central coinciden entre condiciones en \(1/12\) y \(3/6\); en otros escenarios podrían requerirse configuraciones más detalladas que el simple índice \(j\).
+
+Sea \(E_{TP}\) la pérdida funcional lobulillar por el criterio de tractos y \(E_H,E_{CV}\) las pérdidas de los otros dos subsistemas. Como hipótesis inicial de unión serial y de independencia condicional entre ellos,
+\begin{equation}
+\begin{aligned}
+E_{\mathrm{lob}}&=E_{TP}\cup E_H\cup E_{CV},\\
+P_{\mathrm{lob},v}^{\mathrm{multi}}(r_{TP}\mid m)
+&=1-[1-P_{TP,v}(r_{TP}\mid m)]
+(1-p_{H,v\mid m})(1-p_{CV,v\mid m}),\\
+P_{\mathrm{lob},v}^{\mathrm{multi}}(r_{TP})
+&=\sum_m h_{M(v),m}P_{\mathrm{lob},v}^{\mathrm{multi}}(r_{TP}\mid m).
+\end{aligned}
+\label{eq:merito_multi}
+\end{equation}
+Primero se combinan los mecanismos dentro de cada configuración y luego se ponderan las configuraciones geométricas. Multiplicar probabilidades marginales ya promediadas perdería la dependencia común de la capa y la ocupación. Sin independencia entre subsistemas, la probabilidad de la unión queda entre el máximo de las tres probabilidades individuales y el mínimo de 1 y su suma, condicionalmente a \(m\). La fisiología compartida, la compensación y la reversibilidad hacen indispensable examinar otras reglas funcionales. El modelo base se recupera al tomar \(p_P=p_B=p_H=p_{CV}=0\) y \(r_{TP}=r\). Esta formulación multiestructural es una propuesta matemática y no un cálculo ya implementado o validado.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{imagenes/ntcp_esquema_multiestructural.pdf}
+\caption{Esquema de la magnitud de mérito exploratoria. Las dosis de cada estructura alimentan respuestas específicas; los daños de arteriola, vénula portal y conducto biliar se combinan primero en cada tracto. La rama arteriolar aislada permite comprobar la combinatoria. La unión condicional con parénquima y vénula central, la mezcla geométrica, la fracción \(T_f\) y la función de órgano forman una extensión teórica, sin parámetros ni validación clínica para las estructuras adicionales. Elaboración propia.}
+\label{fig:merito_multiestructura}
+\end{figure}
+
+\subsubsection{Respuesta del órgano y alcance de su interpretación}
+
+La integración~\eqref{eq:merito_tf} puede aplicarse tanto al modelo base como a la extensión multiestructural, usando en cada caso su propia \(P_{\mathrm{lob},v}\). La función de órgano constituye un nivel distinto de la combinatoria. Se propone la familia log-logística
+\begin{equation}
+N_{\mathrm{LL}}(T_f;\theta,\gamma_H)
+=\frac{1}{1+(\theta/T_f)^{4\gamma_H}},\qquad
+N_{\mathrm{LL}}(0;\theta,\gamma_H)=0,
+\label{eq:merito_organo}
+\end{equation}
+con \(0<\theta<1\), \(\gamma_H>0\) y \(0\leq T_f\leq1\). Aquí \(\theta\) es la fracción dañada correspondiente a \(N=0.5\), y \(\gamma_H=\theta N'(\theta)\) representa la pendiente normalizada; el exponente es \(4\gamma_H\), no \(\gamma_H\). Walrand \textit{et al.} relacionaron una fracción de lobulillos dañados con un modelo de complicación hepática, ajustando la referencia a datos de irradiación externa~\cite{walrand2014hepatic}. Su expresión corresponde a \(\theta=0.4\) y \(4\gamma_H=8.29\), es decir, \(\gamma_H=2.0725\). En su formulación original, la fracción dañada se derivó de la BED de la estructura lobulillar crítica. La fracción obtenida aquí de otras reglas de daño no está calibrada para ese desenlace; usar los mismos parámetros constituye solamente una comparación nominal.
+
+Una alternativa clásica, con el mismo punto medio y la misma pendiente en \(T_f=\theta\), es
+\begin{equation}
+N_{\mathrm{L}}(T_f;\theta,\gamma_H)
+=\frac{1}{1+\exp[-4\gamma_H(T_f/\theta-1)]}.
+\label{eq:merito_organo_log}
+\end{equation}
+Las dos familias coinciden en \(N(\theta)=0.5\) y en \(N'(\theta)=\gamma_H/\theta\), pero la logística clásica tiene \(N_{\mathrm{L}}(0)=1/[1+\exp(4\gamma_H)]\), aproximadamente \(0.00025\) con los parámetros nominales, frente a \(N_{\mathrm{LL}}(0)=0\). No se le impone cero de forma discontinua. Tampoco se fuerza \(N(1)=1\), pues la fracción \(T_f\) está acotada y ninguna de las formas lo exige. Si se desea representar riesgo basal, será necesario definirlo y calibrarlo aparte. La Figura~\ref{fig:merito_respuestas}b muestra la diferencia entre familias. La selección y calibración de una función de órgano exige un desenlace clínico y un tiempo de evaluación explícitos; la función de Walrand no es una elección obligatoria para la magnitud propuesta.
+
+La ecuación~\eqref{eq:merito_organo} se aplica a la fracción \emph{esperada} de daño, no a cada vóxel por separado. Si \(T\) es la fracción realmente dañada en una realización, en general \(N(\mathrm{E}[T])\ne\mathrm{E}[N(T)]\). La compartición de tractos influye en la distribución de \(T\) y, por ello, en esta diferencia. Ninguna de las dos funciones constituye todavía una probabilidad clínica validada de \gls{rild}, \gls{reild} u otra complicación tras radioembolización.
+
+\subsubsection{Ejemplo de cálculo y verificación de la combinatoria}
+
+Considérese un volumen idealizado de hígado no tumoral en el que todos los vóxeles tienen \(D_{\mathrm{ref}}=10~\mathrm{Gy}\) y escenario \(3/6\). Los factores publicados \(R_{A,C}=5.5\) y \(R_{A,S}=0.9\) dan dosis arteriolares de \(55\) y \(9.0~\mathrm{Gy}\), respectivamente. Con la Tabla~\ref{tab:merito_params}, las BED son \(93\) y \(10~\mathrm{Gy}\), y las probabilidades de daño son \(p_C=0.79\) y \(p_S=0.0046\). En la Tabla~\ref{tab:merito_estados} los estados se contaron sin distinguir su probabilidad. Para este ejemplo, la ecuación~\eqref{eq:merito_cond}, evaluada antes de redondear los resultados intermedios, les asigna las siguientes probabilidades, en orden de cero a seis daños:
+\begin{equation*}
+\bigl(P(K=k)\bigr)_{k=0}^{6}\simeq
+(0.0095,\ 0.11,\ 0.39,\ 0.49,\ 0.0067,\ 3.1\times10^{-5},\ 4.8\times10^{-8}).
+\end{equation*}
+Con \(r=3\), la suma de los términos de tres a seis daños antes de redondearlos da \(P_{\mathrm{lob}}^{A}=0.49\). Como todos los vóxeles de este ejemplo tienen la misma respuesta, \(T_f=0.49\). La función nominal log-logística de la ecuación~\eqref{eq:merito_organo} daría \(N_{\mathrm{LL}}=0.85\), exclusivamente como salida matemática hipotética y no como probabilidad clínica del paciente. La fuerte variación entre tres y cuatro daños se explica por la ocupación: para llegar al cuarto daño debe fallar al menos una arteriola del grupo de menor dosis.
+
+Como verificación independiente de la dosimetría, se fijaron \(p_C=0.80\) y \(p_S=0.10\) en los cuatro escenarios. Para \(r=6\), la enumeración de los 64 estados por configuración y la extracción de coeficientes de la ecuación~\eqref{eq:merito_gen} dieron, respectivamente para \(1/12,\ 6/16,\ 3/6,\ 6/6\), probabilidades de \(4.5\times10^{-6}\), \(0.034\), \(0.00051\) y \(0.26\). En particular, el término \(A_C^6/8\) del escenario \(6/16\) permite que una parte de sus lobulillos tenga las seis arteriolas en el grupo de mayor riesgo. Así se explica que, aun con menor ocupación media que \(3/6\), muestre una probabilidad mayor de seis daños (Figura~\ref{fig:merito_combinatoria}). Se comprobó que las distribuciones son no negativas, suman uno y tienen colas no crecientes con \(r\). Para \(p_C=p_S\) se recuperó la binomial de seis ensayos. En los extremos de daño imposible o seguro, toda la masa quedó en \(K=0\) o \(K=6\), respectivamente.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{imagenes/ntcp_combinatoria.pdf}
+\caption{Efecto de la geometría sobre el daño lobulillar manteniendo fijas las probabilidades arteriolares. En (a) se representa la probabilidad de exactamente \(k\) daños y en (b) la de alcanzar al menos \(r\), en escala logarítmica. Elaboración propia para \(p_C=0.80\), \(p_S=0.10\) y los pesos de la Tabla~\ref{tab:merito_geom}.}
+\label{fig:merito_combinatoria}
+\end{figure}
+
+\subsubsection{Interpretación biológica y condiciones de validación}
+
+La pérdida funcional arteriolar necesita una definición observable. Una disminución de la perfusión, una estenosis persistente y una lesión endotelial reversible son desenlaces diferentes. La supervivencia celular por sí sola tampoco establece si el vaso sigue irrigando el tejido. Para estimar \(B_{50,A}\), \(n_A\), \((\alpha/\beta)_A\) y \(\tau_{1/2,A}\) hacen falta observaciones emparejadas de dosis, lesión histológica y función vascular a distintos tiempos. Esto permitiría distinguir lesión por radiación, embolización mecánica y recuperación posterior. Análogamente, deberán definirse desenlaces funcionales y parámetros propios para el conducto biliar, la vénula portal, el parénquima y la vénula central. No hay en las fuentes consultadas una calibración conjunta de esos cinco subsistemas para la presente formulación.
+
+La dosis media estructural tampoco describe qué longitud del vaso quedó expuesta ni qué dosis recibió el endotelio a distintas distancias de la fuente. Dos arteriolas con igual media podrían diferir en la continuidad de su luz si en una de ellas la irradiación se concentra en un segmento corto. El Capítulo~\ref{micro} y la sección~\ref{sec:altas_dosis_cap5} permiten situar esa hipótesis en relación con la deposición microscópica y los máximos locales. A esas dosis, la extrapolación cuadrática de la ecuación~\eqref{eq:merito_bed} afecta especialmente al grupo con microesferas. Contrastar modelos de lesión vascular con distribuciones radiales y longitudinales de dosis permitiría evaluar el alcance de esa extrapolación.
+
+La resolución clínica limita la identificación de tractos individuales. Harían falta series histológicas para contrastar frecuencia y tamaño de los cúmulos, diferencias entre resina y vidrio, espesores de capa del escenario \(6/16\) y umbrales de la Tabla~\ref{tabla:escenarios_modelos}. A escala funcional, deben compararse lobulillos con igual número de tractos dañados y distinta disposición periférica. La irrigación portal, las conexiones con lobulillos vecinos, el microambiente común y la regeneración podrían modificar \(r\), \(r_{TP}\) y las independencias condicionales de las ecuaciones~\eqref{eq:merito_pb}, \eqref{eq:merito_triadas} y~\eqref{eq:merito_multi}. La Tabla~\ref{tab:merito_validacion} separa comprobaciones matemáticas y validaciones todavía pendientes.
+
+\begin{table}[htbp]
+\centering
+\caption{Estado de la formulación y verificaciones requeridas. Una identidad matemática satisfecha no demuestra la validez biológica o clínica de la hipótesis que representa.}
+\label{tab:merito_validacion}
+\begin{tabularx}{\linewidth}{p{.22\linewidth}X X}\toprule
+Nivel & Sustento actual & Validación pendiente\\ \midrule
+Combinatoria & Normalización, 64 estados y caso binomial verificables & Independencia y distribución espacial del daño\\
+Geometría y dosis & Escenarios y factores de las Tablas~\ref{tab:merito_geom} y~\ref{tabla:factores_microestructurales} & Ocupación, capas, heterogeneidad intragrupo y lesión localizada\\
+Estructuras & BED y respuestas funcionales propuestas & Desenlaces, reparación, relación dosis y respuesta y compensación de cada estructura\\
+Lobulillo y órgano & Uniones y función de órgano definidas matemáticamente & Reglas funcionales, correlación, reserva hepática, calibración y cohorte independiente\\ \bottomrule
+\end{tabularx}
+\end{table}
+
+Finalmente, la respuesta del órgano depende de la definición de complicación y del período de seguimiento. Para evaluar esta magnitud se requieren cohortes con dosimetría postratamiento, reserva hepática, tipo y actividad por microesfera, volumen irradiado, enfermedad hepática preexistente y tratamientos previos o concomitantes. Deberán compararse las familias logística y log-logística con un desenlace fijado antes del ajuste, incluyendo discriminación, calibración e incertidumbre en una cohorte independiente. Las verificaciones combinatorias establecen coherencia interna, pero no validan la geometría, las reglas funcionales ni la capacidad predictiva. La extensión multiestructural queda como hipótesis metodológica para esa investigación posterior; ningún ejemplo de esta sección constituye evidencia clínica.
